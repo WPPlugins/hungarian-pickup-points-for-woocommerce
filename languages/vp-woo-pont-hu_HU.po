@@ -1,0 +1,533 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-08-10 14:45+0000\n"
+"PO-Revision-Date: 2021-08-11 08:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: Magyar\n"
+"Language: hu_HU\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.5.3; wp-5.8\n"
+"X-Domain: vp-woo-pont"
+
+#: includes/views/html-admin-points-table.php:35
+msgid "Add custom pickup point"
+msgstr "Saját átvételi hely hozzáadása"
+
+#: includes/views/html-admin-pricing-table.php:91
+msgid "Add new pricing"
+msgstr "Új ár hozzáadása"
+
+#: includes/class-wc-shipping-pont.php:13
+msgctxt "admin"
+msgid "Pickup point"
+msgstr "Csomagpont"
+
+#: includes/class-customizer.php:36 includes/settings-global.php:65
+msgctxt "admin"
+msgid "Pickup points"
+msgstr "Csomagpontok"
+
+#: includes/views/html-admin-pricing-table.php:66
+#: includes/views/html-admin-pricing-table.php:116
+msgid "All"
+msgstr "Összes"
+
+#: includes/views/html-admin-pricing-table.php:64
+#: includes/views/html-admin-pricing-table.php:114
+msgid "Apply this pricing, if"
+msgstr "Ár alkalmazása, ha"
+
+#: includes/views/html-admin-pricing-table.php:74
+#: includes/views/html-admin-pricing-table.php:124
+msgid "Apply to the following pickup points:"
+msgstr "Érvényes a következő átvételi helyeken:"
+
+#: includes/views/html-admin-pricing-table.php:14
+msgid "Cart Total"
+msgstr "Kosár végösszeg"
+
+#: index.php:38
+msgid "Cloning this object is forbidden."
+msgstr "Cloning this object is forbidden."
+
+#: includes/views/html-modal-replace-point.php:14
+#: includes/views/html-modal-coordinates.php:14
+#: includes/views/html-modal-import.php:14
+msgid "Close modal panel"
+msgstr "Bezárás"
+
+#: includes/views/html-admin-pricing-table.php:58
+#: includes/views/html-admin-pricing-table.php:108
+msgid "Conditional logic"
+msgstr "Feltételes mód"
+
+#: includes/class-helpers.php:41
+msgid "Coop"
+msgstr "Coop"
+
+#: includes/class-helpers.php:40
+msgid "Csomagautomata"
+msgstr "Csomagautomata"
+
+#. Description of the plugin
+msgid "Csomagpontos szállítási módok WooCommerce webáruházhoz"
+msgstr "Csomagpontos szállítási módok WooCommerce webáruházhoz"
+
+#: includes/settings-global.php:34
+msgid "Custom provider name"
+msgstr "Saját átvételi helyek elnevezése"
+
+#: includes/settings-global.php:41
+msgid "Default cost"
+msgstr "Alapértelmezett szállítási költség"
+
+#: includes/views/html-admin-points-table.php:48
+#: includes/views/html-admin-points-table.php:113
+#: includes/views/html-admin-pricing-table.php:60
+#: includes/views/html-admin-pricing-table.php:110
+msgid "delete"
+msgstr "törlés"
+
+#: includes/views/html-metabox.php:64
+msgid "Delete label"
+msgstr "Címke törlése"
+
+#: includes/views/html-metabox.php:64
+msgctxt "Delete label"
+msgid "Are you sure?"
+msgstr "Biztos törlöd?"
+
+#: includes/views/html-metabox.php:41
+msgctxt "Delete point"
+msgid "Are you sure?"
+msgstr "Biztos törlöd?"
+
+#: includes/settings-global.php:50
+msgid "Detailed cost"
+msgstr "Részletes árazás"
+
+#: includes/views/html-notice-welcome.php:8
+msgid "Dismiss"
+msgstr "Bezárás"
+
+#: includes/class-labels.php:18
+msgid "Download shipping labels"
+msgstr "Download shipping labels"
+
+#: includes/views/html-admin-sidebar.php:15
+msgid "E-mail (support@visztpeter.me)"
+msgstr "E-mail (support@visztpeter.me)"
+
+#: includes/settings-global.php:29
+msgid "Enabled providers"
+msgstr "Engedélyezett szolgáltatók"
+
+#: includes/settings-global.php:44
+msgid ""
+"Enter a default price for this shipping option. You can overwrite this later "
+"based on conditional logic."
+msgstr ""
+"Adj meg egy alapértelmezett szállítási értéket, ami mindegyik opcióra "
+"vonatkozni fog. Utána egyesével, feltételek szerint felül tudod írni ezt az "
+"összeget."
+
+#: includes/views/html-admin-pricing-table.php:147
+msgid "equal"
+msgstr "egyenlő"
+
+#: includes/views/html-admin-pricing-table.php:93
+msgid "Export"
+msgstr "Export"
+
+#: includes/views/html-admin-sidebar.php:14
+msgid "Fejlesztési napló"
+msgstr "Fejlesztési napló"
+
+#: index.php:632
+msgid "Filter shipping providers"
+msgstr "Szűrés csomagpont szerint"
+
+#: includes/class-helpers.php:28 includes/class-helpers.php:37
+msgid "Foxpost"
+msgstr "Foxpost"
+
+#: index.php:468
+#, php-format
+msgid "free & from %s"
+msgstr "Ingyen vagy %s-tól"
+
+#: index.php:466
+#, php-format
+msgid "from %s"
+msgstr "%s-tól"
+
+#: includes/settings-global.php:14 templates/checkout/pont.php:14
+#: templates/checkout/pont.php:15
+msgctxt "frontend"
+msgid "Pickup point"
+msgstr "Átvételi hely"
+
+#: includes/settings-instance.php:9
+msgctxt "frtonend"
+msgid "Pickup point"
+msgstr "Átvételi hely"
+
+#: includes/settings-global.php:6
+msgid "General settings"
+msgstr "Általános beállítások"
+
+#: includes/views/html-metabox.php:72
+msgid "Generate label"
+msgstr "Címke generálása"
+
+#: includes/views/html-metabox.php:71
+msgctxt "Generate label"
+msgid "Are you sure?"
+msgstr "Biztos létrehozol egy címkét?"
+
+#: includes/class-labels.php:16
+msgid "Generate pont shipping labels"
+msgstr "Generate pont shipping labels"
+
+#: includes/views/html-notice-welcome.php:12
+msgid "Go to Settings"
+msgstr "Tovább a beállításokhoz"
+
+#: includes/views/html-admin-pricing-table.php:149
+msgid "greater than"
+msgstr "nagyobb"
+
+#. URI of the plugin
+msgid "http://visztpeter.me"
+msgstr "http://visztpeter.me"
+
+#. Name of the plugin
+#: includes/views/html-notice-welcome.php:9
+msgid "Hungarian Pickup Points for WooCommerce"
+msgstr "Csomagpontos átvételi módok WooCommerce-hez"
+
+#: includes/settings-global.php:58
+msgid ""
+"If theres multiple matches for the shipping cost, use the lowest or the "
+"highest cost."
+msgstr ""
+"Ha több szállítási költség is érvényes, akkor a legolcsóbbat, vagy a "
+"legdrágább árat használja."
+
+#: includes/settings-global.php:36
+msgid ""
+"If you setup your own pickup points, this will be the name of that category."
+msgstr ""
+"Ha saját átvételi pontokat is létrehozol, akkor ezzel a kategórianévvel "
+"jelenik meg a térképen"
+
+#: includes/views/html-modal-import.php:29
+#: includes/views/html-admin-pricing-table.php:92
+msgid "Import"
+msgstr "Import"
+
+#: includes/views/html-modal-import.php:12
+msgid "Import pricing"
+msgstr "Árazás importálása"
+
+#: includes/views/html-modal-import.php:20
+msgid "Important: this action will replace your existing pricing options!"
+msgstr "Fontos: az import lecseréli a már meglévő árakat"
+
+#: includes/views/html-admin-pricing-table.php:150
+msgid "less than"
+msgstr "kevesebb"
+
+#: includes/settings-global.php:60
+msgid "Lowest"
+msgstr "Legolcsóbb"
+
+#: includes/class-helpers.php:42
+msgid "Mediamarkt"
+msgstr "Mediamarkt"
+
+#: includes/settings-global.php:11 includes/settings-instance.php:6
+msgid "Method title"
+msgstr "Szállítási mód neve"
+
+#: templates/checkout/pont.php:28
+msgid "Modify"
+msgstr "Módosítás"
+
+#: includes/class-helpers.php:39
+msgid "Mol"
+msgstr "Mol"
+
+#: includes/settings-global.php:54
+msgid "Multiple cost logic"
+msgstr "Árazás logika"
+
+#: includes/views/html-admin-pricing-table.php:148
+msgid "not equal"
+msgstr "nem egyenlő"
+
+#: includes/views/html-admin-pricing-table.php:69
+#: includes/views/html-admin-pricing-table.php:119
+msgid "of the following match"
+msgstr "feltétel teljesül"
+
+#: includes/views/html-admin-pricing-table.php:67
+#: includes/views/html-admin-pricing-table.php:117
+msgid "One"
+msgstr "Egyik"
+
+#: includes/views/html-admin-pricing-table.php:26
+msgid "Package volume"
+msgstr "Csomag térfogat"
+
+#: includes/views/html-admin-pricing-table.php:22
+msgid "Package weight"
+msgstr "Csomag súly"
+
+#: includes/class-helpers.php:30 includes/class-helpers.php:43
+msgid "Packeta"
+msgstr "Packeta"
+
+#: includes/settings-global.php:76
+msgid "Packeta API key"
+msgstr "Packeta API kulcs"
+
+#: includes/settings-global.php:71
+msgid "Packeta settings"
+msgstr "Packeta beállítások"
+
+#: includes/settings-global.php:78
+msgid ""
+"Please enter your Packeta API key if you plan to use it. This is required to "
+"get an up to date list of pickup points. Sign in into your Packeta account, "
+"click on your name top right and you can find the API key there."
+msgstr ""
+"Add meg a Packeta API kulcsot, ha ezt a szolgáltatós is szeretnéd használni. "
+"Ez kell ahhoz, hogy egy friss átvételi listát le lehessen tölteni. Lépj be a "
+"Packeta fiókodba, jobb felül kattints a nevedre és itt megtalálod az API "
+"kulcsot. "
+
+#: index.php:508
+msgid "Please select a pick-up point or choose a different shipping method."
+msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
+
+#: includes/views/html-modal-coordinates.php:22
+msgid "Position the location to the center of the map."
+msgstr "Mozgasd a térképet a megfelelő helyre."
+
+#: includes/class-helpers.php:38
+msgid "Posta"
+msgstr "Posta"
+
+#: includes/class-helpers.php:29
+msgid "Postapont"
+msgstr "Postapont"
+
+#: includes/class-customizer.php:52
+msgid "Price color"
+msgstr "Ár színe"
+
+#: includes/class-customizer.php:44
+msgid "Primary color"
+msgstr "Elsődleges szín"
+
+#: includes/class-labels.php:17
+msgid "Print shipping labels"
+msgstr "Print shipping labels"
+
+#: includes/views/html-admin-pricing-table.php:18
+msgid "Product category"
+msgstr "Termék kategória"
+
+#: includes/views/html-metabox.php:41
+msgid "Remove selected point"
+msgstr "Kiválasztott pont törlése"
+
+#: includes/views/html-metabox.php:46
+msgid "Replace selected point"
+msgstr "Kiválasztott pont cseréje"
+
+#: templates/checkout/pont-map.php:32
+msgid ""
+"Sadly there are no results for this keyword. Please try to look for another "
+"place, or select a nearby pickup point on the map."
+msgstr ""
+"Sajnos a keresett kifejezésre nincs találat. Próbálj meg egy másik helyre "
+"keresni, vagy a térképen válassz ki egy hozzád közeli átvételi pontot"
+
+#: includes/views/html-modal-replace-point.php:28
+msgid "Save"
+msgstr "Mentés"
+
+#: includes/views/html-modal-coordinates.php:26
+msgid "Save coordinates"
+msgstr "Koordináták mentése"
+
+#: includes/views/html-modal-replace-point.php:19
+msgid "Search for a pickup point"
+msgstr "Keress egy átvételi pontot"
+
+#: templates/checkout/pont-map.php:14
+msgid "Search for an address"
+msgstr "Cím vagy hely keresése..."
+
+#: includes/views/html-modal-replace-point.php:12
+msgid "Select a new pick-up point"
+msgstr "Válassz egy új átvételi pontot"
+
+#: templates/checkout/pont.php:17
+msgid "Select a pick-up point"
+msgstr "Válassz egy átvételi helyet"
+
+#: includes/views/html-modal-coordinates.php:12
+msgid "Select the coordinates"
+msgstr "Koordináták kiválasztása"
+
+#: includes/views/html-modal-import.php:19
+msgid "Select the file that you previously exported."
+msgstr "Töltsd fel azt a fájlt, amit korábban exportáltál. "
+
+#: templates/checkout/pont-map.php:29
+msgid "Set as my pick-up point"
+msgstr "Átvétel itt"
+
+#: index.php:237
+msgid "Settings"
+msgstr "Beállítások"
+
+#: includes/settings-global.php:73
+msgid "Settings related to the Packeta provider."
+msgstr "A Packeta-val kapcsolatos beállítási lehetőségek."
+
+#: includes/views/html-admin-pricing-table.php:53
+#: includes/views/html-admin-pricing-table.php:103
+msgid "Shipping cost(net)"
+msgstr "Szállítási költség(nettó)"
+
+#: includes/class-labels.php:175
+#, php-format
+msgid "Shipping label generated successfully. ID number: %s"
+msgstr "Shipping label generated successfully. ID number: %s"
+
+#: includes/settings-global.php:37 includes/class-helpers.php:44
+msgid "Store Pickup"
+msgstr "Bolti átvétel"
+
+#: includes/class-customizer.php:96
+msgid "Store Pickup icon"
+msgstr "Bolti átvétel ikon"
+
+#: includes/views/html-admin-sidebar.php:10
+msgid "Support"
+msgstr "Támogatás"
+
+#: includes/settings-global.php:18
+msgid "Tax status"
+msgstr "Adózás"
+
+#: includes/settings-global.php:61
+msgctxt "Tax status"
+msgid "Highest"
+msgstr "Legdrágább"
+
+#: includes/settings-global.php:24
+msgctxt "Tax status"
+msgid "None"
+msgstr "Nem"
+
+#: includes/settings-global.php:23
+msgid "Taxable"
+msgstr "Adóköteles"
+
+#: includes/class-customizer.php:48
+msgid "Text color"
+msgstr "Szöveg színe"
+
+#: includes/views/html-notice-welcome.php:10
+msgid ""
+"Thank you for using this extension. To get started, go to the settings page "
+"and enable your shipping providers and setup the shipping costs. Please keep "
+"in mind that this extension is still in development, so main functions are "
+"missing, like label printing and shiment tracking. It will be available soon "
+"as a PRO version."
+msgstr ""
+"Köszönöm, hogy kipróbálod ezt a bővítményt. A kezdéshez menj a beállításokra,"
+" itt engedélyezheted, hogy melyik szolgáltatók átvételi pontjai jelenjenek "
+"meg a térképen és beállíthatod a szállítási költséget is. Kérlek vedd "
+"figyelembe, hogy ez a bővítmény még fejlesztés alatt áll, így fontos "
+"funkciók, mint a címkenyomtatás még hiányzik belőle. Ez később elérhető lesz "
+"a PRO verzióban. "
+
+#: includes/settings-global.php:13 includes/settings-instance.php:8
+msgid "This controls the title which the user sees during checkout."
+msgstr "Ezt a nevet látja a vásárló a fizetés során."
+
+#: includes/views/html-metabox.php:10
+msgid ""
+"To create a label, you must enter the API keys and usernames in the settings"
+msgstr ""
+"To create a label, you must enter the API keys and usernames in the settings"
+
+#: includes/class-labels.php:163
+#, php-format
+msgid "Unable to create shipping label. Error code: %s"
+msgstr "Unable to create shipping label. Error code: %s"
+
+#: index.php:43
+msgid "Unserializing instances of this class is forbidden."
+msgstr "Unserializing instances of this class is forbidden."
+
+#. Author of the plugin
+msgid "Viszt Péter"
+msgstr "Viszt Péter"
+
+#: index.php:237
+msgid "VP Woo Pont Settings"
+msgstr "VP Woo Pont Beállítások"
+
+#: includes/class-customizer.php:38
+msgid ""
+"You can customize the look & feel of the pickup point modal window with "
+"these options."
+msgstr ""
+"Ezekkel a beállításokkal módosíthatod a térképes csomagpont választó "
+"megjelenését."
+
+#: includes/class-wc-shipping-pont.php:14
+msgid ""
+"You can find some extra options under Appearance / WooCommerce / Pickup "
+"Points. "
+msgstr ""
+"Néhány extra beállítást találsz a Megjelenés / Testreszabás / WooCommerce / "
+"Csomagpontok menüpontban. "
+
+#: includes/class-customizer.php:100
+msgid ""
+"You can set a custom icon to be visible on the map markers for your own "
+"pickup points. For SVG files, please install the SVG Support extension first."
+msgstr ""
+"Beállíthatsz egy ikont, ami a saját átvételi pontoknál jelenik meg. SVG "
+"fájlokhoz előbb rakd fel az SVG Support nevű bővítményt. "
+
+#: includes/settings-global.php:67
+msgid ""
+"You can setup your own pickup points too. Make sure you enter a unique "
+"ID(used internally only). These points will show up under the \"Custom "
+"Provider\" name."
+msgstr ""
+"Beállíthatsz saját átvételi helyeket is. Az egyedi azonosítót nem látja a "
+"vásárló, csak a rendszer működéséhez szükséges. Ezek a pontok a \"Saját "
+"átvételi helyek elnevezése\" mezőben lévő kategória alatt fognak megjelenni. "
+"A kategóriához a Testreszabás menüben állíthatsz be saját ikont is. "
+
+#: includes/settings-global.php:8
+msgid "You need to take a look at these option at least to get started."
+msgstr ""
+"Legalább ezeket a beállításokat át kell nézned a csomagpontos átvételi mód "
+"használatához."

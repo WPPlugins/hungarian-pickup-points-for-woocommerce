@@ -1,0 +1,918 @@
+jQuery(document).ready(function($) {
+
+  //Settings page
+  var vp_woo_pont_settings = {
+		settings_groups: ['general', 'packeta'],
+		settings_groups: ['checkbox'],
+		$pricing_table: $('.vp-woo-pont-settings-pricings'),
+		json_data_points: [],
+		init: function() {
+			this.init_toggle_groups();
+			this.toggle_sections();
+
+			$('.vp-woo-pont-settings-section-title').on('click', this.toggle_section);
+
+			//Pro version actions
+			$('#woocommerce_vp_woo_pont_pro_email').keypress(this.submit_pro_on_enter);
+			$('#vp_woo_pont_activate_pro').on('click', this.submit_activate_form);
+			$('#vp_woo_pont_deactivate_pro').on('click', this.submit_deactivate_form);
+
+			//Conditional logic controls
+			var conditional_fields = [this.$pricing_table];
+			var conditional_fields_ids = ['pricings'];
+
+			//Setup conditional fields for pricing
+			conditional_fields.forEach(function(table, index){
+				var id = conditional_fields_ids[index];
+				var singular = id.slice(0, -1);
+				singular = singular.replace('_', '-');
+				table.on('change', 'select.condition', {group: id}, vp_woo_pont_settings.change_x_condition);
+				table.on('change', 'select.vp-woo-pont-settings-repeat-select', function(){vp_woo_pont_settings.reindex_x_rows(id)});
+				table.on('click', '.add-row', {group: id}, vp_woo_pont_settings.add_new_x_condition_row);
+				table.on('click', '.delete-row', {group: id}, vp_woo_pont_settings.delete_x_condition_row);
+				table.on('change', 'input.condition', {group: id}, vp_woo_pont_settings.toggle_x_condition);
+				table.on('click', '.delete-'+singular, {group: id}, vp_woo_pont_settings.delete_x_row);
+				$('.vp-woo-pont-settings-'+singular+'-add a.add:not([data-disabled]').on('click', {group: id, table: table}, vp_woo_pont_settings.add_new_x_row);
+
+				//If we already have some notes, append the conditional logics
+				table.find('ul.conditions[data-options]').each(function(){
+					var saved_conditions = $(this).data('options');
+					var ul = $(this);
+
+					saved_conditions.forEach(function(condition){
+						var sample_row = $('#vp_woo_pont_'+id+'_condition_sample_row').html();
+						sample_row = $(sample_row);
+						sample_row.find('select.condition').val(condition.category);
+						sample_row.find('select.comparison').val(condition.comparison);
+						sample_row.find('.value').removeClass('selected');
+						sample_row.find('.value[data-condition="'+condition.category+'"]').val(condition.value).addClass('selected').attr('disabled', false);
+						ul.append(sample_row);
+					});
+				});
+
+				if(table.find('.vp-woo-pont-settings-'+singular).length < 1) {
+					$('.vp-woo-pont-settings-'+singular+'-add a:not([data-disabled]').trigger('click');
+				}
+
+				//Reindex the fields
+				vp_woo_pont_settings.reindex_x_rows(id);
+
+			});
+
+			//Load JSON files
+			this.load_json_files(function(){
+
+				//Init autocomplete
+				$("#vp-woo-pont-settings-points-search").tinyAutocomplete({
+					data: vp_woo_pont_settings.json_data_points,
+					itemTemplate: '<li class="autocomplete-item">{{name}} - <em>{{addr}}</em></li>',
+					showNoResults: true,
+					noResultsTemplate: '<li class="autocomplete-no-item">No results for {{title}}</li>',
+					groupTemplate: '<li class="autocomplete-group"><h2>{{title}}</h2><ul class="autocomplete-items" data-provider="{{provider}}" /></li>',
+					onSelect:function(el, val){
+
+						//Append item into list
+						var item = val;
+						var provider = $(el).parent().data('provider');
+						vp_woo_pont_settings.create_point(provider, item);
+
+						//Reset search field
+						$("#vp-woo-pont-settings-points-search").val('');
+
+					},
+					grouped: true
+				});
+
+			});
+
+			//Click function for points
+			$('.vp-woo-pont-settings-points-list').on('click', '.vp-woo-pont-settings-point-header', vp_woo_pont_settings.toggle_point);
+			$('.vp-woo-pont-settings-points-header').on('click', '.add', vp_woo_pont_settings.add_custom_point);
+			$('.vp-woo-pont-settings-points-list').on('click', '.delete-point', vp_woo_pont_settings.delete_point);
+			$('.vp-woo-pont-settings-points-list').on('click', '.point-value-coordinates', vp_woo_pont_settings.show_coordinates_modal);
+			$(document).on( 'click', '#save_coordinates', this.save_coordinates );
+
+			//Import export pricing options
+			$('.vp-woo-pont-settings-pricing-add .import').click(vp_woo_pont_settings.import_pricing);
+			$('.vp-woo-pont-settings-pricing-add .export').click(vp_woo_pont_settings.export_pricing);
+			$(document).on( 'click', '#vp-woo-pont-modal-import-button', this.import_pricing_upload );
+
+		},
+		init_toggle_groups: function() {
+			$.each(vp_woo_pont_settings.settings_groups, function( index, value ) {
+				var checkbox = $('.vp-woo-pont-toggle-group-'+value);
+				var group_items = $('.vp-woo-pont-toggle-group-'+value+'-item').parents('tr');
+				var group_items_hide = $('.vp-woo-pont-toggle-group-'+value+'-item-hide').parents('tr');
+				var single_items_hide = $('.vp-woo-pont-toggle-group-'+value+'-cell-hide');
+				var checked = checkbox.is(":checked");
+
+				if(value == 'emails' && $('.vp-woo-pont-toggle-group-'+value+':checked').length) {
+					checked = true;
+				}
+
+				if(checked) {
+					group_items.show();
+					group_items_hide.hide();
+					single_items_hide.hide();
+				} else {
+					group_items.hide();
+					group_items_hide.show();
+					single_items_hide.show();
+				}
+				checkbox.change(function(e){
+					e.preventDefault();
+
+					var checked = $(this).is(":checked");
+					if(value == 'emails' && $('.vp-woo-pont-toggle-group-'+value+':checked').length) {
+						checked = true;
+					}
+
+					if(checked) {
+						group_items.show();
+						group_items_hide.hide();
+						single_items_hide.hide();
+					} else {
+						group_items.hide();
+						group_items_hide.show();
+						single_items_hide.show();
+					}
+				});
+			});
+		},
+		toggle_section: function() {
+			$(this).toggleClass('open');
+
+			//Remember selection
+			var sections = [];
+			$('.vp-woo-pont-settings-section-title.open').each(function(){
+				sections.push($(this).find('h3').attr('id'));
+			});
+			localStorage.setItem('vp_woo_pont_settings_open_sections', JSON.stringify(sections));
+		},
+		toggle_sections: function() {
+			var data = JSON.parse(localStorage.getItem('vp_woo_pont_settings_open_sections'));
+			if(data) {
+				data.forEach(function(section_id){
+					$('#'+section_id).parent().addClass('open');
+				});
+			} else {
+				$('#woocommerce_vp_pont_section_general').parent().addClass('open');
+			}
+		},
+		submit_pro_on_enter: function(e) {
+			if (e.which == 13) {
+				$('#vp_woo_pont_activate_pro').click();
+				return false;
+			}
+		},
+		submit_activate_form: function() {
+			var key = $('#woocommerce_vp_woo_pont_pro_key').val();
+			var email = $('#woocommerce_vp_woo_pont_pro_email').val();
+			var button = $(this);
+			var form = button.parents('.vp-woo-pont-settings-widget');
+
+			var data = {
+				action: 'vp_woo_pont_pro_check',
+				key: key,
+				email: email
+			};
+
+			form.block({
+				message: null,
+				overlayCSS: {
+					background: '#ffffff url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			form.find('.vp-woo-pont-settings-widget-pro-notice').hide();
+
+			$.post(ajaxurl, data, function(response) {
+				//Remove old messages
+				if(response.success) {
+					window.location.reload();
+					return;
+				} else {
+					form.find('.vp-woo-pont-settings-widget-pro-notice p').html(response.data.message);
+					form.find('.vp-woo-pont-settings-widget-pro-notice').show();
+				}
+				form.unblock();
+			});
+
+			return false;
+		},
+		submit_deactivate_form: function() {
+			var button = $(this);
+			var form = button.parents('.vp-woo-pont-settings-widget');
+
+			var data = {
+				action: 'vp_woo_pont_pro_deactivate'
+			};
+
+			form.block({
+				message: null,
+				overlayCSS: {
+					background: '#ffffff url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			form.find('.notice').hide();
+
+			$.post(ajaxurl, data, function(response) {
+				//Remove old messages
+				if(response.success) {
+					window.location.reload();
+					return;
+				} else {
+					form.find('.notice p').html(response.data.message);
+					form.find('.notice').show();
+				}
+				form.unblock();
+			});
+			return false;
+		},
+		change_x_condition: function(event) {
+			var condition = $(this).val();
+
+			//Hide all selects and make them disabled(so it won't be in $_POST)
+			$(this).parent().find('.value').removeClass('selected').prop('disabled', true);
+			$(this).parent().find('.value[data-condition="'+condition+'"]').addClass('selected').prop('disabled', false);
+		},
+		add_new_x_condition_row: function(event) {
+			var sample_row = $('#vp_woo_pont_'+event.data.group+'_condition_sample_row').html();
+			$(this).closest('ul.conditions').append(sample_row);
+			vp_woo_pont_settings.reindex_x_rows(event.data.group);
+			return false;
+		},
+		delete_x_condition_row: function(event) {
+			$(this).parent().remove();
+			vp_woo_pont_settings.reindex_x_rows(event.data.group);
+			return false;
+		},
+		reindex_x_rows: function(group) {
+			var group = group.replace('_', '-');
+			$('.vp-woo-pont-settings-'+group).find('.vp-woo-pont-settings-repeat-item').each(function(index){
+				$(this).find('textarea, select, input').each(function(){
+					var name = $(this).data('name');
+					name = name.replace('X', index);
+					$(this).attr('name', name);
+				});
+
+				//Reindex conditions too
+				$(this).find('li').each(function(index_child){
+					$(this).find('select, input').each(function(){
+						var name = $(this).data('name');
+						name = name.replace('Y', index_child);
+						name = name.replace('X', index);
+						$(this).attr('name', name);
+					});
+				});
+
+				$(this).find('.vp-woo-pont-settings-repeat-select').each(function(){
+					var val = $(this).val();
+					if($(this).hasClass('vp-woo-pont-settings-advanced-option-property')) {
+						$('.vp-woo-pont-settings-advanced-option-value option').hide();
+						$('.vp-woo-pont-settings-advanced-option-value option[value^="'+val+'"]').show();
+
+						if(!$('.vp-woo-pont-settings-advanced-option-value').val().includes(val)) {
+							$('.vp-woo-pont-settings-advanced-option-value option[value^="'+val+'"]').first().prop('selected', true);
+						}
+					}
+
+					var label = $(this).find('option:selected').text();
+					$(this).parent().find('label span').text(label);
+					$(this).parent().find('label span').text(label);
+					$(this).parent().find('label i').removeClass().addClass(val);
+				});
+
+			});
+			return false;
+		},
+		add_new_x_row: function(event) {
+			var group = event.data.group;
+			var table = event.data.table;
+			var singular = group.slice(0, -1);
+			var sample_row = $('#vp_woo_pont_'+singular+'_sample_row').html();
+			var sample_row_conditon = $('#vp_woo_pont_'+group+'_condition_sample_row').html();
+			sample_row = $(sample_row);
+			sample_row.find('ul.conditions').append(sample_row_conditon);
+			table.append(sample_row);
+			vp_woo_pont_settings.reindex_x_rows(group);
+			return false;
+		},
+		toggle_x_condition: function(event) {
+			var group = event.data.group;
+			var checked = $(this).is(":checked");
+			var note = $(this).closest('.vp-woo-pont-settings-repeat-item').find('ul.conditions');
+			if(checked) {
+				//Add empty row if no condtions exists
+				if(note.find('li').length < 1) {
+					var sample_row = $('#vp_woo_pont_'+group+'_condition_sample_row').html();
+					note.append(sample_row);
+				}
+				note.show();
+			} else {
+				note.hide();
+			}
+
+			//Slightly different for automations
+			if(group == 'pricings') {
+				var automation = $(this).closest('.vp-woo-pont-settings-pricing').find('.vp-woo-pont-settings-pricing-if');
+				if(checked) {
+					automation.show();
+				} else {
+					automation.hide();
+				}
+			}
+
+			vp_woo_pont_settings.reindex_x_rows(event.data.group);
+		},
+		delete_x_row: function(event) {
+			$(this).closest('.vp-woo-pont-settings-repeat-item').remove();
+			vp_woo_pont_settings.reindex_x_rows(event.data.group);
+			return false;
+		},
+		load_json_files: function(callback) {
+
+			var calls = vp_woo_pont_params.files.map(function(file) {
+				return $.getJSON( file.url, function( data ) {
+					vp_woo_pont_settings.json_data_points.push({provider: file.type, title: vp_woo_pont_params.providers[file.type], data: data});
+				});
+			});
+
+			$.when.apply($, calls).fail(function (jqXhr, status, error) {
+
+			}).always(function (test) {
+				callback();
+			});
+		},
+		create_point: function(provider, item) {
+			var $table = $('.vp-woo-pont-settings-points-list');
+			var sample_row = $('#vp_woo_pont_point_sample_row').html();
+			var $sample_row = $(sample_row);
+
+			$sample_row.addClass('open');
+
+			$sample_row.find('.point-value-title').text(vp_woo_pont_params.providers[provider]+': '+item.name+' #'+item.id);
+			$sample_row.find('.point-value-id').val(item.id);
+			$sample_row.find('.point-value-provider').val(provider);
+			$sample_row.find('.point-value-name').val(item.name);
+			$sample_row.find('.point-value-coordinates').val(item.lat+';'+item.lon);
+			$sample_row.find('.point-value-city').val(item.city);
+			$sample_row.find('.point-value-zip').val(item.zip);
+			$sample_row.find('.point-value-addr').val(item.addr);
+			$sample_row.find('.point-value-comment').val(item.comment);
+
+			//If its not a custom item, disable ID change
+			if(provider != 'custom') {
+				$sample_row.find('.point-value-id').attr('readonly', true);
+			}
+
+			$table.append($sample_row);
+			vp_woo_pont_settings.reindex_point_rows();
+		},
+		reindex_point_rows: function() {
+			$('.vp-woo-pont-settings-points-list').find('.vp-woo-pont-settings-point').each(function(index){
+				$(this).find('textarea, select, input').each(function(){
+					var name = $(this).data('name');
+					name = name.replace('X', index);
+					$(this).attr('name', name);
+				});
+			});
+		},
+		toggle_point: function() {
+			$(this).parents('.vp-woo-pont-settings-point').toggleClass('open');
+			return false;
+		},
+		add_custom_point: function() {
+			var points = $('.vp-woo-pont-settings-point').length;
+			vp_woo_pont_settings.create_point('custom', {
+				name: 'Pickup point '+points+1,
+				id: 'point_'+points+1,
+				lat: 0,
+				lon: 0
+			});
+
+			return false;
+		},
+		delete_point: function(event) {
+			$(this).closest('.vp-woo-pont-settings-point').remove();
+			vp_woo_pont_settings.reindex_point_rows();
+			return false;
+		},
+		show_coordinates_modal: function() {
+			$(this).WCBackboneModal({
+				template: 'vp-woo-pont-modal-coordinates',
+				variable : {}
+			});
+
+			//Get existing coordinates
+			var coordinates = $(this).val();
+			coordinates = coordinates.split(';');
+			var $field = $(this);
+
+			//Create a map
+			var mymap = L.map('map-coordinates')
+
+			//Set coordinates
+			if(coordinates[0] != '0') {
+				mymap.setView(coordinates, 17);
+			} else {
+				mymap.setView([47.25525656277509, 19.54590752720833], 5); //Just to center in Hungary
+			}
+
+			//Load images into map
+			L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+				maxZoom: 19,
+				attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+			}).addTo(mymap);
+
+			//Store coordinates
+			mymap.on('moveend', function(ev) {
+				var latlng = mymap.getCenter();
+				$('#save_coordinates').data('coordinates', latlng.lat+';'+latlng.lng)
+				$('#save_coordinates').data('field', $field);
+			});
+
+			return false;
+		},
+		save_coordinates: function() {
+			var $field = $(this).data('field');
+			var coordinates = $(this).data('coordinates');
+			$field.val(coordinates);
+			$('.modal-close-link').trigger('click');
+			return false;
+		},
+		export_pricing: function() {
+			var nonce = $(this).data('nonce');
+
+			//Create request
+			var data = {
+				action: 'vp_woo_pont_export_pricing',
+				nonce: nonce,
+			};
+
+			//Make request
+			$.post(ajaxurl, data, function(response) {
+
+				//Convert JSON Array to string.
+				var json = JSON.stringify(response.data);
+
+				//Convert JSON string to BLOB.
+				json = [json];
+				var blob1 = new Blob(json, { type: "text/plain;charset=utf-8" });
+
+				//Check the Browser.
+				var isIE = false || !!document.documentMode;
+				if (isIE) {
+						window.navigator.msSaveBlob(blob1, "pont-pricing.json");
+				} else {
+						var url = window.URL || window.webkitURL;
+						link = url.createObjectURL(blob1);
+						var a = $("<a />");
+						a.attr("download", "pont-pricing.json");
+						a.attr("href", link);
+						$("body").append(a);
+						a[0].click();
+						$("body").remove(a);
+				}
+
+			});
+
+			return false;
+		},
+		import_pricing: function() {
+			$(this).WCBackboneModal({
+				template: 'vp-woo-pont-modal-import',
+				variable : {}
+			});
+			return false;
+		},
+		import_pricing_upload: function() {
+
+			//Setup form
+			var formData = new FormData($(".vp-woo-pont-modal-import form")[0]);
+
+			//Make request
+			$.ajax({
+				url: ajaxurl,
+				type: "POST",
+				data : formData,
+				processData: false,
+				contentType: false,
+				success: function(data){
+					window.location.reload();
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+				}
+			});
+
+			return false;
+
+		}
+  }
+
+  //Init settings page
+  if($('.vp-woo-pont-settings-content').length) {
+    vp_woo_pont_settings.init();
+  }
+
+	//Store management links
+	if(window.location.search.indexOf('page=wc-admin') > -1) {
+		var waitForEl = function(selector, callback) {
+			if (!jQuery(selector).size()) {
+				setTimeout(function() {
+					window.requestAnimationFrame(function(){ waitForEl(selector, callback) });
+				}, 100);
+			}else {
+				callback();
+			}
+		};
+
+		waitForEl('.woocommerce-quick-links__category', function() {
+			var sampleLink = $('.woocommerce-quick-links__item').last();
+			var category = sampleLink.parent();
+			var newLink = sampleLink.clone();
+			newLink.find('div').text('WooCommerce Pont');
+			newLink.find('a').attr('href', vp_woo_pont_params.settings_link);
+			newLink.find('svg').html('<path d="M12.0343082,0 C18.6550698,0.0191048779 24.009494,5.39673067 23.9998973,12.0175125 C23.9902487,18.6382944 18.6202155,24.0003333 11.9994266,24.0000922 C5.35799889,23.9855985 -0.0142689467,18.5900518 -0.000102749027,11.9486235 C0.0283390863,5.3278955 5.41354658,-0.0189034005 12.0343082,0 Z M15.5212315,5.26059858 L9.74665195,5.26035672 C8.72090474,5.2865489 7.83672571,5.98938077 7.57980676,6.98277698 L5.89679363,13.7640884 C5.56124459,14.9610343 5.79607372,16.2458303 6.53332835,17.2466941 C7.27472842,18.1757371 8.41025143,18.7015248 9.59832787,18.6658984 L12.6085953,18.6658984 C14.8608784,18.5770482 16.792551,17.0312663 17.3730275,14.8532579 C17.6653802,13.8034253 17.4578303,12.6774471 16.8103812,11.8008468 C16.7665955,11.7461146 16.7184312,11.6941191 16.6719089,11.6426709 C17.4873396,11.0260188 18.0728851,10.1541553 18.3352185,9.16604182 C18.5995274,8.21280727 18.4103804,7.19096896 17.8223784,6.39550118 C17.257564,5.69611309 16.4151966,5.28281103 15.5212315,5.26059858 Z M16.2373358,7.6422992 C16.4417205,7.94622868 16.4951923,8.32719 16.3823759,8.67564189 C16.082346,9.69565048 15.1994368,10.4359392 14.142737,10.5535014 L14.1224861,10.5535014 L14.06447,10.5567853 L11.4220026,10.5567853 L10.9217509,12.5714752 L10.9217509,12.5807797 L14.0633754,12.5807797 C14.0890995,12.5807797 14.1142763,12.5807797 14.139453,12.5774957 C14.5542791,12.5577198 14.9549386,12.7308742 15.2247913,13.0465501 C15.4897295,13.4318303 15.5614667,13.9180267 15.4190903,14.3634053 C15.0593092,15.6402013 13.9344003,16.5520111 12.6107845,16.6397147 L9.59887519,16.6413567 C9.03345423,16.6702507 8.48693879,16.4336298 8.12110757,16.0015381 C7.76543127,15.4907287 7.66620773,14.8440579 7.85237279,14.2501098 L9.53538591,7.47153494 C9.57390076,7.38030506 9.65152685,7.31132643 9.74665195,7.28380372 L15.3796832,7.28380372 C15.7061399,7.26115359 16.0241084,7.39406322 16.2373358,7.6422992 Z"></path>');
+			category.append(newLink);
+		});
+	}
+
+	// Hide notice
+  $( '.vp-woo-pont-notice .vp-woo-pont-hide-notice').on('click', function(e) {
+		e.preventDefault();
+		var el = $(this).closest('.vp-woo-pont-notice');
+		$(el).find('.vp-woo-pont-wait').remove();
+		$(el).append('<div class="vp-woo-pont-wait"></div>');
+		if ( $('.vp-woo-pont-notice.updating').length > 0 ) {
+			var button = $(this);
+			setTimeout(function(){
+				button.triggerHandler( 'click' );
+			}, 100);
+			return false;
+		}
+		$(el).addClass('updating');
+		$.post( ajaxurl, {
+				action: 'vp_woo_pont_hide_notice',
+				security: $(this).data('nonce'),
+				notice: $(this).data('notice'),
+				remind: $(this).hasClass( 'remind-later' ) ? 'yes' : 'no'
+		}, function(){
+			$(el).removeClass('updating');
+			$(el).fadeOut(100);
+		});
+  });
+
+	//Order management
+	$('.vp-woo-pont-remove-from-order').click(function(){
+		$this = $(this);
+		var r = confirm($this.data('question'));
+		var order = $this.data('order');
+		var security = $this.data('nonce');
+
+		//Check for question
+		if (r != true) {
+			return false;
+		}
+
+		//Make request
+		$.post( ajaxurl, {
+				action: 'vp_woo_pont_remove_from_order',
+				security: security,
+				order: order
+		}, function(){
+			$this.parent().hide();
+		});
+
+		return false;
+	});
+
+	//Metabox functions
+	var vp_woo_pont_metabox = {
+		prefix: 'vp_woo_pont_',
+		prefix_id: '#vp_woo_pont_',
+		prefix_class: '.vp-woo-pont-',
+		$metaboxContent: $('#vp_woo_pont_metabox .inside'),
+		$generateContent: $('.vp-woo-pont-metabox-generate'),
+		$generateButtonLabel: $('#vp_woo_pont_label_generate'),
+		$pointRow: $('.vp-woo-pont-metabox-rows-data-provider'),
+		$labelRow: $('.vp-woo-pont-metabox-rows-link-pdf'),
+		$trackingRow: $('.vp-woo-pont-metabox-rows-link-tracking'),
+		$voidRow: $('.vp-woo-pont-metabox-rows-data-void'),
+		$removeRow: $('.vp-woo-pont-metabox-rows-data-remove'),
+		$replaceRow: $('.vp-woo-pont-metabox-rows-data-replace'),
+		$messages: $('.vp-woo-pont-metabox-messages'),
+		nonce: $('.vp-woo-pont-metabox-content').data('nonce'),
+		order: $('.vp-woo-pont-metabox-content').data('order'),
+		selected_replacement: false,
+		init: function() {
+			this.$generateButtonLabel.on( 'click', this.generate_label );
+			this.$removeRow.find('a').on( 'click', this.remove_point );
+			this.$replaceRow.find('a').on( 'click', this.replace_point );
+			this.$voidRow.find('a').on( 'click', this.void_label );
+			this.$messages.find('a').on( 'click', this.hide_message );
+			$(document).on( 'click', '.vp-woo-pont-modal-replace #save_point', this.save_replacement_point );
+
+		},
+		loading_indicator: function(button, color) {
+			vp_woo_pont_metabox.hide_message();
+			button.block({
+				message: null,
+				overlayCSS: {
+					background: color+' url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+		},
+		generate_label: function() {
+			var $this = $(this);
+			var r = confirm($this.data('question'));
+			if (r != true) {
+				return false;
+			}
+
+			//Create request
+			var data = {
+				action: vp_woo_pont_metabox.prefix+'generate_label',
+				nonce: vp_woo_pont_metabox.nonce,
+				order: vp_woo_pont_metabox.order
+			};
+
+			//Show loading indicator
+			vp_woo_pont_metabox.loading_indicator(vp_woo_pont_metabox.$metaboxContent, '#fff');
+
+			//Make request
+			$.post(ajaxurl, data, function(response) {
+
+				//Hide loading indicator
+				vp_woo_pont_metabox.$metaboxContent.unblock();
+
+				//Show success/error messages
+				vp_woo_pont_metabox.show_messages(response);
+
+				//On success and error
+				if(!response.data.error) {
+					vp_woo_pont_metabox.$labelRow.slideDown();
+					vp_woo_pont_metabox.$trackingRow.slideDown();
+					vp_woo_pont_metabox.$voidRow.slideDown();
+					vp_woo_pont_metabox.$labelRow.find()
+					vp_woo_pont_metabox.$labelRow.find('strong').text(response.data.name);
+					vp_woo_pont_metabox.$labelRow.find('a').attr('href', response.data.link);
+					vp_woo_pont_metabox.$trackingRow.find('strong').text(response.data.tracking);
+				}
+
+			});
+
+			return false;
+		},
+		void_label_timeout: false,
+		void_label: function() {
+			var $this = $(this);
+
+			//Do nothing if already marked completed
+			if($this.hasClass('confirm')) {
+
+				//Reset timeout
+				clearTimeout(vp_woo_pont_metabox.void_label_timeout);
+
+				//Show loading indicator
+				vp_woo_pont_metabox.loading_indicator(vp_woo_pont_metabox.$voidRow, '#fff');
+
+				//Create request
+				var data = {
+					action: vp_woo_pont_metabox.prefix+'void_label',
+					nonce: vp_woo_pont_metabox.nonce,
+					order: vp_woo_pont_metabox.order,
+				};
+
+				$.post(ajaxurl, data, function(response) {
+
+					//Hide loading indicator
+					vp_woo_pont_metabox.$voidRow.unblock();
+
+					//Show success/error messages
+					vp_woo_pont_metabox.show_messages(response);
+
+					//On success and error
+					if(!response.data.error) {
+						vp_woo_pont_metabox.$labelRow.slideUp();
+						vp_woo_pont_metabox.$trackingRow.slideUp();
+						vp_woo_pont_metabox.$voidRow.slideUp(function(){
+							$this.text(response.data.completed);
+							$this.removeClass('confirm');
+						});
+
+						vp_woo_pont_metabox.$generateContent.slideDown();
+					}
+
+					//On success and error
+					$this.fadeOut(function(){
+						$this.text($this.data('trigger-value'));
+						$this.fadeIn();
+						$this.removeClass('confirm');
+					});
+
+				});
+
+			} else {
+				vp_woo_pont_metabox.void_invoice_timeout = setTimeout(function(){
+					$this.fadeOut(function(){
+						$this.text($this.data('trigger-value'));
+						$this.fadeIn();
+						$this.removeClass('confirm');
+					});
+				}, 5000);
+
+				$this.addClass('confirm');
+				$this.fadeOut(function(){
+					$this.text($this.data('question'))
+					$this.fadeIn();
+				});
+			}
+
+			return false;
+		},
+		remove_point_timeout: false,
+		remove_point: function() {
+			var $this = $(this);
+
+			//Do nothing if already marked completed
+			if($this.hasClass('confirm')) {
+
+				//Reset timeout
+				clearTimeout(vp_woo_pont_metabox.remove_point_timeout);
+
+				//Show loading indicator
+				vp_woo_pont_metabox.loading_indicator(vp_woo_pont_metabox.$removeRow, '#fff');
+
+				//Create request
+				var data = {
+					action: vp_woo_pont_metabox.prefix+'remove_point',
+					nonce: vp_woo_pont_metabox.nonce,
+					order: vp_woo_pont_metabox.order,
+				};
+
+				$.post(ajaxurl, data, function(response) {
+
+					//Hide loading indicator
+					vp_woo_pont_metabox.$removeRow.unblock();
+
+					//Show success/error messages
+					vp_woo_pont_metabox.show_messages(response);
+
+					//On success and error
+					if(!response.data.error) {
+						vp_woo_pont_metabox.$pointRow.slideUp();
+						vp_woo_pont_metabox.$removeRow.slideUp(function(){
+							$this.text(response.data.completed);
+							$this.removeClass('confirm');
+						});
+					}
+
+					//On success and error
+					$this.fadeOut(function(){
+						$this.text($this.data('trigger-value'));
+						$this.fadeIn();
+						$this.removeClass('confirm');
+					});
+
+				});
+
+			} else {
+				vp_woo_pont_metabox.void_invoice_timeout = setTimeout(function(){
+					$this.fadeOut(function(){
+						$this.text($this.data('trigger-value'));
+						$this.fadeIn();
+						$this.removeClass('confirm');
+					});
+				}, 5000);
+
+				$this.addClass('confirm');
+				$this.fadeOut(function(){
+					$this.text($this.data('question'))
+					$this.fadeIn();
+				});
+			}
+
+			return false;
+		},
+		show_messages: function(response) {
+			if(response.data.messages && response.data.messages.length > 0) {
+				this.$messages.removeClass('vp-woo-pont-metabox-messages-success');
+				this.$messages.removeClass('vp-woo-pont-metabox-messages-error');
+
+				if(response.data.error) {
+					this.$messages.addClass('vp-woo-pont-metabox-messages-error');
+				} else {
+					this.$messages.addClass('vp-woo-pont-metabox-messages-success');
+				}
+
+				$ul = this.$messages.find('ul');
+				$ul.html('');
+
+				$.each(response.data.messages, function(i, value) {
+					var li = $('<li>')
+					li.append(value);
+					$ul.append(li);
+				});
+				this.$messages.slideDown();
+			}
+		},
+		hide_message: function() {
+			vp_woo_pont_metabox.$messages.slideUp();
+			return false;
+		},
+		replace_point: function() {
+			$(this).WCBackboneModal({
+				template: 'vp-woo-pont-modal-replace',
+				variable : {}
+			});
+
+			//Show loading indicator
+			vp_woo_pont_metabox.loading_indicator(vp_woo_pont_metabox.$replaceRow, '#fff');
+
+			//Load JSON files
+			vp_woo_pont_settings.load_json_files(function(){
+
+				//Hide loading indicator
+				vp_woo_pont_metabox.$replaceRow.unblock();
+
+				//Init autocomplete
+				$("#vp-woo-pont-modal-replace-search").tinyAutocomplete({
+					data: vp_woo_pont_settings.json_data_points,
+					itemTemplate: '<li class="autocomplete-item">{{name}} - <em>{{addr}}</em></li>',
+					showNoResults: true,
+					noResultsTemplate: '<li class="autocomplete-no-item">No results for {{title}}</li>',
+					groupTemplate: '<li class="autocomplete-group"><h2>{{title}}</h2><ul class="autocomplete-items" data-provider="{{provider}}" /></li>',
+					onSelect:function(el, val){
+
+						//Append item into list
+						var item = val;
+						var provider = $(el).parent().data('provider');
+						if(provider == 'postapont') provider += '_'+item.group;
+						vp_woo_pont_metabox.selected_replacement = {provider: provider, id: item.id}
+
+						$('.vp-woo-pont-modal-replace-selected').find('.name').text(provider+' '+item.name);
+						$('.vp-woo-pont-modal-replace-selected').find('.addr').text(item.addr);
+
+					},
+					grouped: true
+				});
+
+			});
+
+			return false;
+
+		},
+		save_replacement_point: function() {
+			var $modal = $('.vp-woo-pont-modal-replace');
+
+			//Show loading indicator
+			vp_woo_pont_metabox.loading_indicator($modal, '#fff');
+
+			//Make AJAX request to replace point data
+			var data = {
+				action: vp_woo_pont_metabox.prefix+'replace_point',
+				nonce: vp_woo_pont_metabox.nonce,
+				order: vp_woo_pont_metabox.order,
+				provider: vp_woo_pont_metabox.selected_replacement.provider,
+				point_id: vp_woo_pont_metabox.selected_replacement.id
+			};
+
+			$.post(ajaxurl, data, function(response) {
+
+				//Hide loading indicator
+				$modal.unblock();
+
+				//Hide modal
+				$('.modal-close-link').trigger('click');
+
+				//Show success/error messages
+				vp_woo_pont_metabox.show_messages(response);
+
+				//On success and error
+				if(response.success) {
+					vp_woo_pont_metabox.$pointRow.slideDown();
+					vp_woo_pont_metabox.$pointRow.find('strong').text(response.data.provider_label);
+					vp_woo_pont_metabox.$pointRow.find('span').text(response.data.point_name);
+					vp_woo_pont_metabox.$pointRow.find('i').removeAttr('class').addClass('vp-woo-pont-provider-icon-'+response.data.provider);
+				}
+
+			});
+
+			return false;
+		}
+	}
+
+	//Metabox
+	if($('#vp_woo_pont_metabox').length) {
+		vp_woo_pont_metabox.init();
+	}
+
+});

@@ -1,0 +1,70 @@
+@import '_metabox.scss';
+@import '_settings.scss';
+
+.form-table td.vp-woo-pont-table {
+	padding: 0;
+}
+
+.vp_woo_pont_pro_label,
+th .vp_woo_pont_pro_label,
+.wc-settings-sub-title .vp_woo_pont_pro_label {
+	display: inline-block;
+	font-style: normal;
+	background: #FF6767;
+	border-radius: 3px;
+	margin-left: 5px;
+	vertical-align: middle;
+	color: #fff;
+	font-weight: normal;
+	font-size: 12px;
+	padding: 2px 5px;
+	margin-top: -3px;
+}
+
+#vp-woo-pont-sidebar {
+	float: right;
+	width: 300px;
+}
+
+.vp-woo-pont-modal-coordinates {
+	#map-coordinates {
+		height: 300px;
+	}
+
+	&-map {
+		position: relative;
+
+		span.dashicons {
+			position: absolute;
+			bottom: 50%;
+			left: 50%;
+			transform: translateX(-50%);
+			color: #2371B1;
+			text-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+			font-size: 40px;
+			z-index: 1000;
+		}
+	}
+}
+
+//Provider icons
+.vp-woo-pont-provider-icon {
+	&-foxpost {background-image: url(../images/icon-foxpost.svg);}
+	&-postapont_10 {background-image: url(../images/icon-postapont-posta.svg);}
+	&-postapont_20 {background-image: url(../images/icon-postapont-mol.svg);}
+	&-postapont_30 {background-image: url(../images/icon-postapont-csomagautomata.svg);}
+	&-postapont_50 {background-image: url(../images/icon-postapont-coop.svg);}
+	&-postapont_70 {background-image: url(../images/icon-postapont-mediamarkt.svg);}
+	&-packeta {background-image: url(../images/icon-packeta.svg);}
+}
+
+.vp-woo-pont-order-details {
+	i {
+		display: inline-block;
+		width: 24px;
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: 100% auto;
+		height: 24px;
+	}
+}

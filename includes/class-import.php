@@ -1,0 +1,219 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
+
+	class VP_Woo_Pont_Import_Database {
+		private static $pont_types = array('foxpost', 'postapont', 'packeta');
+
+		public static function init() {
+
+			//Setup daily scheduled action to refresh databases
+			foreach (self::$pont_types as $pont_type) {
+				add_action( 'vp_woo_pont_update_'.$pont_type.'_list', array( __CLASS__, 'get_'.$pont_type.'_json' ) );
+			}
+
+		}
+
+		public static function schedule_actions() {
+			foreach (self::$pont_types as $pont_type) {
+
+				//Download postapont list on activation
+				WC()->queue()->cancel_all( 'vp_woo_pont_update_'.$pont_type.'_list' );
+				WC()->queue()->add( 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
+
+				//Setup scheduled actions
+				WC()->queue()->schedule_recurring( time(), DAY_IN_SECONDS, 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
+
+			}
+		}
+
+		public static function get_postapont_json() {
+			$request = wp_remote_get('https://www.posta.hu/szolgaltatasok/posta-srv-postoffice/rest/postoffice/listPPMarkers?callback');
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Remove first and last character, because it was a jsonp request
+			$body = substr($body, 1, -1);
+
+			//Try to convert into json
+			$json = json_decode( $body );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+			$valid_groups = array(10,20,30,50,70); //60 and 80 category is available, but nto documented, so lets skip those for now
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json as $postapont) {
+				$group = intval(substr($postapont->group, 0, 2));
+				if(in_array($group, $valid_groups)) {
+					$result = array(
+						'id' => $postapont->id,
+						'group' => $group,
+						'lat' => number_format($postapont->lat, 5, '.', ''),
+						'lon' => number_format($postapont->lon, 5, '.', ''),
+						'name' => $postapont->name,
+						'zip' => $postapont->kzip,
+						'addr' => $postapont->address,
+						'city' => $postapont->county,
+						'comment' => $postapont->phone
+					);
+					$results[] = $result;
+				}
+			}
+
+			//Save stuff
+			self::save_json_file('postapont', $results);
+
+		}
+
+		public static function get_foxpost_json() {
+			$request = wp_remote_get('https://cdn.foxpost.hu/foxpost_terminals_extended_v3.json');
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Try to convert into json
+			$json = json_decode( $body );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json as $foxpost) {
+				$result = array(
+					'id' => $foxpost->place_id,
+					'lat' => number_format($foxpost->geolat, 5, '.', ''),
+					'lon' => number_format($foxpost->geolng, 5, '.', ''),
+					'name' => $foxpost->name,
+					'zip' => $foxpost->zip,
+					'addr' => $foxpost->street,
+					'city' => $foxpost->city,
+					'comment' => $foxpost->findme
+				);
+				$results[] = $result;
+			}
+
+			//Save stuff
+			self::save_json_file('foxpost', $results);
+
+		}
+
+		public static function get_packeta_json($api_key = false) {
+
+			//Check API key
+			if(!$api_key) {
+				$api_key = VP_Woo_Pont_Helpers::get_option('packeta_api_key');
+			}
+
+			//If theres no api key, return error
+			if(!$api_key) {
+				return false;
+			}
+
+			//Make request for json file
+			$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?lang=hu');
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Try to convert into json
+			$json = json_decode( $body );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json->data as $place) {
+
+				//For now, only hungarian points
+				if($place->country == 'hu') {
+					$result = array(
+						'id' => $place->id,
+						'lat' => number_format($place->latitude, 5, '.', ''),
+						'lon' => number_format($place->longitude, 5, '.', ''),
+						'name' => $place->place,
+						'zip' => $place->zip,
+						'addr' => $place->street,
+						'city' => $place->city
+					);
+
+					if(isset($place->directions) && $place->directions != new stdClass()) {
+						$result['comment'] = wp_strip_all_tags($place->directions);
+					}
+
+					$results[] = $result;
+				}
+
+			}
+
+			//Save stuff
+			self::save_json_file('packeta', $results);
+
+		}
+
+		public static function save_json_file($provider, $json) {
+
+			//Create smaller json
+			$smaller_json = json_encode($json, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+			//Get filename and download folder
+			$paths = VP_Woo_Pont_Helpers::get_download_folder($provider);
+			$filename = $paths['name'];
+
+			//Remove existing file
+			$existing_filename = get_option('_vp_woo_pont_file_'.$provider);
+			if($existing_filename) {
+				$existing_file = $paths['dir'].$existing_filename;
+				if(file_exists($existing_file)){
+					unlink($existing_file);
+				}
+			}
+
+			//Save the file
+			file_put_contents($paths['path'], $smaller_json);
+
+			//Store current file name in db
+			update_option('_vp_woo_pont_file_'.$provider, $filename);
+
+		}
+
+	}
+
+ VP_Woo_Pont_Import_Database::init();
+
+endif;
