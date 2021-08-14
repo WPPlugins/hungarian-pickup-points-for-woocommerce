@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-11 08:02+0000\n"
+"POT-Creation-Date: 2021-08-14 14:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -95,15 +95,6 @@ msgstr ""
 msgid "delete"
 msgstr ""
 
-#: includes/views/html-metabox.php:64
-msgid "Delete label"
-msgstr ""
-
-#: includes/views/html-metabox.php:64
-msgctxt "Delete label"
-msgid "Are you sure?"
-msgstr ""
-
 #: includes/views/html-metabox.php:41
 msgctxt "Delete point"
 msgid "Are you sure?"
@@ -147,22 +138,12 @@ msgstr ""
 msgid "Fejlesztési napló"
 msgstr ""
 
-#: index.php:632
+#: index.php:657
 msgid "Filter shipping providers"
 msgstr ""
 
 #: includes/class-helpers.php:28 includes/class-helpers.php:37
 msgid "Foxpost"
-msgstr ""
-
-#: index.php:468
-#, php-format
-msgid "free & from %s"
-msgstr ""
-
-#: index.php:466
-#, php-format
-msgid "from %s"
 msgstr ""
 
 #: includes/settings-global.php:14 templates/checkout/pont.php:14
@@ -178,15 +159,6 @@ msgstr ""
 
 #: includes/settings-global.php:6
 msgid "General settings"
-msgstr ""
-
-#: includes/views/html-metabox.php:72
-msgid "Generate label"
-msgstr ""
-
-#: includes/views/html-metabox.php:71
-msgctxt "Generate label"
-msgid "Are you sure?"
 msgstr ""
 
 #: includes/class-labels.php:16
@@ -234,6 +206,10 @@ msgstr ""
 msgid "Important: this action will replace your existing pricing options!"
 msgstr ""
 
+#: includes/class-customizer.php:56
+msgid "Large cluster color"
+msgstr ""
+
 #: includes/views/html-admin-pricing-table.php:150
 msgid "less than"
 msgstr ""
@@ -244,6 +220,10 @@ msgstr ""
 
 #: includes/class-helpers.php:42
 msgid "Mediamarkt"
+msgstr ""
+
+#: includes/class-customizer.php:60
+msgid "Medium cluster color"
 msgstr ""
 
 #: includes/settings-global.php:11 includes/settings-instance.php:6
@@ -303,7 +283,7 @@ msgid ""
 "click on your name top right and you can find the API key there."
 msgstr ""
 
-#: index.php:508
+#: index.php:533
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
@@ -321,6 +301,10 @@ msgstr ""
 
 #: includes/class-customizer.php:52
 msgid "Price color"
+msgstr ""
+
+#: includes/class-customizer.php:173
+msgid "Price font size"
 msgstr ""
 
 #: includes/class-customizer.php:44
@@ -343,7 +327,7 @@ msgstr ""
 msgid "Replace selected point"
 msgstr ""
 
-#: templates/checkout/pont-map.php:32
+#: templates/checkout/pont-map.php:33
 msgid ""
 "Sadly there are no results for this keyword. Please try to look for another "
 "place, or select a nearby pickup point on the map."
@@ -381,16 +365,45 @@ msgstr ""
 msgid "Select the file that you previously exported."
 msgstr ""
 
-#: templates/checkout/pont-map.php:29
+#: templates/checkout/pont-map.php:30
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:237
+#: index.php:225
 msgid "Settings"
 msgstr ""
 
 #: includes/settings-global.php:73
 msgid "Settings related to the Packeta provider."
+msgstr ""
+
+#: index.php:473
+msgctxt "shipping cost summary on cart & checkout"
+msgid "free"
+msgstr ""
+
+#: index.php:488
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
+msgid "free or %s"
+msgstr ""
+
+#: index.php:493
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
+msgid "free & from %s"
+msgstr ""
+
+#: index.php:483
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
+msgid "from %s"
+msgstr ""
+
+#: index.php:478
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
+msgid "%s"
 msgstr ""
 
 #: includes/views/html-admin-pricing-table.php:53
@@ -403,11 +416,15 @@ msgstr ""
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr ""
 
+#: includes/class-customizer.php:64
+msgid "Small cluster color"
+msgstr ""
+
 #: includes/settings-global.php:37 includes/class-helpers.php:44
 msgid "Store Pickup"
 msgstr ""
 
-#: includes/class-customizer.php:96
+#: includes/class-customizer.php:108
 msgid "Store Pickup icon"
 msgstr ""
 
@@ -437,6 +454,10 @@ msgstr ""
 msgid "Text color"
 msgstr ""
 
+#: includes/class-customizer.php:169
+msgid "Text font size"
+msgstr ""
+
 #: includes/views/html-notice-welcome.php:10
 msgid ""
 "Thank you for using this extension. To get started, go to the settings page "
@@ -448,6 +469,10 @@ msgstr ""
 
 #: includes/settings-global.php:13 includes/settings-instance.php:8
 msgid "This controls the title which the user sees during checkout."
+msgstr ""
+
+#: includes/class-customizer.php:165
+msgid "Title font size"
 msgstr ""
 
 #: includes/views/html-metabox.php:10
@@ -468,7 +493,7 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:237
+#: index.php:225
 msgid "VP Woo Pont Settings"
 msgstr ""
 
@@ -484,7 +509,7 @@ msgid ""
 "Points. "
 msgstr ""
 
-#: includes/class-customizer.php:100
+#: includes/class-customizer.php:112
 msgid ""
 "You can set a custom icon to be visible on the map markers for your own "
 "pickup points. For SVG files, please install the SVG Support extension first."

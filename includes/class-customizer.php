@@ -51,6 +51,18 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 				'price' => array(
 					'label' => __( 'Price color', 'vp-woo-pont' ),
 					'default' => '#49B553'
+				),
+				'cluster_large' => array(
+					'label' => __( 'Large cluster color', 'vp-woo-pont' ),
+					'default' => '#E86100'
+				),
+				'cluster_medium' => array(
+					'label' => __( 'Medium cluster color', 'vp-woo-pont' ),
+					'default' => '#F7CB1E'
+				),
+				'cluster_small' => array(
+					'label' => __( 'Small cluster color', 'vp-woo-pont' ),
+					'default' => '#49B654'
 				)
 			);
 
@@ -147,6 +159,49 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 				)
 			);
 
+			//Create font size options
+			$font_options = array(
+				'title' => array(
+					'label' => __( 'Title font size', 'vp-woo-pont' ),
+					'default' => 14
+				),
+				'text' => array(
+					'label' => __( 'Text font size', 'vp-woo-pont' ),
+					'default' => 12
+				),
+				'price' => array(
+					'label' => __( 'Price font size', 'vp-woo-pont' ),
+					'default' => 12
+				),
+			);
+
+			//Loop through font options to create settings and controls for them
+			foreach ($font_options as $id => $option) {
+				$wp_customize->add_setting(
+					'vp_woo_pont_'.$id.'_font_size',
+					array(
+						'default'           => $option['default'],
+						'sanitize_callback' => 'absint',
+						'transport'         => 'postMessage',
+					)
+				);
+				$wp_customize->add_control(
+					'vp_woo_pont_'.$id.'_font_size',
+					array(
+						'label'    => $option['label'],
+						'section'  => 'vp_woo_pont',
+						'settings' => 'vp_woo_pont_'.$id.'_font_size',
+						'type'        => 'number',
+						'input_attrs' => array(
+							'min'  => 10,
+							'max'  => 20,
+							'step' => 1,
+						),
+					)
+				);
+			}
+
+
 		}
 
 		//To do live refresh while customizing
@@ -180,6 +235,18 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 			$primary_color_rgb = $this->hex_to_rgb($primary_color);
 			$text_color = get_theme_mod('vp_woo_pont_text_color', '#838383');
 			$price_color = get_theme_mod('vp_woo_pont_price_color', '#49B553');
+
+			$cluster_large_color = get_theme_mod('vp_woo_pont_cluster_large_color', '#E86100');
+			$cluster_medium_color = get_theme_mod('vp_woo_pont_cluster_medium_color', '#F7CB1E');
+			$cluster_small_color = get_theme_mod('vp_woo_pont_cluster_small_color', '#49B654');
+			$cluster_large_color_rgb = $this->hex_to_rgb($cluster_large_color);
+			$cluster_medium_color_rgb = $this->hex_to_rgb($cluster_medium_color);
+			$cluster_small_color_rgb = $this->hex_to_rgb($cluster_small_color);
+
+			$title_font_size = get_theme_mod('vp_woo_pont_title_font_size', 14);
+			$text_font_size = get_theme_mod('vp_woo_pont_text_font_size', 12);
+			$price_font_size = get_theme_mod('vp_woo_pont_price_font_size', 12);
+
 			$custom_css = ':root{';
 			$custom_css .= '--vp-woo-pont-primary-color: '.$primary_color.';';
 			$custom_css .= '--vp-woo-pont-primary-color-alpha-20: rgba('.$primary_color_rgb[0].','.$primary_color_rgb[1].','.$primary_color_rgb[2].',0.2);';
@@ -187,6 +254,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 			$custom_css .= '--vp-woo-pont-primary-color-alpha-05: rgba('.$primary_color_rgb[0].','.$primary_color_rgb[1].','.$primary_color_rgb[2].',0.05);';
 			$custom_css .= '--vp-woo-pont-text-color: '.$text_color.';';
 			$custom_css .= '--vp-woo-pont-price-color: '.$price_color.';';
+			$custom_css .= '--vp-woo-pont-cluster-large-color: rgba('.$cluster_large_color_rgb[0].','.$cluster_large_color_rgb[1].','.$cluster_large_color_rgb[2].',0.9);';
+			$custom_css .= '--vp-woo-pont-cluster-medium-color: rgba('.$cluster_medium_color_rgb[0].','.$cluster_medium_color_rgb[1].','.$cluster_medium_color_rgb[2].',0.9);';
+			$custom_css .= '--vp-woo-pont-cluster-small-color: rgba('.$cluster_small_color_rgb[0].','.$cluster_small_color_rgb[1].','.$cluster_small_color_rgb[2].',0.9);';
+			$custom_css .= '--vp-woo-pont-title-font-size: '.$title_font_size.'px;';
+			$custom_css .= '--vp-woo-pont-text-font-size: '.$text_font_size.'px;';
+			$custom_css .= '--vp-woo-pont-price-font-size: '.$price_font_size.'px;';
 			$custom_css .= '}';
 
 			//If a custom icon is set

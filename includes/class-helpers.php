@@ -62,6 +62,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			//Get a download folder for the urls
 			$download_folders = self::get_download_folder();
 
+			//Only load enabled providers
+			$enabled_providers = self::get_option('vp_woo_pont_enabled_providers', array());
+
 			//Loop through each pont types
 			foreach (self::get_external_provider_groups() as $pont_type => $name) {
 
@@ -69,7 +72,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				$filename = get_option('_vp_woo_pont_file_'.$pont_type);
 
 				//If file nam exists, append to results
-				if($filename) {
+				if($filename && (strpos($pont_type, 'postapont') !== false || in_array($pont_type, $enabled_providers))) {
 					$paths[] = array(
 						'type' => $pont_type,
 						'url' => $download_folders['url'].$filename,

@@ -1,3 +1,6 @@
+// @koala-prepend "tiny-autocomplete.js"
+// @koala-prepend "leaflet.js"
+
 jQuery(document).ready(function($) {
 
   //Settings page

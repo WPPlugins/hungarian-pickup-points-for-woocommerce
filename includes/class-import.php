@@ -161,7 +161,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			foreach ($json->data as $place) {
 
 				//For now, only hungarian points
-				if($place->country == 'hu') {
+				if($place->country == 'hu' && $place->status->statusId == '1') {
 					$result = array(
 						'id' => $place->id,
 						'lat' => number_format($place->latitude, 5, '.', ''),

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2021-08-11 08:04+0000\n"
+"PO-Revision-Date: 2021-08-14 14:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
 "Language: hu_HU\n"
@@ -94,15 +94,6 @@ msgstr "Alapértelmezett szállítási költség"
 msgid "delete"
 msgstr "törlés"
 
-#: includes/views/html-metabox.php:64
-msgid "Delete label"
-msgstr "Címke törlése"
-
-#: includes/views/html-metabox.php:64
-msgctxt "Delete label"
-msgid "Are you sure?"
-msgstr "Biztos törlöd?"
-
 #: includes/views/html-metabox.php:41
 msgctxt "Delete point"
 msgid "Are you sure?"
@@ -149,23 +140,13 @@ msgstr "Export"
 msgid "Fejlesztési napló"
 msgstr "Fejlesztési napló"
 
-#: index.php:632
+#: index.php:657
 msgid "Filter shipping providers"
 msgstr "Szűrés csomagpont szerint"
 
 #: includes/class-helpers.php:28 includes/class-helpers.php:37
 msgid "Foxpost"
 msgstr "Foxpost"
-
-#: index.php:468
-#, php-format
-msgid "free & from %s"
-msgstr "Ingyen vagy %s-tól"
-
-#: index.php:466
-#, php-format
-msgid "from %s"
-msgstr "%s-tól"
 
 #: includes/settings-global.php:14 templates/checkout/pont.php:14
 #: templates/checkout/pont.php:15
@@ -181,15 +162,6 @@ msgstr "Átvételi hely"
 #: includes/settings-global.php:6
 msgid "General settings"
 msgstr "Általános beállítások"
-
-#: includes/views/html-metabox.php:72
-msgid "Generate label"
-msgstr "Címke generálása"
-
-#: includes/views/html-metabox.php:71
-msgctxt "Generate label"
-msgid "Are you sure?"
-msgstr "Biztos létrehozol egy címkét?"
 
 #: includes/class-labels.php:16
 msgid "Generate pont shipping labels"
@@ -240,6 +212,10 @@ msgstr "Árazás importálása"
 msgid "Important: this action will replace your existing pricing options!"
 msgstr "Fontos: az import lecseréli a már meglévő árakat"
 
+#: includes/class-customizer.php:56
+msgid "Large cluster color"
+msgstr "Térkép nagy csoport színe"
+
 #: includes/views/html-admin-pricing-table.php:150
 msgid "less than"
 msgstr "kevesebb"
@@ -251,6 +227,10 @@ msgstr "Legolcsóbb"
 #: includes/class-helpers.php:42
 msgid "Mediamarkt"
 msgstr "Mediamarkt"
+
+#: includes/class-customizer.php:60
+msgid "Medium cluster color"
+msgstr "Térkép közepes csoport színe"
 
 #: includes/settings-global.php:11 includes/settings-instance.php:6
 msgid "Method title"
@@ -313,7 +293,7 @@ msgstr ""
 "Packeta fiókodba, jobb felül kattints a nevedre és itt megtalálod az API "
 "kulcsot. "
 
-#: index.php:508
+#: index.php:533
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 
@@ -332,6 +312,10 @@ msgstr "Postapont"
 #: includes/class-customizer.php:52
 msgid "Price color"
 msgstr "Ár színe"
+
+#: includes/class-customizer.php:173
+msgid "Price font size"
+msgstr "Ár betűméret"
 
 #: includes/class-customizer.php:44
 msgid "Primary color"
@@ -353,7 +337,7 @@ msgstr "Kiválasztott pont törlése"
 msgid "Replace selected point"
 msgstr "Kiválasztott pont cseréje"
 
-#: templates/checkout/pont-map.php:32
+#: templates/checkout/pont-map.php:33
 msgid ""
 "Sadly there are no results for this keyword. Please try to look for another "
 "place, or select a nearby pickup point on the map."
@@ -393,17 +377,46 @@ msgstr "Koordináták kiválasztása"
 msgid "Select the file that you previously exported."
 msgstr "Töltsd fel azt a fájlt, amit korábban exportáltál. "
 
-#: templates/checkout/pont-map.php:29
+#: templates/checkout/pont-map.php:30
 msgid "Set as my pick-up point"
 msgstr "Átvétel itt"
 
-#: index.php:237
+#: index.php:225
 msgid "Settings"
 msgstr "Beállítások"
 
 #: includes/settings-global.php:73
 msgid "Settings related to the Packeta provider."
 msgstr "A Packeta-val kapcsolatos beállítási lehetőségek."
+
+#: index.php:473
+msgctxt "shipping cost summary on cart & checkout"
+msgid "free"
+msgstr "ingyenes"
+
+#: index.php:488
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
+msgid "free or %s"
+msgstr "ingyen vagy %s"
+
+#: index.php:493
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
+msgid "free & from %s"
+msgstr "ingyen vagy %s-tól"
+
+#: index.php:483
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
+msgid "from %s"
+msgstr "%s-tól"
+
+#: index.php:478
+#, php-format
+msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
+msgid "%s"
+msgstr "%s"
 
 #: includes/views/html-admin-pricing-table.php:53
 #: includes/views/html-admin-pricing-table.php:103
@@ -415,11 +428,15 @@ msgstr "Szállítási költség(nettó)"
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr "Shipping label generated successfully. ID number: %s"
 
+#: includes/class-customizer.php:64
+msgid "Small cluster color"
+msgstr "Térkép kis csoport színe"
+
 #: includes/settings-global.php:37 includes/class-helpers.php:44
 msgid "Store Pickup"
 msgstr "Bolti átvétel"
 
-#: includes/class-customizer.php:96
+#: includes/class-customizer.php:108
 msgid "Store Pickup icon"
 msgstr "Bolti átvétel ikon"
 
@@ -449,6 +466,10 @@ msgstr "Adóköteles"
 msgid "Text color"
 msgstr "Szöveg színe"
 
+#: includes/class-customizer.php:169
+msgid "Text font size"
+msgstr "Szöveg betűméret"
+
 #: includes/views/html-notice-welcome.php:10
 msgid ""
 "Thank you for using this extension. To get started, go to the settings page "
@@ -467,6 +488,10 @@ msgstr ""
 #: includes/settings-global.php:13 includes/settings-instance.php:8
 msgid "This controls the title which the user sees during checkout."
 msgstr "Ezt a nevet látja a vásárló a fizetés során."
+
+#: includes/class-customizer.php:165
+msgid "Title font size"
+msgstr "Cím betűméret"
 
 #: includes/views/html-metabox.php:10
 msgid ""
@@ -487,7 +512,7 @@ msgstr "Unserializing instances of this class is forbidden."
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: index.php:237
+#: index.php:225
 msgid "VP Woo Pont Settings"
 msgstr "VP Woo Pont Beállítások"
 
@@ -507,7 +532,7 @@ msgstr ""
 "Néhány extra beállítást találsz a Megjelenés / Testreszabás / WooCommerce / "
 "Csomagpontok menüpontban. "
 
-#: includes/class-customizer.php:100
+#: includes/class-customizer.php:112
 msgid ""
 "You can set a custom icon to be visible on the map markers for your own "
 "pickup points. For SVG files, please install the SVG Support extension first."

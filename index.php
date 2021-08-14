@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.0.1
+Version: 1.1
 WC requires at least: 5.0
 WC tested up to: 5.5.2
 */
@@ -53,7 +53,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.0.1';
+		self::$version = '1.1';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Load provider classes
@@ -92,8 +92,7 @@ class VP_Woo_Pont {
 
 		//Add custom UI to checkout page
 		add_action( 'woocommerce_review_order_after_shipping', array($this, 'checkout_ui'));
-		add_action( 'woocommerce_after_checkout_form', array($this, 'checkout_map_ui'));
-		add_action( 'woocommerce_after_cart', array($this, 'checkout_map_ui'));
+		add_action( 'wp_footer', array($this, 'checkout_map_ui'));
 
 		//Add custom UI to cart page
 		add_action( 'woocommerce_cart_totals_before_order_total', array($this, 'cart_ui'));
@@ -179,10 +178,6 @@ class VP_Woo_Pont {
 	//Add Admin CSS & JS
 	public function admin_js() {
 		$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
-
-		wp_enqueue_style( 'vp_woo_pont_leaftlet_css', plugins_url( '/assets/css/leaflet.css',__FILE__ ), array(), VP_Woo_Pont::$version );
-		wp_enqueue_script( 'vp_woo_pont_leaftlet_js', plugins_url( '/assets/js/leaflet'.$suffix.'.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version, TRUE );
-		wp_enqueue_script( 'vp_woo_pont_tiny_autocomplete_js', plugins_url( '/assets/js/tiny-autocomplete'.$suffix.'.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version, TRUE );
 		wp_enqueue_script( 'vp_woo_pont_admin_js', plugins_url( '/assets/js/admin'.$suffix.'.js',__FILE__ ), array('jquery', 'wc-backbone-modal'), VP_Woo_Pont::$version, TRUE );
 		wp_enqueue_style( 'vp_woo_pont_admin_css', plugins_url( '/assets/css/admin.css',__FILE__ ), array(), VP_Woo_Pont::$version );
 
@@ -211,14 +206,7 @@ class VP_Woo_Pont {
 		//Only on the checkout page
 		if(is_checkout() || $show_in_cart) {
 			$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
-			wp_enqueue_style( 'vp_woo_pont_leaftlet_css', plugins_url( '/assets/css/leaflet.css',__FILE__ ), array(), VP_Woo_Pont::$version );
-			wp_enqueue_style( 'vp_woo_pont_leaftlet_cluster_css', plugins_url( '/assets/css/MarkerCluster.css',__FILE__ ), array(), VP_Woo_Pont::$version );
 			wp_enqueue_style( 'vp_woo_pont_frontend_css', plugins_url( '/assets/css/frontend.css',__FILE__ ), array(), VP_Woo_Pont::$version );
-			wp_enqueue_script( 'vp_woo_pont_bsl_js', plugins_url( '/assets/js/bodyScrollLock'.$suffix.'.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version, TRUE );
-			wp_enqueue_script( 'vp_woo_pont_leaftlet_js', plugins_url( '/assets/js/leaflet'.$suffix.'.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version, TRUE );
-			wp_enqueue_script( 'vp_woo_pont_leaftlet_cluster_js', plugins_url( '/assets/js/leaflet.markercluster'.$suffix.'.js',__FILE__ ), array('vp_woo_pont_leaftlet_js'), VP_Woo_Pont::$version, TRUE );
-			wp_enqueue_script( 'vp_woo_pont_leaftlet_subgroup_js', plugins_url( '/assets/js/leaflet.subgroup'.$suffix.'.js',__FILE__ ), array('vp_woo_pont_leaftlet_js'), VP_Woo_Pont::$version, TRUE );
-			wp_enqueue_script( 'vp_woo_pont_js_search_js', plugins_url( '/assets/js/js-search'.$suffix.'.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version, TRUE );
 			wp_enqueue_script( 'vp_woo_pont_frontend_js', plugins_url( '/assets/js/frontend'.$suffix.'.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version );
 			$vp_woo_pont_local = array(
 				'files' => VP_Woo_Pont_Helpers::get_json_files(),
@@ -315,9 +303,11 @@ class VP_Woo_Pont {
 		), false, VP_Woo_Pont::$plugin_path . '/templates/');
 	}
 
-	//Render custom html for the map modal window ont he checkout page
+	//Render custom html for the map modal window on the checkout page and cart page
 	public function checkout_map_ui() {
-		wc_get_template('checkout/pont-map.php', array(), false, VP_Woo_Pont::$plugin_path . '/templates/');
+		if(is_cart() || is_checkout()) {
+			wc_get_template('checkout/pont-map.php', array(), false, VP_Woo_Pont::$plugin_path . '/templates/');
+		}
 	}
 
 	public function find_point_info($provider, $point_id) {
@@ -377,7 +367,6 @@ class VP_Woo_Pont {
 
 		}
 
-
 		//Return point or false
 		return $point;
 
@@ -412,6 +401,13 @@ class VP_Woo_Pont {
 		//Check if we have a point found
 		if($point) {
 
+			//Reset shipping cost cache
+			$packages = WC()->cart->get_shipping_packages();
+			foreach ($packages as $key => $value) {
+					$shipping_session = "shipping_for_package_$key";
+					unset(WC()->session->$shipping_session);
+			}
+
 			//Store it in the checkout session. Use session, because it will remember the selected point if the checkotu page is reloaded
 			WC()->session->set('selected_vp_pont', $point);
 
@@ -441,11 +437,15 @@ class VP_Woo_Pont {
 
 			//Find the smallest cost
 			$minimum_cost = false;
+			$minimum_cost_count = array();
 			$has_free_shipping = false;
+			$min_cost_formatted = '';
+			$min_cost_label = '';
 			foreach ($shipping_cost as $provider => $array) {
 				if($array['net'] == 0) {
 					$has_free_shipping = true;
 				} else {
+					$minimum_cost_count[] = $array['net'];
 					if (!$minimum_cost) {
 						$minimum_cost = $array;
 					} elseif ($array['net'] < $minimum_cost['net']) {
@@ -455,24 +455,49 @@ class VP_Woo_Pont {
 				$provider_icons[] = '<i class="vp-woo-pont-provider-icon-'.$provider.'"></i>';
 			}
 
-			//Minimum cost label
-			if ( WC()->cart->display_prices_including_tax() ) {
-				$min_cost_formatted = $minimum_cost['formatted_gross'];
-			} else {
-				$min_cost_formatted = $minimum_cost['formatted_net'];
-			}
+			//Check how many different prices we have
+			$minimum_cost_count = array_unique($minimum_cost_count);
+			$minimum_cost_count = count($minimum_cost_count);
 
 			//Minimum cost label
-			$min_cost_label = sprintf( esc_html__( 'from %s', 'vp-woo-pont' ) . ' ', '<em class="vp-woo-pont-shipping-method-label-cost">' . $min_cost_formatted . '</em>' );
-			if($has_free_shipping) {
-				$min_cost_label = sprintf( esc_html__( 'free & from %s', 'vp-woo-pont' ) . ' ', '<em class="vp-woo-pont-shipping-method-label-cost">' . $min_cost_formatted . '</em>' );
+			if($minimum_cost) {
+				if ( WC()->cart->display_prices_including_tax() ) {
+					$min_cost_formatted = $minimum_cost['formatted_gross'];
+				} else {
+					$min_cost_formatted = $minimum_cost['formatted_net'];
+				}
+			}
+
+			//Minimum cost label, only free shipping
+			if($has_free_shipping && $minimum_cost_count == 0) {
+				$min_cost_label = esc_html_x( 'free', 'shipping cost summary on cart & checkout', 'vp-woo-pont' );
+			}
+
+			//Minimum cost label, only 1 paid shipping
+			if(!$has_free_shipping && $minimum_cost_count == 1) {
+				$min_cost_label = sprintf( esc_html_x( '%s', 'shipping cost summary on cart & checkout(one shipping cost only)', 'vp-woo-pont' ), '<em class="vp-woo-pont-shipping-method-label-cost">' . $min_cost_formatted . '</em>' );
+			}
+
+			//Minimum cost label, multiple paid shipping
+			if(!$has_free_shipping && $minimum_cost_count > 1) {
+				$min_cost_label = sprintf( esc_html_x( 'from %s', 'shipping cost summary on cart & checkout(multiple shipping costs)', 'vp-woo-pont' ) . ' ', '<em class="vp-woo-pont-shipping-method-label-cost">' . $min_cost_formatted . '</em>' );
+			}
+
+			//Minimum cost label, free shipping + paid shipping
+			if($has_free_shipping && $minimum_cost_count == 1) {
+				$min_cost_label = sprintf( esc_html_x( 'free or %s', 'shipping cost summary on cart & checkout(free & 1 shipping cost)', 'vp-woo-pont' ) . ' ', '<em class="vp-woo-pont-shipping-method-label-cost">' . $min_cost_formatted . '</em>' );
+			}
+
+			//Minimum cost label, free shipping + paid shipping
+			if($has_free_shipping && $minimum_cost_count > 1) {
+				$min_cost_label = sprintf( esc_html_x( 'free & from %s', 'shipping cost summary on cart & checkout(free & 1+ shipping cost)', 'vp-woo-pont' ) . ' ', '<em class="vp-woo-pont-shipping-method-label-cost">' . $min_cost_formatted . '</em>' );
 			}
 
 			//Create new labels with price and optional icons
 			$label = '<span class="vp-woo-pont-shipping-method-label">'.$method->get_label().': '.$min_cost_label.'</span>';
 
 			//If we need to display small icons below the label(based on customizer option)
-			if(get_option('vp_woo_pont_small_icons', 'yes') == 'yes' && is_checkout()) {
+			if(get_option('vp_woo_pont_small_icons', 'yes') == 'yes' && (is_checkout() || is_cart())) {
 				$label .= '<span class="vp-woo-pont-shipping-method-icons">'.implode(' ', $provider_icons).'</span>';
 			}
 

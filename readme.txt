@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar
 Requires at least: 5.5
 Tested up to: 5.8
-Stable tag: 1.0.1
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,21 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+= 1.1 =
+* Betűméret és térkép szín beállítások a testreszabás menüben
+* Ha korábban eltárolta WC a szállítási költséget de utána váltasz egy másik pontra, akkor frissülni fog a szállítási költség
+* Mobilon a keresőmező mindig látszik iOS-en
+* Ha egy szolgáltató ki van kapcsolva a térképen, de a keresési találatoknál rákattintasz, akkor bekapcsolja
+* Mobilon nem olyan pixeles a térkép
+* Packeta import javítások
+* Ha egy koordináta alatt(vagy közel egymáshoz) több pont van, akkor látszik melyik lett kiválasztva
+* Ha csak egy féle ár van beállítva, akkor nem látszik a -tól szöveg a szállítási mód neve után(több variáció is lett, pl ingyenes, ingyenes vagy X Ft stb...)
+* Kis ikonok a kosár oldalon is látszódnak
+* Ha csak egy szolgáltató van aktiválva, nem látszik feleslegesen a szűrő
+* Ha csomagpontos szállításról visszaváltasz normálra, újratölti az oldalt, hogy a szállítási cím mezők újra megjelenjenek
+* Mobilos is látszik a térkép copyright
+* A térképet a láblécbe szúrja be, így a fejléc/lábléc nem takarja ki(néhány témánál előjött ilyen hiba)
 
 = 1.0.1 =
 * Debug mód hibajavítás

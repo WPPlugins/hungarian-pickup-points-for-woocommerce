@@ -1,4 +1,779 @@
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000315}}
+/* required styles */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\000033}}
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+  position: absolute;
+  left: 0;
+  top: 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000317}}
+.leaflet-container {
+  overflow: hidden; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000320}}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none; }
+
+/* Prevents IE11 from highlighting tiles in blue */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000329}}
+.leaflet-tile::selection {
+  background: transparent; }
+
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000333}}
+.leaflet-safari .leaflet-tile {
+  image-rendering: -webkit-optimize-contrast; }
+
+/* hack that prevents hw layers "stretching" when loading new tiles */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000337}}
+.leaflet-safari .leaflet-tile-container {
+  width: 1600px;
+  height: 1600px;
+  -webkit-transform-origin: 0 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000342}}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+  display: block; }
+
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000348}}
+.leaflet-container .leaflet-overlay-pane svg,
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000358}}
+.leaflet-container.leaflet-touch-zoom {
+  -ms-touch-action: pan-x pan-y;
+  touch-action: pan-x pan-y; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000362}}
+.leaflet-container.leaflet-touch-drag {
+  -ms-touch-action: pinch-zoom;
+  /* Fallback for FF which doesn't support pinch-zoom */
+  touch-action: none;
+  touch-action: pinch-zoom; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000368}}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+  -ms-touch-action: none;
+  touch-action: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000372}}
+.leaflet-container {
+  -webkit-tap-highlight-color: transparent; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000375}}
+.leaflet-container a {
+  -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000378}}
+.leaflet-tile {
+  filter: inherit;
+  visibility: hidden; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000382}}
+.leaflet-tile-loaded {
+  visibility: inherit; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000385}}
+.leaflet-zoom-box {
+  width: 0;
+  height: 0;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  z-index: 800; }
+
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000393}}
+.leaflet-overlay-pane svg {
+  -moz-user-select: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000397}}
+.leaflet-pane {
+  z-index: 400; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\0000399}}
+.leaflet-tile-pane {
+  z-index: 200; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003100}}
+.leaflet-overlay-pane {
+  z-index: 400; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003101}}
+.leaflet-shadow-pane {
+  z-index: 500; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003102}}
+.leaflet-marker-pane {
+  z-index: 600; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003103}}
+.leaflet-tooltip-pane {
+  z-index: 650; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003104}}
+.leaflet-popup-pane {
+  z-index: 700; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003106}}
+.leaflet-map-pane canvas {
+  z-index: 100; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003107}}
+.leaflet-map-pane svg {
+  z-index: 200; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003109}}
+.leaflet-vml-shape {
+  width: 1px;
+  height: 1px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003113}}
+.lvml {
+  behavior: url(#default#VML);
+  display: inline-block;
+  position: absolute; }
+
+/* control positioning */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003122}}
+.leaflet-control {
+  position: relative;
+  z-index: 800;
+  pointer-events: visiblePainted;
+  /* IE 9-10 doesn't have auto */
+  pointer-events: auto; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003128}}
+.leaflet-top,
+.leaflet-bottom {
+  position: absolute;
+  z-index: 1000;
+  pointer-events: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003134}}
+.leaflet-top {
+  top: 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003137}}
+.leaflet-right {
+  right: 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003140}}
+.leaflet-bottom {
+  bottom: 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003143}}
+.leaflet-left {
+  left: 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003146}}
+.leaflet-control {
+  float: left;
+  clear: both; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003150}}
+.leaflet-right .leaflet-control {
+  float: right; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003153}}
+.leaflet-top .leaflet-control {
+  margin-top: 10px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003156}}
+.leaflet-bottom .leaflet-control {
+  margin-bottom: 10px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003159}}
+.leaflet-left .leaflet-control {
+  margin-left: 10px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003162}}
+.leaflet-right .leaflet-control {
+  margin-right: 10px; }
+
+/* zoom and fade animations */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003169}}
+.leaflet-fade-anim .leaflet-tile {
+  will-change: opacity; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003172}}
+.leaflet-fade-anim .leaflet-popup {
+  opacity: 0;
+  -webkit-transition: opacity 0.2s linear;
+  -moz-transition: opacity 0.2s linear;
+  transition: opacity 0.2s linear; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003178}}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+  opacity: 1; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003181}}
+.leaflet-zoom-animated {
+  -webkit-transform-origin: 0 0;
+  -ms-transform-origin: 0 0;
+  transform-origin: 0 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003186}}
+.leaflet-zoom-anim .leaflet-zoom-animated {
+  will-change: transform; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003189}}
+.leaflet-zoom-anim .leaflet-zoom-animated {
+  -webkit-transition: -webkit-transform 0.25s cubic-bezier(0, 0, 0.25, 1);
+  -moz-transition: -moz-transform 0.25s cubic-bezier(0, 0, 0.25, 1);
+  transition: transform 0.25s cubic-bezier(0, 0, 0.25, 1); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003194}}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+  -webkit-transition: none;
+  -moz-transition: none;
+  transition: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003201}}
+.leaflet-zoom-anim .leaflet-zoom-hide {
+  visibility: hidden; }
+
+/* cursors */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003208}}
+.leaflet-interactive {
+  cursor: pointer; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003211}}
+.leaflet-grab {
+  cursor: -webkit-grab;
+  cursor: -moz-grab;
+  cursor: grab; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003216}}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+  cursor: crosshair; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003220}}
+.leaflet-popup-pane,
+.leaflet-control {
+  cursor: auto; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003224}}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+  cursor: move;
+  cursor: -webkit-grabbing;
+  cursor: -moz-grabbing;
+  cursor: grabbing; }
+
+/* marker & overlays interactivity */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003234}}
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+  pointer-events: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003242}}
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+  pointer-events: visiblePainted;
+  /* IE 9-10 doesn't have auto */
+  pointer-events: auto; }
+
+/* visual tweaks */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003252}}
+.leaflet-container {
+  background: #ddd;
+  outline: 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003256}}
+.leaflet-container a {
+  color: #0078A8; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003259}}
+.leaflet-container a.leaflet-active {
+  outline: 2px solid orange; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003262}}
+.leaflet-zoom-box {
+  border: 2px dotted #38f;
+  background: rgba(255, 255, 255, 0.5); }
+
+/* general typography */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003269}}
+.leaflet-container {
+  font: 12px/1.5 "Helvetica Neue", Arial, Helvetica, sans-serif; }
+
+/* general toolbar styles */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003276}}
+.leaflet-bar {
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+  border-radius: 4px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003280}}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: #fff;
+  border-bottom: 1px solid #ccc;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: black; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003292}}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  display: block; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003298}}
+.leaflet-bar a:hover {
+  background-color: #f4f4f4; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003301}}
+.leaflet-bar a:first-child {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003305}}
+.leaflet-bar a:last-child {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border-bottom: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003310}}
+.leaflet-bar a.leaflet-disabled {
+  cursor: default;
+  background-color: #f4f4f4;
+  color: #bbb; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003316}}
+.leaflet-touch .leaflet-bar a {
+  width: 30px;
+  height: 30px;
+  line-height: 30px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003321}}
+.leaflet-touch .leaflet-bar a:first-child {
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003325}}
+.leaflet-touch .leaflet-bar a:last-child {
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px; }
+
+/* zoom control */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003332}}
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  font: bold 18px 'Lucida Console', Monaco, monospace;
+  text-indent: 1px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003338}}
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out {
+  font-size: 22px; }
+
+/* layers control */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003345}}
+.leaflet-control-layers {
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+  background: #fff;
+  border-radius: 5px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003350}}
+.leaflet-control-layers-toggle {
+  background-image: url(images/layers.png);
+  width: 36px;
+  height: 36px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003355}}
+.leaflet-retina .leaflet-control-layers-toggle {
+  background-image: url(images/layers-2x.png);
+  background-size: 26px 26px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003359}}
+.leaflet-touch .leaflet-control-layers-toggle {
+  width: 44px;
+  height: 44px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003363}}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+  display: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003367}}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+  display: block;
+  position: relative; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003371}}
+.leaflet-control-layers-expanded {
+  padding: 6px 10px 6px 6px;
+  color: #333;
+  background: #fff; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003376}}
+.leaflet-control-layers-scrollbar {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding-right: 5px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003381}}
+.leaflet-control-layers-selector {
+  margin-top: 2px;
+  position: relative;
+  top: 1px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003386}}
+.leaflet-control-layers label {
+  display: block; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003389}}
+.leaflet-control-layers-separator {
+  height: 0;
+  border-top: 1px solid #ddd;
+  margin: 5px -10px 5px -6px; }
+
+/* Default icon URLs */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003396}}
+.leaflet-default-icon-path {
+  background-image: url(images/marker-icon.png); }
+
+/* attribution and scale controls */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003403}}
+.leaflet-container .leaflet-control-attribution {
+  background: #fff;
+  background: rgba(255, 255, 255, 0.7);
+  margin: 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003408}}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+  padding: 0 5px;
+  color: #333; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003413}}
+.leaflet-control-attribution a {
+  text-decoration: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003416}}
+.leaflet-control-attribution a:hover {
+  text-decoration: underline; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003419}}
+.leaflet-container .leaflet-control-attribution,
+.leaflet-container .leaflet-control-scale {
+  font-size: 11px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003423}}
+.leaflet-left .leaflet-control-scale {
+  margin-left: 5px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003426}}
+.leaflet-bottom .leaflet-control-scale {
+  margin-bottom: 5px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003429}}
+.leaflet-control-scale-line {
+  border: 2px solid #777;
+  border-top: none;
+  line-height: 1.1;
+  padding: 2px 5px 1px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  background: #fff;
+  background: rgba(255, 255, 255, 0.5); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003443}}
+.leaflet-control-scale-line:not(:first-child) {
+  border-top: 2px solid #777;
+  border-bottom: none;
+  margin-top: -2px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003448}}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+  border-bottom: 2px solid #777; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003452}}
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+  box-shadow: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003457}}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  background-clip: padding-box; }
+
+/* popup */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003466}}
+.leaflet-popup {
+  position: absolute;
+  text-align: center;
+  margin-bottom: 20px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003471}}
+.leaflet-popup-content-wrapper {
+  padding: 1px;
+  text-align: left;
+  border-radius: 12px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003476}}
+.leaflet-popup-content {
+  margin: 13px 19px;
+  line-height: 1.4; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003480}}
+.leaflet-popup-content p {
+  margin: 18px 0; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003483}}
+.leaflet-popup-tip-container {
+  width: 40px;
+  height: 20px;
+  position: absolute;
+  left: 50%;
+  margin-left: -20px;
+  overflow: hidden;
+  pointer-events: none; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003492}}
+.leaflet-popup-tip {
+  width: 17px;
+  height: 17px;
+  padding: 1px;
+  margin: -10px auto 0;
+  -webkit-transform: rotate(45deg);
+  -moz-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003504}}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: white;
+  color: #333;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003510}}
+.leaflet-container a.leaflet-popup-close-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 4px 4px 0 0;
+  border: none;
+  text-align: center;
+  width: 18px;
+  height: 14px;
+  font: 16px/14px Tahoma, Verdana, sans-serif;
+  color: #c3c3c3;
+  text-decoration: none;
+  font-weight: bold;
+  background: transparent; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003525}}
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: #999; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003528}}
+.leaflet-popup-scrolled {
+  overflow: auto;
+  border-bottom: 1px solid #ddd;
+  border-top: 1px solid #ddd; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003534}}
+.leaflet-oldie .leaflet-popup-content-wrapper {
+  -ms-zoom: 1; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003537}}
+.leaflet-oldie .leaflet-popup-tip {
+  width: 24px;
+  margin: 0 auto;
+  -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+  filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003544}}
+.leaflet-oldie .leaflet-popup-tip-container {
+  margin-top: -1px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003548}}
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+  border: 1px solid #999; }
+
+/* div icon */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003558}}
+.leaflet-div-icon {
+  background: #fff;
+  border: 1px solid #666; }
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003566}}
+.leaflet-tooltip {
+  position: absolute;
+  padding: 6px;
+  background-color: #fff;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  color: #222;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003581}}
+.leaflet-tooltip.leaflet-clickable {
+  cursor: pointer;
+  pointer-events: auto; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003585}}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+  position: absolute;
+  pointer-events: none;
+  border: 6px solid transparent;
+  background: transparent;
+  content: ""; }
+
+/* Directions */
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003598}}
+.leaflet-tooltip-bottom {
+  margin-top: 6px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003601}}
+.leaflet-tooltip-top {
+  margin-top: -6px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003604}}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+  left: 50%;
+  margin-left: -6px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003609}}
+.leaflet-tooltip-top:before {
+  bottom: 0;
+  margin-bottom: -12px;
+  border-top-color: #fff; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003614}}
+.leaflet-tooltip-bottom:before {
+  top: 0;
+  margin-top: -12px;
+  margin-left: -6px;
+  border-bottom-color: #fff; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003620}}
+.leaflet-tooltip-left {
+  margin-left: -6px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003623}}
+.leaflet-tooltip-right {
+  margin-left: 6px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003626}}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+  top: 50%;
+  margin-top: -6px; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003631}}
+.leaflet-tooltip-left:before {
+  right: 0;
+  margin-right: -12px;
+  border-left-color: #fff; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_leaflet\.scss}line{font-family:\00003636}}
+.leaflet-tooltip-right:before {
+  left: 0;
+  margin-left: -12px;
+  border-right-color: #fff; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\000031}}
+.leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-anim .leaflet-marker-shadow {
+  -webkit-transition: -webkit-transform 0.3s ease-out, opacity 0.3s ease-in;
+  -moz-transition: -moz-transform 0.3s ease-out, opacity 0.3s ease-in;
+  -o-transition: -o-transform 0.3s ease-out, opacity 0.3s ease-in;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-in; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\000038}}
+.leaflet-cluster-spider-leg {
+  /* stroke-dashoffset (duration and function) should match with leaflet-marker-icon transform in order to track it exactly */
+  -webkit-transition: -webkit-stroke-dashoffset 0.3s ease-out, -webkit-stroke-opacity 0.3s ease-in;
+  -moz-transition: -moz-stroke-dashoffset 0.3s ease-out, -moz-stroke-opacity 0.3s ease-in;
+  -o-transition: -o-stroke-dashoffset 0.3s ease-out, -o-stroke-opacity 0.3s ease-in;
+  transition: stroke-dashoffset 0.3s ease-out, stroke-opacity 0.3s ease-in; }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\0000316}}
+.marker-cluster {
+  background-clip: padding-box;
+  border-radius: 20px; }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\0000320}}
+  .marker-cluster div {
+    width: 44px;
+    height: 44px;
+    margin-left: -2px;
+    margin-top: -2px;
+    text-align: center;
+    border-radius: 22px;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0px 0px 0px 2px #fff;
+    color: #fff; }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\0000332}}
+    .marker-cluster div span {
+      line-height: 44px; }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\0000337}}
+  .marker-cluster-small div {
+    background-color: var(--vp-woo-pont-cluster-small-color); }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\0000341}}
+  .marker-cluster-medium div {
+    background-color: var(--vp-woo-pont-cluster-medium-color); }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/_markercluster\.scss}line{font-family:\0000345}}
+  .marker-cluster-large div {
+    background-color: var(--vp-woo-pont-cluster-large-color); }
+
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000318}}
 .vp-woo-pont-modal {
   position: fixed;
   z-index: 1002;
@@ -15,26 +790,26 @@
   opacity: 0;
   transition: all ease 0.3s; }
   @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000315}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000318}}
     .vp-woo-pont-modal {
-      top: 20px;
       left: 0;
       bottom: 0;
+      top: 20px;
       right: 0;
       border-radius: 10px 10px 0 0;
       flex-direction: column; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000340}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000343}}
   .vp-woo-pont-modal.show {
     visibility: visible;
     opacity: 1; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000345}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000348}}
   .admin-bar .vp-woo-pont-modal {
     top: 52px; }
     @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000345}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000348}}
       .admin-bar .vp-woo-pont-modal {
         top: 72px; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000353}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000356}}
   .vp-woo-pont-modal-bg {
     position: fixed;
     left: 0;
@@ -46,11 +821,11 @@
     opacity: 0;
     visibility: hidden;
     transition: all ease 0.3s; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000365}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000368}}
     .vp-woo-pont-modal-bg.show {
       visibility: visible;
       opacity: 1; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000371}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000374}}
   .vp-woo-pont-modal-sidebar {
     width: 360px;
     flex-grow: 0;
@@ -63,7 +838,7 @@
     display: flex;
     flex-direction: column; }
     @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000371}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000374}}
       .vp-woo-pont-modal-sidebar {
         order: 2;
         width: 100%;
@@ -73,15 +848,15 @@
         margin-top: -10px;
         overflow: hidden;
         z-index: 1001; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000393}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000396}}
         .search-focused .vp-woo-pont-modal-sidebar {
           height: 100%; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\0000398}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003101}}
     .vp-woo-pont-modal-sidebar-search {
       position: relative;
       flex-shrink: 0;
       flex-grow: 0; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003103}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003106}}
       .vp-woo-pont-modal-sidebar-search-icon {
         display: block;
         width: 24px;
@@ -90,7 +865,7 @@
         left: 20px;
         top: 50%;
         margin-top: -12px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003112}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003115}}
         .vp-woo-pont-modal-sidebar-search-icon:before {
           width: 15px;
           height: 15px;
@@ -102,7 +877,7 @@
           top: 2px;
           position: absolute;
           box-sizing: border-box; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003125}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003128}}
         .vp-woo-pont-modal-sidebar-search-icon:after {
           transform: rotate(45deg);
           width: 10px;
@@ -116,7 +891,7 @@
           bottom: 2px;
           transform-origin: center right;
           box-sizing: border-box; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003142}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003145}}
       .vp-woo-pont-modal-sidebar-search-field[type="text"] {
         border: none;
         margin: 0;
@@ -127,15 +902,15 @@
         background: none;
         height: auto; }
         @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003142}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003145}}
           .vp-woo-pont-modal-sidebar-search-field[type="text"] {
             font-size: 16px;
             padding-left: 54px; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003157}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003160}}
         .vp-woo-pont-modal-sidebar-search-field[type="text"]:hover, .vp-woo-pont-modal-sidebar-search-field[type="text"]:active, .vp-woo-pont-modal-sidebar-search-field[type="text"]:focus {
           outline: none;
           background: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003165}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003168}}
       .vp-woo-pont-modal-sidebar-search-clear {
         position: absolute;
         right: 20px;
@@ -152,47 +927,47 @@
         display: none;
         text-decoration: none !important; }
         @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003165}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003168}}
           .vp-woo-pont-modal-sidebar-search-clear {
             right: 32px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003184}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003187}}
             .point-selected .vp-woo-pont-modal-sidebar-search-clear {
               display: block !important; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003189}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003192}}
         .vp-woo-pont-modal-sidebar-search-clear:before {
           content: '\00d7'; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003195}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003198}}
     .vp-woo-pont-modal-sidebar-filters {
       padding: 0 10px 15px !important;
       display: flex;
       flex-wrap: wrap;
       margin: 0; }
       @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003202}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003205}}
         .point-selected .vp-woo-pont-modal-sidebar-filters {
           display: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003206}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003209}}
         .has-search-result .vp-woo-pont-modal-sidebar-filters, .no-search-result .vp-woo-pont-modal-sidebar-filters {
           display: none; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003212}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003215}}
       .vp-woo-pont-modal-sidebar-filters li {
         display: block;
         margin: 0 5px 5px 0;
         padding: 0; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003217}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003220}}
         .vp-woo-pont-modal-sidebar-filters li input[type="checkbox"] {
           display: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003221}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003224}}
         .vp-woo-pont-modal-sidebar-filters li input[type="checkbox"]:checked + label:after {
           display: block; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003225}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003228}}
         .vp-woo-pont-modal-sidebar-filters li input[type="checkbox"]:checked + label:before {
           background: var(--vp-woo-pont-primary-color); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003229}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003232}}
         .vp-woo-pont-modal-sidebar-filters li input[type="checkbox"]:checked + label {
           background: var(--vp-woo-pont-primary-color-alpha-10);
           box-shadow: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003234}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003237}}
         .vp-woo-pont-modal-sidebar-filters li label {
           display: block;
           margin: 0 !important;
@@ -203,7 +978,7 @@
           position: relative;
           cursor: pointer;
           width: auto; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003245}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003248}}
           .vp-woo-pont-modal-sidebar-filters li label i {
             width: 24px;
             height: 24px;
@@ -215,7 +990,7 @@
             background-size: 100% auto;
             background-repeat: no-repeat;
             display: block; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003258}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003261}}
           .vp-woo-pont-modal-sidebar-filters li label:before {
             width: 16px;
             height: 16px;
@@ -228,7 +1003,7 @@
             display: block;
             content: '';
             opacity: 0; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003272}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003275}}
           .vp-woo-pont-modal-sidebar-filters li label:after {
             display: none;
             left: 15px;
@@ -243,85 +1018,85 @@
             transform: rotate(45deg);
             content: '';
             opacity: 0; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003288}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003291}}
           .vp-woo-pont-modal-sidebar-filters li label strong {
             display: block;
-            font-size: 14px;
+            font-size: var(--vp-woo-pont-title-font-size);
             margin: 0 0 4px 0;
             color: var(--vp-woo-pont-primary-color); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003295}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003298}}
           .vp-woo-pont-modal-sidebar-filters li label em {
             display: block;
             font-style: normal;
-            font-size: 12px;
+            font-size: var(--vp-woo-pont-price-font-size);
             color: var(--vp-woo-pont-price-color); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003305}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003308}}
     .vp-woo-pont-modal-sidebar-results {
       height: 100%;
       overflow: auto;
       list-style-type: none;
       margin: 0;
       padding: 0 10px !important; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003313}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003316}}
     .vp-woo-pont-modal-sidebar-no-result {
       margin: 0 0 10px 0;
       padding: 8px 10px;
       display: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003318}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003321}}
       .vp-woo-pont-modal-sidebar-no-result p {
-        font-size: 14px;
+        font-size: var(--vp-woo-pont-text-font-size);
         color: var(--vp-woo-pont-text-color); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003323}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003326}}
       .no-search-result .vp-woo-pont-modal-sidebar-no-result {
         display: block; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003328}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003331}}
     .vp-woo-pont-modal-sidebar-result {
       margin: 0 0 2px 0;
       padding: 8px 10px;
       border-radius: 4px;
       cursor: pointer; }
       @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003328}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003331}}
         .vp-woo-pont-modal-sidebar-result {
           display: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003337}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003340}}
           .vp-woo-pont-modal-sidebar-result.selected {
             display: block;
             margin: 0 -10px 0 -10px;
             padding: 16px 20px 16px 20px;
             border-radius: 0; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003344}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003347}}
           .search-focused .vp-woo-pont-modal-sidebar-result {
             display: block; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003349}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003352}}
       .vp-woo-pont-modal-sidebar-result-select {
         background: var(--vp-woo-pont-primary-color);
         color: #fff !important;
         text-align: center;
         font-weight: bold;
-        font-size: 14px;
+        font-size: var(--vp-woo-pont-title-font-size);
         padding: 9px 20px;
         text-decoration: none !important;
         margin: 10px 0 2px 0;
         display: none;
         border-radius: 4px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003361}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003364}}
         .vp-woo-pont-modal-sidebar-result-select:active, .vp-woo-pont-modal-sidebar-result-select:focus, .vp-woo-pont-modal-sidebar-result-select:hover {
           background: var(--vp-woo-pont-primary-color) !important;
           outline: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003368}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003371}}
         .selected .vp-woo-pont-modal-sidebar-result-select {
           display: block; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003373}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003376}}
       .vp-woo-pont-modal-sidebar-result:hover {
         background: var(--vp-woo-pont-primary-color-alpha-05); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003377}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003380}}
       .vp-woo-pont-modal-sidebar-result.selected {
         background: var(--vp-woo-pont-primary-color-alpha-10); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003381}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003384}}
       .vp-woo-pont-modal-sidebar-result-info {
         display: flex; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003384}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003387}}
         .vp-woo-pont-modal-sidebar-result-info-icon {
           width: 24px;
           height: 24px;
@@ -330,105 +1105,133 @@
           background-size: 100% auto;
           background-repeat: no-repeat;
           flex-shrink: 0; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003394}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003397}}
         .vp-woo-pont-modal-sidebar-result-info-text {
           display: flex;
           flex-direction: column;
-          font-size: 12px;
-          line-height: 19px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003400}}
+          font-size: var(--vp-woo-pont-text-font-size);
+          line-height: 1.6; }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003403}}
           .vp-woo-pont-modal-sidebar-result-info-text strong {
-            font-size: 14px;
+            font-size: var(--vp-woo-pont-title-font-size);
             color: var(--vp-woo-pont-primary-color); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003405}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003408}}
           .vp-woo-pont-modal-sidebar-result-info-text span.addr {
             color: var(--vp-woo-pont-text-color); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003409}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003412}}
           .vp-woo-pont-modal-sidebar-result-info-text em {
             font-style: normal;
             color: var(--vp-woo-pont-price-color); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003416}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003419}}
         .vp-woo-pont-modal-sidebar-result-info-comment {
           display: none;
-          font-size: 12px;
-          line-height: 19px;
+          font-size: var(--vp-woo-pont-text-font-size);
+          line-height: 1.6;
           color: var(--vp-woo-pont-text-color);
           padding: 5px 0 0 34px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003423}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003426}}
           .selected .vp-woo-pont-modal-sidebar-result-info-comment {
             display: block; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003426}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003429}}
             .selected .vp-woo-pont-modal-sidebar-result-info-comment:empty {
               display: none; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003435}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003438}}
   .vp-woo-pont-modal-map {
     width: 100%;
     height: 100%;
     border-radius: 0 5px 5px 0;
     overflow: hidden; }
     @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003435}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003438}}
       .vp-woo-pont-modal-map {
         order: 1;
         border-radius: 10px 10px 0 0;
         height: 100%; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003446}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003449}}
         .search-focused .vp-woo-pont-modal-map {
-          height: 88px;
+          height: 90px;
           flex-shrink: 0; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003452}}
+    @media only screen and (max-width: 760px) {
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003457}}
+      .vp-woo-pont-modal-map .leaflet-control-container .leaflet-bottom.leaflet-right {
+        padding-bottom: 10px;
+        padding-right: 15px; }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003462}}
+      .vp-woo-pont-modal-map .leaflet-control-attribution.leaflet-control {
+        border-radius: 4px 4px 0 0; }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003465}}
+        .search-focused .vp-woo-pont-modal-map .leaflet-control-attribution.leaflet-control {
+          opacity: 0; } }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003471}}
     .vp-woo-pont-modal-map .leaflet-control-zoom {
       margin-right: 27px;
       margin-bottom: 20px; }
       @media only screen and (max-width: 760px) {
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003457}}
-        .search-focused .vp-woo-pont-modal-map .leaflet-control-zoom {
-          opacity: 0; } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003462}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003471}}
+        .vp-woo-pont-modal-map .leaflet-control-zoom {
+          margin-right: 8px;
+          margin-bottom: 16px; }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003479}}
+          .search-focused .vp-woo-pont-modal-map .leaflet-control-zoom {
+            opacity: 0; } }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003484}}
       .vp-woo-pont-modal-map .leaflet-control-zoom a.leaflet-control-zoom-in {
         color: var(--vp-woo-pont-primary-color);
         line-height: 25px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003467}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003489}}
       .vp-woo-pont-modal-map .leaflet-control-zoom a.leaflet-control-zoom-out {
         color: var(--vp-woo-pont-primary-color);
         line-height: 27px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003473}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003495}}
     .vp-woo-pont-modal-map-close {
       position: absolute;
       right: 20px;
       top: 20px;
-      border-radius: 50%;
       width: 48px;
       height: 48px;
-      background: #fff;
-      box-shadow: 0px 0px 0px 2px rgba(0, 0, 0, 0.2);
       z-index: 1000; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003484}}
-      .vp-woo-pont-modal-map-close:after, .vp-woo-pont-modal-map-close:before {
-        width: 20px;
-        height: 2px;
-        border-radius: 1px;
-        background: var(--vp-woo-pont-primary-color);
-        position: absolute;
-        content: '';
-        left: 50%;
-        top: 50%;
-        margin-top: -1px;
-        margin-left: -10px;
-        transform: rotate(45deg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003499}}
-      .vp-woo-pont-modal-map-close:before {
-        transform: rotate(-45deg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003503}}
+      @media only screen and (max-width: 760px) {
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003495}}
+        .vp-woo-pont-modal-map-close {
+          right: 16px;
+          top: 16px; } }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003508}}
       .vp-woo-pont-modal-map-close span {
+        width: 48px;
+        height: 48px;
+        background: #fff;
+        box-shadow: 0px 0px 0px 2px rgba(0, 0, 0, 0.2);
+        border-radius: 50%;
         display: block; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003509}}
+        @media only screen and (max-width: 760px) {
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003508}}
+          .vp-woo-pont-modal-map-close span {
+            width: 40px;
+            height: 40px;
+            margin: 4px; } }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003522}}
+        .vp-woo-pont-modal-map-close span:after, .vp-woo-pont-modal-map-close span:before {
+          width: 20px;
+          height: 2px;
+          border-radius: 1px;
+          background: var(--vp-woo-pont-primary-color);
+          position: absolute;
+          content: '';
+          left: 50%;
+          top: 50%;
+          margin-top: -1px;
+          margin-left: -10px;
+          transform: rotate(45deg); }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003537}}
+        .vp-woo-pont-modal-map-close span:before {
+          transform: rotate(-45deg); }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003544}}
     .vp-woo-pont-modal-map .vp-woo-pont-marker div {
       width: 100%;
       height: 100%;
       position: relative;
       background: url(../images/marker-pin-bg.svg) no-repeat center; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003516}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003551}}
     .vp-woo-pont-modal-map .vp-woo-pont-marker.selected div:before {
       position: absolute;
       width: 36px;
@@ -439,7 +1242,7 @@
       top: 6px;
       border-radius: 4px;
       display: block; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003528}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003563}}
     .vp-woo-pont-modal-map .vp-woo-pont-marker i {
       position: absolute;
       width: 24px;
@@ -449,33 +1252,33 @@
       background-position: center;
       background-size: 100% auto;
       background-repeat: no-repeat; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003539}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003574}}
     .vp-woo-pont-modal-map .vp-woo-pont-marker.selected div {
       animation: vp_woo_pont_bounce_anim 2s infinite; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003546}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003581}}
   .vp-woo-pont-modal #vp-woo-pont-modal-map {
     height: 100%;
     background: #f0f0f0; }
 
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003554}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003589}}
 .vp-woo-pont-provider-icon-foxpost {
   background-image: url(../images/icon-foxpost.svg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003555}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003590}}
 .vp-woo-pont-provider-icon-postapont_10 {
   background-image: url(../images/icon-postapont-posta.svg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003556}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003591}}
 .vp-woo-pont-provider-icon-postapont_20 {
   background-image: url(../images/icon-postapont-mol.svg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003557}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003592}}
 .vp-woo-pont-provider-icon-postapont_30 {
   background-image: url(../images/icon-postapont-csomagautomata.svg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003558}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003593}}
 .vp-woo-pont-provider-icon-postapont_50 {
   background-image: url(../images/icon-postapont-coop.svg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003559}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003594}}
 .vp-woo-pont-provider-icon-postapont_70 {
   background-image: url(../images/icon-postapont-mediamarkt.svg); }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003560}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003595}}
 .vp-woo-pont-provider-icon-packeta {
   background-image: url(../images/icon-packeta.svg); }
 
@@ -486,12 +1289,12 @@
     transform: translateY(-10px); }
   20% {
     transform: translateY(-5px); } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003584}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003619}}
 .vp-woo-pont-shipping-method-icons {
   height: 24px;
   display: flex;
   padding-top: 5px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003589}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003624}}
   .vp-woo-pont-shipping-method-icons i {
     width: 24px;
     height: 24px;
@@ -499,15 +1302,15 @@
     background-position: center;
     background-size: 100% auto;
     background-repeat: no-repeat; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003597}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003632}}
     .vp-woo-pont-shipping-method-icons i:last-child {
       margin: 0; }
 
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003606}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003641}}
 .vp-woo-pont-review-order-selected {
   display: flex;
   align-items: center; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003610}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003645}}
   .vp-woo-pont-review-order-selected i {
     flex-grow: 0;
     flex-shrink: 0;

@@ -31,6 +31,48 @@
 		});
 	});
 
+	//Update CSS in real time
+	wp.customize( 'vp_woo_pont_cluster_large_color', function( value ) {
+		value.bind( function( newval ) {
+			document.documentElement.style.setProperty('--vp-woo-pont-cluster-large-color', vp_woo_pont_hex_to_rgba(newval, 0.9));
+		});
+	});
+
+	//Update CSS in real time
+	wp.customize( 'vp_woo_pont_cluster_medium_color', function( value ) {
+		value.bind( function( newval ) {
+			document.documentElement.style.setProperty('--vp-woo-pont-cluster-medium-color', vp_woo_pont_hex_to_rgba(newval, 0.9));
+		});
+	});
+
+	//Update CSS in real time
+	wp.customize( 'vp_woo_pont_cluster_small_color', function( value ) {
+		value.bind( function( newval ) {
+			document.documentElement.style.setProperty('--vp-woo-pont-cluster-small-color', vp_woo_pont_hex_to_rgba(newval, 0.9));
+		});
+	});
+
+	//Update CSS in real time
+	wp.customize( 'vp_woo_pont_title_font_size', function( value ) {
+		value.bind( function( newval ) {
+			document.documentElement.style.setProperty('--vp-woo-pont-title-font-size', newval+'px');
+		});
+	});
+
+	//Update CSS in real time
+	wp.customize( 'vp_woo_pont_text_font_size', function( value ) {
+		value.bind( function( newval ) {
+			document.documentElement.style.setProperty('--vp-woo-pont-text-font-size', newval+'px');
+		});
+	});
+
+	//Update CSS in real time
+	wp.customize( 'vp_woo_pont_price_font_size', function( value ) {
+		value.bind( function( newval ) {
+			document.documentElement.style.setProperty('--vp-woo-pont-price-font-size', newval+'px');
+		});
+	});
+
 	//Update icon in real time
 	wp.customize( 'vp_woo_pont_custom_icon', function( value ) {
 		value.bind( function( newval ) {
