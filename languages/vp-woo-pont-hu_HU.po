@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2021-08-14 14:38+0000\n"
+"PO-Revision-Date: 2021-08-20 19:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
 "Language: hu_HU\n"
@@ -67,11 +67,11 @@ msgstr "Bezárás"
 msgid "Conditional logic"
 msgstr "Feltételes mód"
 
-#: includes/class-helpers.php:41
+#: includes/class-helpers.php:44
 msgid "Coop"
 msgstr "Coop"
 
-#: includes/class-helpers.php:40
+#: includes/class-helpers.php:43
 msgid "Csomagautomata"
 msgstr "Csomagautomata"
 
@@ -94,7 +94,7 @@ msgstr "Alapértelmezett szállítási költség"
 msgid "delete"
 msgstr "törlés"
 
-#: includes/views/html-metabox.php:41
+#: includes/views/html-metabox.php:42
 msgctxt "Delete point"
 msgid "Are you sure?"
 msgstr "Biztos törlöd?"
@@ -136,15 +136,19 @@ msgstr "egyenlő"
 msgid "Export"
 msgstr "Export"
 
+#: includes/class-helpers.php:32 includes/class-helpers.php:48
+msgid "Express One"
+msgstr "Express One"
+
 #: includes/views/html-admin-sidebar.php:14
 msgid "Fejlesztési napló"
 msgstr "Fejlesztési napló"
 
-#: index.php:657
+#: index.php:659
 msgid "Filter shipping providers"
 msgstr "Szűrés csomagpont szerint"
 
-#: includes/class-helpers.php:28 includes/class-helpers.php:37
+#: includes/class-helpers.php:28 includes/class-helpers.php:40
 msgid "Foxpost"
 msgstr "Foxpost"
 
@@ -166,6 +170,10 @@ msgstr "Általános beállítások"
 #: includes/class-labels.php:16
 msgid "Generate pont shipping labels"
 msgstr "Generate pont shipping labels"
+
+#: includes/class-helpers.php:33 includes/class-helpers.php:49
+msgid "GLS ParcelShop"
+msgstr "GLS CsomagPont"
 
 #: includes/views/html-notice-welcome.php:12
 msgid "Go to Settings"
@@ -224,7 +232,7 @@ msgstr "kevesebb"
 msgid "Lowest"
 msgstr "Legolcsóbb"
 
-#: includes/class-helpers.php:42
+#: includes/class-helpers.php:45
 msgid "Mediamarkt"
 msgstr "Mediamarkt"
 
@@ -240,7 +248,7 @@ msgstr "Szállítási mód neve"
 msgid "Modify"
 msgstr "Módosítás"
 
-#: includes/class-helpers.php:39
+#: includes/class-helpers.php:42
 msgid "Mol"
 msgstr "Mol"
 
@@ -270,7 +278,7 @@ msgstr "Csomag térfogat"
 msgid "Package weight"
 msgstr "Csomag súly"
 
-#: includes/class-helpers.php:30 includes/class-helpers.php:43
+#: includes/class-helpers.php:30 includes/class-helpers.php:46
 msgid "Packeta"
 msgstr "Packeta"
 
@@ -281,6 +289,10 @@ msgstr "Packeta API kulcs"
 #: includes/settings-global.php:71
 msgid "Packeta settings"
 msgstr "Packeta beállítások"
+
+#: includes/class-helpers.php:31 includes/class-helpers.php:47
+msgid "Pick Pack Pont"
+msgstr "Pick Pack Pont"
 
 #: includes/settings-global.php:78
 msgid ""
@@ -293,7 +305,7 @@ msgstr ""
 "Packeta fiókodba, jobb felül kattints a nevedre és itt megtalálod az API "
 "kulcsot. "
 
-#: index.php:533
+#: index.php:535
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 
@@ -301,7 +313,7 @@ msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 msgid "Position the location to the center of the map."
 msgstr "Mozgasd a térképet a megfelelő helyre."
 
-#: includes/class-helpers.php:38
+#: includes/class-helpers.php:41
 msgid "Posta"
 msgstr "Posta"
 
@@ -329,11 +341,11 @@ msgstr "Print shipping labels"
 msgid "Product category"
 msgstr "Termék kategória"
 
-#: includes/views/html-metabox.php:41
+#: includes/views/html-metabox.php:42
 msgid "Remove selected point"
 msgstr "Kiválasztott pont törlése"
 
-#: includes/views/html-metabox.php:46
+#: includes/views/html-metabox.php:47
 msgid "Replace selected point"
 msgstr "Kiválasztott pont cseréje"
 
@@ -381,7 +393,7 @@ msgstr "Töltsd fel azt a fájlt, amit korábban exportáltál. "
 msgid "Set as my pick-up point"
 msgstr "Átvétel itt"
 
-#: index.php:225
+#: index.php:227
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -389,30 +401,30 @@ msgstr "Beállítások"
 msgid "Settings related to the Packeta provider."
 msgstr "A Packeta-val kapcsolatos beállítási lehetőségek."
 
-#: index.php:473
+#: index.php:475
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr "ingyenes"
 
-#: index.php:488
+#: index.php:490
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr "ingyen vagy %s"
 
-#: index.php:493
+#: index.php:495
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr "ingyen vagy %s-tól"
 
-#: index.php:483
+#: index.php:485
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr "%s-tól"
 
-#: index.php:478
+#: index.php:480
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -423,16 +435,30 @@ msgstr "%s"
 msgid "Shipping cost(net)"
 msgstr "Szállítási költség(nettó)"
 
-#: includes/class-labels.php:175
+#: includes/class-labels.php:199
+msgid "Shipping label generated successfully."
+msgstr ""
+
+#: includes/class-labels.php:194 includes/providers/class-foxpost.php:173
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr "Shipping label generated successfully. ID number: %s"
+
+#: includes/class-labels.php:183
+msgid "Shipping label generating is in progress."
+msgstr ""
+
+#: includes/class-labels.php:179
+msgid ""
+"Shipping label generating is in progress. It might take a couple of minutes "
+"to show up here."
+msgstr ""
 
 #: includes/class-customizer.php:64
 msgid "Small cluster color"
 msgstr "Térkép kis csoport színe"
 
-#: includes/settings-global.php:37 includes/class-helpers.php:44
+#: includes/settings-global.php:37 includes/class-helpers.php:50
 msgid "Store Pickup"
 msgstr "Bolti átvétel"
 
@@ -499,10 +525,16 @@ msgid ""
 msgstr ""
 "To create a label, you must enter the API keys and usernames in the settings"
 
-#: includes/class-labels.php:163
+#: includes/class-labels.php:166 includes/providers/class-foxpost.php:105
+#: includes/providers/class-foxpost.php:157
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr "Unable to create shipping label. Error code: %s"
+
+#: includes/providers/class-foxpost.php:62
+#: includes/providers/class-foxpost.php:151
+msgid "Unknown error"
+msgstr "Ismeretlen hiba"
 
 #: index.php:43
 msgid "Unserializing instances of this class is forbidden."
@@ -512,7 +544,7 @@ msgstr "Unserializing instances of this class is forbidden."
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: index.php:225
+#: index.php:227
 msgid "VP Woo Pont Settings"
 msgstr "VP Woo Pont Beállítások"
 

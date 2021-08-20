@@ -35,6 +35,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			//Ajax function to generate and remove labels
 			add_action( 'wp_ajax_vp_woo_pont_generate_label', array( $this, 'ajax_generate_label' ) );
 
+			//Update PDF link via heartbeat
+			add_filter( 'heartbeat_received', array( $this, 'add_pdf_to_heartbeat'), 10, 2 );
+
 		}
 
 		public function add_bulk_options( $actions ) {
@@ -140,7 +143,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			//Create response object
 			$response = array();
 			$response['error'] = false;
-			$response['message'] = false;
+			$response['messages'] = array();
 
 			//Get order data
 			$order = wc_get_order($order_id);
@@ -155,29 +158,47 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$label = VP_Woo_Pont()->providers[$provider]->create_label($data);
 
 			//Check for errors
-			if(!$label['success']) {
+			if(is_wp_error($label)) {
 				$response['error'] = true;
-				$response['message'] = $label['error'];
+				$response['messages'][] = $label->get_error_message();
 
 				//Log error message
-				$order->add_order_note(sprintf(esc_html__('Unable to create shipping label. Error code: %s', 'vp-woo-pont'), urldecode($label['error_code'])));
+				$order->add_order_note(sprintf(esc_html__('Unable to create shipping label. Error code: %s', 'vp-woo-pont'), urldecode($label->get_error_code())));
 
 				return $response;
 			}
 
-			//If all went good, store the PDF file and shipment info
-			$order->update_meta_data('_vp_woo_pont_parcel_id', $label['id']);
-			$order->update_meta_data('_vp_woo_pont_parcel_pdf', $label['pdf']);
-			$order->update_meta_data('_vp_woo_pont_parcel_number', $label['number']);
-			$order->save();
+			//If generation is still pending(foxpost for example only works async and takes a few minutes)
+			if(isset($label['pending']) && $label['pending']) {
 
-			//Save order note
-			$order->add_order_note(sprintf(esc_html__('Shipping label generated successfully. ID number: %s', 'vp-woo-pont'), $label['number']));
+				//Update metadata
+				$order->update_meta_data('_vp_woo_pont_parcel_pending', true);
+				$order->save();
 
-			//Create response
-			$response['number'] = $label['number'];
-			$response['pdf'] = $this->generate_download_link($order);
-			$response['message'] = esc_html__('Shipping label generated successfully.','wc-szamlazz');
+				//Save order note
+				$order->add_order_note(esc_html__('Shipping label generating is in progress. It might take a couple of minutes to show up here.', 'vp-woo-pont'));
+
+				//Create response
+				$response['pending'] = true;
+				$response['messages'][] = esc_html__('Shipping label generating is in progress.','vp-woo-pont');
+
+			} else {
+
+				//If all went good, store the PDF file and shipment info
+				$order->update_meta_data('_vp_woo_pont_parcel_id', $label['id']);
+				$order->update_meta_data('_vp_woo_pont_parcel_pdf', $label['pdf']);
+				$order->update_meta_data('_vp_woo_pont_parcel_number', $label['number']);
+				$order->save();
+
+				//Save order note
+				$order->add_order_note(sprintf(esc_html__('Shipping label generated successfully. ID number: %s', 'vp-woo-pont'), $label['number']));
+
+				//Create response
+				$response['number'] = $label['number'];
+				$response['pdf'] = $this->generate_download_link($order);
+				$response['messages'][] = esc_html__('Shipping label generated successfully.','vp-woo-pont');
+
+			}
 
 			//Change order status if needed based on settings
 			//TODO
@@ -194,9 +215,16 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				'order' => $order,
 				'customer' => array(
 					'name' => $order->get_formatted_billing_full_name(),
-					'phone' => $order->get_billing_phone()
+					'phone' => $this->format_phone_number($order->get_billing_phone()),
+					'email' => $order->get_billing_email(),
+					'first_name' => $order->get_billing_first_name(),
+					'last_name' => $order->get_billing_last_name(),
+					'company' => $order->get_billing_company()
 				),
-				'package' => array()
+				'package' => array(
+					'total' => $order->get_total()
+				),
+				'point_id' => $order->get_meta('_vp_woo_pont_point_id')
 			);
 
 			return $data;
@@ -225,7 +253,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		}
 
 		//Get file path for pdf files
-		public function get_pdf_file_path($provider = 'postapont') {
+		public static function get_pdf_file_path($provider = 'postapont', $order_id = 0) {
 			$upload_dir = wp_upload_dir( null, false );
 			$basedir = $upload_dir['basedir'] . '/vp-woo-pont-labels/';
 			$baseurl = $upload_dir['baseurl'] . '/vp-woo-pont-labels/';
@@ -266,6 +294,63 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$order_id = intval($_POST['order']);
 			$response = $this->generate_label($order_id);
 			wp_send_json_success($response);
+		}
+
+		//Return the pdf label info with heartbeat
+		public function add_pdf_to_heartbeat($response, $data) {
+
+			//If we didn't receive our data, don't send any back.
+			if ( empty( $data['vp_woo_pont_label_generate'] )) {
+				return $response;
+			}
+
+			//Only on the order page though
+			$order_id = sanitize_text_field($data['vp_woo_pont_order_id']);
+			$order = wc_get_order($order_id);
+
+			//Check if its still pending or not, if not, return the PDF
+			if($order && !$order->get_meta('_vp_woo_pont_parcel_pending')) {
+				$pdf_link = $this->generate_download_link($order);
+				$response['vp_woo_pont_label_pdf'] = $pdf_link;
+			}
+
+			return $response;
+		}
+
+		//Save PDF file
+		public static function save_pdf_file($pdf, $pdf_file) {
+
+			//If upload folder doesn't exists, create it with an empty index.html file
+			$file = array(
+				'base' 		=> $pdf_file['filedir'],
+				'file' 		=> 'index.html',
+				'content' 	=> ''
+			);
+
+			if ( wp_mkdir_p( $file['base'] ) && ! file_exists( trailingslashit( $file['base'] ) . $file['file'] ) ) {
+				if ( $file_handle = @fopen( trailingslashit( $file['base'] ) . $file['file'], 'w' ) ) {
+					fwrite( $file_handle, $file['content'] );
+					fclose( $file_handle );
+				}
+			}
+
+			//Make a GET request and store the pdf file
+			file_put_contents($pdf_file['path'], $pdf);
+
+		}
+
+		//Helper function to force correct phone number format for FoxPost API
+		public function format_phone_number($number) {
+			$number = preg_replace( '/[^0-9]/', '', $number );
+			$number = str_replace('+36', '', $number);
+			$prefixes = array('+36', '36', '06');
+			foreach ($prefixes as $prefix) {
+				if (substr($number, 0, strlen($prefix)) == $prefix && strlen($number) > 7) {
+					$number = substr($number, strlen($prefix));
+				}
+			}
+			$number = '+36'.$number;
+			return $number;
 		}
 
 	}

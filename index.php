@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.1
+Version: 1.2
 WC requires at least: 5.0
 WC tested up to: 5.5.2
 */
@@ -53,17 +53,17 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.1';
+		self::$version = '1.2';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
-
-		//Load provider classes
-		$this->load_provider_classes();
 
 		//Helper functions & classes
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-helpers.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-import.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-customizer.php' );
 		//require_once( plugin_dir_path( __FILE__ ) . 'includes/class-labels.php' );
+
+		//Load provider classes
+		//$this->load_provider_classes();
 
 		//Plugin loaded
 		add_action( 'plugins_loaded', array( $this, 'init' ) );
@@ -167,7 +167,9 @@ class VP_Woo_Pont {
 	//Load provider classes
 	public function load_provider_classes() {
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-foxpost.php' );
+		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-packeta.php' );
 		$this->providers['foxpost'] = new VP_Woo_Pont_Foxpost();
+		$this->providers['packeta'] = new VP_Woo_Pont_Packeta();
 	}
 
 	//Load locale

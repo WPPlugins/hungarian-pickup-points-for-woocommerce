@@ -1281,6 +1281,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003595}}
 .vp-woo-pont-provider-icon-packeta {
   background-image: url(../images/icon-packeta.svg); }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003596}}
+.vp-woo-pont-provider-icon-sprinter {
+  background-image: url(../images/icon-sprinter.png); }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003597}}
+.vp-woo-pont-provider-icon-expressone {
+  background-image: url(../images/icon-expressone.svg); }
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003598}}
+.vp-woo-pont-provider-icon-gls {
+  background-image: url(../images/icon-gls.svg); }
 
 @keyframes vp_woo_pont_bounce_anim {
   0%, 15%, 30%, 40%, 60%, to {
@@ -1289,12 +1298,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     transform: translateY(-10px); }
   20% {
     transform: translateY(-5px); } }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003619}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003622}}
 .vp-woo-pont-shipping-method-icons {
   height: 24px;
   display: flex;
   padding-top: 5px; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003624}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003627}}
   .vp-woo-pont-shipping-method-icons i {
     width: 24px;
     height: 24px;
@@ -1302,15 +1311,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
     background-position: center;
     background-size: 100% auto;
     background-repeat: no-repeat; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003632}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003635}}
     .vp-woo-pont-shipping-method-icons i:last-child {
       margin: 0; }
 
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003641}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003644}}
 .vp-woo-pont-review-order-selected {
   display: flex;
   align-items: center; }
-@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003645}}
+@media -sass-debug-info{filename{font-family:file\:\/\/\/Users\/peterviszt\/Local\%20Sites\/szmlzz\/app\/public\/wp-content\/plugins\/vp-woo-pont\/assets\/css\/frontend\.scss}line{font-family:\00003648}}
   .vp-woo-pont-review-order-selected i {
     flex-grow: 0;
     flex-shrink: 0;

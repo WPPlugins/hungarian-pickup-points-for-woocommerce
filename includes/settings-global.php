@@ -78,6 +78,16 @@ $settings = array(
 		'description' => __('Please enter your Packeta API key if you plan to use it. This is required to get an up to date list of pickup points. Sign in into your Packeta account, click on your name top right and you can find the API key there.', 'vp-woo-pont')
 	),
 	/*
+	'packeta_api_password' => array(
+		'title' => __('Packeta API password', 'vp-woo-pont'),
+		'type' => 'text',
+		'description' => __('Please enter your Packeta API password. This is required to generate labels for packages. Sign in into your Packeta account, click on your name top right and you can find the API key password there.', 'vp-woo-pont')
+	),
+	'packeta_sender' => array(
+		'title' => __('Sender ID', 'vp-woo-pont'),
+		'type' => 'text',
+		'description' => __('Please enter your SenderID. Sign in into your Packeta account and click User Informations / Senders.', 'vp-woo-pont')
+	),
 	'section_foxpost' => array(
 		'title' => __( 'Foxpost settings', 'vp-woo-pont' ),
 		'type' => 'vp_woo_pont_settings_title',

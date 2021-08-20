@@ -26,6 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		$providers = VP_Woo_Pont_Helpers::get_supported_providers();
 		$provider_name = $providers[$provider_id];
 		$has_label = $order->get_meta( '_vp_woo_pont_parcel_pdf' );
+		$pending = $order->get_meta('_vp_woo_pont_parcel_pending');
 		?>
 
 		<ul class="vp-woo-pont-metabox-rows">
@@ -36,25 +37,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<span><?php echo $order->get_meta('_vp_woo_pont_point_name'); ?></span>
 				</div>
 			</li>
-			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-remove <?php if(!$has_label): ?>show<?php endif; ?>">
+			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-remove <?php if(!$has_label && !$pending): ?>show<?php endif; ?>">
 				<div class="vp-woo-pont-metabox-rows-data-inside">
 					<a href="#" data-trigger-value="<?php esc_attr_e('Remove selected point','vp-woo-pont'); ?>" data-question="<?php echo esc_attr_x('Are you sure?', 'Delete point', 'vp-woo-pont'); ?>" class="delete"><?php esc_html_e('Remove selected point','vp-woo-pont'); ?></a>
 				</div>
 			</li>
-			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-replace <?php if(!$has_label): ?>show<?php endif; ?>">
+			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-replace <?php if(!$has_label && !$pending): ?>show<?php endif; ?>">
 				<div class="vp-woo-pont-metabox-rows-data-inside">
 					<a href="#"><?php esc_html_e('Replace selected point','vp-woo-pont'); ?></a>
 				</div>
 			</li>
-
 			<?php /*
-			<li class="vp-woo-pont-metabox-rows-link vp-woo-pont-metabox-rows-link-pdf <?php if($has_label): ?>show<?php endif; ?>">
+			<li class="vp-woo-pont-metabox-rows-link vp-woo-pont-metabox-rows-link-pdf <?php if($has_label || $pending): ?>show<?php endif; ?> <?php if($pending): ?>pending<?php endif; ?>">
 				<a target="_blank" href="<?php echo $this->generate_download_link($order); ?>">
 					<span><?php esc_html_e('Shipping label'); ?></span>
 					<strong><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_id')); ?></strong>
 				</a>
+				<small class="pending-download"><?php _e('The PDF is being downloaded', 'wc-billingo-plus'); ?><i>.</i><i>.</i><i>.</i></small>
 			</li>
-			<li class="vp-woo-pont-metabox-rows-link vp-woo-pont-metabox-rows-link-tracking <?php if($has_label): ?>show<?php endif; ?>">
+			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-link-tracking <?php if($has_label): ?>show<?php endif; ?>">
 				<div class="vp-woo-pont-metabox-rows-data-inside">
 					<span><?php esc_html_e('Tracking number'); ?></span>
 					<strong><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_number')); ?></strong>

@@ -621,6 +621,14 @@ jQuery(document).ready(function($) {
 			this.$messages.find('a').on( 'click', this.hide_message );
 			$(document).on( 'click', '.vp-woo-pont-modal-replace #save_point', this.save_replacement_point );
 
+			//Use the heartbeat api to update the order data, if the label was generated in the bg(this is for Foxpost for example, which uses a webhook to notify the store)
+			$(document).on( 'heartbeat-tick', function ( event, data ) {
+				if (data.vp_woo_pont_label_pdf) {
+						vp_woo_pont_metabox.$labelRow.removeClass('pending');
+						vp_woo_pont_metabox.$labelRow.find('a').attr('href', data.vp_woo_pont_label_pdf);
+				}
+			});
+
 		},
 		loading_indicator: function(button, color) {
 			vp_woo_pont_metabox.hide_message();
@@ -662,12 +670,19 @@ jQuery(document).ready(function($) {
 				//On success and error
 				if(!response.data.error) {
 					vp_woo_pont_metabox.$labelRow.slideDown();
-					vp_woo_pont_metabox.$trackingRow.slideDown();
-					vp_woo_pont_metabox.$voidRow.slideDown();
 					vp_woo_pont_metabox.$labelRow.find()
-					vp_woo_pont_metabox.$labelRow.find('strong').text(response.data.name);
-					vp_woo_pont_metabox.$labelRow.find('a').attr('href', response.data.link);
-					vp_woo_pont_metabox.$trackingRow.find('strong').text(response.data.tracking);
+					vp_woo_pont_metabox.$labelRow.find('strong').text(response.data.number);
+					vp_woo_pont_metabox.$labelRow.find('a').attr('href', response.data.pdf);
+					vp_woo_pont_metabox.$trackingRow.find('strong').text(response.data.number);
+
+					if(response.data.pending) {
+						vp_woo_pont_metabox.$labelRow.addClass('pending');
+						vp_woo_pont_metabox.add_to_heartbeat('label');
+					} else {
+						vp_woo_pont_metabox.$trackingRow.slideDown();
+						vp_woo_pont_metabox.$voidRow.slideDown();
+					}
+
 				}
 
 			});
@@ -910,7 +925,13 @@ jQuery(document).ready(function($) {
 			});
 
 			return false;
-		}
+		},
+		add_to_heartbeat: function() {
+			$( document ).on( 'heartbeat-send', function ( event, data ) {
+				data.vp_woo_pont_label_generate = true;
+				data.vp_woo_pont_order_id = vp_woo_pont_metabox.order;
+			});
+		},
 	}
 
 	//Metabox

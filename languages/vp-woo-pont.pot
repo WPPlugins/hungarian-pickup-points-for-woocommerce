@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-14 14:37+0000\n"
+"POT-Creation-Date: 2021-08-20 19:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -68,11 +68,11 @@ msgstr ""
 msgid "Conditional logic"
 msgstr ""
 
-#: includes/class-helpers.php:41
+#: includes/class-helpers.php:44
 msgid "Coop"
 msgstr ""
 
-#: includes/class-helpers.php:40
+#: includes/class-helpers.php:43
 msgid "Csomagautomata"
 msgstr ""
 
@@ -95,7 +95,7 @@ msgstr ""
 msgid "delete"
 msgstr ""
 
-#: includes/views/html-metabox.php:41
+#: includes/views/html-metabox.php:42
 msgctxt "Delete point"
 msgid "Are you sure?"
 msgstr ""
@@ -134,15 +134,19 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
+#: includes/class-helpers.php:32 includes/class-helpers.php:48
+msgid "Express One"
+msgstr ""
+
 #: includes/views/html-admin-sidebar.php:14
 msgid "Fejlesztési napló"
 msgstr ""
 
-#: index.php:657
+#: index.php:659
 msgid "Filter shipping providers"
 msgstr ""
 
-#: includes/class-helpers.php:28 includes/class-helpers.php:37
+#: includes/class-helpers.php:28 includes/class-helpers.php:40
 msgid "Foxpost"
 msgstr ""
 
@@ -163,6 +167,10 @@ msgstr ""
 
 #: includes/class-labels.php:16
 msgid "Generate pont shipping labels"
+msgstr ""
+
+#: includes/class-helpers.php:33 includes/class-helpers.php:49
+msgid "GLS ParcelShop"
 msgstr ""
 
 #: includes/views/html-notice-welcome.php:12
@@ -218,7 +226,7 @@ msgstr ""
 msgid "Lowest"
 msgstr ""
 
-#: includes/class-helpers.php:42
+#: includes/class-helpers.php:45
 msgid "Mediamarkt"
 msgstr ""
 
@@ -234,7 +242,7 @@ msgstr ""
 msgid "Modify"
 msgstr ""
 
-#: includes/class-helpers.php:39
+#: includes/class-helpers.php:42
 msgid "Mol"
 msgstr ""
 
@@ -264,7 +272,7 @@ msgstr ""
 msgid "Package weight"
 msgstr ""
 
-#: includes/class-helpers.php:30 includes/class-helpers.php:43
+#: includes/class-helpers.php:30 includes/class-helpers.php:46
 msgid "Packeta"
 msgstr ""
 
@@ -276,6 +284,10 @@ msgstr ""
 msgid "Packeta settings"
 msgstr ""
 
+#: includes/class-helpers.php:31 includes/class-helpers.php:47
+msgid "Pick Pack Pont"
+msgstr ""
+
 #: includes/settings-global.php:78
 msgid ""
 "Please enter your Packeta API key if you plan to use it. This is required to "
@@ -283,7 +295,7 @@ msgid ""
 "click on your name top right and you can find the API key there."
 msgstr ""
 
-#: index.php:533
+#: index.php:535
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
@@ -291,7 +303,7 @@ msgstr ""
 msgid "Position the location to the center of the map."
 msgstr ""
 
-#: includes/class-helpers.php:38
+#: includes/class-helpers.php:41
 msgid "Posta"
 msgstr ""
 
@@ -319,11 +331,11 @@ msgstr ""
 msgid "Product category"
 msgstr ""
 
-#: includes/views/html-metabox.php:41
+#: includes/views/html-metabox.php:42
 msgid "Remove selected point"
 msgstr ""
 
-#: includes/views/html-metabox.php:46
+#: includes/views/html-metabox.php:47
 msgid "Replace selected point"
 msgstr ""
 
@@ -369,7 +381,7 @@ msgstr ""
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:225
+#: index.php:227
 msgid "Settings"
 msgstr ""
 
@@ -377,30 +389,30 @@ msgstr ""
 msgid "Settings related to the Packeta provider."
 msgstr ""
 
-#: index.php:473
+#: index.php:475
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:488
+#: index.php:490
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:493
+#: index.php:495
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:483
+#: index.php:485
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:478
+#: index.php:480
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -411,16 +423,30 @@ msgstr ""
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:175
+#: includes/class-labels.php:199
+msgid "Shipping label generated successfully."
+msgstr ""
+
+#: includes/class-labels.php:194 includes/providers/class-foxpost.php:173
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
+msgstr ""
+
+#: includes/class-labels.php:183
+msgid "Shipping label generating is in progress."
+msgstr ""
+
+#: includes/class-labels.php:179
+msgid ""
+"Shipping label generating is in progress. It might take a couple of minutes "
+"to show up here."
 msgstr ""
 
 #: includes/class-customizer.php:64
 msgid "Small cluster color"
 msgstr ""
 
-#: includes/settings-global.php:37 includes/class-helpers.php:44
+#: includes/settings-global.php:37 includes/class-helpers.php:50
 msgid "Store Pickup"
 msgstr ""
 
@@ -480,9 +506,15 @@ msgid ""
 "To create a label, you must enter the API keys and usernames in the settings"
 msgstr ""
 
-#: includes/class-labels.php:163
+#: includes/class-labels.php:166 includes/providers/class-foxpost.php:105
+#: includes/providers/class-foxpost.php:157
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
+msgstr ""
+
+#: includes/providers/class-foxpost.php:62
+#: includes/providers/class-foxpost.php:151
+msgid "Unknown error"
 msgstr ""
 
 #: index.php:43
@@ -493,7 +525,7 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:225
+#: index.php:227
 msgid "VP Woo Pont Settings"
 msgstr ""
 

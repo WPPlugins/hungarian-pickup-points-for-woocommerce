@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 	class VP_Woo_Pont_Import_Database {
-		private static $pont_types = array('foxpost', 'postapont', 'packeta');
+		private static $pont_types = array('foxpost', 'postapont', 'packeta', 'sprinter', 'expressone', 'gls');
 
 		public static function init() {
 
@@ -183,6 +183,156 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('packeta', $results);
+
+		}
+
+		public static function get_sprinter_json() {
+
+			//Make request for json file
+			$request = wp_remote_get('https://partner.pickpackpont.hu/stores/ShopList.json');
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Remove BOM, so it sa valid json
+			$bom = pack('H*','EFBBBF');
+	    $body = preg_replace("/^$bom/", '', $body);
+
+			//Try to convert into json
+			$json = json_decode( $body, true );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json as $place) {
+
+				//For now, only hungarian points
+				$result = array(
+					'id' => $place['shopCode'],
+					'lat' => number_format($place['lat'], 5, '.', ''),
+					'lon' => number_format($place['lng'], 5, '.', ''),
+					'name' => $place['shopName'],
+					'zip' => $place['zipCode'],
+					'addr' => $place['address'],
+					'city' => $place['city']
+				);
+
+				if($place['description']) {
+					$result['comment'] = $place['description'];
+				}
+
+				$results[] = $result;
+			}
+
+			//Save stuff
+			self::save_json_file('sprinter', $results);
+
+		}
+
+		public static function get_expressone_json() {
+
+			//Make request for json file
+			$request = wp_remote_post('https://webcas.expressone.hu/eoneshops/eoneshop.php?method=getTofShopPointsAll&lang=hu');
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Try to convert into json
+			$json = json_decode( $body, true );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json as $place) {
+
+				//For now, only hungarian points
+				$result = array(
+					'id' => $place['tof_shop_id'],
+					'lat' => number_format(str_replace(',', '.', $place['gis_y']), 5, '.', ''),
+					'lon' => number_format(str_replace(',', '.', $place['gis_x']), 5, '.', ''),
+					'name' => $place['name'],
+					'zip' => $place['zip_code'],
+					'addr' => $place['street'],
+					'city' => $place['city']
+				);
+
+				$results[] = $result;
+			}
+
+			//Save stuff
+			self::save_json_file('expressone', $results);
+
+		}
+
+		public static function get_gls_json() {
+
+			//Make request for json file
+			$request = wp_remote_get('https://csomag.hu/api/parcel-shops');
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Try to convert into json
+			$json = json_decode( $body, true );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json['data'] as $place) {
+
+				//For now, only hungarian points
+				$result = array(
+					'id' => $place['id'],
+					'lat' => number_format($place['location'][0], 5, '.', ''),
+					'lon' => number_format($place['location'][1], 5, '.', ''),
+					'name' => $place['name'],
+					'zip' => $place['contact']['zip_code'],
+					'addr' => $place['contact']['address'],
+					'city' => $place['contact']['city']
+				);
+
+				if($place['description']) {
+					$result['comment'] = $place['description'];
+				}
+
+				$results[] = $result;
+			}
+
+			//Save stuff
+			self::save_json_file('gls', $results);
 
 		}
 

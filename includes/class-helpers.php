@@ -27,7 +27,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			return array(
 				'foxpost' => __('Foxpost', 'vp-woo-pont'),
 				'postapont' => __('Postapont', 'vp-woo-pont'),
-				'packeta' => __('Packeta', 'vp-woo-pont')
+				'packeta' => __('Packeta', 'vp-woo-pont'),
+				'sprinter' => __('Pick Pack Pont', 'vp-woo-pont'),
+				'expressone' => __('Express One', 'vp-woo-pont'),
+				'gls' => __('GLS ParcelShop', 'vp-woo-pont'),
 			);
 		}
 
@@ -41,6 +44,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				'postapont_50' => __('Coop', 'vp-woo-pont'),
 				'postapont_70' => __('Mediamarkt', 'vp-woo-pont'),
 				'packeta' => __('Packeta', 'vp-woo-pont'),
+				'sprinter' => __('Pick Pack Pont', 'vp-woo-pont'),
+				'expressone' => __('Express One', 'vp-woo-pont'),
+				'gls' => __('GLS ParcelShop', 'vp-woo-pont'),
 				'custom' => self::get_option('custom_title', __( 'Store Pickup', 'vp-woo-pont' ))
 			);
 		}
