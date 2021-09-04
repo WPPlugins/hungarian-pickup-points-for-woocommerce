@@ -16,6 +16,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				add_action( 'vp_woo_pont_update_'.$pont_type.'_list', array( __CLASS__, 'get_'.$pont_type.'_json' ) );
 			}
 
+			//Ajax function to trigger import manually
+			add_action( 'wp_ajax_vp_woo_pont_import_json_manually', array( __CLASS__, 'import_manually' ) );
+
 		}
 
 		public static function schedule_actions() {
@@ -78,6 +81,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('postapont', $results);
+			return true;
 
 		}
 
@@ -120,6 +124,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('foxpost', $results);
+			return true;
 
 		}
 
@@ -183,6 +188,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('packeta', $results);
+			return true;
 
 		}
 
@@ -237,6 +243,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('sprinter', $results);
+			return true;
 
 		}
 
@@ -283,6 +290,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('expressone', $results);
+			return true;
 
 		}
 
@@ -333,6 +341,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('gls', $results);
+			return true;
 
 		}
 
@@ -359,6 +368,31 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Store current file name in db
 			update_option('_vp_woo_pont_file_'.$provider, $filename);
+
+		}
+
+		public static function import_manually() {
+			check_ajax_referer( 'vp-woo-pont-import-json-manually', 'nonce' );
+
+			//Get provider id
+			$pont_type = sanitize_text_field($_POST['provider']);
+
+			//Try to run the import
+			$import = call_user_func(array(__CLASS__, 'get_'.$pont_type.'_json'));
+
+			//Return response
+			if($import) {
+				$download_folders = VP_Woo_Pont_Helpers::get_download_folder();
+				$updated_file = get_option('_vp_woo_pont_file_'.$pont_type);
+				wp_send_json_success(array(
+					'url' => $download_folders['url'].$updated_file,
+					'message' => __('Import run successfully.', 'vp-woo-pont')
+				));
+			} else {
+				wp_send_json_error(array(
+					'message' => __('Unable to run the import tool for some reason.', 'vp-woo-pont')
+				));
+			}
 
 		}
 

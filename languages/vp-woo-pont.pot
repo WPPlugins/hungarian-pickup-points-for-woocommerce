@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-20 19:05+0000\n"
+"POT-Creation-Date: 2021-09-03 15:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,44 +16,163 @@ msgstr ""
 "X-Loco-Version: 2.5.3; wp-5.8\n"
 "X-Domain: vp-woo-pont"
 
-#: includes/views/html-admin-points-table.php:35
+#: includes/views/html-admin-sidebar.php:25
+#, php-format
+msgid "%1$d out of %2$d"
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:24
+#, php-format
+msgid ""
+"%1$s order(s) selected to create shipping labels. Documents are being "
+"created in the background."
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:29
+#, php-format
+msgid "%1$s order(s) selected:"
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:17
+#, php-format
+msgid "%s shipping label(s) selected for download."
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:11
+#, php-format
+msgid "%s shipping label(s) selected for printing."
+msgstr ""
+
+#: includes/views/html-admin-walkthrough.php:106
+#: includes/views/html-admin-sidebar.php:73
+msgid "10.000 Ft / year"
+msgstr ""
+
+#: includes/settings-global.php:149
+msgid "105x35mm on A4"
+msgstr ""
+
+#: includes/settings-global.php:197
+msgid "A5"
+msgstr ""
+
+#: includes/settings-global.php:147
+msgid "A6 on A4"
+msgstr ""
+
+#: includes/settings-global.php:145
+msgid "A6 on A6"
+msgstr ""
+
+#: includes/settings-global.php:196
+msgid "A7"
+msgstr ""
+
+#: includes/settings-global.php:148
+msgid "A7 on A4"
+msgstr ""
+
+#: includes/settings-global.php:146
+msgid "A7 on A7"
+msgstr ""
+
+#: includes/settings-global.php:150
+msgid "A8"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:60
+msgid "Activate"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:21
+msgid "Activations Remaining"
+msgstr ""
+
+#: includes/views/html-admin-points-table.php:23
 msgid "Add custom pickup point"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:91
+#: includes/views/html-admin-automations.php:72
+msgid "Add new automation"
+msgstr ""
+
+#: includes/views/html-admin-pricing-table.php:64
 msgid "Add new pricing"
 msgstr ""
 
-#: includes/class-wc-shipping-pont.php:13
+#: includes/class-conditions.php:59 includes/class-wc-shipping-pont.php:13
+#: includes/compatibility/modules/class-vp-woo-pont-woo-billingo.php:28
+#: includes/compatibility/modules/class-vp-woo-pont-szamlazz.php:28
 msgctxt "admin"
 msgid "Pickup point"
 msgstr ""
 
-#: includes/class-customizer.php:36 includes/settings-global.php:65
+#: includes/class-customizer.php:36 includes/settings-global.php:72
 msgctxt "admin"
 msgid "Pickup points"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:66
-#: includes/views/html-admin-pricing-table.php:116
+#: includes/views/html-admin-automations.php:17
+#, php-format
+msgid "after %1$s status"
+msgstr ""
+
+#: includes/views/html-admin-automations.php:60
+#: includes/views/html-admin-automations.php:108
+#: includes/views/html-admin-pricing-table.php:39
+#: includes/views/html-admin-pricing-table.php:89
 msgid "All"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:64
-#: includes/views/html-admin-pricing-table.php:114
+#: includes/views/html-admin-pricing-table.php:37
+#: includes/views/html-admin-pricing-table.php:87
 msgid "Apply this pricing, if"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:74
-#: includes/views/html-admin-pricing-table.php:124
+#: includes/views/html-admin-pricing-table.php:47
+#: includes/views/html-admin-pricing-table.php:97
 msgid "Apply to the following pickup points:"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:14
+#: includes/settings-global.php:101
+msgid "At the beginning"
+msgstr ""
+
+#: includes/settings-global.php:102
+msgid "At the end"
+msgstr ""
+
+#: includes/views/html-admin-automations.php:12
+msgctxt "Automation trigger"
+msgid "On successful payment"
+msgstr ""
+
+#: includes/views/html-admin-automations.php:11
+msgctxt "Automation trigger"
+msgid "When order created"
+msgstr ""
+
+#: includes/settings-global.php:84
+msgid "Automations"
+msgstr ""
+
+#: includes/class-conditions.php:36
+msgid "Billing address"
+msgstr ""
+
+#: includes/class-conditions.php:43
+msgid "Billing country"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:66
+msgid "Billingo & Számlázz.hu integration"
+msgstr ""
+
+#: includes/class-conditions.php:47
 msgid "Cart Total"
 msgstr ""
 
-#: index.php:38
+#: index.php:41 includes/compatibility/class-compatibility.php:18
 msgid "Cloning this object is forbidden."
 msgstr ""
 
@@ -63,16 +182,26 @@ msgstr ""
 msgid "Close modal panel"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:58
-#: includes/views/html-admin-pricing-table.php:108
+#: includes/class-conditions.php:28
+msgid "Company"
+msgstr ""
+
+#: includes/views/html-admin-automations.php:52
+#: includes/views/html-admin-automations.php:100
+#: includes/views/html-admin-pricing-table.php:31
+#: includes/views/html-admin-pricing-table.php:81
 msgid "Conditional logic"
 msgstr ""
 
-#: includes/class-helpers.php:44
+#: includes/class-helpers.php:49
 msgid "Coop"
 msgstr ""
 
-#: includes/class-helpers.php:43
+#: includes/settings-global.php:112
+msgid "Create a ZIP file during bulk download"
+msgstr ""
+
+#: includes/class-helpers.php:48
 msgid "Csomagautomata"
 msgstr ""
 
@@ -80,27 +209,42 @@ msgstr ""
 msgid "Csomagpontos szállítási módok WooCommerce webáruházhoz"
 msgstr ""
 
-#: includes/settings-global.php:34
+#: includes/settings-global.php:41
 msgid "Custom provider name"
 msgstr ""
 
-#: includes/settings-global.php:41
+#: includes/views/html-admin-sidebar.php:39
+msgid "Deactivate license"
+msgstr ""
+
+#: includes/settings-global.php:48
 msgid "Default cost"
 msgstr ""
 
-#: includes/views/html-admin-points-table.php:48
-#: includes/views/html-admin-points-table.php:113
-#: includes/views/html-admin-pricing-table.php:60
-#: includes/views/html-admin-pricing-table.php:110
+#: includes/views/html-admin-automations.php:54
+#: includes/views/html-admin-automations.php:102
+#: includes/views/html-admin-points-table.php:36
+#: includes/views/html-admin-points-table.php:97
+#: includes/views/html-admin-pricing-table.php:33
+#: includes/views/html-admin-pricing-table.php:83
 msgid "delete"
 msgstr ""
 
-#: includes/views/html-metabox.php:42
+#: includes/views/html-metabox.php:63
+msgid "Delete label"
+msgstr ""
+
+#: includes/views/html-metabox.php:63
+msgctxt "Delete label"
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/views/html-metabox.php:38
 msgctxt "Delete point"
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/settings-global.php:50
+#: includes/settings-global.php:57
 msgid "Detailed cost"
 msgstr ""
 
@@ -108,49 +252,92 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-labels.php:18
+#: includes/views/html-admin-sidebar.php:65
+msgid "Display tracking numbers"
+msgstr ""
+
+#: index.php:266 includes/views/html-admin-sidebar.php:126
+msgid "Documentation"
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:18
+msgid "Download"
+msgstr ""
+
+#: includes/class-labels.php:23 includes/class-labels.php:59
 msgid "Download shipping labels"
 msgstr ""
 
-#: includes/views/html-admin-sidebar.php:15
+#: includes/views/html-admin-sidebar.php:127
 msgid "E-mail (support@visztpeter.me)"
 msgstr ""
 
-#: includes/settings-global.php:29
+#: includes/settings-global.php:106
+msgid "E-mail text"
+msgstr ""
+
+#: includes/settings-global.php:97
+msgid "E-mail text position"
+msgstr ""
+
+#: includes/settings-global.php:36
 msgid "Enabled providers"
 msgstr ""
 
-#: includes/settings-global.php:44
+#: includes/views/html-admin-sidebar.php:115
+msgid ""
+"Enjoyed <strong>VP Woo Pont</strong>? Please leave us a ★★★★★ rating. We "
+"appreciate your support!"
+msgstr ""
+
+#: includes/settings-global.php:51
 msgid ""
 "Enter a default price for this shipping option. You can overwrite this later "
 "based on conditional logic."
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:147
+#: includes/settings-global.php:161
+msgid "Enter your Foxpost account's e-mail address."
+msgstr ""
+
+#: includes/class-conditions.php:87
 msgid "equal"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:93
+#: includes/views/html-admin-sidebar.php:29
+msgid "Expires in"
+msgstr ""
+
+#: includes/views/html-admin-points-table.php:84
+#: includes/views/html-admin-pricing-table.php:66
 msgid "Export"
 msgstr ""
 
-#: includes/class-helpers.php:32 includes/class-helpers.php:48
+#: includes/class-helpers.php:37 includes/class-helpers.php:53
 msgid "Express One"
 msgstr ""
 
-#: includes/views/html-admin-sidebar.php:14
-msgid "Fejlesztési napló"
-msgstr ""
-
-#: index.php:659
+#: index.php:696
 msgid "Filter shipping providers"
 msgstr ""
 
-#: includes/class-helpers.php:28 includes/class-helpers.php:40
+#: includes/class-helpers.php:33 includes/class-helpers.php:45
 msgid "Foxpost"
 msgstr ""
 
-#: includes/settings-global.php:14 templates/checkout/pont.php:14
+#: includes/settings-global.php:173
+msgid "Foxpost API key"
+msgstr ""
+
+#: includes/settings-global.php:159
+msgid "Foxpost e-mail"
+msgstr ""
+
+#: includes/settings-global.php:154
+msgid "Foxpost settings"
+msgstr ""
+
+#: includes/settings-global.php:21 templates/checkout/pont.php:14
 #: templates/checkout/pont.php:15
 msgctxt "frontend"
 msgid "Pickup point"
@@ -161,15 +348,30 @@ msgctxt "frtonend"
 msgid "Pickup point"
 msgstr ""
 
-#: includes/settings-global.php:6
+#: includes/settings-global.php:13
 msgid "General settings"
 msgstr ""
 
-#: includes/class-labels.php:16
-msgid "Generate pont shipping labels"
+#: includes/views/html-metabox.php:72
+msgid "Generate label"
 msgstr ""
 
-#: includes/class-helpers.php:33 includes/class-helpers.php:49
+#: includes/views/html-metabox.php:71
+msgctxt "Generate label"
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/views/html-admin-automations.php:36
+#: includes/views/html-admin-automations.php:84
+msgid "Generate shipping label"
+msgstr ""
+
+#: includes/class-labels.php:21 includes/class-labels.php:57
+#: includes/views/html-admin-sidebar.php:64
+msgid "Generate shipping labels"
+msgstr ""
+
+#: includes/class-helpers.php:38 includes/class-helpers.php:54
 msgid "GLS ParcelShop"
 msgstr ""
 
@@ -177,8 +379,12 @@ msgstr ""
 msgid "Go to Settings"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:149
+#: includes/class-conditions.php:89
 msgid "greater than"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:118
+msgid "Hide this message"
 msgstr ""
 
 #. URI of the plugin
@@ -190,43 +396,115 @@ msgstr ""
 msgid "Hungarian Pickup Points for WooCommerce"
 msgstr ""
 
-#: includes/settings-global.php:58
+#: includes/settings-global.php:65
 msgid ""
 "If theres multiple matches for the shipping cost, use the lowest or the "
 "highest cost."
 msgstr ""
 
-#: includes/settings-global.php:36
+#: includes/views/html-admin-sidebar.php:49
+msgid ""
+"If you have already purchased the PRO version, enter the license key used to "
+"purchase:"
+msgstr ""
+
+#: includes/settings-global.php:43
 msgid ""
 "If you setup your own pickup points, this will be the name of that category."
 msgstr ""
 
-#: includes/views/html-modal-import.php:29
-#: includes/views/html-admin-pricing-table.php:92
+#: includes/views/html-admin-sidebar.php:41
+msgid ""
+"If you want to activate the license on another website, you must first "
+"deactivate it on this website."
+msgstr ""
+
+#: includes/settings-global.php:115
+msgid ""
+"If you want to download multiple shipping labels at once, this option will "
+"create a ZIP file with separate PDF files(the default option will merge all "
+"invoices into a single PDF)."
+msgstr ""
+
+#: includes/views/html-modal-import.php:30
+#: includes/views/html-admin-points-table.php:83
+#: includes/views/html-admin-pricing-table.php:65
 msgid "Import"
 msgstr ""
 
+#: includes/views/html-admin-sidebar.php:102
+msgid "Import failed or not finished yet"
+msgstr ""
+
+#: includes/class-import.php:389
+msgid "Import run successfully."
+msgstr ""
+
 #: includes/views/html-modal-import.php:12
-msgid "Import pricing"
+msgid "Import settings"
 msgstr ""
 
 #: includes/views/html-modal-import.php:20
-msgid "Important: this action will replace your existing pricing options!"
+msgid "Important: this action will replace your existing options!"
+msgstr ""
+
+#: includes/class-conditions.php:27
+msgid "Individual"
+msgstr ""
+
+#: includes/class-conditions.php:38
+msgid "Inside the EU"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:100
+msgid "JSON file"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:109
+msgid ""
+"JSON files are synced daily automatically. Click refresh to run the import "
+"manually. You can see every import in WooCommerce / Status / Scheduled "
+"Actions."
+msgstr ""
+
+#: includes/settings-global.php:186
+msgid "L"
+msgstr ""
+
+#: includes/settings-global.php:142
+msgid "Label format"
+msgstr ""
+
+#: includes/settings-global.php:78
+msgid "Label generator"
 msgstr ""
 
 #: includes/class-customizer.php:56
 msgid "Large cluster color"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:150
+#: includes/views/html-admin-sidebar.php:117
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-conditions.php:90
 msgid "less than"
 msgstr ""
 
-#: includes/settings-global.php:60
+#: includes/views/html-admin-sidebar.php:15
+#: includes/views/html-admin-sidebar.php:57
+msgid "License key"
+msgstr ""
+
+#: includes/settings-global.php:67
 msgid "Lowest"
 msgstr ""
 
-#: includes/class-helpers.php:45
+#: includes/settings-global.php:185
+msgid "M"
+msgstr ""
+
+#: includes/class-helpers.php:50
 msgid "Mediamarkt"
 msgstr ""
 
@@ -234,7 +512,7 @@ msgstr ""
 msgid "Medium cluster color"
 msgstr ""
 
-#: includes/settings-global.php:11 includes/settings-instance.php:6
+#: includes/settings-global.php:18 includes/settings-instance.php:6
 msgid "Method title"
 msgstr ""
 
@@ -242,60 +520,125 @@ msgstr ""
 msgid "Modify"
 msgstr ""
 
-#: includes/class-helpers.php:42
+#: includes/class-helpers.php:47
 msgid "Mol"
 msgstr ""
 
-#: includes/settings-global.php:54
+#: includes/settings-global.php:61
 msgid "Multiple cost logic"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:148
+#: includes/views/html-admin-walkthrough.php:105
+#: includes/views/html-admin-sidebar.php:72
+msgid "net"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:34
+msgid "Never"
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:45
+msgid "Not a pickup point order"
+msgstr ""
+
+#: includes/class-conditions.php:88
 msgid "not equal"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:69
-#: includes/views/html-admin-pricing-table.php:119
+#: includes/views/html-admin-automations.php:63
+#: includes/views/html-admin-automations.php:111
+#: includes/views/html-admin-pricing-table.php:42
+#: includes/views/html-admin-pricing-table.php:92
 msgid "of the following match"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:67
-#: includes/views/html-admin-pricing-table.php:117
+#: includes/views/html-admin-automations.php:61
+#: includes/views/html-admin-automations.php:109
+#: includes/views/html-admin-pricing-table.php:40
+#: includes/views/html-admin-pricing-table.php:90
 msgid "One"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:26
+#: includes/class-conditions.php:25
+msgid "Order type"
+msgstr ""
+
+#: includes/class-conditions.php:39
+msgid "Outside of the EU"
+msgstr ""
+
+#: includes/class-conditions.php:55
 msgid "Package volume"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:22
+#: includes/class-conditions.php:51
 msgid "Package weight"
 msgstr ""
 
-#: includes/class-helpers.php:30 includes/class-helpers.php:46
+#: includes/class-helpers.php:35 includes/class-helpers.php:51
 msgid "Packeta"
 msgstr ""
 
-#: includes/settings-global.php:76
+#: includes/settings-global.php:125
 msgid "Packeta API key"
 msgstr ""
 
-#: includes/settings-global.php:71
+#: includes/settings-global.php:130
+msgid "Packeta API password"
+msgstr ""
+
+#: includes/settings-global.php:120
 msgid "Packeta settings"
 msgstr ""
 
-#: includes/class-helpers.php:31 includes/class-helpers.php:47
+#: includes/settings-global.php:180
+msgid "Parcel size"
+msgstr ""
+
+#: includes/class-conditions.php:21
+msgid "Payment method"
+msgstr ""
+
+#: includes/class-helpers.php:36 includes/class-helpers.php:52
 msgid "Pick Pack Pont"
 msgstr ""
 
-#: includes/settings-global.php:78
+#: includes/class-labels.php:442
+msgid "Pickup point"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:82
+msgid "Pickup point list"
+msgstr ""
+
+#: includes/settings-global.php:175
+msgid ""
+"Please enter your Foxpost API key. This is required for to generate a label. "
+"Sign in into your Foxpost account, click Settings and enter an API key there."
+" Use the same value in this field."
+msgstr ""
+
+#: includes/settings-global.php:127
 msgid ""
 "Please enter your Packeta API key if you plan to use it. This is required to "
 "get an up to date list of pickup points. Sign in into your Packeta account, "
 "click on your name top right and you can find the API key there."
 msgstr ""
 
-#: index.php:535
+#: includes/settings-global.php:132
+msgid ""
+"Please enter your Packeta API password. This is required to generate labels "
+"for packages. Sign in into your Packeta account, click on your name top "
+"right and you can find the API key password there."
+msgstr ""
+
+#: includes/settings-global.php:137
+msgid ""
+"Please enter your SenderID. Sign in into your Packeta account and click User "
+"Informations / Senders."
+msgstr ""
+
+#: index.php:572
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
@@ -303,12 +646,16 @@ msgstr ""
 msgid "Position the location to the center of the map."
 msgstr ""
 
-#: includes/class-helpers.php:41
+#: includes/class-helpers.php:46
 msgid "Posta"
 msgstr ""
 
-#: includes/class-helpers.php:29
+#: includes/class-helpers.php:34
 msgid "Postapont"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:67
+msgid "Premium support"
 msgstr ""
 
 #: includes/class-customizer.php:52
@@ -323,20 +670,54 @@ msgstr ""
 msgid "Primary color"
 msgstr ""
 
-#: includes/class-labels.php:17
+#: includes/views/html-notice-bulk.php:12
+msgid "Print"
+msgstr ""
+
+#: includes/class-labels.php:22 includes/class-labels.php:58
 msgid "Print shipping labels"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:18
+#: includes/views/html-admin-sidebar.php:48
+msgid "PRO version"
+msgstr ""
+
+#: index.php:270
+msgid "Pro version"
+msgstr ""
+
+#: includes/class-conditions.php:32
 msgid "Product category"
 msgstr ""
 
-#: includes/views/html-metabox.php:42
+#: includes/views/html-admin-walkthrough.php:103
+#: includes/views/html-admin-sidebar.php:70
+msgid "Purchase PRO version"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:114
+msgid "Rating"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:104
+msgid "Refresh"
+msgstr ""
+
+#: includes/views/html-metabox.php:38
 msgid "Remove selected point"
 msgstr ""
 
-#: includes/views/html-metabox.php:47
+#: includes/views/html-metabox.php:43
 msgid "Replace selected point"
+msgstr ""
+
+#: includes/views/html-admin-automations.php:58
+#: includes/views/html-admin-automations.php:106
+msgid "Run this automation, if"
+msgstr ""
+
+#: includes/settings-global.php:184
+msgid "S"
 msgstr ""
 
 #: templates/checkout/pont-map.php:33
@@ -377,76 +758,130 @@ msgstr ""
 msgid "Select the file that you previously exported."
 msgstr ""
 
+#: includes/settings-global.php:92
+msgid ""
+"Selected the e-mails where you want to include the tracking number and "
+"tracking link."
+msgstr ""
+
+#: includes/settings-global.php:135
+msgid "Sender ID"
+msgstr ""
+
 #: templates/checkout/pont-map.php:30
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:227
+#: index.php:265
 msgid "Settings"
 msgstr ""
 
-#: includes/settings-global.php:73
+#: includes/settings-global.php:80
+msgid ""
+"Settings related to automations and labels. Every function in this section "
+"will only work if you have the PRO version activated."
+msgstr ""
+
+#: includes/settings-global.php:156
+msgid "Settings related to the Foxpost provider."
+msgstr ""
+
+#: includes/settings-global.php:122
 msgid "Settings related to the Packeta provider."
 msgstr ""
 
-#: index.php:475
+#: includes/views/html-admin-sidebar.php:128
+msgid "Setup wizard"
+msgstr ""
+
+#: index.php:512
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:490
+#: index.php:527
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:495
+#: index.php:532
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:485
+#: index.php:522
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:480
+#: index.php:517
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:53
-#: includes/views/html-admin-pricing-table.php:103
+#: includes/views/html-admin-pricing-table.php:26
+#: includes/views/html-admin-pricing-table.php:76
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:199
+#: includes/class-labels.php:558 includes/views/html-metabox.php:50
+msgid "Shipping label"
+msgstr ""
+
+#: includes/class-labels.php:292
 msgid "Shipping label generated successfully."
 msgstr ""
 
-#: includes/class-labels.php:194 includes/providers/class-foxpost.php:173
+#: includes/class-labels.php:287 includes/providers/class-foxpost.php:229
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr ""
 
-#: includes/class-labels.php:183
+#: includes/class-labels.php:276
 msgid "Shipping label generating is in progress."
 msgstr ""
 
-#: includes/class-labels.php:179
+#: includes/class-labels.php:272
 msgid ""
 "Shipping label generating is in progress. It might take a couple of minutes "
 "to show up here."
+msgstr ""
+
+#: includes/class-labels.php:349
+#, php-format
+msgid ""
+"Shipping label removed from the order only. You still need to remove it in "
+"the provider's system. ID number: %s"
+msgstr ""
+
+#: includes/class-labels.php:352
+msgid ""
+"Shipping label removed from WooCommerce. You still need to remove it in the "
+"provider's system."
+msgstr ""
+
+#: includes/class-labels.php:360
+msgid "Shipping label removed successfully."
+msgstr ""
+
+#: includes/class-labels.php:357
+#, php-format
+msgid "Shipping label removed successfully. ID number: %s"
 msgstr ""
 
 #: includes/class-customizer.php:64
 msgid "Small cluster color"
 msgstr ""
 
-#: includes/settings-global.php:37 includes/class-helpers.php:50
+#: includes/settings-global.php:193
+msgid "Sticker size"
+msgstr ""
+
+#: includes/settings-global.php:44 includes/class-helpers.php:55
 msgid "Store Pickup"
 msgstr ""
 
@@ -454,25 +889,33 @@ msgstr ""
 msgid "Store Pickup icon"
 msgstr ""
 
-#: includes/views/html-admin-sidebar.php:10
+#: includes/views/html-admin-sidebar.php:32
+#, php-format
+msgctxt "Subscription billing period."
+msgid "day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/views/html-admin-sidebar.php:124
 msgid "Support"
 msgstr ""
 
-#: includes/settings-global.php:18
+#: includes/settings-global.php:25
 msgid "Tax status"
 msgstr ""
 
-#: includes/settings-global.php:61
+#: includes/settings-global.php:68
 msgctxt "Tax status"
 msgid "Highest"
 msgstr ""
 
-#: includes/settings-global.php:24
+#: includes/settings-global.php:31
 msgctxt "Tax status"
 msgid "None"
 msgstr ""
 
-#: includes/settings-global.php:23
+#: includes/settings-global.php:30
 msgid "Taxable"
 msgstr ""
 
@@ -493,31 +936,80 @@ msgid ""
 "as a PRO version."
 msgstr ""
 
-#: includes/settings-global.php:13 includes/settings-instance.php:8
+#: includes/views/html-admin-sidebar.php:12
+msgid "The PRO version is active"
+msgstr ""
+
+#: includes/settings-global.php:20 includes/settings-instance.php:8
 msgid "This controls the title which the user sees during checkout."
+msgstr ""
+
+#: includes/class-wc-shipping-pont.php:259
+msgid ""
+"This feature requires the ZipArchive function and by the looks of it, this "
+"is not enabled on your website. You can ask your hosting provider for help."
+msgstr ""
+
+#: includes/settings-global.php:109
+msgid ""
+"This text will be included in the selected e-mails. Use the {tracking_number}"
+" replacement code for the actual tracking link. This will be replaced with "
+"the package number as a link, redirecting to the providers tracking page."
 msgstr ""
 
 #: includes/class-customizer.php:165
 msgid "Title font size"
 msgstr ""
 
-#: includes/views/html-metabox.php:10
-msgid ""
-"To create a label, you must enter the API keys and usernames in the settings"
+#: includes/emails/email-vp-woo-pont-section.php:9
+#: includes/emails/plain/email-vp-woo-pont-section.php:6
+msgid "Tracking Information"
 msgstr ""
 
-#: includes/class-labels.php:166 includes/providers/class-foxpost.php:105
-#: includes/providers/class-foxpost.php:157
+#: includes/settings-global.php:88
+msgid "Tracking information in e-mails"
+msgstr ""
+
+#: includes/class-labels.php:554 includes/views/html-metabox.php:57
+msgid "Tracking number"
+msgstr ""
+
+#: includes/class-pro.php:42
+msgid ""
+"Unable to activate the PRO version. Please make sure that the entered data "
+"is correct."
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:42
+msgid "Unable to create a label, check the order notes for more info"
+msgstr ""
+
+#: includes/class-labels.php:259 includes/providers/class-foxpost.php:160
+#: includes/providers/class-foxpost.php:213
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr ""
 
-#: includes/providers/class-foxpost.php:62
-#: includes/providers/class-foxpost.php:151
+#: includes/class-pro.php:63
+msgid "Unable to deactivate the license. Please contact support for help."
+msgstr ""
+
+#: includes/class-import.php:393
+msgid "Unable to run the import tool for some reason."
+msgstr ""
+
+#: includes/class-labels.php:335
+#, php-format
+msgid "Unable to void the shipping label. Error code: %s"
+msgstr ""
+
+#: includes/providers/class-foxpost.php:66
+#: includes/providers/class-foxpost.php:118
+#: includes/providers/class-foxpost.php:207
 msgid "Unknown error"
 msgstr ""
 
-#: index.php:43
+#: index.php:46 includes/compatibility/class-compatibility.php:22
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
@@ -525,8 +1017,45 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:227
+#: index.php:266
+msgid "VP Woo Pont Documentation"
+msgstr ""
+
+#: index.php:270
+msgid "VP Woo Pont Pro version"
+msgstr ""
+
+#: index.php:265
 msgid "VP Woo Pont Settings"
+msgstr ""
+
+#: includes/class-walkthrough.php:44 includes/class-walkthrough.php:45
+msgid "Vp Woo Pont Walkthrough"
+msgstr ""
+
+#: includes/views/html-admin-automations.php:39
+#: includes/views/html-admin-automations.php:87
+msgid "when"
+msgstr ""
+
+#: includes/settings-global.php:98
+msgid "Where should the tracking numbers be included in the emails?"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:62
+msgid "Why should I use the PRO version?"
+msgstr ""
+
+#: includes/views/html-notice-bulk.php:40
+msgid "Work in progress"
+msgstr ""
+
+#: includes/settings-global.php:187
+msgid "XL"
+msgstr ""
+
+#: includes/settings-global.php:183
+msgid "XS"
 msgstr ""
 
 #: includes/class-customizer.php:38
@@ -547,13 +1076,22 @@ msgid ""
 "pickup points. For SVG files, please install the SVG Support extension first."
 msgstr ""
 
-#: includes/settings-global.php:67
+#: includes/settings-global.php:74
 msgid ""
 "You can setup your own pickup points too. Make sure you enter a unique "
 "ID(used internally only). These points will show up under the \"Custom "
 "Provider\" name."
 msgstr ""
 
-#: includes/settings-global.php:8
+#: includes/class-labels.php:583 includes/settings-global.php:108
+msgid ""
+"You can track the order by clicking on the tracking number: {tracking_number}"
+msgstr ""
+
+#: includes/views/html-admin-sidebar.php:13
+msgid "You have successfully activated the PRO version."
+msgstr ""
+
+#: includes/settings-global.php:15
 msgid "You need to take a look at these option at least to get started."
 msgstr ""

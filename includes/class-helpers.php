@@ -8,6 +8,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 	class VP_Woo_Pont_Helpers {
 
+		public static function is_pro_enabled() {
+			return VP_Woo_Pont::$license->is_valid();
+		}
+
 		//Get options stored
 		public static function get_option($key, $default = '') {
 			$settings = get_option( 'woocommerce_vp_pont_settings', null );
@@ -77,7 +81,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				//Check if a file name is stored
 				$filename = get_option('_vp_woo_pont_file_'.$pont_type);
 
-				//If file nam exists, append to results
+				//If file name exists, append to results
 				if($filename && (strpos($pont_type, 'postapont') !== false || in_array($pont_type, $enabled_providers))) {
 					$paths[] = array(
 						'type' => $pont_type,
@@ -133,34 +137,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 		public static function calculate_shipping_costs() {
 
 			//Get weight
-			$cart_weight = WC()->cart->get_cart_contents_weight();
-
-			//Get volume
-			$cart_volume = self::get_cart_volume();
-
-			//Get cart total
-			$cart_total = WC()->cart->cart_contents_total;
-
-			//Get cart categories
-			$cart_categories = array();
-
-			// Loop through all products in the Cart
-			foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) {
-				$terms = get_the_terms ( $cart_item['product_id'], 'product_cat' );
-				if($terms) {
-					foreach ( $terms as $term ) {
-						$cart_categories[] = $term->id;
-					}
-				}
-			}
-
-			//Setup an array to match conditions
-			$cart_details = array(
-				'cart_total' => $cart_total,
-				'product_category' => $cart_categories,
-				'weight' => $cart_weight,
-				'volume' => $cart_volume
-			);
+			$cart_details = VP_Woo_Pont_Conditions::get_cart_details('pricings');
 
 			//Get default cost
 			$default_cost = self::get_option('cost', 0);
@@ -186,54 +163,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				if($cost['conditional']) {
 
 					//Loop through each condition and see if its a match
-					foreach ($cost['conditions'] as $condition_id => $condition) {
-						switch ($condition['category']) {
-							case 'product_category':
-								$comparison = ($condition['comparison'] == 'equal');
-
-								if(in_array($condition['value'], $cart_details['product_category'])) {
-									$costs[$cost_id]['conditions'][$condition_id]['match'] = $comparison;
-								} else {
-									$costs[$cost_id]['conditions'][$condition_id]['match'] = !$comparison;
-								}
-								break;
-							default:
-								switch ($condition['comparison']) {
-									case 'equal':
-										if($condition['value'] == $cart_details[$condition['category']]) {
-											$costs[$cost_id]['conditions'][$condition_id]['match'] = true;
-										}
-										break;
-									case 'not_equal':
-										if($condition['value'] == $cart_details[$condition['category']]) {
-											$costs[$cost_id]['conditions'][$condition_id]['match'] = true;
-										}
-										break;
-									case 'greater':
-										if($condition['value'] < $cart_details[$condition['category']]) {
-											$costs[$cost_id]['conditions'][$condition_id]['match'] = true;
-										}
-										break;
-									default:
-										if($condition['value'] > $cart_details[$condition['category']]) {
-											$costs[$cost_id]['conditions'][$condition_id]['match'] = true;
-										}
-										break;
-								}
-								break;
-						}
-					}
-
-					//Count how many matches we have
-					$matched = 0;
-					foreach ($costs[$cost_id]['conditions'] as $condition) {
-						if(isset($condition['match']) && $condition['match']) $matched++;
-					}
-
-					//Check if we need to match all or just one
-					$condition_is_a_match = false;
-					if($cost['logic'] == 'and' && $matched == count($cost['conditions'])) $condition_is_a_match = true;
-					if($cost['logic'] == 'or' && $matched > 0) $condition_is_a_match = true;
+					$condition_is_a_match = VP_Woo_Pont_Conditions::match_conditions($costs, $cost_id, $cart_details);
 
 					//If no match, skip to the next one
 					if(!$condition_is_a_match) continue;
@@ -304,11 +234,24 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				$shipping_costs = self::calculate_shipping_costs();
 
 				//Find the related provider to the selected point
-				$shipping_cost = $shipping_costs[$selected_pont['provider']];
+				if(isset($shipping_costs[$selected_pont['provider']])) {
+					$shipping_cost = $shipping_costs[$selected_pont['provider']];
+				}
 
 			}
 
 			return $shipping_cost;
+		}
+
+		public static function get_payment_methods() {
+			$available_gateways = WC()->payment_gateways->payment_gateways();
+			$payment_methods = array();
+			foreach ($available_gateways as $available_gateway) {
+				if($available_gateway->enabled == 'yes') {
+					$payment_methods[$available_gateway->id] = $available_gateway->title;
+				}
+			}
+			return $payment_methods;
 		}
 
 	}

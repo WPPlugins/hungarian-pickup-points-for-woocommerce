@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar
 Requires at least: 5.5
 Tested up to: 5.8
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,13 +13,15 @@ Térképes csomagpont választó WooCommerce webáruházakhoz. Foxpost, Postapon
 
 Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár oldalon, ahol a vásárló a kiválasztott szolgáltatók átvételi helyei közül választhat. A beállításokban minden szolgáltatóhoz külön árazást állíthatsz be és a megjelenő felület színét is módosíthatód a Testreszabás menüpontban.
 
-> **Teszt verzió**
-> Fontos, hogy a bővítmény még eléggé fejlesztés alatt áll, így sok funkció, például a címkenyomtatás vagy a csomagkövetés még nem érhető el. Ettől függetlenül akár élesben is használható, viszont elsősorban tesztelés céljával publikáltam, hogy a vásárló által látott felületet lehessen tökéletesíteni előbb.
-> A bővítményem beállításaiban találsz egy linket, amin keresztül tudsz visszajelzést küldeni, hibát jelezni. Előre is köszönöm!
+> **PRO verzió**
+> A bővítménynek elérhető a PRO verziója 10.000 Ft-ért, amelyet itt vásárolhatsz meg: [https://visztpeter.me](https://visztpeter.me/woocommerce-csomagpont-integracio//)
+> A licensz kulcs egy weboldalon aktiválható, 1 évig érvényes és természetesen emailes support is jár hozzá beállításhoz, testreszabáshoz, konfiguráláshoz.
+> A vásárlással támogathatod a fejlesztést akkor is, ha esetleg a PRO verzióban elérhető funkciókra nincs szükséged.
 
 = Funkciók =
 
-* Postapont, Foxpost és Packeta(Csomagküldő) választó egy térképen
+* Postapont, Foxpost, Packeta(Csomagküldő), GLS, Express One és Pick Pack Pont(Sprinter) választó egy térképen
+* A PRO verzióban lehetőség van Foxpost és Packeta címként generálni, nyomtatni(a többi szolgáltatóhoz is elérhető lesz hamarosan ez funkció)
 * A csomagpont listát minden nap automatikusan szinkronizálja, így mindig az aktuálisat mutatja bővítmény frissítése nélkül
 * Jól kinéző, gyors, egyszerű térképes felület(az Alza oldalán lévőre hasonlít)
 * Irányítószám(számlázási adatoknál) alapján automatikusan belenagyít a megfelelő megyére, nem kell helymeghatározást engedélyezni
@@ -30,6 +32,7 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 * A Megjelenés / Testreszabás / WooCommerce menüpontban módosíthatod a színeket és egyéb megjelenítési beállításokat
 * Mobilon is egyszerűen és gyorsan működik
 * Rendeléskezelőben szűrhetők a rendelések csomagpont szolgáltató szerint
+* Számlázz.hu, Woo Billingo Plus, WooCommerce Shipment Tracking és Yith WooCommerce Order Tracking kompatibilitás(PRO verzió)
 
 == Installation ==
 
@@ -45,6 +48,17 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+= 1.3 =
+* PRO verzió elérhető, benne a csomagpontos Foxpost és Packeta címkenyomtatás
+* Beállítás varázsló - telepítéskor pár kérdéssel végigvezet a konfiguráláson
+* Egyes átvételi helyek adatai módosíthatók(például ha rosszak a koordináták), vagy akár elrejthetők a térképről
+* A manuálisan hozzáadott saját csomagpontok exportálhatók és importálhatók
+* A szolgáltató neve, címke és csomagszám(foxpost és packeta egyelőre) látszódik a rendeléskezelőben a szállítási címnél
+* A követési számot a WooCommerce e-mailekbe be lehet rakni(PRO verzió)
+* Számlázz.hu és Woo Billingo Plus kompatibilitás(PRO verzió): számla megjegyzés feltételeként kiválastható a csomagpontos szolgáltató, illetve megjeleníthető a csomagszám is
+* Kompatibilis a WooCommerce Shipment Tracking és Yith WooCommerce Order Tracking bővítménnyel(PRO verzió)
+* A beállítások képernyőn elérhetők a szinkronizált csomagpont listák, manuálisan is lehet szinkront indítani
 
 = 1.2 =
 * GLS, Express One és Pick Pack Pont(Sprinter) támogatás

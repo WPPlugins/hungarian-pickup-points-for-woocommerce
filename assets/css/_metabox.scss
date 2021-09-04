@@ -8,6 +8,10 @@
 
 //Invoice order metabox
 .vp-woo-pont-metabox {
+	&-unsupported {
+		padding: 0 10px;
+	}
+
 	&-settings {
 	  display: flex;
 	  padding: 15px 10px;

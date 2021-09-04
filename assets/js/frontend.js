@@ -85,17 +85,14 @@ jQuery(document).ready(function($) {
 				vp_woo_pont_frontend.$modal.addClass('search-focused');
 				vp_woo_pont_frontend.$search_field.focus();
 				$(this).prop('readonly', false);
-				console.log('teszt1');
 			});
 
 			this.$search_field.on('focus', function () {
 				$(this).prop('readonly', false);
-				console.log('teszt2');
 			});
 
 			this.$search_field.on('blur', function () {
 				$(this).prop('readonly', true);
-				console.log('teszt3');
 			});
 
 			//Prevent hitting enter from refreshing the page
@@ -238,6 +235,9 @@ jQuery(document).ready(function($) {
 			//Disable scrolling
 			bodyScrollLock.disableBodyScroll(vp_woo_pont_frontend.$modal[0]);
 
+			//For developers to run extra stuff
+			$( document.body ).trigger( 'vp_woo_pont_modal_shown' );
+
 			return false;
 		},
 		hide_modal: function() {
@@ -291,18 +291,39 @@ jQuery(document).ready(function($) {
 
 			//Check for cusotm points
 			if(vp_woo_pont_frontend_params.custom_points) {
-				vp_woo_pont_frontend.process_provider('custom', vp_woo_pont_frontend_params.custom_points);
+
+				//Only custom providers
+				var custom_points = vp_woo_pont_frontend_params.custom_points.filter(obj => {
+					return obj.provider === 'custom' && !obj.hidden
+				});
+				vp_woo_pont_frontend.process_provider('custom', custom_points);
 
 				//Refresh sidebar
 				vp_woo_pont_frontend.syncSidebar();
 			}
 
 		},
+		find_custom_point_override: function(data, provider) {
+			var custom_points = vp_woo_pont_frontend_params.custom_points;
+			if(custom_points) {
+				custom_points.forEach((item, i) => {
+					if(item.provider == provider && item.id == data.id) {
+						data = item;
+
+						if(item.hidden) {
+							data = false;
+						}
+					}
+				});
+			}
+			return data;
+		},
 		process_provider: function(provider, data) {
 
 			//Loop through json results and create a marker on the map
 			for (var i = 0; i < data.length; i++) {
-				var a = data[i];
+				var a = vp_woo_pont_frontend.find_custom_point_override(data[i], provider);
+				if(!a) continue;
 				var marker = L.marker(new L.LatLng(a.lat, a.lon), { data: a });
 				a.marker_id = L.stamp(marker);
 
@@ -319,11 +340,12 @@ jQuery(document).ready(function($) {
 					}
 				} else {
 					a.provider = provider
-					marker.setIcon(vp_woo_pont_frontend.markerIcons[provider]);
-					marker.addTo(vp_woo_pont_frontend.groups[provider]);
-					vp_woo_pont_frontend.search.addDocument(a);
+					if(vp_woo_pont_frontend.groups[provider]) {
+						marker.setIcon(vp_woo_pont_frontend.markerIcons[provider]);
+						marker.addTo(vp_woo_pont_frontend.groups[provider]);
+						vp_woo_pont_frontend.search.addDocument(a);
+					}
 				}
-
 
 			}
 
@@ -334,7 +356,9 @@ jQuery(document).ready(function($) {
 					if(vp_woo_pont_frontend.groups[provider+'_'+group]) vp_woo_pont_frontend.groups[provider+'_'+group].addTo(vp_woo_pont_frontend.$map);
 				});
 			} else {
-				vp_woo_pont_frontend.groups[provider].addTo(vp_woo_pont_frontend.$map);
+				if(vp_woo_pont_frontend.groups[provider]) {
+					vp_woo_pont_frontend.groups[provider].addTo(vp_woo_pont_frontend.$map);
+				}
 			}
 
 		},
@@ -506,6 +530,9 @@ jQuery(document).ready(function($) {
 				marker_id: parseInt($(this).data('marker-id'), 10)
 			}
 
+			//For developers to run extra stuff
+			$( document.body ).trigger( 'vp_woo_pont_modal_point_picked' );
+
 			//Set helper classes for styling and mobile
 			vp_woo_pont_frontend.$modal.addClass('point-selected');
 			vp_woo_pont_frontend.$modal.removeClass('no-search-result');
@@ -535,6 +562,9 @@ jQuery(document).ready(function($) {
 				id: e.target.options.data.id,
 				marker_id: e.target.options.data.marker_id
 			}
+
+			//For developers to run extra stuff
+			$( document.body ).trigger( 'vp_woo_pont_modal_point_picked' );
 
 			//Set helper classes for styling and mobile
 			vp_woo_pont_frontend.$modal.addClass('point-selected');
@@ -611,6 +641,9 @@ jQuery(document).ready(function($) {
 
 					//Hide the modal window
 					vp_woo_pont_frontend.hide_modal();
+
+					//For developers to run extra stuff
+					$( document.body ).trigger( 'vp_woo_pont_modal_point_selected' );
 
 				} else {
 

@@ -2,15 +2,19 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
 ?>
 
-<?php if(false): //TODO: check for api keys for labels ?>
+<?php
+$provider_id = $order->get_meta('_vp_woo_pont_provider');
+$providers = VP_Woo_Pont_Helpers::get_supported_providers();
+$provider_name = $providers[$provider_id];
+$has_label = $order->get_meta( '_vp_woo_pont_parcel_pdf' );
+$pending = $order->get_meta('_vp_woo_pont_parcel_pending');
+?>
 
-	<a href="<?php echo admin_url( 'admin.php?page=wc-settings&tab=shipping&section=vp_pont' ); ?>" class="vp-woo-pont-metabox-settings">
-		<span><?php esc_html_e('To create a label, you must enter the API keys and usernames in the settings','vp-woo-pont'); ?></span>
-		<span class="dashicons dashicons-arrow-right-alt2"></span>
-	</a>
-
+<?php if(!in_array($provider_id, $this->supported_providers)): //TODO: check for api keys for labels ?>
+	<p class="vp-woo-pont-metabox-unsupported">A kiválasztott szolgáltatóhoz(<?php echo esc_html($provider_name); ?>) jelenleg nem érhető el a címkenyomtatás funkció. Ha van szerződésed az adott szolgáltatóval, lépj kapcsolatba velem a <a href="mailto:support@visztpeter.me">support@visztpeter.me</a> címen és a Te fiókod segítségével be tudom integrálni a bővítménybe ezt a funkciót is.</p>
 <?php else: ?>
 
 	<div class="vp-woo-pont-metabox-content" data-order="<?php echo $order->get_id(); ?>" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_manage" ); ?>">
@@ -20,14 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<a href="#"><span class="dashicons dashicons-no-alt"></span></a>
 			</div>
 		</div>
-
-		<?php
-		$provider_id = $order->get_meta('_vp_woo_pont_provider');
-		$providers = VP_Woo_Pont_Helpers::get_supported_providers();
-		$provider_name = $providers[$provider_id];
-		$has_label = $order->get_meta( '_vp_woo_pont_parcel_pdf' );
-		$pending = $order->get_meta('_vp_woo_pont_parcel_pending');
-		?>
 
 		<ul class="vp-woo-pont-metabox-rows">
 			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-provider show">
@@ -47,34 +43,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<a href="#"><?php esc_html_e('Replace selected point','vp-woo-pont'); ?></a>
 				</div>
 			</li>
-			<?php /*
-			<li class="vp-woo-pont-metabox-rows-link vp-woo-pont-metabox-rows-link-pdf <?php if($has_label || $pending): ?>show<?php endif; ?> <?php if($pending): ?>pending<?php endif; ?>">
-				<a target="_blank" href="<?php echo $this->generate_download_link($order); ?>">
-					<span><?php esc_html_e('Shipping label'); ?></span>
-					<strong><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_id')); ?></strong>
-				</a>
-				<small class="pending-download"><?php _e('The PDF is being downloaded', 'wc-billingo-plus'); ?><i>.</i><i>.</i><i>.</i></small>
-			</li>
-			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-link-tracking <?php if($has_label): ?>show<?php endif; ?>">
-				<div class="vp-woo-pont-metabox-rows-data-inside">
-					<span><?php esc_html_e('Tracking number'); ?></span>
-					<strong><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_number')); ?></strong>
-				</div>
-			</li>
-			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-void <?php if($has_label): ?>show<?php endif; ?>">
-				<div class="vp-woo-pont-metabox-rows-data-inside">
-					<a href="#" data-trigger-value="<?php esc_attr_e('Delete label','vp-woo-pont'); ?>" data-question="<?php echo esc_attr_x('Are you sure?', 'Delete label', 'vp-woo-pont'); ?>" class="delete"><?php esc_html_e('Delete label','vp-woo-pont'); ?></a>
-				</div>
-			</li>
+
+			<?php if(VP_Woo_Pont_Helpers::is_pro_enabled()): ?>
+				<li class="vp-woo-pont-metabox-rows-link vp-woo-pont-metabox-rows-link-pdf <?php if($has_label || $pending): ?>show<?php endif; ?> <?php if($pending): ?>pending<?php endif; ?>">
+					<a target="_blank" href="<?php echo $this->generate_download_link($order); ?>">
+						<span><?php esc_html_e('Shipping label', 'vp-woo-pont'); ?></span>
+						<strong><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_id')); ?></strong>
+					</a>
+					<small class="pending-download"><?php _e('The PDF is being downloaded', 'wc-billingo-plus'); ?><i>.</i><i>.</i><i>.</i></small>
+				</li>
+				<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-link-tracking <?php if($has_label): ?>show<?php endif; ?>">
+					<div class="vp-woo-pont-metabox-rows-data-inside">
+						<span><?php esc_html_e('Tracking number', 'vp-woo-pont'); ?></span>
+						<strong><a href="<?php echo $this->get_tracking_link($order); ?>" target="_blank"><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_number')); ?></a></strong>
+					</div>
+				</li>
+				<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-void <?php if($has_label): ?>show<?php endif; ?>">
+					<div class="vp-woo-pont-metabox-rows-data-inside">
+						<a href="#" data-trigger-value="<?php esc_attr_e('Delete label','vp-woo-pont'); ?>" data-question="<?php echo esc_attr_x('Are you sure?', 'Delete label', 'vp-woo-pont'); ?>" class="delete"><?php esc_html_e('Delete label','vp-woo-pont'); ?></a>
+					</div>
+				</li>
+			<?php endif; ?>
 		</ul>
+		<?php if(VP_Woo_Pont_Helpers::is_pro_enabled()): ?>
 		<div class="vp-woo-pont-metabox-generate <?php if(!$has_label): ?>show<?php endif; ?>">
 			<div class="vp-woo-pont-metabox-generate-buttons">
 				<a href="#" id="vp_woo_pont_label_generate" class="button button-primary" target="_blank" data-question="<?php echo esc_attr_x('Are you sure?', 'Generate label', 'vp-woo-pont'); ?>">
-					<?php esc_html_e('Generate label','vp-woo-pont'); ?>
+					<?php esc_html_e('Generate label', 'vp-woo-pont'); ?>
 				</a>
 			</div>
 		</div>
-		*/ ?>
+		<?php endif; ?>
 	</div>
 
 <?php endif; ?>

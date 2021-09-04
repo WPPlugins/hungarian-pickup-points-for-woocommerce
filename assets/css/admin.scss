@@ -51,6 +51,7 @@ th .vp_woo_pont_pro_label,
 //Provider icons
 .vp-woo-pont-provider-icon {
 	&-foxpost {background-image: url(../images/icon-foxpost.svg);}
+	&-postapont {background-image: url(../images/icon-postapont-csomagautomata.svg);}
 	&-postapont_10 {background-image: url(../images/icon-postapont-posta.svg);}
 	&-postapont_20 {background-image: url(../images/icon-postapont-mol.svg);}
 	&-postapont_30 {background-image: url(../images/icon-postapont-csomagautomata.svg);}
@@ -70,5 +71,60 @@ th .vp_woo_pont_pro_label,
 		background-repeat: no-repeat;
 		background-size: 100% auto;
 		height: 24px;
+	}
+}
+
+//Orders table
+.vp-woo-pont-order-column {
+	display: flex;
+	flex-direction: column;
+	padding-top: 10px;
+	align-items: flex-start;
+
+	i {
+		width: 24px;
+		height: 24px;
+		background-position: center;
+		background-size: 100% auto;
+		background-repeat: no-repeat;
+		margin-right: 5px;
+	}
+
+	a {
+		text-decoration: none;
+		display: flex;
+		align-items: center;
+		margin: 0 0 5px 0;
+
+		&:last-child {
+			margin: 0;
+		}
+	}
+
+	&-label {
+		display: flex;
+		align-items: center;
+	}
+
+	&-pdf i {
+		background-image: url(../images/icon-label.svg);
+	}
+
+}
+
+.vp-woo-pont-print {
+	position: relative;
+
+	p {
+		padding-left: 32px !important;
+	}
+
+	.vp-woo-pont-bulk-actions-icon {
+		position: absolute;
+		width: 24px;
+		height: 24px;
+		left: 10px;
+		top: 8px;
+		background: url(../images/icon-label.svg) no-repeat center;
 	}
 }

@@ -78,6 +78,11 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 	}
 
 	//Generate html for custom settings fields
+	public function generate_vp_woo_pont_settings_automations_html( $key, $data) {
+		return $this->render_custom_setting_html($key, $data);
+	}
+
+	//Generate html for custom settings fields
 	public function render_custom_setting_html($key, $data) {
 		$field_key = $this->get_field_key( $key );
 		$defaults = array(
@@ -181,6 +186,41 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 
 		update_option( 'vp_woo_pont_points', $points );
 
+		//Save automations options
+		$automations = array();
+		if ( isset( $_POST['vp_woo_pont_automation'] ) ) {
+			foreach ($_POST['vp_woo_pont_automation'] as $automation_id => $automation) {
+
+				$trigger = sanitize_text_field($automation['trigger']);
+				$automations[$automation_id] = array(
+					'trigger' => $trigger,
+					'conditional' => false
+				);
+
+				//If theres conditions to setup
+				$condition_enabled = isset($automation['condition_enabled']) ? true : false;
+				$conditions = (isset($automation['conditions']) && count($automation['conditions']) > 0);
+				if($condition_enabled && $conditions) {
+					$automations[$automation_id]['conditional'] = true;
+					$automations[$automation_id]['conditions'] = array();
+					$automations[$automation_id]['logic'] = wc_clean($automation['logic']);
+
+					foreach ($automation['conditions'] as $condition) {
+						$condition_details = array(
+							'category' => wc_clean($condition['category']),
+							'comparison' => wc_clean($condition['comparison']),
+							'value' => $condition[$condition['category']]
+						);
+
+						$automations[$automation_id]['conditions'][] = $condition_details;
+					}
+				}
+
+			}
+		}
+
+		update_option( 'vp_woo_pont_automations', $automations );
+
 		//Save checkbox groups
 		$checkbox_groups = array('enabled_providers');
 		foreach ($checkbox_groups as $checkbox_group) {
@@ -213,5 +253,26 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 		return $url;
 	}
 
+	public function get_bulk_zip_error() {
+		$message = '';
+		if(	!class_exists('ZipArchive')) {
+			$message = '<span class="vp-woo-pont-settings-error"><span class="dashicons dashicons-warning"></span> '.__('This feature requires the ZipArchive function and by the looks of it, this is not enabled on your website. You can ask your hosting provider for help.', 'vp-woo-pont').'</span>';
+		}
+		return $message;
+	}
+
+	//Get order statues
+	public function get_order_statuses() {
+		if(function_exists('wc_order_status_manager_get_order_status_posts')) {
+			$filtered_statuses = array();
+			$custom_statuses = wc_order_status_manager_get_order_status_posts();
+			foreach ($custom_statuses as $status ) {
+				$filtered_statuses[ 'wc-' . $status->post_name ] = $status->post_title;
+			}
+			return $filtered_statuses;
+		} else {
+			return wc_get_order_statuses();
+		}
+	}
 
 }

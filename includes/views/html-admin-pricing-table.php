@@ -5,36 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 //Get saved values
 $saved_values = get_option('vp_woo_pont_pricing');
-$countries_obj = new WC_Countries();
-$countries = $countries_obj->__get('countries');
-
-//Setup conditions
-$conditions = array(
-	'cart_total' => array(
-		'label' => __('Cart Total', 'vp-woo-pont'),
-		'options' => array()
-	),
-	'product_category' => array(
-		'label' => __('Product category', 'vp-woo-pont'),
-		'options' => array()
-	),
-	'weight' => array(
-		"label" => __('Package weight', 'vp-woo-pont'),
-		'options' => array()
-	),
-	'volume' => array(
-		'label' => __('Package volume', 'vp-woo-pont'),
-		'options' => array()
-	),
-);
-
-//Add category options
-foreach (get_terms(array('taxonomy' => 'product_cat')) as $category) {
-	$conditions['product_category']['options'][$category->term_id] = $category->name;
-}
 
 //Apply filters
-$conditions = apply_filters('vp_woo_pont_pricing_conditions', $conditions);
+$conditions = VP_Woo_Pont_Conditions::get_conditions('pricings');
 
 //Available pickup points
 $pickup_providers = $this->get_available_providers();
@@ -89,8 +62,8 @@ $pickup_providers = $this->get_available_providers();
 		</div>
 		<div class="vp-woo-pont-settings-pricing-add">
 			<a href="#" class="add"><span class="dashicons dashicons-plus-alt"></span> <span><?php _e('Add new pricing', 'vp-woo-pont'); ?></span></a>
-			<a href="#" class="import"><span class="dashicons dashicons-database-import"></span> <span><?php _e('Import', 'vp-woo-pont'); ?></span></a>
-			<a href="#" class="export" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_settings_export" ); ?>"><span class="dashicons dashicons-database-export"></span> <span><?php _e('Export', 'vp-woo-pont'); ?></span></a>
+			<a href="#" class="import" data-type="pricing"><span class="dashicons dashicons-database-import"></span> <span><?php _e('Import', 'vp-woo-pont'); ?></span></a>
+			<a href="#" class="export" data-type="pricing" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_settings_export" ); ?>"><span class="dashicons dashicons-database-export"></span> <span><?php _e('Export', 'vp-woo-pont'); ?></span></a>
 		</div>
 		<?php echo $this->get_description_html( $data ); // WPCS: XSS ok. ?>
 	</td>
@@ -136,33 +109,6 @@ $pickup_providers = $this->get_available_providers();
 	</div>
 </script>
 
-<script type="text/html" id="vp_woo_pont_pricings_condition_sample_row">
-	<li>
-		<select class="condition" data-name="vp_woo_pont_pricing[X][conditions][Y][category]">
-			<?php foreach ($conditions as $condition_id => $condition): ?>
-				<option value="<?php echo esc_attr($condition_id); ?>"><?php echo esc_html($condition['label']); ?></option>
-			<?php endforeach; ?>
-		</select>
-		<select class="comparison" data-name="vp_woo_pont_pricing[X][conditions][Y][comparison]">
-			<option value="equal"><?php _e('equal', 'vp-woo-pont'); ?></option>
-			<option value="not_equal"><?php _e('not equal', 'vp-woo-pont'); ?></option>
-			<option value="greater"><?php _e('greater than', 'vp-woo-pont'); ?></option>
-			<option value="less"><?php _e('less than', 'vp-woo-pont'); ?></option>
-		</select>
-		<?php foreach ($conditions as $condition_id => $condition): ?>
-			<?php if($condition['options']): ?>
-				<select class="value" data-condition="<?php echo esc_attr($condition_id); ?>" data-name="vp_woo_pont_pricing[X][conditions][Y][<?php echo esc_attr($condition_id); ?>]" <?php if($condition_id != 'payment_method'): ?>disabled="disabled"<?php endif; ?>>
-					<?php foreach ($condition['options'] as $option_id => $option_name): ?>
-						<option value="<?php echo esc_attr($option_id); ?>"><?php echo esc_html($option_name); ?></option>
-					<?php endforeach; ?>
-				</select>
-			<?php else: ?>
-				<input type="text" data-condition="<?php echo esc_attr($condition_id); ?>" data-name="vp_woo_pont_pricing[X][conditions][Y][<?php echo esc_attr($condition_id); ?>]" class="value <?php if($condition_id == 'cart_total'): ?>selected<?php endif; ?>" <?php if($condition_id != 'cart_total'): ?>disabled="disabled"<?php endif; ?>>
-			<?php endif; ?>
-		<?php endforeach; ?>
-		<a href="#" class="add-row"><span class="dashicons dashicons-plus-alt"></span></a>
-		<a href="#" class="delete-row"><span class="dashicons dashicons-dismiss"></span></a>
-	</li>
-</script>
+<?php echo VP_Woo_Pont_Conditions::get_sample_row('pricings'); ?>
 
 <?php include( dirname( __FILE__ ) . '/html-modal-import.php' ); ?>

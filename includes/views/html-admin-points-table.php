@@ -7,16 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 $saved_values = get_option('vp_woo_pont_points');
 $providers = VP_Woo_Pont_Helpers::get_supported_providers();
 
-//Get last update date
-$points_updated = WC()->queue()->search(
-	array(
-		'status'   => 'complete',
-		'group'    => 'vp_woo_pont',
-		'per_page' => 1,
-		'order' => 'DESC'
-	)
-);
-
 ?>
 
 <tr valign="top">
@@ -24,12 +14,10 @@ $points_updated = WC()->queue()->search(
 	<td class="forminp <?php echo esc_attr( $data['class'] ); ?>">
 		<div class="vp-woo-pont-settings-points">
 			<div class="vp-woo-pont-settings-points-header">
-				<?php /*
 				<div class="vp-woo-pont-settings-points-header-search">
 					<span class="dashicons dashicons-search"></span>
 					<input type="text" id="vp-woo-pont-settings-points-search" placeholder="Search for a pickup point">
 				</div>
-				*/ ?>
 				<a href="#" class="add">
 					<span class="dashicons dashicons-plus-alt"></span>
 					<span><?php _e('Add custom pickup point', 'vp-woo-pont'); ?></span>
@@ -91,14 +79,10 @@ $points_updated = WC()->queue()->search(
 				<?php endforeach; ?>
 			<?php endif; ?>
 		</div>
-		<?php /*
-		<p class="description">
-			<?php if($points_updated && count($points_updated) > 0): ?>
-				<strong><?php _e('Last updated:', 'vp-woo-pont'); ?></strong> <?php echo esc_html(current($points_updated)->get_schedule()->get_date()->format( 'Y-m-d H:i:s O' )); ?></strong><br>
-			<?php endif; ?>
-			<?php _e('Search for a pickup point and you can modify the info or you can hide it as an option fromt he frontend. You can also add your own pickup points. The list is refreshed automatically daily, but any customization will not be lost.', 'vp-woo-poont'); ?>
-		</p>
-		*/ ?>
+		<div class="vp-woo-pont-settings-points-add">
+			<a href="#" class="import" data-type="points"><span class="dashicons dashicons-database-import"></span> <span><?php _e('Import', 'vp-woo-pont'); ?></span></a>
+			<a href="#" class="export" data-type="points" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_settings_export" ); ?>"><span class="dashicons dashicons-database-export"></span> <span><?php _e('Export', 'vp-woo-pont'); ?></span></a>
+		</div>
 		<?php echo $this->get_description_html( $data ); // WPCS: XSS ok. ?>
 	</td>
 </tr>

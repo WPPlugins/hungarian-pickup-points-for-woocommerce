@@ -37,7 +37,15 @@ class VP_Woo_Pont_Packeta {
 		$attributes->addChild('value', $data['package']['total']);
 		$attributes->addChild('eshop_id', $this->sender_id);
 
+		//Set default weight if not exists
+		if($data['package']['weight'] == 0) {
+			$attributes->addChild('weight', 1);
+		} else {
+			$attributes->addChild('weight', $data['package']['weight']);
+		}
+
 		//Convert to xml string
+		$packet = apply_filters('vp_woo_pont_packeta_label', $packet, $data);
 		$xml = $packet->asXML();
 
 		//Create APi request
@@ -69,7 +77,7 @@ class VP_Woo_Pont_Packeta {
 		//Set password and packet id
 		$packet_label->addChild('apiPassword', $this->api_password);
 		$packet_label->addChild('packetId', $parcel_number);
-		$packet_label->addChild('format', 'A7 on A4');
+		$packet_label->addChild('format', VP_Woo_Pont_Helpers::get_option('packeta_label_format', 'A7 on A4'));
 		$packet_label->addChild('offset', '0');
 
 		//Convert to xml string
@@ -100,7 +108,7 @@ class VP_Woo_Pont_Packeta {
 		$pdf = base64_decode($attachment);
 
 		//Try to save PDF file
-		$pdf_file = VP_Woo_Pont_Labels::get_pdf_file_path('packeta', $order_id);
+		$pdf_file = VP_Woo_Pont_Labels::get_pdf_file_path('packeta', $data['order_id']);
 		VP_Woo_Pont_Labels::save_pdf_file($pdf, $pdf_file);
 
 		//Create response
@@ -112,6 +120,22 @@ class VP_Woo_Pont_Packeta {
 		//Return file name, package ID, tracking number which will be stored in order meta
 		return $label;
 
+	}
+
+	public function void_label($data) {
+
+		//TODO remove package from packeta system - no API for this yet, maybe in the future
+
+		//Create response
+		$label = array();
+		$label['deleted_locally'] = true;
+		return $label;
+
+	}
+
+	//Return tracking link
+	public function get_tracking_link($parcel_number) {
+		return 'https://tracking.packeta.com/hu/?id='.esc_attr($parcel_number);
 	}
 
 }

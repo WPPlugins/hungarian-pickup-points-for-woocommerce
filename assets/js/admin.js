@@ -5,9 +5,10 @@ jQuery(document).ready(function($) {
 
   //Settings page
   var vp_woo_pont_settings = {
-		settings_groups: ['general', 'packeta'],
+		settings_groups: ['general', 'automations', 'packeta', 'foxpost'],
 		settings_groups: ['checkbox'],
 		$pricing_table: $('.vp-woo-pont-settings-pricings'),
+		$automations_table: $('.vp-woo-pont-settings-automations'),
 		json_data_points: [],
 		init: function() {
 			this.init_toggle_groups();
@@ -21,8 +22,8 @@ jQuery(document).ready(function($) {
 			$('#vp_woo_pont_deactivate_pro').on('click', this.submit_deactivate_form);
 
 			//Conditional logic controls
-			var conditional_fields = [this.$pricing_table];
-			var conditional_fields_ids = ['pricings'];
+			var conditional_fields = [this.$pricing_table, this.$automations_table];
+			var conditional_fields_ids = ['pricings', 'automations'];
 
 			//Setup conditional fields for pricing
 			conditional_fields.forEach(function(table, index){
@@ -94,11 +95,50 @@ jQuery(document).ready(function($) {
 			$('.vp-woo-pont-settings-points-list').on('click', '.delete-point', vp_woo_pont_settings.delete_point);
 			$('.vp-woo-pont-settings-points-list').on('click', '.point-value-coordinates', vp_woo_pont_settings.show_coordinates_modal);
 			$(document).on( 'click', '#save_coordinates', this.save_coordinates );
+			this.reindex_point_rows();
 
-			//Import export pricing options
-			$('.vp-woo-pont-settings-pricing-add .import').click(vp_woo_pont_settings.import_pricing);
-			$('.vp-woo-pont-settings-pricing-add .export').click(vp_woo_pont_settings.export_pricing);
-			$(document).on( 'click', '#vp-woo-pont-modal-import-button', this.import_pricing_upload );
+			//Import export pricing & points options
+			$('.vp-woo-pont-settings-pricing-add .import, .vp-woo-pont-settings-points-add .import').click(this.import_modal);
+			$('.vp-woo-pont-settings-pricing-add .export, .vp-woo-pont-settings-points-add .export').click(this.export_settings);
+			$(document).on( 'click', '#vp-woo-pont-modal-import-button', this.import_settings );
+
+			//Rate request, setup wizard trigger
+			$('.vp-woo-pont-settings-widget-rating .button-secondary').on('click', this.hide_rate_request);
+			$('.vp-woo-pont-restart-setup-wizard').on('click', this.restart_setup_wizard);
+
+			//Trigger JSON import manually
+			$('.vp-woo-pont-settings-widget-files .import').on('click', this.trigger_json_import);
+
+			//Show loading indicators
+			var document_types = ['tracking_number'];
+			document_types.forEach(function(type){
+				var $select = $('#woocommerce_vp_pont_email_'+type).parent();
+				$select.block({
+					message: null,
+					overlayCSS: {
+						background: '#F5F5F5 url(' + vp_woo_pont_params.loading + ') no-repeat center',
+						backgroundSize: '16px 16px',
+						opacity: 0.6
+					}
+				});
+			});
+
+			//Load email id values with ajax
+			var data = {
+				action: 'vp_woo_pont_get_email_ids',
+				nonce: $('#vp_woo_pont_load_email_ids_nonce').data('nonce')
+			};
+
+			$.post(ajaxurl, data, function(response) {
+				response.data.forEach(function(select){
+					var selectField = $('#woocommerce_vp_pont_email_'+select.field);
+					select.options.forEach(function(field){
+						var option = new Option(field.label, field.id, false, field.selected);
+						selectField.append(option).trigger('change');
+					});
+					selectField.parent().unblock();
+				});
+			});
 
 		},
 		init_toggle_groups: function() {
@@ -170,14 +210,12 @@ jQuery(document).ready(function($) {
 		},
 		submit_activate_form: function() {
 			var key = $('#woocommerce_vp_woo_pont_pro_key').val();
-			var email = $('#woocommerce_vp_woo_pont_pro_email').val();
 			var button = $(this);
 			var form = button.parents('.vp-woo-pont-settings-widget');
 
 			var data = {
 				action: 'vp_woo_pont_pro_check',
-				key: key,
-				email: email
+				key: key
 			};
 
 			form.block({
@@ -322,8 +360,18 @@ jQuery(document).ready(function($) {
 			}
 
 			//Slightly different for automations
-			if(group == 'pricings') {
+			if(group == 'pricings' ) {
 				var automation = $(this).closest('.vp-woo-pont-settings-pricing').find('.vp-woo-pont-settings-pricing-if');
+				if(checked) {
+					automation.show();
+				} else {
+					automation.hide();
+				}
+			}
+
+			//Slightly different for automations
+			if(group == 'automations' ) {
+				var automation = $(this).closest('.vp-woo-pont-settings-automation').find('.vp-woo-pont-settings-automation-if');
 				if(checked) {
 					automation.show();
 				} else {
@@ -339,10 +387,12 @@ jQuery(document).ready(function($) {
 			return false;
 		},
 		load_json_files: function(callback) {
+			var providers = vp_woo_pont_params.providers;
+			providers['postapont'] = 'Postapont';
 
 			var calls = vp_woo_pont_params.files.map(function(file) {
 				return $.getJSON( file.url, function( data ) {
-					vp_woo_pont_settings.json_data_points.push({provider: file.type, title: vp_woo_pont_params.providers[file.type], data: data});
+					vp_woo_pont_settings.json_data_points.push({provider: file.type, title: providers[file.type], data: data});
 				});
 			});
 
@@ -449,12 +499,14 @@ jQuery(document).ready(function($) {
 			$('.modal-close-link').trigger('click');
 			return false;
 		},
-		export_pricing: function() {
+		export_settings: function() {
 			var nonce = $(this).data('nonce');
+			var type = $(this).data('type');
 
 			//Create request
 			var data = {
-				action: 'vp_woo_pont_export_pricing',
+				action: 'vp_woo_pont_export_settings',
+				type: type,
 				nonce: nonce,
 			};
 
@@ -471,12 +523,12 @@ jQuery(document).ready(function($) {
 				//Check the Browser.
 				var isIE = false || !!document.documentMode;
 				if (isIE) {
-						window.navigator.msSaveBlob(blob1, "pont-pricing.json");
+						window.navigator.msSaveBlob(blob1, 'vp-woo-pont-'+type+'.json');
 				} else {
 						var url = window.URL || window.webkitURL;
 						link = url.createObjectURL(blob1);
 						var a = $("<a />");
-						a.attr("download", "pont-pricing.json");
+						a.attr("download", 'vp-woo-pont-'+type+'.json');
 						a.attr("href", link);
 						$("body").append(a);
 						a[0].click();
@@ -487,14 +539,19 @@ jQuery(document).ready(function($) {
 
 			return false;
 		},
-		import_pricing: function() {
+		import_modal: function() {
+			var type = $(this).data('type');
+			console.log(type);
+
 			$(this).WCBackboneModal({
 				template: 'vp-woo-pont-modal-import',
-				variable : {}
+				variable : {
+					type: type
+				}
 			});
 			return false;
 		},
-		import_pricing_upload: function() {
+		import_settings: function() {
 
 			//Setup form
 			var formData = new FormData($(".vp-woo-pont-modal-import form")[0]);
@@ -515,6 +572,94 @@ jQuery(document).ready(function($) {
 
 			return false;
 
+		},
+		hide_rate_request: function() {
+			var nonce = $(this).data('nonce');
+			var form = $(this).parents('.vp-woo-pont-settings-widget');
+			var data = {
+				action: 'vp_woo_pont_hide_rate_request',
+				nonce: nonce
+			};
+
+			form.block({
+				message: null,
+				overlayCSS: {
+					background: '#ffffff url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			$.post(ajaxurl, data, function(response) {
+				form.slideUp();
+			});
+		},
+		restart_setup_wizard: function() {
+			var nonce = $(this).data('nonce');
+			var form = $(this).parents('.vp-woo-pont-settings-widget');
+			var url = $(this).data('url');
+			var data = {
+				action: 'vp_woo_pont_restart_setup_wizard',
+				nonce: nonce
+			};
+
+			form.block({
+				message: null,
+				overlayCSS: {
+					background: '#ffffff url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			$.post(ajaxurl, data, function(response) {
+				window.location.href = url;
+			});
+
+			return false;
+		},
+		trigger_json_import: function() {
+			var form = $(this).parents('.vp-woo-pont-settings-widget');
+			var nonce = form.data('nonce');
+			var provider_id = $(this).data('provider');
+			var $message = form.find('.vp-woo-pont-settings-widget-files-notice');
+			var $button = $(this);
+
+			var data = {
+				action: 'vp_woo_pont_import_json_manually',
+				nonce: nonce,
+				provider: provider_id
+			};
+
+			$message.hide();
+			$message.removeClass('success');
+			$message.removeClass('error');
+
+			form.block({
+				message: null,
+				overlayCSS: {
+					background: '#ffffff url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			$.post(ajaxurl, data, function(response) {
+				$message.find('p').html(response.data.message);
+				$message.show();
+				form.unblock();
+				if(response.success) {
+					$message.addClass('success');
+					console.log($(this).parent().find('a.download-link'));
+					$button.parent().find('a.download-link').attr('href', response.data.url);
+					$button.parent().find('a.download-link').show();
+					$button.parent().find('span').hide();
+				} else {
+					$message.addClass('error');
+				}
+			});
+
+			return false;
 		}
   }
 
@@ -937,6 +1082,30 @@ jQuery(document).ready(function($) {
 	//Metabox
 	if($('#vp_woo_pont_metabox').length) {
 		vp_woo_pont_metabox.init();
+	}
+
+	//Bulk actions
+	var vp_wo_pont_bulk_actions = {
+		init: function() {
+			var printAction = $('#vp-woo-pont-bulk-print');
+			var downloadAction = $('#vp-woo-pont-bulk-download');
+			printAction.on( 'click', this.printInvoices );
+			if(printAction.length) {
+				printAction.trigger('click');
+			}
+		},
+		printInvoices: function() {
+			var pdf_url = $(this).data('pdf');
+			if (typeof printJS === 'function') {
+				printJS(pdf_url);
+				return false;
+			}
+		}
+	}
+
+	//Init bulk actions
+	if($('.vp-woo-pont-bulk-actions').length) {
+		vp_wo_pont_bulk_actions.init();
 	}
 
 });

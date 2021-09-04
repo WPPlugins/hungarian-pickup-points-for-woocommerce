@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.2
+Version: 1.3
 WC requires at least: 5.0
 WC tested up to: 5.5.2
 */
@@ -21,6 +21,9 @@ class VP_Woo_Pont {
 	public $settings = null;
 	protected static $_instance = null;
 	public static $sidebar_loaded = false;
+	public $labels = null;
+	public static $appsero;
+	public static $license;
 
 	//Load providers
 	public $providers = array();
@@ -53,17 +56,45 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.2';
+		self::$version = '1.3';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
+
+		//Setup appsero for activation and updates
+		if ( ! class_exists( 'Appsero\Client' ) ) {
+			require_once __DIR__ . '/appsero/src/Client.php';
+		}
+		self::$appsero = new Appsero\Client( 'fdc2f165-b64b-4287-8789-e86fa9722611', 'VP Woo Pont', __FILE__ );
+
+		// Active automatic updater
+		self::$appsero->updater();
+
+		//Set license check
+		self::$license = self::$appsero->license();
 
 		//Helper functions & classes
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-helpers.php' );
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-conditions.php' );
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-pro.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-import.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-customizer.php' );
-		//require_once( plugin_dir_path( __FILE__ ) . 'includes/class-labels.php' );
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-walkthrough.php' );
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-automations.php' );
+
+		//Init label generators
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-labels.php' );
+		$this->labels = new VP_Woo_Pont_Labels();
+
+		//Check if pro enabled
+		$is_pro = VP_Woo_Pont_Helpers::is_pro_enabled();
+
+		//Include compatibility modules if pro enabled
+		if($is_pro) {
+			require_once( plugin_dir_path( __FILE__ ) . 'includes/compatibility/class-compatibility.php' );
+			VP_Woo_Pont_Compatibility::instance();
+		}
 
 		//Load provider classes
-		//$this->load_provider_classes();
+		$this->load_provider_classes();
 
 		//Plugin loaded
 		add_action( 'plugins_loaded', array( $this, 'init' ) );
@@ -125,11 +156,14 @@ class VP_Woo_Pont {
 		add_action( 'pre_get_posts', array( $this, 'process_provider_filter' ) );
 
 		//Import and export functions
-		add_action( 'wp_ajax_vp_woo_pont_export_pricing', array( $this, 'export_pricing' ) );
-		add_action( 'wp_ajax_vp_woo_pont_import_pricing', array( $this, 'import_pricing' ) );
+		add_action( 'wp_ajax_vp_woo_pont_export_settings', array( $this, 'export_settings' ) );
+		add_action( 'wp_ajax_vp_woo_pont_import_settings', array( $this, 'import_settings' ) );
 
 		//Runs when a shipping method is selected
 		add_action( 'woocommerce_checkout_update_order_review', array( $this, 'shipping_method_selected' ));
+
+		//Get email ids
+		add_action( 'wp_ajax_vp_woo_pont_get_email_ids', array( $this, 'get_email_ids_with_ajax' ) );
 
 	}
 
@@ -162,6 +196,11 @@ class VP_Woo_Pont {
 		//Download json files on activation
 		VP_Woo_Pont_Import_Database::schedule_actions();
 
+		//Redirect to setup wizard if not run already
+		if(!get_option('_vp_woo_pont_walkthrough_finished')) {
+			exit( wp_redirect( admin_url( 'options.php?page=vp-woo-pont-walkthrough' ) ) );
+		}
+
 	}
 
 	//Load provider classes
@@ -179,8 +218,8 @@ class VP_Woo_Pont {
 
 	//Add Admin CSS & JS
 	public function admin_js() {
-		$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
-		wp_enqueue_script( 'vp_woo_pont_admin_js', plugins_url( '/assets/js/admin'.$suffix.'.js',__FILE__ ), array('jquery', 'wc-backbone-modal'), VP_Woo_Pont::$version, TRUE );
+		wp_enqueue_script( 'vp_woo_pont_print_js', plugins_url( '/assets/js/print.min.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version, TRUE );
+		wp_enqueue_script( 'vp_woo_pont_admin_js', plugins_url( '/assets/js/admin.min.js',__FILE__ ), array('jquery', 'wc-backbone-modal'), VP_Woo_Pont::$version, TRUE );
 		wp_enqueue_style( 'vp_woo_pont_admin_css', plugins_url( '/assets/css/admin.css',__FILE__ ), array(), VP_Woo_Pont::$version );
 
 		$vp_woo_pont_local = array(
@@ -207,9 +246,8 @@ class VP_Woo_Pont {
 
 		//Only on the checkout page
 		if(is_checkout() || $show_in_cart) {
-			$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 			wp_enqueue_style( 'vp_woo_pont_frontend_css', plugins_url( '/assets/css/frontend.css',__FILE__ ), array(), VP_Woo_Pont::$version );
-			wp_enqueue_script( 'vp_woo_pont_frontend_js', plugins_url( '/assets/js/frontend'.$suffix.'.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version );
+			wp_enqueue_script( 'vp_woo_pont_frontend_js', plugins_url( '/assets/js/frontend.min.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version );
 			$vp_woo_pont_local = array(
 				'files' => VP_Woo_Pont_Helpers::get_json_files(),
 				'custom_points' => VP_Woo_Pont_Helpers::get_option('vp_woo_pont_points'),
@@ -224,15 +262,14 @@ class VP_Woo_Pont {
 	//Plugin links
 	public function plugin_action_links( $links ) {
 		$action_links = array(
-			'settings' => '<a href="' . esc_url(admin_url( 'admin.php?page=wc-settings&tab=vp_woo_pont' )) . '" aria-label="' . esc_attr__( 'VP Woo Pont Settings', 'vp-woo-pont' ) . '">' . esc_html__( 'Settings', 'vp-woo-pont' ) . '</a>',
-			//'documentation' => '<a href="https://visztpeter.me/dokumentacio/" target="_blank" aria-label="' . esc_attr__( 'VP Woo Pont Documentation', 'vp-woo-pont' ) . '">' . esc_html__( 'Documentation', 'vp-woo-pont' ) . '</a>'
+			'settings' => '<a href="' . esc_url(admin_url( 'admin.php?page=wc-settings&tab=shipping&section=vp_pont' )) . '" aria-label="' . esc_attr__( 'VP Woo Pont Settings', 'vp-woo-pont' ) . '">' . esc_html__( 'Settings', 'vp-woo-pont' ) . '</a>',
+			'documentation' => '<a href="https://visztpeter.me/dokumentacio/" target="_blank" aria-label="' . esc_attr__( 'VP Woo Pont Documentation', 'vp-woo-pont' ) . '">' . esc_html__( 'Documentation', 'vp-woo-pont' ) . '</a>'
 		);
 
-		/*
-		if (!get_option('_vp_woo_pont_pro_enabled') ) {
+		if (!VP_Woo_Pont_Helpers::is_pro_enabled() ) {
 			$action_links['get-pro'] = '<a target="_blank" rel="noopener noreferrer" style="color:#46b450;" href="https://visztpeter.me/vp-woo-pont" aria-label="' . esc_attr__( 'VP Woo Pont Pro version', 'vp-woo-pont' ) . '">' . esc_html__( 'Pro version', 'vp-woo-pont' ) . '</a>';
 		}
-		*/
+
 		return array_merge( $action_links, $links );
 	}
 
@@ -714,23 +751,32 @@ class VP_Woo_Pont {
 		), false, VP_Woo_Pont::$plugin_path . '/templates/');
 	}
 
-	public function export_pricing() {
+	public function export_settings() {
 
 		//Security check
 		check_ajax_referer( 'vp_woo_pont_settings_export', 'nonce' );
 
 		//Get saved data and convert it to a json string
-		$saved_values = get_option('vp_woo_pont_pricing');
+		$type = sanitize_text_field($_POST['type']);
+		$saved_values = array();
+		if($type == 'points') {
+			$saved_values = get_option('vp_woo_pont_points');
+		} else {
+			$saved_values = get_option('vp_woo_pont_pricing');
+		}
 
 		//Return response
 		wp_send_json_success($saved_values);
 
 	}
 
-	public function import_pricing() {
+	public function import_settings() {
 
 		//Security check
 		check_ajax_referer( 'vp_woo_pont_settings_export', 'nonce' );
+
+		//Check type
+		$type = sanitize_text_field($_POST['type']);
 
 		//Check for file
 		if (isset($_FILES['file'])){
@@ -738,49 +784,88 @@ class VP_Woo_Pont {
 			$data = file_get_contents($file);
 			$array = json_decode($data, true );
 
-			//Save pricing options
-			$prices = array();
-			if ( $array ) {
-				foreach ($array as $pricing_id => $pricing) {
+			if($type == 'pricing') {
+				//Save pricing options
+				$prices = array();
+				if ( $array ) {
+					foreach ($array as $pricing_id => $pricing) {
 
-					$cost = wc_clean($pricing['cost']);
-					$prices[$pricing_id] = array(
-						'cost' => $cost,
-						'conditional' => false,
-						'providers' => array()
-					);
+						$cost = wc_clean($pricing['cost']);
+						$prices[$pricing_id] = array(
+							'cost' => $cost,
+							'conditional' => false,
+							'providers' => array()
+						);
 
-					//If theres conditions to setup
-					$condition_enabled = isset($pricing['conditional']) ? true : false;
-					$conditions = (isset($pricing['conditions']) && count($pricing['conditions']) > 0);
-					if($condition_enabled && $conditions) {
-						$prices[$pricing_id]['conditional'] = true;
-						$prices[$pricing_id]['conditions'] = array();
-						$prices[$pricing_id]['logic'] = wc_clean($pricing['logic']);
+						//If theres conditions to setup
+						$condition_enabled = isset($pricing['conditional']) ? true : false;
+						$conditions = (isset($pricing['conditions']) && count($pricing['conditions']) > 0);
+						if($condition_enabled && $conditions) {
+							$prices[$pricing_id]['conditional'] = true;
+							$prices[$pricing_id]['conditions'] = array();
+							$prices[$pricing_id]['logic'] = wc_clean($pricing['logic']);
 
-						foreach ($pricing['conditions'] as $condition) {
-							$condition_details = array(
-								'category' => wc_clean($condition['category']),
-								'comparison' => wc_clean($condition['comparison']),
-								'value' => wc_clean($condition['value'])
-							);
+							foreach ($pricing['conditions'] as $condition) {
+								$condition_details = array(
+									'category' => wc_clean($condition['category']),
+									'comparison' => wc_clean($condition['comparison']),
+									'value' => wc_clean($condition['value'])
+								);
 
-							$prices[$pricing_id]['conditions'][] = $condition_details;
+								$prices[$pricing_id]['conditions'][] = $condition_details;
+							}
 						}
-					}
 
-					//Save providers
-					$providers = (isset($pricing['providers']) && count($pricing['providers']) > 0);
-					if($providers) {
-						foreach ($pricing['providers'] as $provider) {
-							$prices[$pricing_id]['providers'][] = $provider;
+						//Save providers
+						$providers = (isset($pricing['providers']) && count($pricing['providers']) > 0);
+						if($providers) {
+							foreach ($pricing['providers'] as $provider) {
+								$prices[$pricing_id]['providers'][] = $provider;
+							}
 						}
-					}
 
+					}
 				}
+				update_option( 'vp_woo_pont_pricing', $prices );
 			}
-			update_option( 'vp_woo_pont_pricing', $prices );
 
+			if($type == 'points') {
+				//Save pricing options
+				$points = array();
+				if ( $array ) {
+					foreach ($array as $point_id => $point) {
+
+						$name = wc_clean($point['name']);
+						$id = wc_clean($point['id']);
+						$provider = wc_clean($point['provider']);
+						$coordinates = wc_clean($point['coordinates']);
+						$zip = wc_clean($point['zip']);
+						$addr = wc_clean($point['addr']);
+						$city = wc_clean($point['city']);
+						$comment = wp_kses_post( trim( wp_unslash($point['comment']) ) );
+						$hidden = isset($point['hidden']) ? true : false;
+
+						//Convert coordinates
+						$coordinates = explode(';', $coordinates);
+
+						//Create new point
+						$points[$point_id] = array(
+							'name' => $name,
+							'id' => $id,
+							'provider' => $provider,
+							'lat' => $coordinates[0],
+							'lon' => $coordinates[1],
+							'zip' => $zip,
+							'addr' => $addr,
+							'city' => $city,
+							'comment' => $comment,
+							'hidden' => $hidden,
+						);
+
+					}
+				}
+				update_option( 'vp_woo_pont_points', $points );
+			}
 		}
 
 		//Return response
@@ -817,6 +902,48 @@ class VP_Woo_Pont {
 
 		}
 
+	}
+
+	//Get email ids
+	public function get_email_ids_with_ajax() {
+		check_ajax_referer( 'vp_woo_pont_load_email_ids', 'nonce' );
+		$document_types = array('tracking_number');
+
+		//Get registered emails
+		$mailer = WC()->mailer();
+		$email_templates = $mailer->get_emails();
+		$emails = array();
+
+		//Omit a few one thats not required at all
+		$disabled = ['failed_order', 'customer_note', 'customer_reset_password', 'customer_new_account'];
+
+		//Loop through each document type
+		foreach ($document_types as $document_type) {
+
+			//Get saved values
+			$saved_values = VP_Woo_Pont_Helpers::get_option('email_'.$document_type);
+			if(!$saved_values) $saved_values = array();
+
+			//Create options
+			$options = array();
+			foreach ( $email_templates as $email ) {
+				if(!in_array($email->id,$disabled)) {
+					$options[] = array(
+						'label' => $email->get_title(),
+						'selected' => in_array($email->id, $saved_values),
+						'id' => $email->id
+					);
+				}
+			}
+
+			//Return select + options
+			$emails[] = array(
+				'field' => $document_type,
+				'options' => $options
+			);
+		}
+
+		wp_send_json_success($emails);
 	}
 
 }
