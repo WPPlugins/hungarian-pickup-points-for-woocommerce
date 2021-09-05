@@ -12,7 +12,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 
 			//Only load this if needed
 			if(!get_option('_vp_woo_pont_walkthrough_finished')) {
-
+				
 				//Admin assets
 				add_action( 'admin_init', array( __CLASS__, 'assets' ) );
 
@@ -31,8 +31,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 
 		//Add Admin CSS & JS
 		public static function assets() {
-			$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
-			wp_enqueue_script( 'vp_woo_pont_walkthrough_js', plugins_url( '../assets/js/walkthrough'.$suffix.'.js',__FILE__ ), array('jquery', 'jquery-blockui', 'wp-color-picker'), VP_Woo_Pont::$version, TRUE );
+			wp_enqueue_script( 'vp_woo_pont_walkthrough_js', plugins_url( '../assets/js/walkthrough.min.js',__FILE__ ), array('jquery', 'jquery-blockui', 'wp-color-picker'), VP_Woo_Pont::$version, TRUE );
 			wp_enqueue_style( 'vp_woo_pont_walkthrough_css', plugins_url( '../assets/css/walkthrough.css',__FILE__ ), array(), VP_Woo_Pont::$version );
 			wp_enqueue_style( 'wp-color-picker' );
 		}

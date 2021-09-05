@@ -3,7 +3,7 @@
   padding: 0 24px;
   min-height: 100vh; }
 
-.vp-woo-pont-walkthrough-header {
+.about__container .vp-woo-pont-walkthrough-header.about__section {
   padding: 2rem;
   background: url(../images/bg-walkthrough.png) no-repeat center;
   background-size: cover;
@@ -11,109 +11,110 @@
   min-height: 15rem;
   display: flex;
   flex-direction: column; }
-  .vp-woo-pont-walkthrough-header h1,
-  .vp-woo-pont-walkthrough-header h2 {
+  .about__container .vp-woo-pont-walkthrough-header.about__section h1,
+  .about__container .vp-woo-pont-walkthrough-header.about__section h2 {
     font-weight: 400;
     color: #fff; }
-  .vp-woo-pont-walkthrough-header h1 {
+  .about__container .vp-woo-pont-walkthrough-header.about__section h1 {
     font-size: 3rem;
     line-height: 1;
     margin: 0 0 .5rem 0; }
-  .vp-woo-pont-walkthrough-header h2 {
+  .about__container .vp-woo-pont-walkthrough-header.about__section h2 {
     font-size: 2rem;
     line-height: 1.15; }
-  .vp-woo-pont-walkthrough-header p {
+  .about__container .vp-woo-pont-walkthrough-header.about__section p {
     margin: 0;
     margin-top: auto;
     max-width: 20rem; }
-.vp-woo-pont-walkthrough-steps {
+.about__container .vp-woo-pont-walkthrough-steps {
   padding: 0 2rem; }
-  .vp-woo-pont-walkthrough-steps h3 {
+  .about__container .vp-woo-pont-walkthrough-steps h3 {
     max-width: 40rem; }
-  .vp-woo-pont-walkthrough-steps p.description {
+  .about__container .vp-woo-pont-walkthrough-steps p.description {
     max-width: 50rem; }
-    .vp-woo-pont-walkthrough-steps p.description strong {
+    .about__container .vp-woo-pont-walkthrough-steps p.description strong {
       color: #000; }
-.vp-woo-pont-walkthrough-nav {
+.about__container .vp-woo-pont-walkthrough-nav {
   display: flex;
   align-items: center;
   padding: 0 2rem; }
-  [data-step="last"] .vp-woo-pont-walkthrough-nav {
-    display: none; }
-  .vp-woo-pont-walkthrough-nav-next.button-primary, .vp-woo-pont-walkthrough-nav-previous.button-hero {
+  [data-step="last"] .about__container .vp-woo-pont-walkthrough-nav {
+    display: none !important; }
+  .about__container .vp-woo-pont-walkthrough-nav-next.button-primary, .about__container .vp-woo-pont-walkthrough-nav-previous.button-hero {
     font-size: 1.2em !important;
-    display: flex;
+    display: flex !important;
     align-items: center;
     padding: 0 1rem 0 2rem !important; }
-    .vp-woo-pont-walkthrough-nav-next.button-primary span.dashicons, .vp-woo-pont-walkthrough-nav-previous.button-hero span.dashicons {
+    .about__container .vp-woo-pont-walkthrough-nav-next.button-primary span.dashicons, .about__container .vp-woo-pont-walkthrough-nav-previous.button-hero span.dashicons {
       margin-left: 1rem; }
-  .vp-woo-pont-walkthrough-nav-previous.button-hero {
+  .about__container .vp-woo-pont-walkthrough-nav-previous.button-hero {
     padding: 0 2rem 0 1rem !important;
-    margin-right: 1rem; }
-    .vp-woo-pont-walkthrough[data-step="first"] .vp-woo-pont-walkthrough-nav-previous.button-hero {
-      display: none; }
-    .vp-woo-pont-walkthrough-nav-previous.button-hero span.dashicons {
+    margin-right: 1rem !important; }
+    .vp-woo-pont-walkthrough[data-step="first"] .about__container .vp-woo-pont-walkthrough-nav-previous.button-hero {
+      display: none !important; }
+    .about__container .vp-woo-pont-walkthrough-nav-previous.button-hero span.dashicons {
       margin-right: 1rem;
       margin-left: 0; }
-  .vp-woo-pont-walkthrough-nav-cancel {
+  .about__container .vp-woo-pont-walkthrough-nav-cancel {
     margin-left: 2rem;
     font-size: 1.2em;
     display: none; }
-    [data-step="first"] .vp-woo-pont-walkthrough-nav-cancel {
+    [data-step="first"] .about__container .vp-woo-pont-walkthrough-nav-cancel {
       display: block; }
-.vp-woo-pont-walkthrough-step-field {
+.about__container .vp-woo-pont-walkthrough-step-field {
   margin: 0 0 1rem 0; }
-  .vp-woo-pont-walkthrough-step-field input {
+  .about__container .vp-woo-pont-walkthrough-step-field input {
     padding: 10px;
     width: 100%;
     max-width: 30rem; }
-.vp-woo-pont-walkthrough-step-design-color {
+.about__container .vp-woo-pont-walkthrough-step-design-color {
   margin-top: 2rem !important; }
-.vp-woo-pont-walkthrough-step-design .wp-picker-open + .wp-picker-input-wrap {
+.about__container .vp-woo-pont-walkthrough-step-design .wp-picker-open + .wp-picker-input-wrap {
   display: flex; }
-.vp-woo-pont-walkthrough-step-cost ul {
+.about__container .vp-woo-pont-walkthrough-step-cost ul {
   list-style-type: none;
   margin: 0;
   padding: 0 0 1rem; }
-  .vp-woo-pont-walkthrough-step-cost ul li {
+  .about__container .vp-woo-pont-walkthrough-step-cost ul li {
     list-style-type: none;
     margin: 0 0 1rem;
     padding: 0;
     display: flex;
     align-items: center; }
-    .vp-woo-pont-walkthrough-step-cost ul li label {
+    .about__container .vp-woo-pont-walkthrough-step-cost ul li label {
       display: flex;
       align-items: center;
       width: 15rem; }
-      .vp-woo-pont-walkthrough-step-cost ul li label i {
+      .about__container .vp-woo-pont-walkthrough-step-cost ul li label i {
         width: 24px;
         height: 24px;
         background-position: center;
         background-repeat: no-repeat;
         background-size: 100% auto;
         margin: 0 1rem 0 0; }
-    .vp-woo-pont-walkthrough-step-cost ul li small {
+    .about__container .vp-woo-pont-walkthrough-step-cost ul li small {
       margin-left: 10px; }
-.vp-woo-pont-walkthrough-step-providers ul {
+.about__container .vp-woo-pont-walkthrough-step-providers ul {
   display: flex;
   flex-wrap: wrap;
-  margin: 0;
+  margin: 0 !important;
   padding: 0;
   list-style-type: none;
   max-width: 40rem; }
-  .vp-woo-pont-walkthrough-step-providers ul li {
+  .about__container .vp-woo-pont-walkthrough-step-providers ul li {
     margin: 0 10px 10px 0;
-    padding: 0; }
-    .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"] {
+    padding: 0;
+    list-style-type: none; }
+    .about__container .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"] {
       display: none; }
-    .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"]:checked + label:after {
+    .about__container .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"]:checked + label:after {
       display: block; }
-    .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"]:checked + label:before {
+    .about__container .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"]:checked + label:before {
       background: #2371b1; }
-    .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"]:checked + label {
+    .about__container .vp-woo-pont-walkthrough-step-providers ul li input[type="checkbox"]:checked + label {
       background: rgba(35, 113, 177, 0.1);
       box-shadow: none; }
-    .vp-woo-pont-walkthrough-step-providers ul li label {
+    .about__container .vp-woo-pont-walkthrough-step-providers ul li label {
       display: block;
       margin: 0;
       padding: 7px 10px 7px 36px;
@@ -125,7 +126,7 @@
       width: auto;
       display: flex;
       align-items: center; }
-      .vp-woo-pont-walkthrough-step-providers ul li label i {
+      .about__container .vp-woo-pont-walkthrough-step-providers ul li label i {
         width: 24px;
         height: 24px;
         background-position: center;
@@ -133,7 +134,7 @@
         background-repeat: no-repeat;
         display: block;
         margin-right: 10px; }
-      .vp-woo-pont-walkthrough-step-providers ul li label:before {
+      .about__container .vp-woo-pont-walkthrough-step-providers ul li label:before {
         width: 16px;
         height: 16px;
         border-radius: 3px;
@@ -145,7 +146,7 @@
         display: block;
         content: '';
         box-sizing: border-box; }
-      .vp-woo-pont-walkthrough-step-providers ul li label:after {
+      .about__container .vp-woo-pont-walkthrough-step-providers ul li label:after {
         display: none;
         left: 15px;
         top: 50%;
@@ -159,31 +160,32 @@
         transform: rotate(45deg);
         content: '';
         box-sizing: border-box; }
-      .vp-woo-pont-walkthrough-step-providers ul li label strong {
+      .about__container .vp-woo-pont-walkthrough-step-providers ul li label strong {
         padding: 5px 0; }
-.vp-woo-pont-walkthrough-step-providers .step-packeta {
+.about__container .vp-woo-pont-walkthrough-step-providers .step-packeta {
   padding: 2rem 0 0 0;
   display: none; }
-.vp-woo-pont-walkthrough-step-zone ul {
+.about__container .vp-woo-pont-walkthrough-step-zone ul {
   display: flex;
   flex-wrap: wrap;
-  margin: 0;
+  margin: 0 !important;
   padding: 0;
   list-style-type: none;
   max-width: 40rem; }
-  .vp-woo-pont-walkthrough-step-zone ul li {
+  .about__container .vp-woo-pont-walkthrough-step-zone ul li {
     margin: 0 10px 10px 0;
+    list-style-type: none;
     padding: 0; }
-    .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"] {
+    .about__container .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"] {
       display: none; }
-    .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"]:checked + label:after {
+    .about__container .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"]:checked + label:after {
       display: block; }
-    .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"]:checked + label:before {
+    .about__container .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"]:checked + label:before {
       background: #2371b1; }
-    .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"]:checked + label {
+    .about__container .vp-woo-pont-walkthrough-step-zone ul li input[type="checkbox"]:checked + label {
       background: rgba(35, 113, 177, 0.1);
       box-shadow: none; }
-    .vp-woo-pont-walkthrough-step-zone ul li label {
+    .about__container .vp-woo-pont-walkthrough-step-zone ul li label {
       display: block;
       margin: 0;
       padding: 7px 10px 7px 36px;
@@ -195,7 +197,7 @@
       width: auto;
       display: flex;
       flex-direction: column; }
-      .vp-woo-pont-walkthrough-step-zone ul li label:before {
+      .about__container .vp-woo-pont-walkthrough-step-zone ul li label:before {
         width: 16px;
         height: 16px;
         border-radius: 3px;
@@ -207,7 +209,7 @@
         display: block;
         content: '';
         box-sizing: border-box; }
-      .vp-woo-pont-walkthrough-step-zone ul li label:after {
+      .about__container .vp-woo-pont-walkthrough-step-zone ul li label:after {
         display: none;
         left: 15px;
         top: 50%;
@@ -221,18 +223,18 @@
         transform: rotate(45deg);
         content: '';
         box-sizing: border-box; }
-      .vp-woo-pont-walkthrough-step-zone ul li label strong {
+      .about__container .vp-woo-pont-walkthrough-step-zone ul li label strong {
         padding: 5px 0; }
-.vp-woo-pont-walkthrough-step-pro ul {
+.about__container .vp-woo-pont-walkthrough-step-pro ul {
   list-style-type: none;
   margin: 0;
   padding: 0 0 0 0; }
-  .vp-woo-pont-walkthrough-step-pro ul li {
+  .about__container .vp-woo-pont-walkthrough-step-pro ul li {
     list-style-type: none;
     margin: 0 0 1rem 0;
     padding: 0 0 0 2rem;
     position: relative; }
-    .vp-woo-pont-walkthrough-step-pro ul li:after {
+    .about__container .vp-woo-pont-walkthrough-step-pro ul li:after {
       display: block;
       left: 5px;
       top: 50%;
@@ -246,11 +248,11 @@
       transform: rotate(45deg);
       content: '';
       box-sizing: border-box; }
-.vp-woo-pont-walkthrough-step-pro-cta {
+.about__container .vp-woo-pont-walkthrough-step-pro-cta {
   display: flex;
   align-items: center;
   padding: 10px 0; }
-  .vp-woo-pont-walkthrough-step-pro-cta a {
+  .about__container .vp-woo-pont-walkthrough-step-pro-cta a {
     height: 40px;
     display: flex;
     align-items: center;
@@ -262,21 +264,21 @@
     text-decoration: none;
     font-size: 14px;
     font-weight: 600; }
-    .vp-woo-pont-walkthrough-step-pro-cta a .dashicons {
+    .about__container .vp-woo-pont-walkthrough-step-pro-cta a .dashicons {
       font-size: 24px;
       width: 24px;
       height: 24px;
       margin: 0 8px 0 0; }
-  .vp-woo-pont-walkthrough-step-pro-cta span small {
+  .about__container .vp-woo-pont-walkthrough-step-pro-cta span small {
     font-size: 13px;
     display: block;
     color: rgba(34, 34, 34, 0.5); }
-  .vp-woo-pont-walkthrough-step-pro-cta span strong {
+  .about__container .vp-woo-pont-walkthrough-step-pro-cta span strong {
     font-weight: bold;
     color: #46B450;
     display: block;
     font-size: 16px; }
-.vp-woo-pont-walkthrough-step-success h3:before {
+.about__container .vp-woo-pont-walkthrough-step-success h3:before {
   display: block;
   width: 30px;
   height: 60px;
@@ -287,11 +289,11 @@
   content: '';
   box-sizing: border-box;
   margin: 0 0 2rem 2rem; }
-.vp-woo-pont-walkthrough-step {
+.about__container .vp-woo-pont-walkthrough-step {
   display: none; }
-  .vp-woo-pont-walkthrough-step.active {
+  .about__container .vp-woo-pont-walkthrough-step.active {
     display: block; }
-.vp-woo-pont-walkthrough .fail {
+.about__container .vp-woo-pont-walkthrough .fail {
   animation: vp_woo_pont_walkthrough_shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
