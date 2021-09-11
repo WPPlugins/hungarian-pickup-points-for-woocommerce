@@ -292,7 +292,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				$response['messages'][] = esc_html__('Shipping label generated successfully.','vp-woo-pont');
 
 				//So developers can hook in here
-				do_action('vo_woo_pont_label_created', $order, $label, $provider);
+				do_action('vp_woo_pont_label_created', $order, $label, $provider);
 
 			}
 
@@ -362,7 +362,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			}
 
 			//So developers can hook in here
-			do_action('vo_woo_pont_label_removed', $order, $data, $provider);
+			do_action('vp_woo_pont_label_removed', $order, $data, $provider);
 
 			//Return response
 			return $response;

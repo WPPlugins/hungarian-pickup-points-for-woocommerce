@@ -161,13 +161,13 @@ $settings = array(
 		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
 	),
 	'foxpost_webhook_url' => array(
-		'title' => __( 'Foxpost Webhook URL', 'wc-szamlazz' ),
+		'title' => __( 'Foxpost Webhook URL', 'vp-woo-pont' ),
 		'type' => 'vp_woo_pont_settings_webhook',
 		'default' => $this->get_webhook_url('foxpost'),
 		'custom_attributes' => array(
 			'readonly' => 'readonly'
 		),
-		'description' => __( 'Your webshop can get notified when a label has been created or when the tracking status changed. Sign in into your Foxpost account and enter this URL on the Settings / Webhook URL field.', 'wc-szamlazz' )
+		'description' => __( 'Your webshop can get notified when a label has been created or when the tracking status changed. Sign in into your Foxpost account and enter this URL on the Settings / Webhook URL field.', 'vp-woo-pont' )
 	),
 	'foxpost_api_key' => array(
 		'title' => __('Foxpost API key', 'vp-woo-pont'),
@@ -196,9 +196,70 @@ $settings = array(
 			'a7' => __( 'A7', 'vp-woo-pont' ),
 			'a5' => __( 'A5', 'vp-woo-pont' ),
 		),
-	)
+	),
+	'section_gls' => array(
+		'title' => __( 'GLS settings', 'vp-woo-pont' ),
+		'type' => 'vp_woo_pont_settings_title',
+		'description' => __( 'Settings related to the GLS provider.', 'vp-woo-pont' ),
+	),
+	'gls_username' => array(
+		'title' => __('GLS Username', 'vp-woo-pont'),
+		'type' => 'text',
+		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
+	),
+	'gls_password' => array(
+		'title' => __('GLS Password', 'vp-woo-pont'),
+		'type' => 'text',
+		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
+	),
+	'gls_client_id' => array(
+		'title' => __('GLS Customer Number', 'vp-woo-pont'),
+		'type' => 'text',
+		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
+	),
+	'gls_dev_mode' => array(
+		'title'    => __( 'Enable DEV mode', 'vp-woo-pont' ),
+		'type'     => 'checkbox'
+	),
 
-
+	'gls_sender_name' => array(
+		'title' => __('Sender name', 'vp-woo-pont'),
+		'type' => 'text',
+	),
+	'gls_sender_street' => array(
+		'title' => __('Sender address(street)', 'vp-woo-pont'),
+		'type' => 'text',
+	),
+	'gls_sender_address' => array(
+		'title' => __('Sender address(just the number)', 'vp-woo-pont'),
+		'type' => 'text',
+	),
+	'gls_sender_address_2' => array(
+		'title' => __('Sender address info(building, stairway, etc...)', 'vp-woo-pont'),
+		'type' => 'text',
+	),
+	'gls_sender_city' => array(
+		'title' => __('Sender city', 'vp-woo-pont'),
+		'type' => 'text',
+	),
+	'gls_sender_postcode' => array(
+		'title' => __('Sender postcode', 'vp-woo-pont'),
+		'type' => 'text',
+	),
+	'gls_sender_phone' => array(
+		'title' => __('Sender phone number', 'vp-woo-pont'),
+		'type' => 'text',
+	),
+	'gls_sender_email' => array(
+		'title' => __('Sender email address', 'vp-woo-pont'),
+		'type' => 'text',
+		'default' => get_bloginfo('admin_email')
+	),
+	'gls_package_contents' => array(
+		'title' => __('Package contents text', 'vp-woo-pont'),
+		'type' => 'textarea',
+		'description' => __('You can use the following shortcodes: {order_number}, {order_items}, {customer_note}', 'vp-woo-pont')
+	),
 );
 
 return $settings;

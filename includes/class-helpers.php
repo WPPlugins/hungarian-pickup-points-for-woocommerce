@@ -254,6 +254,25 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			return $payment_methods;
 		}
 
+		public static function pricing_has_payment_method_condition() {
+			$costs = get_option('vp_woo_pont_pricing');
+			$has_payment_method_condition = false;
+			foreach ($costs as $cost_id => $cost) {
+
+				//Check for conditions if needed
+				if($cost['conditional']) {
+					foreach ($cost['conditions'] as $condition_id => $condition) {
+						if($condition['category'] == 'payment_method') {
+							$has_payment_method_condition = true;
+							break;
+						}
+					}
+				}
+			}
+
+			return $has_payment_method_condition;
+		}
+
 	}
 
 endif;

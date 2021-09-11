@@ -124,13 +124,44 @@ class VP_Woo_Pont_Packeta {
 
 	public function void_label($data) {
 
-		//TODO remove package from packeta system - no API for this yet, maybe in the future
+		//Create a new XML object
+		$packet = new SimpleXMLElement('<cancelPacket></cancelPacket>');
 
-		//Create response
+		//Set password
+		$packet->addChild('apiPassword', $this->api_password);
+
+		//Set package ID
+		$packet->addChild('packetId', $data['parcel_id']);
+
+		//Convert to xml string
+		$packet = apply_filters('vp_woo_pont_packeta_void_label', $packet, $data);
+		$xml = $packet->asXML();
+
+		//Create APi request
+		$request = wp_remote_post( $this->api_url, array(
+			'body' => $xml
+		));
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Parse response
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_encode(simplexml_load_string($response));
+		$response = json_decode($response,true);
+
+		//Check for errors
+		if($response['status'] == 'fault') {
+			return new WP_Error( $response['fault'], $response['string'] );
+		}
+
+		//Check for success
 		$label = array();
-		$label['deleted_locally'] = true;
-		return $label;
+		$label['success'] = true;
 
+		return $label;
 	}
 
 	//Return tracking link

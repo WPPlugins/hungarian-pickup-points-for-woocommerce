@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar
 Requires at least: 5.5
 Tested up to: 5.8
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,14 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.3.2
+* Packeta csomag törlés funkció
+* Áraknál a fizetési mód feltétel is működik(és ilyenkor frissíti a pénztár oldalt fizetési mód cserekor, hogy pontos legyen a szállítás ára)
+* Divi téma kompatibilitás(nem takarja ki a fejléc)
+* Pici javítások a beállítás varázslóban
+* Apró javítások az adminban a rendelés oldalon lévő átvételi hely dobozban
+* Fordítási hibák javítása
 
 = 1.3.1 =
 * Hibajavítás a beállítás varázslóhoz

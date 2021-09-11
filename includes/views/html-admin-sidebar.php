@@ -114,7 +114,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<h3><?php esc_html_e('Rating', 'vp-woo-pont'); ?> <span>⭐️⭐️⭐️⭐️⭐️</span></h3>
 			<p><?php _e( 'Enjoyed <strong>VP Woo Pont</strong>? Please leave us a ★★★★★ rating. We appreciate your support!', 'vp-woo-pont' ); ?></p>
 			<p>
-				<a class="button-primary" target="_blank" rel="noopener noreferrer" href="https://wordpress.org/support/plugin/woo-billingo-plus/reviews/?filter=5#new-post"><?php esc_html_e( 'Leave a review', 'vp-woo-pont' ); ?></a>
+				<a class="button-primary" target="_blank" rel="noopener noreferrer" href="https://wordpress.org/support/plugin/vp-woo-pont/reviews/?filter=5#new-post"><?php esc_html_e( 'Leave a review', 'vp-woo-pont' ); ?></a>
 				<a class="button-secondary" data-nonce="<?php echo wp_create_nonce( 'vp-woo-pont-hide-rate-request' )?>"><?php esc_html_e( 'Hide this message', 'vp-woo-pont' ); ?></a>
 			</p>
 		</div>

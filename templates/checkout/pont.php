@@ -13,7 +13,7 @@ $shipping_costs_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $shipping
 <tr class="vp-woo-pont-review-order">
 	<th><?php echo esc_html_x('Pickup point', 'frontend', 'vp-woo-pont'); ?></th>
 	<td data-title="<?php echo esc_attr_x('Pickup point', 'frontend', 'vp-woo-pont'); ?>">
-		<?php if(!$selected_vp_pont): ?>
+		<?php if(!$selected_vp_pont || empty($shipping_cost)): ?>
 			<a href="#" id="vp-woo-pont-show-map" data-shipping-costs="<?php echo $shipping_costs_attr; ?>"><?php esc_html_e('Select a pick-up point', 'vp-woo-pont'); ?></a>
 		<?php else: ?>
 			<div class="vp-woo-pont-review-order-selected">

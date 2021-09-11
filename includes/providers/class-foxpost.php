@@ -229,7 +229,7 @@ class VP_Woo_Pont_Foxpost {
 		$order->add_order_note(sprintf(esc_html__('Shipping label generated successfully. ID number: %s', 'vp-woo-pont'), $parcel_number));
 
 		//So developers can hook in here
-		do_action('vo_woo_pont_label_created', $order, array('number' => $parcel_number), 'foxpost');
+		do_action('vp_woo_pont_label_created', $order, array('number' => $parcel_number), 'foxpost');
 
 		exit();
 	}

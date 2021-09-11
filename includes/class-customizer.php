@@ -130,7 +130,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 			$wp_customize->add_control(
 				'vp_woo_pont_small_icons',
 				array(
-					'label' => __( 'Show provider icons below the shipping option', 'woocommerce' ),
+					'label' => __( 'Show provider icons below the shipping option', 'vp-woo-pont' ),
 					'section' => 'vp_woo_pont',
 					'settings' => 'vp_woo_pont_small_icons',
 					'type' => 'checkbox',
@@ -152,7 +152,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 			$wp_customize->add_control(
 				'vp_woo_pont_show_on_cart',
 				array(
-					'label' => __( 'Show the selector on the cart page too', 'woocommerce' ),
+					'label' => __( 'Show the selector on the cart page too', 'vp-woo-pont' ),
 					'section' => 'vp_woo_pont',
 					'settings' => 'vp_woo_pont_show_on_cart',
 					'type' => 'checkbox',

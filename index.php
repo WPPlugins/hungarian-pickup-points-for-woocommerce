@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.3.1
+Version: 1.3.2
 WC requires at least: 5.0
 WC tested up to: 5.5.2
 */
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.3.1';
+		self::$version = '1.3.2';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -144,7 +144,7 @@ class VP_Woo_Pont {
 		//Validate the vat number on checkout
 		add_action( 'woocommerce_after_checkout_validation', array( $this, 'validate_checkout' ), 10, 2);
 
-		//Saves the value to order meta(key _billing_wc_szamlazz_adoszam)
+		//Saves the value to order meta
 		add_action( 'woocommerce_checkout_update_order_meta', array( $this, 'save_checkout' ) );
 
 		//Display the selected provider in the formatted shipping address
@@ -212,8 +212,10 @@ class VP_Woo_Pont {
 	public function load_provider_classes() {
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-foxpost.php' );
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-packeta.php' );
+		//include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-gls.php' );
 		$this->providers['foxpost'] = new VP_Woo_Pont_Foxpost();
 		$this->providers['packeta'] = new VP_Woo_Pont_Packeta();
+		//$this->providers['gls'] = new VP_Woo_Pont_GLS();
 	}
 
 	//Load locale
@@ -257,7 +259,8 @@ class VP_Woo_Pont {
 				'files' => VP_Woo_Pont_Helpers::get_json_files(),
 				'custom_points' => VP_Woo_Pont_Helpers::get_option('vp_woo_pont_points'),
 				'enabled_providers' => VP_Woo_Pont_Helpers::get_option('vp_woo_pont_enabled_providers'),
-				'prices_including_tax' => WC()->cart->display_prices_including_tax()
+				'prices_including_tax' => WC()->cart->display_prices_including_tax(),
+				'refresh_payment_methods' => VP_Woo_Pont_Helpers::pricing_has_payment_method_condition()
 			);
 			wp_localize_script( 'vp_woo_pont_frontend_js', 'vp_woo_pont_frontend_params', $vp_woo_pont_local );
 		}
@@ -544,6 +547,9 @@ class VP_Woo_Pont {
 			if(get_option('vp_woo_pont_small_icons', 'yes') == 'yes' && (is_checkout() || is_cart())) {
 				$label .= '<span class="vp-woo-pont-shipping-method-icons">'.implode(' ', $provider_icons).'</span>';
 			}
+
+			//For developers to modify
+			$label = apply_filters('vp_woo_pont_shipping_method_label', $label, $shipping_cost);
 
 		}
 

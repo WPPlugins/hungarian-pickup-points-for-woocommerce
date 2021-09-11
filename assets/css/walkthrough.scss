@@ -63,10 +63,6 @@
 			align-items: center;
 			padding: 0 2rem;
 
-			[data-step="last"] & {
-				display: none !important;
-			}
-
 			&-next.button-primary,
 			&-previous.button-hero {
 				font-size: 1.2em !important;
@@ -83,10 +79,6 @@
 				padding: 0 2rem 0 1rem !important;
 				margin-right: 1rem !important;
 
-				.vp-woo-pont-walkthrough[data-step="first"] & {
-					display: none !important;
-				}
-
 				span.dashicons {
 					margin-right: 1rem;
 					margin-left: 0;
@@ -97,10 +89,6 @@
 				margin-left: 2rem;
 				font-size: 1.2em;
 				display: none;
-
-				[data-step="first"] & {
-					display: block;
-				}
 			}
 		}
 
@@ -443,6 +431,17 @@
 	}
 }
 
+.vp-woo-pont-walkthrough[data-step="first"] .vp-woo-pont-walkthrough-nav-previous {
+	display: none !important;
+}
+
+.vp-woo-pont-walkthrough[data-step="first"] .vp-woo-pont-walkthrough-nav-cancel {
+	display: block !important;
+}
+
+.vp-woo-pont-walkthrough[data-step="last"] .vp-woo-pont-walkthrough-nav {
+	display: none !important;
+}
 
 @keyframes vp_woo_pont_walkthrough_shake {
   10%, 90% {

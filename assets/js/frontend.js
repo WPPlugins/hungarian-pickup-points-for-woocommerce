@@ -171,6 +171,13 @@ jQuery(document).ready(function($) {
 			//Run on page load too
 			this.on_cart_updated();
 
+			//If theres a payment method condition set for the pricing, update the checkout if payment method changed
+			if(vp_woo_pont_frontend_params.refresh_payment_methods) {
+				$( 'form.checkout' ).on( 'change', 'input[name^="payment_method"]', function() {
+					$('body').trigger('update_checkout');
+				});
+			}
+
 		},
 		on_shipping_method_change: function() {
 			var method = $(this).val();

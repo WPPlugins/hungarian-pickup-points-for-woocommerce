@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2021-09-03 15:36+0000\n"
+"PO-Revision-Date: 2021-09-11 12:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
 "Language: hu_HU\n"
@@ -101,6 +101,10 @@ msgstr "Új automatizálás"
 msgid "Add new pricing"
 msgstr "Új ár hozzáadása"
 
+#: includes/views/html-admin-points-table.php:60
+msgid "Address"
+msgstr "Cím"
+
 #: includes/class-conditions.php:59 includes/class-wc-shipping-pont.php:13
 #: includes/compatibility/modules/class-vp-woo-pont-woo-billingo.php:28
 #: includes/compatibility/modules/class-vp-woo-pont-szamlazz.php:28
@@ -173,6 +177,10 @@ msgstr "Számlázz.hu és Billingo integráció"
 msgid "Cart Total"
 msgstr "Kosár végösszeg"
 
+#: includes/views/html-admin-points-table.php:64
+msgid "City"
+msgstr "Város"
+
 #: index.php:41 includes/compatibility/class-compatibility.php:18
 msgid "Cloning this object is forbidden."
 msgstr "Cloning this object is forbidden."
@@ -194,15 +202,19 @@ msgstr "Cég"
 msgid "Conditional logic"
 msgstr "Feltételes mód"
 
-#: includes/class-helpers.php:49
+#: includes/class-helpers.php:48
 msgid "Coop"
 msgstr "Coop"
+
+#: includes/views/html-admin-points-table.php:49
+msgid "Coordinates"
+msgstr "Koordináták"
 
 #: includes/settings-global.php:112
 msgid "Create a ZIP file during bulk download"
 msgstr "ZIP fájl készítése csoportos letöltésnél"
 
-#: includes/class-helpers.php:48
+#: includes/class-helpers.php:47
 msgid "Csomagautomata"
 msgstr "Csomagautomata"
 
@@ -257,7 +269,7 @@ msgstr "Bezárás"
 msgid "Display tracking numbers"
 msgstr "Követési szám megjelenítése"
 
-#: index.php:266 includes/views/html-admin-sidebar.php:126
+#: index.php:272 includes/views/html-admin-sidebar.php:126
 msgid "Documentation"
 msgstr "Dokumentáció"
 
@@ -319,15 +331,15 @@ msgstr "Lejárati idő"
 msgid "Export"
 msgstr "Export"
 
-#: includes/class-helpers.php:37 includes/class-helpers.php:53
+#: includes/class-helpers.php:36 includes/class-helpers.php:52
 msgid "Express One"
 msgstr "Express One"
 
-#: index.php:696
+#: index.php:705
 msgid "Filter shipping providers"
 msgstr "Szűrés csomagpont szerint"
 
-#: includes/class-helpers.php:33 includes/class-helpers.php:45
+#: includes/class-helpers.php:32 includes/class-helpers.php:44
 msgid "Foxpost"
 msgstr "Foxpost"
 
@@ -342,6 +354,10 @@ msgstr "Foxpost e-mail"
 #: includes/settings-global.php:154
 msgid "Foxpost settings"
 msgstr "Foxpost beállítások"
+
+#: includes/settings-global.php:164
+msgid "Foxpost Webhook URL"
+msgstr "Foxpost Webhook URL"
 
 #: includes/settings-global.php:21 templates/checkout/pont.php:14
 #: templates/checkout/pont.php:15
@@ -367,7 +383,6 @@ msgctxt "Generate label"
 msgid "Are you sure?"
 msgstr "Biztos generálsz egy címkét?"
 
-#: includes/views/html-admin-automations.php:36
 #: includes/views/html-admin-automations.php:84
 msgid "Generate shipping label"
 msgstr "Címke generálása"
@@ -378,7 +393,7 @@ msgstr "Címke generálása"
 msgid "Generate shipping labels"
 msgstr "Csomagpontos címkék generálása"
 
-#: includes/class-helpers.php:38 includes/class-helpers.php:54
+#: includes/class-helpers.php:37 includes/class-helpers.php:53
 msgid "GLS ParcelShop"
 msgstr "GLS CsomagPont"
 
@@ -389,6 +404,10 @@ msgstr "Tovább a beállításokhoz"
 #: includes/class-conditions.php:89
 msgid "greater than"
 msgstr "nagyobb"
+
+#: includes/views/html-admin-points-table.php:74
+msgid "Hide pickup point"
+msgstr "Átvételi pont elrejtése"
 
 #: includes/views/html-admin-sidebar.php:118
 msgid "Hide this message"
@@ -525,7 +544,7 @@ msgstr "Legolcsóbb"
 msgid "M"
 msgstr "M"
 
-#: includes/class-helpers.php:50
+#: includes/class-helpers.php:49
 msgid "Mediamarkt"
 msgstr "Mediamarkt"
 
@@ -541,7 +560,7 @@ msgstr "Szállítási mód neve"
 msgid "Modify"
 msgstr "Módosítás"
 
-#: includes/class-helpers.php:47
+#: includes/class-helpers.php:46
 msgid "Mol"
 msgstr "Mol"
 
@@ -565,6 +584,10 @@ msgstr "Nem csomagpontos rendelés"
 #: includes/class-conditions.php:88
 msgid "not equal"
 msgstr "nem egyenlő"
+
+#: includes/views/html-admin-points-table.php:68
+msgid "Note"
+msgstr "Megjegyzés"
 
 #: includes/views/html-admin-automations.php:63
 #: includes/views/html-admin-automations.php:111
@@ -596,7 +619,7 @@ msgstr "Csomag térfogat"
 msgid "Package weight"
 msgstr "Csomag súly"
 
-#: includes/class-helpers.php:35 includes/class-helpers.php:51
+#: includes/class-helpers.php:34 includes/class-helpers.php:50
 msgid "Packeta"
 msgstr "Packeta"
 
@@ -620,17 +643,21 @@ msgstr "Csomagméret"
 msgid "Payment method"
 msgstr "Fizetési mód"
 
-#: includes/class-helpers.php:36 includes/class-helpers.php:52
+#: includes/class-helpers.php:35 includes/class-helpers.php:51
 msgid "Pick Pack Pont"
 msgstr "Pick Pack Pont"
 
-#: includes/class-labels.php:442
+#: includes/class-labels.php:456
 msgid "Pickup point"
 msgstr "Átvételi hely"
 
 #: includes/views/html-admin-sidebar.php:82
 msgid "Pickup point list"
 msgstr "Átvételi hely lista"
+
+#: includes/views/html-admin-points-table.php:45
+msgid "Pickup point name"
+msgstr "Átvételi hely neve"
 
 #: includes/settings-global.php:175
 msgid ""
@@ -671,7 +698,7 @@ msgstr ""
 "Add meg a feladó azonosítót. Lépj be a Packeta fiókodba és a Felhasználó "
 "információk / Feladók menüpontban megtalálod. "
 
-#: index.php:572
+#: index.php:581
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 
@@ -679,13 +706,17 @@ msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 msgid "Position the location to the center of the map."
 msgstr "Mozgasd a térképet a megfelelő helyre."
 
-#: includes/class-helpers.php:46
+#: includes/class-helpers.php:45
 msgid "Posta"
 msgstr "Posta"
 
-#: includes/class-helpers.php:34
+#: includes/class-helpers.php:33
 msgid "Postapont"
 msgstr "Postapont"
+
+#: includes/views/html-admin-points-table.php:56
+msgid "Postcode"
+msgstr "Irányítószám"
 
 #: includes/views/html-admin-sidebar.php:67
 msgid "Premium support"
@@ -715,7 +746,7 @@ msgstr "Csomagpontos címkék nyomtatása"
 msgid "PRO version"
 msgstr "PRO verzió"
 
-#: index.php:270
+#: index.php:276
 msgid "Pro version"
 msgstr "Pro verzió"
 
@@ -770,6 +801,7 @@ msgid "Save coordinates"
 msgstr "Koordináták mentése"
 
 #: includes/views/html-modal-replace-point.php:19
+#: includes/views/html-admin-points-table.php:19
 msgid "Search for a pickup point"
 msgstr "Keress egy átvételi pontot"
 
@@ -809,7 +841,7 @@ msgstr "Feladó azonosító"
 msgid "Set as my pick-up point"
 msgstr "Átvétel itt"
 
-#: index.php:265
+#: index.php:271
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -833,30 +865,30 @@ msgstr "A Packeta-val kapcsolatos beállítási lehetőségek."
 msgid "Setup wizard"
 msgstr "Telepítés varázsló"
 
-#: index.php:512
+#: index.php:518
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr "ingyenes"
 
-#: index.php:527
+#: index.php:533
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr "ingyen vagy %s"
 
-#: index.php:532
+#: index.php:538
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr "ingyen vagy %s-tól"
 
-#: index.php:522
+#: index.php:528
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr "%s-tól"
 
-#: index.php:517
+#: index.php:523
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -867,7 +899,8 @@ msgstr "%s"
 msgid "Shipping cost(net)"
 msgstr "Szállítási költség(nettó)"
 
-#: includes/class-labels.php:558 includes/views/html-metabox.php:50
+#: includes/class-labels.php:572 includes/views/html-admin-automations.php:36
+#: includes/views/html-metabox.php:50
 msgid "Shipping label"
 msgstr "Címke"
 
@@ -916,6 +949,14 @@ msgstr "Címke sikeresen törölve."
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr "Címke sikeresen törölve. Csomag azonosító: %s"
 
+#: includes/class-customizer.php:133
+msgid "Show provider icons below the shipping option"
+msgstr "Szolgáltatók ikonjainak megjelenítése a szállítási mód neve alatt"
+
+#: includes/class-customizer.php:155
+msgid "Show the selector on the cart page too"
+msgstr "Térképes választó a kosár oldalon is látszódjon"
+
 #: includes/class-customizer.php:64
 msgid "Small cluster color"
 msgstr "Térkép kis csoport színe"
@@ -924,7 +965,7 @@ msgstr "Térkép kis csoport színe"
 msgid "Sticker size"
 msgstr "Címkeméret"
 
-#: includes/settings-global.php:44 includes/class-helpers.php:55
+#: includes/settings-global.php:44 includes/class-helpers.php:54
 msgid "Store Pickup"
 msgstr "Bolti átvétel"
 
@@ -985,6 +1026,10 @@ msgstr ""
 "funkciók, mint a címkenyomtatás még hiányzik belőle. Ez később elérhető lesz "
 "a PRO verzióban. "
 
+#: includes/views/html-metabox.php:53
+msgid "The PDF is being downloaded"
+msgstr "A PDF letöltése folyamatban van"
+
 #: includes/views/html-admin-sidebar.php:12
 msgid "The PRO version is active"
 msgstr "A PRO verzió aktív"
@@ -1025,7 +1070,7 @@ msgstr "Csomag követése"
 msgid "Tracking information in e-mails"
 msgstr "Csomagkövetési információ az e-mailekben"
 
-#: includes/class-labels.php:554 includes/views/html-metabox.php:57
+#: includes/class-labels.php:568 includes/views/html-metabox.php:57
 msgid "Tracking number"
 msgstr "Követési szám"
 
@@ -1061,6 +1106,10 @@ msgstr "Nem sikerült futtatni az import eszközt. "
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr "Nem sikerült törölni a címkét. Hibakód: %s"
 
+#: includes/views/html-admin-points-table.php:40
+msgid "Unique ID"
+msgstr "Egyedi azonosító"
+
 #: includes/providers/class-foxpost.php:66
 #: includes/providers/class-foxpost.php:118
 #: includes/providers/class-foxpost.php:207
@@ -1075,19 +1124,19 @@ msgstr "Unserializing instances of this class is forbidden."
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: index.php:266
+#: index.php:272
 msgid "VP Woo Pont Documentation"
 msgstr "Dokumentáció"
 
-#: index.php:270
+#: index.php:276
 msgid "VP Woo Pont Pro version"
 msgstr "PRO verzió"
 
-#: index.php:265
+#: index.php:271
 msgid "VP Woo Pont Settings"
 msgstr "VP Woo Pont Beállítások"
 
-#: includes/class-walkthrough.php:44 includes/class-walkthrough.php:45
+#: includes/class-walkthrough.php:43 includes/class-walkthrough.php:44
 msgid "Vp Woo Pont Walkthrough"
 msgstr "Beállítás varázsló"
 
@@ -1151,7 +1200,7 @@ msgstr ""
 "átvételi helyek elnevezése\" mezőben lévő kategória alatt fognak megjelenni. "
 "A kategóriához a Testreszabás menüben állíthatsz be saját ikont is. "
 
-#: includes/class-labels.php:583 includes/settings-global.php:108
+#: includes/class-labels.php:597 includes/settings-global.php:108
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr "A csomagot az alábbi linken keresztül tudod követni: {tracking_number}"
@@ -1165,3 +1214,13 @@ msgid "You need to take a look at these option at least to get started."
 msgstr ""
 "Legalább ezeket a beállításokat át kell nézned a csomagpontos átvételi mód "
 "használatához."
+
+#: includes/settings-global.php:170
+msgid ""
+"Your webshop can get notified when a label has been created or when the "
+"tracking status changed. Sign in into your Foxpost account and enter this "
+"URL on the Settings / Webhook URL field."
+msgstr ""
+"A webáruház értesül arról, ha létrejött a címke a Foxpost rendszerében. "
+"Ehhez meg kell adnod a ezt az URL-t a Foxpost fiókod beállításaiban a "
+"Webhook URL mezőben."

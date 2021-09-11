@@ -33,7 +33,7 @@ $conditions = VP_Woo_Pont_Conditions::get_conditions('automations');
 							<div class="select-field-label">
 								<label>
 									<i class="icon"></i>
-									<span><?php esc_html_e('Generate shipping label', 'vp-woo-pont'); ?></span>
+									<span><?php esc_html_e('Shipping label', 'vp-woo-pont'); ?></span>
 								</label>
 							</div>
 							<span class="text"><?php esc_html_e('when', 'vp-woo-pont'); ?></span>
