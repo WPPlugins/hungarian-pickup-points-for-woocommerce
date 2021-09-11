@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.3.2
+Version: 1.3.3
 WC requires at least: 5.0
 WC tested up to: 5.5.2
 */
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.3.2';
+		self::$version = '1.3.3';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -212,7 +212,7 @@ class VP_Woo_Pont {
 	public function load_provider_classes() {
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-foxpost.php' );
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-packeta.php' );
-		//include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-gls.php' );
+		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-gls.php' );
 		$this->providers['foxpost'] = new VP_Woo_Pont_Foxpost();
 		$this->providers['packeta'] = new VP_Woo_Pont_Packeta();
 		//$this->providers['gls'] = new VP_Woo_Pont_GLS();
