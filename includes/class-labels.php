@@ -12,7 +12,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 	class VP_Woo_Pont_Labels {
 		public $bulk_actions = array();
-		public $supported_providers = array('foxpost', 'packeta');
+		public $supported_providers = array('foxpost', 'packeta', 'gls');
 
 		public function __construct() {
 
@@ -386,6 +386,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			//Compile data required for labels
 			$data = array(
 				'order_id' => $order->get_id(),
+				'order_number' => $order->get_order_number(),
 				'order' => $order,
 				'customer' => array(
 					'name' => $order->get_formatted_billing_full_name(),
@@ -397,7 +398,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				),
 				'package' => array(
 					'total' => $order->get_total(),
-					'weight' => $total_weight
+					'total_rounded' => 5 * round($order->get_total() / 5),
+					'weight' => $total_weight,
+					'cod' => ($order->get_payment_method() == 'cod'),
+					'currency' => $order->get_currency()
 				),
 				'point_id' => $order->get_meta('_vp_woo_pont_point_id')
 			);

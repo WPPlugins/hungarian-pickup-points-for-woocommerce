@@ -22,19 +22,25 @@ class VP_Woo_Pont_Foxpost {
 
 	public function create_label($data) {
 
+		//Create item
+		$item = array(
+			'apiExternalId' => $data['order_id'],
+			'recipientName' => $data['customer']['name'],
+			'recipientPhone' => $data['customer']['phone'],
+			'recipientEmail' => $data['customer']['email'],
+			'aptIdentifier' => $data['point_id'],
+			'parcelSizeId' => VP_Woo_Pont_Helpers::get_option('foxpost_parcel_size', 'XS'),
+			'parcelType' => 'apt'
+		);
+
+		//Check for COD
+		if($data['package']['cod']) {
+			$item['cashOnDeliveryMoney'] = $data['package']['total'];
+		}
+		
 		//Create request data
 		$options = array(
-			'items' => array(
-				array(
-					'apiExternalId' => $data['order_id'],
-					'recipientName' => $data['customer']['name'],
-					'recipientPhone' => $data['customer']['phone'],
-					'recipientEmail' => $data['customer']['email'],
-					'aptIdentifier' => $data['point_id'],
-					'parcelSizeId' => VP_Woo_Pont_Helpers::get_option('foxpost_parcel_size', 'XS'),
-					'parcelType' => 'apt'
-				)
-			)
+			'items' => array($item)
 		);
 
 		//So developers can modify

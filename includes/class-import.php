@@ -327,7 +327,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 					'lat' => number_format($place['location'][0], 5, '.', ''),
 					'lon' => number_format($place['location'][1], 5, '.', ''),
 					'name' => $place['name'],
-					'zip' => $place['contact']['zip_code'],
+					'zip' => $place['contact']['zipCode'],
 					'addr' => $place['contact']['address'],
 					'city' => $place['contact']['city']
 				);

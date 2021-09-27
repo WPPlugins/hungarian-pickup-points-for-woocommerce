@@ -205,23 +205,22 @@ $settings = array(
 	'gls_username' => array(
 		'title' => __('GLS Username', 'vp-woo-pont'),
 		'type' => 'text',
-		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
+		'description' => __("Enter your GLS account's e-mail address.", 'vp-woo-pont')
 	),
 	'gls_password' => array(
 		'title' => __('GLS Password', 'vp-woo-pont'),
 		'type' => 'text',
-		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
+		'description' => __("Enter your GLS account's password.", 'vp-woo-pont')
 	),
 	'gls_client_id' => array(
 		'title' => __('GLS Customer Number', 'vp-woo-pont'),
 		'type' => 'text',
-		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
+		'description' => __("Enter your GLS customer number.", 'vp-woo-pont')
 	),
 	'gls_dev_mode' => array(
 		'title'    => __( 'Enable DEV mode', 'vp-woo-pont' ),
 		'type'     => 'checkbox'
 	),
-
 	'gls_sender_name' => array(
 		'title' => __('Sender name', 'vp-woo-pont'),
 		'type' => 'text',
@@ -259,6 +258,29 @@ $settings = array(
 		'title' => __('Package contents text', 'vp-woo-pont'),
 		'type' => 'textarea',
 		'description' => __('You can use the following shortcodes: {order_number}, {order_items}, {customer_note}', 'vp-woo-pont')
+	),
+	'gls_sticker_size' => array(
+		'type' => 'select',
+		'class' => 'wc-enhanced-select',
+		'title' => __( 'Sticker size', 'vp-woo-pont' ),
+		'default' => 'A4_2x2',
+		'options' => array(
+			'A4_2x2' => __( 'A4_2x2', 'vp-woo-pont' ),
+			'A4_4x1' => __( 'A4_4x1', 'vp-woo-pont' ),
+			'Connect' => __( 'Connect', 'vp-woo-pont' ),
+			'Thermo' => __( 'Thermo', 'vp-woo-pont' ),
+		),
+	),
+	'gls_extra_services' => array(
+		'type' => 'multiselect',
+		'title' => __( 'Enabled services', 'vp-woo-pont' ),
+		'class' => 'wc-enhanced-select',
+		'default' => array(),
+		'options' => array(
+			'FDS' => __('Flexible Delivery Service', 'vp-woo-pont'),
+			'CS1' => __('Contact Service', 'vp-woo-pont'),
+			'SM2' => __('SMS service', 'vp-woo-pont'),
+		)
 	),
 );
 

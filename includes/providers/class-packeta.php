@@ -44,6 +44,12 @@ class VP_Woo_Pont_Packeta {
 			$attributes->addChild('weight', $data['package']['weight']);
 		}
 
+		//Check for COD
+		if($data['package']['cod']) {
+			$attributes->addChild('currency', $data['package']['currency']);
+			$attributes->addChild('cod', $data['package']['total_rounded']);
+		}
+
 		//Convert to xml string
 		$packet = apply_filters('vp_woo_pont_packeta_label', $packet, $data);
 		$xml = $packet->asXML();

@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.3.3
+Version: 1.4
 WC requires at least: 5.0
 WC tested up to: 5.5.2
 */
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.3.3';
+		self::$version = '1.4';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -215,7 +215,7 @@ class VP_Woo_Pont {
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-gls.php' );
 		$this->providers['foxpost'] = new VP_Woo_Pont_Foxpost();
 		$this->providers['packeta'] = new VP_Woo_Pont_Packeta();
-		//$this->providers['gls'] = new VP_Woo_Pont_GLS();
+		$this->providers['gls'] = new VP_Woo_Pont_GLS();
 	}
 
 	//Load locale
@@ -541,7 +541,7 @@ class VP_Woo_Pont {
 			}
 
 			//Create new labels with price and optional icons
-			$label = '<span class="vp-woo-pont-shipping-method-label">'.$method->get_label().': '.$min_cost_label.'</span>';
+			$label = '<span class="vp-woo-pont-shipping-method-label">'.$method->get_label().': <span class="vp-woo-pont-shipping-method-label-price">'.$min_cost_label.'</span></span>';
 
 			//If we need to display small icons below the label(based on customizer option)
 			if(get_option('vp_woo_pont_small_icons', 'yes') == 'yes' && (is_checkout() || is_cart())) {

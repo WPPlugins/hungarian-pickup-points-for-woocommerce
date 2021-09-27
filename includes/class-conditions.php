@@ -32,13 +32,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 					'label' => __('Product category', 'vp-woo-pont'),
 					'options' => array()
 				),
-				'billing_address' => array(
-					"label" => __('Billing address', 'vp-woo-pont'),
-					'options' => array(
-						'eu' => __('Inside the EU', 'vp-woo-pont'),
-						'world' => __('Outside of the EU', 'vp-woo-pont'),
-					)
-				),
 				'billing_country' => array(
 					"label" => __('Billing country', 'vp-woo-pont'),
 					'options' => $countries
@@ -54,12 +47,23 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 				'volume' => array(
 					'label' => __('Package volume', 'vp-woo-pont'),
 					'options' => array()
-				),
-				'provider' => array(
-					'label' => _x( 'Pickup point', 'admin', 'vp-woo-pont' ),
-					'options' => VP_Woo_Pont_Helpers::get_supported_providers()
 				)
 			);
+
+			if($group != 'pricings') {
+				$conditions['provider'] = array(
+					'label' => _x( 'Pickup point', 'admin', 'vp-woo-pont' ),
+					'options' => VP_Woo_Pont_Helpers::get_supported_providers()
+				);
+
+				$conditions['billing_address'] = array(
+					"label" => __('Billing address', 'vp-woo-pont'),
+					'options' => array(
+						'eu' => __('Inside the EU', 'vp-woo-pont'),
+						'world' => __('Outside of the EU', 'vp-woo-pont'),
+					)
+				);
+			}
 
 			//Add category options
 			foreach (get_terms(array('taxonomy' => 'product_cat')) as $category) {
@@ -174,13 +178,20 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 			//Get payment method
 			$payment_method = WC()->session->get('chosen_payment_method');
 
+			//Get billing details
+			$customer = WC()->cart->get_customer();
+			$order_type = ($customer->get_billing_company()) ? 'company' : 'individual';
+
 			//Setup an array to match conditions
 			$cart_details = array(
 				'cart_total' => $cart_total,
 				'product_category' => $cart_categories,
 				'weight' => $cart_weight,
 				'volume' => $cart_volume,
-				'payment_method' => $payment_method
+				'payment_method' => $payment_method,
+				'billing_country' => $customer->get_billing_country(),
+				'billing_address' => $billing_address,
+				'type' => $order_type,
 			);
 
 			//Custom conditions

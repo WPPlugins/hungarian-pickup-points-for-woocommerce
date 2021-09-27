@@ -624,13 +624,14 @@
 .vp-woo-pont-shipping-method {
 
 	&-label {
-
+		position: static !important;
 	}
-
+	
 	&-icons {
 		height: 24px;
 		display: flex;
 		padding-top: 5px;
+		position: static !important;
 
 		i {
 			width: 24px;

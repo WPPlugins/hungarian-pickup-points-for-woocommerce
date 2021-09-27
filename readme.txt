@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar
 Requires at least: 5.5
 Tested up to: 5.8
-Stable tag: 1.3.3
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 = Funkciók =
 
 * Postapont, Foxpost, Packeta(Csomagküldő), GLS, Express One és Pick Pack Pont(Sprinter) választó egy térképen
-* A PRO verzióban lehetőség van Foxpost és Packeta címként generálni, nyomtatni(a többi szolgáltatóhoz is elérhető lesz hamarosan ez funkció)
+* A PRO verzióban lehetőség van Foxpost, Packeta és GLS címkét generálni, nyomtatni(a többi szolgáltatóhoz is elérhető lesz hamarosan ez funkció)
 * A csomagpont listát minden nap automatikusan szinkronizálja, így mindig az aktuálisat mutatja bővítmény frissítése nélkül
 * Jól kinéző, gyors, egyszerű térképes felület(az Alza oldalán lévőre hasonlít)
 * Irányítószám(számlázási adatoknál) alapján automatikusan belenagyít a megfelelő megyére, nem kell helymeghatározást engedélyezni
@@ -48,6 +48,12 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.4
+- Foxpost és Packeta utánvét kezelés
+- GLS címkenyomtatás
+- Számlán a szállítási tétel leírásában benne van a szolgáltató neve és az átvételi hely neve
+- CSS javítás Electro témához
 
 1.3.3
 * GLS csomaglista import hibajavítás

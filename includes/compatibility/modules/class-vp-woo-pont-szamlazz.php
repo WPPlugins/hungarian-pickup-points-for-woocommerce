@@ -43,6 +43,7 @@ class Vp_Woo_Pont_Szamlazz_Compatibility {
 			if($provider_id = $order->get_meta('_vp_woo_pont_provider')) {
 				$providers = VP_Woo_Pont_Helpers::get_supported_providers();
 				$provider_name = $providers[$provider_id];
+				$provider_name .= ', '.$order->get_meta('_vp_woo_pont_point_name');
 
 				//Only if the name of the item is not the same
 				if(strpos($tetel->megnevezes, $provider_name) === false) {
