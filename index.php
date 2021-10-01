@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.4
+Version: 1.4.1
 WC requires at least: 5.0
 WC tested up to: 5.5.2
 */
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.4';
+		self::$version = '1.4.1';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -955,6 +955,26 @@ class VP_Woo_Pont {
 		}
 
 		wp_send_json_success($emails);
+	}
+
+	//Log error message
+	public function log_error_messages($error, $source) {
+		$logger = wc_get_logger();
+		$logger->error(
+			$source.' - '.json_encode($error),
+			array( 'source' => 'vp_woo_pont' )
+		);
+	}
+
+	//Log debug messages
+	public function log_debug_messages($data, $source, $force = false) {
+		if(VP_Woo_Pont_Helpers::get_option('debug', 'no') == 'yes' || $force) {
+			$logger = wc_get_logger();
+			$logger->debug(
+				$source.' - '.json_encode($data),
+				array( 'source' => 'vp_woo_pont' )
+			);
+		}
 	}
 
 }

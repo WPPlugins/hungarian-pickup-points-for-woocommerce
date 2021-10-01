@@ -182,6 +182,13 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 			$customer = WC()->cart->get_customer();
 			$order_type = ($customer->get_billing_company()) ? 'company' : 'individual';
 
+			//Get billing address location
+			$eu_countries = WC()->countries->get_european_union_countries('eu_vat');
+			$billing_address = 'world';
+			if(in_array($customer->get_billing_country(), $eu_countries)) {
+				$billing_address = 'eu';
+			}
+
 			//Setup an array to match conditions
 			$cart_details = array(
 				'cart_total' => $cart_total,

@@ -73,7 +73,11 @@ $settings = array(
 		'type' => 'vp_woo_pont_settings_points_table',
 		'description' => __('You can setup your own pickup points too. Make sure you enter a unique ID(used internally only). These points will show up under the "Custom Provider" name.', 'vp-woo-pont')
 	),
-
+	'debug' => array(
+		'title' => __( 'Developer mode', 'vp-woo-pont' ),
+		'type' => 'checkbox',
+		'desc_tip' => __( 'If turned on, the data sent to the provider during when createing a label will be logged in WooCommerce / Status / Logs. Can be used to debug issues.', 'vp-woo-pont' ),
+	),
 	'section_automation' => array(
 		'title' => __( 'Label generator', 'vp-woo-pont' ).$pro_icon,
 		'type' => 'vp_woo_pont_settings_title',

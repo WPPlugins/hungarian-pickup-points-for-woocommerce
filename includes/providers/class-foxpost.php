@@ -37,7 +37,7 @@ class VP_Woo_Pont_Foxpost {
 		if($data['package']['cod']) {
 			$item['cashOnDeliveryMoney'] = $data['package']['total'];
 		}
-		
+
 		//Create request data
 		$options = array(
 			'items' => array($item)
@@ -46,6 +46,9 @@ class VP_Woo_Pont_Foxpost {
 		//So developers can modify
 		$options = apply_filters('vp_woo_pont_foxpost_label', $options, $data);
 		$auth_header = apply_filters('vp_woo_pont_foxpost_auth_header', 'Basic ' . base64_encode( $this->username . ':' . $this->api_key ), $options);
+
+		//Logging
+		VP_Woo_Pont()->log_debug_messages($options, 'foxpost-create-label');
 
 		//Submit request
 		$request = wp_remote_post( $this->api_url.'parcel/mass-create-parcel', array(
@@ -64,6 +67,7 @@ class VP_Woo_Pont_Foxpost {
 
 		//Check for API errors
 		if(wp_remote_retrieve_response_code( $request ) != 202) {
+			VP_Woo_Pont()->log_error_messages($response, 'foxpost-create-label');
 			$response = wp_remote_retrieve_body( $request );
 			$response = json_decode( $response, true );
 			if($response && $response['errorMessage']) {
@@ -116,6 +120,7 @@ class VP_Woo_Pont_Foxpost {
 
 		//Check for API errors
 		if(wp_remote_retrieve_response_code( $request ) != 202) {
+			VP_Woo_Pont()->log_error_messages($response, 'foxpost-delete-label');
 			$response = wp_remote_retrieve_body( $request );
 			$response = json_decode( $response, true );
 			if($response && $response['errorMessage']) {
@@ -142,6 +147,14 @@ class VP_Woo_Pont_Foxpost {
 
 		//Retrieve JSON payload
 		$data = json_decode(file_get_contents('php://input'));
+
+		//Check if data exists
+		if(!$data) {
+			exit();
+		}
+
+		//Logging
+		VP_Woo_Pont()->log_debug_messages($data, 'foxpost-ipn-process');
 
 		//Check for webhook action, if not create-parcel, cancel processing
 		if(!isset($data->webHookAction) && !$data->webHookAction == 'create-parcel') {
@@ -207,6 +220,7 @@ class VP_Woo_Pont_Foxpost {
 
 		//Check for API errors
 		if(wp_remote_retrieve_response_code( $request ) != 200) {
+			VP_Woo_Pont()->log_error_messages($response, 'foxpost-download-label');
 			if($response && $response['error']) {
 				$has_error = new WP_Error( 'foxpost_create_sticker_error', $response['message'] );
 			} else {

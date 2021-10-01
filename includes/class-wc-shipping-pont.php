@@ -249,7 +249,7 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 	//Get IPN url
 	public function get_webhook_url($provider) {
 		$ipn_id = add_option( '_vp_woo_pont_'.$provider.'_webhook_url', substr(md5(rand()),5)); //this will only store it if doesn't exists yet
-		$url = home_url( '?vp_woo_pont_webhook=' ).get_option('_vp_woo_pont_'.$provider.'_webhook_url').'&provider='.$provider;
+		$url = get_admin_url().'admin-post.php?action=vp_woo_pont_webhook_'.$provider.'&id='.get_option('_vp_woo_pont_'.$provider.'_webhook_url').'&provider='.$provider;
 		return $url;
 	}
 

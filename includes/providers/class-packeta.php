@@ -54,6 +54,9 @@ class VP_Woo_Pont_Packeta {
 		$packet = apply_filters('vp_woo_pont_packeta_label', $packet, $data);
 		$xml = $packet->asXML();
 
+		//Logging
+		VP_Woo_Pont()->log_debug_messages($packet, 'packeta-create-label');
+
 		//Create APi request
 		$request = wp_remote_post( $this->api_url, array(
 			'body' => $xml
@@ -71,6 +74,7 @@ class VP_Woo_Pont_Packeta {
 
 		//Check for errors
 		if($response['status'] == 'fault') {
+			VP_Woo_Pont()->log_error_messages($response, 'packeta-create-label');
 			return new WP_Error( $response['fault'], $response['string'] );
 		}
 
@@ -106,6 +110,7 @@ class VP_Woo_Pont_Packeta {
 
 		//Check for errors
 		if($response['status'] == 'fault') {
+			VP_Woo_Pont()->log_error_messages($response, 'packeta-download-label');
 			return new WP_Error( $response['fault'], $response['string'] );
 		}
 
@@ -160,6 +165,7 @@ class VP_Woo_Pont_Packeta {
 
 		//Check for errors
 		if($response['status'] == 'fault') {
+			VP_Woo_Pont()->log_error_messages($response, 'packeta-delete-label');
 			return new WP_Error( $response['fault'], $response['string'] );
 		}
 

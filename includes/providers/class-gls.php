@@ -92,6 +92,9 @@ class VP_Woo_Pont_GLS {
 			'TypeOfPrinter' => VP_Woo_Pont_Helpers::get_option('gls_sticker_size', 'A4_2x2')
 		);
 
+		//Logging
+		VP_Woo_Pont()->log_debug_messages($options, 'gls-create-label');
+
 		//Submit request
 		$request = wp_remote_post( $this->api_url.'PrintLabels', array(
 			'body'    => json_encode($options),
@@ -112,6 +115,7 @@ class VP_Woo_Pont_GLS {
 
 		//Check for API errors
 		if(count($response['PrintLabelsErrorList']) > 0) {
+			VP_Woo_Pont()->log_error_messages($response, 'gls-create-label');
 			$error = $response['PrintLabelsErrorList'][0];
 			return new WP_Error( 'gls_error_'.$error['ErrorCode'], $error['ErrorDescription'] );
 		}
@@ -169,6 +173,7 @@ class VP_Woo_Pont_GLS {
 			if($error['ErrorCode'] == 4) {
 				return array('success' => true);
 			} else {
+				VP_Woo_Pont()->log_error_messages($response, 'gls-delete-label');
 				return new WP_Error( 'gls_error_'.$error['ErrorCode'], $error['ErrorDescription'] );
 			}
 
