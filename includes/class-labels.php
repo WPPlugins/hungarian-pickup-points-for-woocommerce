@@ -341,6 +341,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$order->delete_meta_data('_vp_woo_pont_parcel_id');
 			$order->delete_meta_data('_vp_woo_pont_parcel_pdf');
 			$order->delete_meta_data('_vp_woo_pont_parcel_number');
+			$order->delete_meta_data('_vp_woo_pont_parcel_pending');
 			$order->save();
 
 			if(isset($label['deleted_locally'])) {

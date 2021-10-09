@@ -39,6 +39,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Check for errors
 			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'postapont-import-points');
 				return false;
 			}
 
@@ -90,6 +91,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Check for errors
 			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'foxpost-import-points');
 				return false;
 			}
 
@@ -141,15 +143,22 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			}
 
 			//Make request for json file
-			$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?lang=hu');
+			$download_folder = VP_Woo_Pont_Helpers::get_download_folder('packeta');
+			$filename = $download_folder['dir'].'packeta-source-file.json';
+			$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?lang=hu', array(
+				'timeout' => 100,
+				'stream' => true,
+				'filename' => $filename
+			));
 
 			//Check for errors
 			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'packeta-import-points');
 				return false;
 			}
 
 			//Get body
-			$body = wp_remote_retrieve_body( $request );
+			$body = file_get_contents($filename);
 
 			//Try to convert into json
 			$json = json_decode( $body );
@@ -188,6 +197,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('packeta', $results);
+
+			//Delete source file
+			unlink($filename);
+
 			return true;
 
 		}
@@ -199,6 +212,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Check for errors
 			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'sprinter-import-points');
 				return false;
 			}
 
@@ -254,6 +268,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Check for errors
 			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'expressone-import-points');
 				return false;
 			}
 
@@ -301,6 +316,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Check for errors
 			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'gls-import-points');
 				return false;
 			}
 

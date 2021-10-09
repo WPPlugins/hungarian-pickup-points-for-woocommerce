@@ -192,7 +192,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 			//Setup an array to match conditions
 			$cart_details = array(
 				'cart_total' => $cart_total,
-				'product_category' => $cart_categories,
+				'product_categories' => $cart_categories,
 				'weight' => $cart_weight,
 				'volume' => $cart_volume,
 				'payment_method' => $payment_method,

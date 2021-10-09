@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar
 Requires at least: 5.5
 Tested up to: 5.8
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,12 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.4.2
+- Foxpost címkegenerálás hibajavítások
+- Packeta import optimalizálás
+- Csomagpont lista importálás hibanaplózása
+- Termék kategória szerinti árazás javítása
 
 1.4.1
 - Hiba és fejlesztői mód naplózás a címkegeneráláskor

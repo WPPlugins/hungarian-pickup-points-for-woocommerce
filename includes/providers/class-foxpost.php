@@ -99,6 +99,8 @@ class VP_Woo_Pont_Foxpost {
 			)
 		);
 
+		VP_Woo_Pont()->log_debug_messages($options, 'foxpost-void-label-request');
+
 		//So developers can modify
 		$options = apply_filters('vp_woo_pont_foxpost_void_label', $options, $data);
 		$auth_header = apply_filters('vp_woo_pont_foxpost_auth_header', 'Basic ' . base64_encode( $this->username . ':' . $this->api_key ), $options);
@@ -135,6 +137,8 @@ class VP_Woo_Pont_Foxpost {
 		$response = json_decode( $response, true );
 		$label = array();
 		$label['success'] = true;
+
+		VP_Woo_Pont()->log_debug_messages($response, 'foxpost-void-label-response');
 
 		return $label;
 	}
@@ -177,6 +181,12 @@ class VP_Woo_Pont_Foxpost {
 		if($item->error) {
 			$error_code = $item->message;
 			$order->add_order_note(sprintf(esc_html__('Unable to create shipping label. Error code: %s', 'vp-woo-pont'), urldecode($error_code)));
+			$order->delete_meta_data('_vp_woo_pont_parcel_id');
+			$order->delete_meta_data('_vp_woo_pont_parcel_pdf');
+			$order->delete_meta_data('_vp_woo_pont_parcel_number');
+			$order->delete_meta_data('_vp_woo_pont_parcel_pending');
+			$order->save();
+			exit();
 		}
 
 		//If all goes well, get the package info, ids and stuff
