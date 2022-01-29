@@ -17,6 +17,102 @@ class VP_Woo_Pont_GLS {
 		if(VP_Woo_Pont_Helpers::get_option('gls_dev_mode', 'no') == 'yes') {
 			$this->api_url = 'https://api.test.mygls.hu/ParcelService.svc/json/';
 		}
+
+		//Load settings
+		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
+
+	}
+
+	public function get_settings($settings) {
+		$gls_settings = array(
+			'section_gls' => array(
+				'title' => __( 'GLS settings', 'vp-woo-pont' ),
+				'type' => 'vp_woo_pont_settings_title',
+				'description' => __( 'Settings related to the GLS provider.', 'vp-woo-pont' ),
+			),
+			'gls_username' => array(
+				'title' => __('GLS Username', 'vp-woo-pont'),
+				'type' => 'text',
+				'description' => __("Enter your GLS account's e-mail address.", 'vp-woo-pont')
+			),
+			'gls_password' => array(
+				'title' => __('GLS Password', 'vp-woo-pont'),
+				'type' => 'text',
+				'description' => __("Enter your GLS account's password.", 'vp-woo-pont')
+			),
+			'gls_client_id' => array(
+				'title' => __('GLS Customer Number', 'vp-woo-pont'),
+				'type' => 'text',
+				'description' => __("Enter your GLS customer number.", 'vp-woo-pont')
+			),
+			'gls_dev_mode' => array(
+				'title'    => __( 'Enable DEV mode', 'vp-woo-pont' ),
+				'type'     => 'checkbox'
+			),
+			'gls_sender_name' => array(
+				'title' => __('Sender name', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'gls_sender_street' => array(
+				'title' => __('Sender address(street)', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'gls_sender_address' => array(
+				'title' => __('Sender address(just the number)', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'gls_sender_address_2' => array(
+				'title' => __('Sender address info(building, stairway, etc...)', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'gls_sender_city' => array(
+				'title' => __('Sender city', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'gls_sender_postcode' => array(
+				'title' => __('Sender postcode', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'gls_sender_phone' => array(
+				'title' => __('Sender phone number', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'gls_sender_email' => array(
+				'title' => __('Sender email address', 'vp-woo-pont'),
+				'type' => 'text',
+				'default' => get_bloginfo('admin_email')
+			),
+			'gls_package_contents' => array(
+				'title' => __('Package contents text', 'vp-woo-pont'),
+				'type' => 'textarea',
+				'description' => __('You can use the following shortcodes: {order_number}, {order_items}, {customer_note}', 'vp-woo-pont')
+			),
+			'gls_sticker_size' => array(
+				'type' => 'select',
+				'class' => 'wc-enhanced-select',
+				'title' => __( 'Sticker size', 'vp-woo-pont' ),
+				'default' => 'A4_2x2',
+				'options' => array(
+					'A4_2x2' => __( 'A4_2x2', 'vp-woo-pont' ),
+					'A4_4x1' => __( 'A4_4x1', 'vp-woo-pont' ),
+					'Connect' => __( 'Connect', 'vp-woo-pont' ),
+					'Thermo' => __( 'Thermo', 'vp-woo-pont' ),
+				),
+			),
+			'gls_extra_services' => array(
+				'type' => 'multiselect',
+				'title' => __( 'Enabled services', 'vp-woo-pont' ),
+				'class' => 'wc-enhanced-select',
+				'default' => array(),
+				'options' => array(
+					'FDS' => __('Flexible Delivery Service', 'vp-woo-pont'),
+					'CS1' => __('Contact Service', 'vp-woo-pont'),
+					'SM2' => __('SMS service', 'vp-woo-pont'),
+				)
+			)
+		);
+
+		return $settings+$gls_settings;
 	}
 
 	public function create_label($data) {
@@ -25,7 +121,7 @@ class VP_Woo_Pont_GLS {
 		$parcel = array(
 			'ClientNumber' => intval($this->api_client_number),
 			'ClientReference' => $data['order_id'],
-			'Content' => $this->get_package_contents_label($data),
+			'Content' => VP_Woo_Pont()->labels->get_package_contents_label($data, 'gls'),
 			'PickupAddress' => array(
 				'Name' => VP_Woo_Pont_Helpers::get_option('gls_sender_name'),
 				'Street' => VP_Woo_Pont_Helpers::get_option('gls_sender_street'),
@@ -38,20 +134,34 @@ class VP_Woo_Pont_GLS {
 				'ContactPhone' => VP_Woo_Pont_Helpers::get_option('gls_sender_phone'),
 				'ContactEmail' => VP_Woo_Pont_Helpers::get_option('gls_sender_email')
 			),
-			'ServiceList' => array(
-				array(
-					'Code' => 'PSD',
-					'PSDParameter' => array(
-						'StringValue' => $data['point_id']
-					)
-				)
-			),
+			'ServiceList' => array(),
 			'DeliveryAddress' => array(
 				'ContactName' => $data['customer']['name'],
 				'ContactPhone' => $data['customer']['phone'],
 				'ContactEmail' => $data['customer']['email']
 			)
 		);
+
+		//If its a pont shipping method
+		if($data['point_id']) {
+			$parcel['ServiceList'][] = array(
+				'Code' => 'PSD',
+				'PSDParameter' => array(
+					'StringValue' => $data['point_id']
+				)
+			);
+		}
+
+		//If its home delivery, define shipping address too
+		if(!$data['point_id']) {
+			$order = wc_get_order($data['order_id']);
+			$parcel['DeliveryAddress']['Name'] = $data['customer']['name'];
+			$parcel['DeliveryAddress']['Street'] = $order->get_shipping_address_1();
+			$parcel['DeliveryAddress']['HouseNumberInfo'] = $order->get_shipping_address_2();
+			$parcel['DeliveryAddress']['City'] = $order->get_shipping_city();
+			$parcel['DeliveryAddress']['ZipCode'] = $order->get_shipping_postcode();
+			$parcel['DeliveryAddress']['CountryIsoCode'] = $order->get_shipping_country();
+		}
 
 		//Check for COD
 		if($data['package']['cod']) {
@@ -192,7 +302,7 @@ class VP_Woo_Pont_GLS {
 	}
 
 	//Replace placeholder in shipping label conents string
-	public function get_package_contents_label($data) {
+	public function get_package_contents_label($data, $provider) {
 
 		//Get order
 		$order = $data['order'];

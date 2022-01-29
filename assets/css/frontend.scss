@@ -17,7 +17,7 @@
 
 .vp-woo-pont-modal {
 	position: fixed;
-	z-index: 1002;
+	z-index: 1151;
 	left: 20px;
 	top: 20px;
 	bottom: 20px;
@@ -227,6 +227,10 @@
 
 				input[type="checkbox"] {
 					display: none;
+
+					&+label {
+						display: block;
+					}
 				}
 
 				input[type="checkbox"]:checked + label:after {
@@ -604,6 +608,7 @@
 	&-sprinter {background-image: url(../images/icon-sprinter.png);}
 	&-expressone {background-image: url(../images/icon-expressone.svg);}
 	&-gls {background-image: url(../images/icon-gls.svg);}
+	&-dpd {background-image: url(../images/icon-dpd.svg);}
 }
 
 @keyframes vp_woo_pont_bounce_anim {
@@ -626,7 +631,7 @@
 	&-label {
 		position: static !important;
 	}
-	
+
 	&-icons {
 		height: 24px;
 		display: flex;

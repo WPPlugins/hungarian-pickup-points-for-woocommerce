@@ -25,6 +25,7 @@ jQuery(document).ready(function($) {
 
 			//If packeta is checked, show/hide api key field
 			$('input#provider-packeta').on('change', this.on_packeta_select);
+			$('input#provider-dpd').on('change', this.on_dpd_select);
 
 			//Init color picker
 			$('.vp-woo-pont-color-picker').wpColorPicker();
@@ -94,6 +95,13 @@ jQuery(document).ready(function($) {
 				$('.step-packeta').hide();
 			}
 		},
+		on_dpd_select: function() {
+			if($(this).prop('checked')) {
+				$('.step-dpd').show();
+			} else {
+				$('.step-dpd').hide();
+			}
+		},
 		validate: function() {
 			var step_id = vp_woo_pont_walkthrough.steps[vp_woo_pont_walkthrough.current_step];
 			var $step = $('.vp-woo-pont-walkthrough-step-'+step_id);
@@ -111,6 +119,12 @@ jQuery(document).ready(function($) {
 					//API key required if packeta selected
 					if($('input#provider-packeta').prop('checked') && $('input[name="packeta_api_key"]').val() == '') {
 						vp_woo_pont_walkthrough.shake($step.find('.step-packeta'));
+						return false;
+					}
+
+					//Username&password required if dpd selected
+					if($('input#provider-dpd').prop('checked') && ($('input[name="dpd_username"]').val() == '' || $('input[name="dpd_password"]').val() == '')) {
+						vp_woo_pont_walkthrough.shake($step.find('.step-dpd'));
 						return false;
 					}
 

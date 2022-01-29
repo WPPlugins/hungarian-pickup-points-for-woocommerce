@@ -1,13 +1,13 @@
-=== Hungarian Pickup Points for WooCommerce ===
+=== Csomagpontok és szállítási címkék WooCommerce-hez ===
 Contributors: passatgt
-Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar
+Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one
 Requires at least: 5.5
-Tested up to: 5.8
-Stable tag: 1.4.2
+Tested up to: 5.9
+Stable tag: 1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Térképes csomagpont választó WooCommerce webáruházakhoz. Foxpost, Postapont, Packeta(Csomagküldő).
+Térképes csomagpont választó és címkenyomtató WooCommerce webáruházakhoz. Foxpost, Postapont, Packeta(Csomagküldő), GLS, DPD, Pick Pack Pont, Express One, DPD
 
 == Description ==
 
@@ -20,8 +20,8 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 
 = Funkciók =
 
-* Postapont, Foxpost, Packeta(Csomagküldő), GLS, Express One és Pick Pack Pont(Sprinter) választó egy térképen
-* A PRO verzióban lehetőség van Foxpost, Packeta és GLS címkét generálni, nyomtatni(a többi szolgáltatóhoz is elérhető lesz hamarosan ez funkció)
+* Postapont, Foxpost, Packeta(Csomagküldő), GLS, Express One, DPD és Pick Pack Pont(Sprinter) és DPD választó egy térképen
+* A PRO verzióban lehetőség van Foxpost, Packeta, GLS, DPD és Posta(MPL) címkét generálni, nyomtatni, házhozszállításra is, nem csak csomagpontra
 * A csomagpont listát minden nap automatikusan szinkronizálja, így mindig az aktuálisat mutatja bővítmény frissítése nélkül
 * Jól kinéző, gyors, egyszerű térképes felület(az Alza oldalán lévőre hasonlít)
 * Irányítószám(számlázási adatoknál) alapján automatikusan belenagyít a megfelelő megyére, nem kell helymeghatározást engedélyezni
@@ -48,6 +48,25 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.5
+- DPD csomagpontok megjelenítése a térképen
+- Posta(MPL) címkenyomtatás
+- DPD címkenyomtatás
+- Packeta, Foxpost, GLS Posta(MPL) és DPD-vel lehet házhozszállításos címkét is generálni, nem csak csomagpontosat
+- Új Foxpost API használata a címkenyomtatáshoz(azonnal megvan a címke, nem kell a webhook-ra várni) - ha korábban használtad, akkor frissíteni kell az API kulcsokat a beállításokban
+- Packeta betölti a külföldi csomagpontokat is
+- Beállíthatod, hogy melyik szolgáltatóra legyen érvényes az ingyenes szállítás kupon
+- Csoportos számlakészítéskor jobb felül látszódik, ha még folyamatban van a generálás
+- Ikonok frissítve, hogy ne legyen levágva az alja/teteje(pl Foxpost)
+- Árkalkuláció adózásos hibajavítás
+- Hibajavítás akkor, ha csak 1 szolgáltató volt használva
+- Javítva, ha 0 ft(vagy üres érték) volt az alapértelmezett ár
+- A térkép z-indexe meg lett emelve, így például az Elementor és a Crocoblock sticky menüje nem takarja el
+- vp_woo_pont_shipping_cost és vp_woo_pont_provider_costs filter egyedi árazás beállításához(fejlesztőknek)
+- Kompatibilitás javítása Flatsome témával
+- Beállításokban az árak konfigurálásánál csak azok a szolgáltatók látszanak, amelyek engedélyezve lettek, hogy ne legyen keveredés
+- Hibajavítás a pont listák importálásának időzítésével kapcsolatban
 
 1.4.2
 - Foxpost címkegenerálás hibajavítások

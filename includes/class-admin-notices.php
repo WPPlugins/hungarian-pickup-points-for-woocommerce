@@ -12,7 +12,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Admin_Notices', false ) ) :
 		private static $notices = array(
 			'welcome' => array(
 				'hide' => 'no',
-			)
+			),
+			'foxpost_update' => array(
+				'hide' => 'no',
+			),
 		);
 
 		//Init notices
@@ -109,11 +112,24 @@ if ( ! class_exists( 'VP_Woo_Pont_Admin_Notices', false ) ) :
 			if ( ! empty( $_GET['welcome'] ) && ! empty( $_GET['page'] ) && $_GET['page'] == 'wc-settings' && ! empty( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'vp-woo-pont-hide-notice' ) ) {
 				self::remove_notice( 'welcome' );
 			}
+
+			// Foxpost update notice.
+			if ( ! empty( $_GET['foxpost_update'] ) && ! empty( $_GET['page'] ) && $_GET['page'] == 'wc-settings' && ! empty( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'vp-woo-pont-hide-notice' ) ) {
+				self::remove_notice( 'foxpost_update' );
+			}
 		}
 
 		//If we have just installed, show a welcome message
 		public static function display_welcome_notice() {
 			include( dirname( __FILE__ ) . '/views/html-notice-welcome.php' );
+		}
+
+		//If we have just installed, show a welcome message
+		public static function display_foxpost_update_notice() {
+			if(VP_Woo_Pont_Helpers::get_option('foxpost_webhook_url', '') != '' && VP_Woo_Pont_Helpers::get_option('foxpost_password') == '') {
+				include( dirname( __FILE__ ) . '/views/html-notice-foxpost-update.php' );
+			}
+
 		}
 
 	}

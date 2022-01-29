@@ -242,6 +242,15 @@
 				padding: 2rem 0 0 0;
 				display: none;
 			}
+
+			.step-dpd {
+				padding: 2rem 0 0 0;
+				display: none;
+
+				input:first-child {
+					margin-bottom: 1em;
+				}
+			}
 		}
 
 		&-step-zone {
@@ -420,14 +429,13 @@
 				display: block;
 			}
 		}
+	}
 
-		.fail {
-			animation: vp_woo_pont_walkthrough_shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
-			transform: translate3d(0, 0, 0);
-			backface-visibility: hidden;
-			perspective: 1000px;
-		}
-
+	&.vp-woo-pont-walkthrough .fail {
+		animation: vp_woo_pont_walkthrough_shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+		transform: translate3d(0, 0, 0);
+		backface-visibility: hidden;
+		perspective: 1000px;
 	}
 }
 

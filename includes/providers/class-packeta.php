@@ -13,6 +13,71 @@ class VP_Woo_Pont_Packeta {
 		$this->api_key = VP_Woo_Pont_Helpers::get_option('packeta_api_key');
 		$this->api_password = VP_Woo_Pont_Helpers::get_option('packeta_api_password');
 		$this->sender_id = VP_Woo_Pont_Helpers::get_option('packeta_sender');
+
+		//Load settings
+		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
+
+	}
+
+	public function get_settings($settings) {
+		$supported_countries = array(
+			'HU' => __('Hungary', 'vp-woo-pont'),
+			'RO' => __('Romania', 'vp-woo-pont'),
+			'SK' => __('Slovakia', 'vp-woo-pont'),
+			'CZ' => __('Czech Republic', 'vp-woo-pont')
+		);
+
+		$packeta_settings = array(
+			'section_packeta' => array(
+				'title' => __( 'Packeta settings', 'vp-woo-pont' ),
+				'type' => 'vp_woo_pont_settings_title',
+				'description' => __( 'Settings related to the Packeta provider.', 'vp-woo-pont' ),
+			),
+			'packeta_api_key' => array(
+				'title' => __('Packeta API key', 'vp-woo-pont'),
+				'type' => 'text',
+				'description' => __('Please enter your Packeta API key if you plan to use it. This is required to get an up to date list of pickup points. Sign in into your Packeta account, click on your name top right and you can find the API key there.', 'vp-woo-pont')
+			),
+			'packeta_api_password' => array(
+				'title' => __('Packeta API password', 'vp-woo-pont'),
+				'type' => 'text',
+				'description' => __('Please enter your Packeta API password. This is required to generate labels for packages. Sign in into your Packeta account, click on your name top right and you can find the API key password there.', 'vp-woo-pont')
+			),
+			'packeta_sender' => array(
+				'title' => __('Sender ID', 'vp-woo-pont'),
+				'type' => 'text',
+				'description' => __('Please enter your SenderID. Sign in into your Packeta account and click User Informations / Senders.', 'vp-woo-pont')
+			),
+			'packeta_countries' => array(
+				'type' => 'vp_woo_pont_settings_checkboxes',
+				'title' => __( 'Enabled countries', 'vp-woo-pont' ),
+				'options' => $supported_countries,
+				'default' => array('HU'),
+				'description' => __('The map will show pickup points from these countries.', 'vp-woo-pont')
+			),
+			'packeta_carriers' => array(
+				'type' => 'vp_woo_pont_settings_packeta_carriers',
+				'title' => __( 'Supported carriers', 'vp-woo-pont' ),
+				'options' => $this->get_supported_carriers(),
+				'description' => __('If you are planning to ship worldwide with home delivery, select the provider you want to use in each country.', 'vp-woo-pont')
+			),
+			'packeta_label_format' => array(
+				'type' => 'select',
+				'class' => 'wc-enhanced-select',
+				'title' => __( 'Label format', 'vp-woo-pont' ),
+				'default' => 'XS',
+				'options' => array(
+					'A6 on A6' => __( 'A6 on A6', 'vp-woo-pont' ),
+					'A7 on A7' => __( 'A7 on A7', 'vp-woo-pont' ),
+					'A6 on A4' => __( 'A6 on A4', 'vp-woo-pont' ),
+					'A7 on A4' => __( 'A7 on A4', 'vp-woo-pont' ),
+					'105x35mm on A4' => __( '105x35mm on A4', 'vp-woo-pont' ),
+					'A8 on A8' => __( 'A8', 'vp-woo-pont' ),
+				),
+			)
+		);
+
+		return $settings+$packeta_settings;
 	}
 
 	public function create_label($data) {
@@ -50,6 +115,20 @@ class VP_Woo_Pont_Packeta {
 			$attributes->addChild('cod', $data['package']['total_rounded']);
 		}
 
+		//Use a different point id, if its home delivery and define shipping address too
+		//ID in this case is the carrier ID set in settings
+		if(!$data['point_id']) {
+			$order = $data['order'];
+			$carrier_id = $this->get_packeta_carrier_from_order($order);
+			$attributes->addressId = $carrier_id;
+			$attributes->addChild('note', $order->get_customer_note());
+			$attributes->addChild('street', $order->get_shipping_address_1());
+			$attributes->addChild('houseNumber', $order->get_shipping_address_2());
+			$attributes->addChild('city', $order->get_shipping_city());
+			$attributes->addChild('zip', $order->get_shipping_postcode());
+			$attributes->value = $this->get_packeta_package_value($data['package'], $carrier_id);
+		}
+
 		//Convert to xml string
 		$packet = apply_filters('vp_woo_pont_packeta_label', $packet, $data);
 		$xml = $packet->asXML();
@@ -75,7 +154,11 @@ class VP_Woo_Pont_Packeta {
 		//Check for errors
 		if($response['status'] == 'fault') {
 			VP_Woo_Pont()->log_error_messages($response, 'packeta-create-label');
-			return new WP_Error( $response['fault'], $response['string'] );
+			$error_messages[] = $response['string'];
+			if(isset($response['fault']) && $response['fault'] == 'PacketAttributesFault') {
+				$error_messages[] = json_encode($response['detail']['attributes']);
+			}
+			return new WP_Error( $response['fault'], implode('; ', $error_messages) );
 		}
 
 		//Else, it was successful
@@ -179,6 +262,70 @@ class VP_Woo_Pont_Packeta {
 	//Return tracking link
 	public function get_tracking_link($parcel_number) {
 		return 'https://tracking.packeta.com/hu/?id='.esc_attr($parcel_number);
+	}
+
+	public function get_supported_carriers($raw = false) {
+
+		//Get the JSON file based on the provider type
+		$download_folders = VP_Woo_Pont_Helpers::get_download_folder();
+		$filename = get_option('_vp_woo_pont_file_packeta_carriers');
+		$filepath = $download_folders['dir'].$filename;
+		$json_file = file_get_contents($filepath);
+
+		//Check if file exists
+		if($json_file === false) {
+			return array();
+		}
+
+		//Check if its a valid json file
+		$json = json_decode($json_file, true);
+		if ($json === null) {
+			return array();
+		}
+
+		//Group by countries
+		$carriers = array();
+		foreach ($json as $carrier) {
+			if(!isset($carriers[$carrier['country']])) {
+				$carriers[$carrier['country']] = array();
+			}
+			$carriers[$carrier['country']][$carrier['id']] = $carrier['name'];
+		}
+
+		if($raw) {
+			return $json;
+		} else {
+			return $carriers;
+		}
+	}
+
+	public function get_packeta_carrier_from_order($order) {
+		$supported_carriers = get_option('vp_woo_pont_packeta_carriers', array());
+		$shipping_country = $order->get_shipping_country();
+		$carrier = '';
+		if(isset($supported_carriers[$shipping_country]) && $supported_carriers[$shipping_country] != '') {
+			$carrier = $supported_carriers[$shipping_country];
+		}
+
+		return $carrier;
+	}
+
+	public function get_packeta_package_value($package, $carrier_id) {
+		$carriers = $this->get_supported_carriers(true);
+		$carrier_currency = $package['currency'];
+		foreach ($carriers as $carrier) {
+			if($carrier['id'] == $carrier_id) {
+				$carrier_currency = $carrier['currency'];
+			}
+		}
+
+		//Check if we need to convert value
+		if($carrier_currency != $package['currency']) {
+			return VP_Woo_Pont_Helpers::convert_currency($carrier_currency, $package['total']);
+		} else {
+			return $package['total'];
+		}
+
 	}
 
 }

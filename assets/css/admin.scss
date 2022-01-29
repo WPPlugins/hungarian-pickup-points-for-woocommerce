@@ -52,6 +52,8 @@ th .vp_woo_pont_pro_label,
 .vp-woo-pont-provider-icon {
 	&-foxpost {background-image: url(../images/icon-foxpost.svg);}
 	&-postapont {background-image: url(../images/icon-postapont-csomagautomata.svg);}
+	&-mpl {background-image: url(../images/icon-postapont-posta.svg);}
+	&-posta {background-image: url(../images/icon-postapont-posta.svg);}
 	&-postapont_10 {background-image: url(../images/icon-postapont-posta.svg);}
 	&-postapont_20 {background-image: url(../images/icon-postapont-mol.svg);}
 	&-postapont_30 {background-image: url(../images/icon-postapont-csomagautomata.svg);}
@@ -61,6 +63,7 @@ th .vp_woo_pont_pro_label,
 	&-sprinter {background-image: url(../images/icon-sprinter.png);}
 	&-expressone {background-image: url(../images/icon-expressone.svg);}
 	&-gls {background-image: url(../images/icon-gls.svg);}
+	&-dpd {background-image: url(../images/icon-dpd.svg);}
 }
 
 .vp-woo-pont-order-details {
@@ -119,7 +122,7 @@ th .vp_woo_pont_pro_label,
 		padding-left: 32px !important;
 	}
 
-	.vp-woo-pont-bulk-actions-icon {
+	.vp-woo-pont-bulk-actions-icon, svg {
 		position: absolute;
 		width: 24px;
 		height: 24px;
@@ -127,4 +130,102 @@ th .vp_woo_pont_pro_label,
 		top: 8px;
 		background: url(../images/icon-label.svg) no-repeat center;
 	}
+}
+
+//Background generate loading indicator
+#wpadminbar ul li#wp-admin-bar-vp-woo-pont-bg-generate-loading {
+	> .ab-empty-item {
+		display: block;
+
+		.loading,
+		.finished {
+			display: flex;
+			align-items: center;
+		}
+
+		.loading em {
+			background: url(../images/icon-sync.svg) no-repeat center;
+			width: 24px;
+			height: 24px;
+			margin-right: 5px;
+			background-size: 24px;
+			animation: vp_woo_pont_spin 1s linear 0s infinite;
+		}
+
+		.finished em {
+			background: url(../images/icon-yes.svg) no-repeat center;
+			width: 24px;
+			height: 24px;
+			margin-right: 5px;
+			background-size: 24px;
+		}
+
+		.finished {
+			display: none;
+		}
+	}
+
+	.admin-color-light & {
+		.ab-empty-item .loading em {
+			background-image: url(../images/icon-sync-dark.svg);
+			opacity: 0.5;
+		}
+
+		.ab-empty-item .finished em {
+			background-image: url(../images/icon-yes-dark.svg);
+			opacity: 0.5;
+		}
+	}
+
+	&-msg .ab-item.ab-empty-item {
+		height: auto;
+		line-height: 18px;
+
+		.loading,
+		.finished {
+			display: block;
+		}
+
+		span {
+			display: block;
+			width: 180px;
+			margin: 0 0 0px 0;
+			white-space: normal;
+			line-height: 18px;
+		}
+
+		a {
+			text-decoration: underline;
+			padding: 0;
+		}
+
+		.finished {
+			display: none;
+		}
+	}
+
+	&.finished {
+		> .ab-empty-item .loading {
+			display: none;
+		}
+
+		> .ab-empty-item .finished {
+			display: flex;
+		}
+
+		#wp-admin-bar-vp-woo-pont-bg-generate-loading-msg {
+			.loading {display: none;}
+			.finished {display: block;}
+		}
+	}
+
+	&.stopped {
+		display: none !important;
+	}
+}
+
+@keyframes vp_woo_pont_spin {
+  100% {
+    transform: rotate(360deg);
+  }
 }

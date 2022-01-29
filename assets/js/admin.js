@@ -9,12 +9,24 @@ jQuery(document).ready(function($) {
 		settings_groups: ['checkbox'],
 		$pricing_table: $('.vp-woo-pont-settings-pricings'),
 		$automations_table: $('.vp-woo-pont-settings-automations'),
+		$packeta_carriers_table: $('.vp-woo-pont-settings–inline-table-packeta-carriers'),
+		$enabled_providers: $('.vp-woo-pont-settings-checkbox-group-enabled_providers'),
 		json_data_points: [],
 		init: function() {
 			this.init_toggle_groups();
+			this.index_packeta_carrier_fields();
 			this.toggle_sections();
 
 			$('.vp-woo-pont-settings-section-title').on('click', this.toggle_section);
+
+			//Packeta carriers buttons
+			this.$packeta_carriers_table.on('click', '.add-row', this.packeta_carrier_add);
+			this.$packeta_carriers_table.on('click', '.delete-row', this.packeta_carrier_remove);
+			this.$packeta_carriers_table.on('change', 'select', this.index_packeta_carrier_fields);
+
+			//When enabled providers changed
+			this.$enabled_providers.on('change', 'input', this.on_provider_change);
+			this.on_provider_change(); //also run on page load
 
 			//Pro version actions
 			$('#woocommerce_vp_woo_pont_pro_email').keypress(this.submit_pro_on_enter);
@@ -330,6 +342,11 @@ jQuery(document).ready(function($) {
 				});
 
 			});
+
+			if(group == 'pricings') {
+				vp_woo_pont_settings.on_provider_change();
+			}
+
 			return false;
 		},
 		add_new_x_row: function(event) {
@@ -660,7 +677,62 @@ jQuery(document).ready(function($) {
 			});
 
 			return false;
+		},
+		packeta_carrier_add: function() {
+			var table = $(this).closest('tbody');
+			var row = $(this).closest('tr');
+			table.append(row.clone());
+			vp_woo_pont_settings.index_packeta_carrier_fields();
+			return false;
+		},
+		packeta_carrier_remove: function() {
+			var row = $(this).closest('tr');
+			row.remove();
+			vp_woo_pont_settings.index_packeta_carrier_fields();
+			return false;
+		},
+		index_packeta_carrier_fields: function() {
+			vp_woo_pont_settings.$packeta_carriers_table.find('tbody tr').each(function(index, row){
+				$(this).find('select').each(function(){
+					var name = $(this).data('name');
+					name = name.replace('X', index);
+					$(this).attr('name', name);
+				});
+
+				var selected_country = $(this).find('.vp-woo-pont-packeta-carriers-table-country select').val();
+				var $carrier_select = $(this).find('.vp-woo-pont-packeta-carriers-table-carrier select');
+				var selected_carrier = $carrier_select.val();
+
+				$carrier_select.find('optgroup').each(function(){
+					if($(this).attr('label') == selected_country) {
+						$(this).removeAttr('hidden');
+
+						if(!$(this).find('option:selected').length) {
+							$carrier_select.find('option').removeAttr('selected');
+							$(this).find('option').first().attr('selected', true);
+						}
+					} else {
+						$(this).attr('hidden', true);
+						$(this).find('option').removeAttr('selected');
+					}
+				});
+
+				if(!$carrier_select.find('option:selected').length) {
+					$carrier_select.find('option').first().attr('selected', true);
+				}
+
+			});
+		},
+		on_provider_change: function() {
+			var enabled_providers = vp_woo_pont_settings.$enabled_providers.find('input:checked');
+			$('.vp-woo-pont-settings-pricing-points li').hide();
+
+			enabled_providers.each(function(){
+				var provider = $(this).val();
+				$('.vp-woo-pont-settings-pricing-points').find('li.provider-'+provider).show();
+			});
 		}
+
   }
 
   //Init settings page
@@ -755,6 +827,10 @@ jQuery(document).ready(function($) {
 		$removeRow: $('.vp-woo-pont-metabox-rows-data-remove'),
 		$replaceRow: $('.vp-woo-pont-metabox-rows-data-replace'),
 		$messages: $('.vp-woo-pont-metabox-messages'),
+		$providerRow: $('.vp-woo-pont-metabox-rows-data-provider'),
+		$homeDeliveryProviders: $('.vp-woo-pont-metabox-rows-data-home-delivery-providers'),
+		$modifyProviderButton: $('#vp_woo_pont_modify_provider'),
+		$homeDeliveryProviderInput: $('input[name="home_delivery_provider"]'),
 		nonce: $('.vp-woo-pont-metabox-content').data('nonce'),
 		order: $('.vp-woo-pont-metabox-content').data('order'),
 		selected_replacement: false,
@@ -764,6 +840,8 @@ jQuery(document).ready(function($) {
 			this.$replaceRow.find('a').on( 'click', this.replace_point );
 			this.$voidRow.find('a').on( 'click', this.void_label );
 			this.$messages.find('a').on( 'click', this.hide_message );
+			this.$modifyProviderButton.on( 'click', this.show_provider_options );
+			this.$homeDeliveryProviderInput.on( 'change', this.on_provider_change );
 			$(document).on( 'click', '.vp-woo-pont-modal-replace #save_point', this.save_replacement_point );
 
 			//Use the heartbeat api to update the order data, if the label was generated in the bg(this is for Foxpost for example, which uses a webhook to notify the store)
@@ -1077,6 +1155,36 @@ jQuery(document).ready(function($) {
 				data.vp_woo_pont_order_id = vp_woo_pont_metabox.order;
 			});
 		},
+		show_provider_options: function() {
+			//Hide the currently selected provider and show a list instead of available options
+			vp_woo_pont_metabox.$providerRow.slideUp();
+			vp_woo_pont_metabox.$homeDeliveryProviders.slideDown();
+			return false;
+		},
+		on_provider_change: function() {
+
+			//Get selected value
+			var label = $('input[name="home_delivery_provider"]:checked').data('label');
+			var id = $('input[name="home_delivery_provider"]:checked').val();
+
+			//Save it with ajax
+			var data = {
+				action: vp_woo_pont_metabox.prefix+'save_provider',
+				nonce: vp_woo_pont_metabox.nonce,
+				order: vp_woo_pont_metabox.order,
+				provider: id
+			};
+
+			//Not that important, so just do it in the background without any loading indicator
+			$.post(ajaxurl, data);
+
+			//Replace selected provider and show just that
+			vp_woo_pont_metabox.$providerRow.find('strong').text(label);
+			vp_woo_pont_metabox.$providerRow.find('i').attr('class', 'vp-woo-pont-provider-icon-'+id);
+			vp_woo_pont_metabox.$providerRow.slideDown();
+			vp_woo_pont_metabox.$homeDeliveryProviders.slideUp();
+
+		}
 	}
 
 	//Metabox
@@ -1107,5 +1215,68 @@ jQuery(document).ready(function($) {
 	if($('.vp-woo-pont-bulk-actions').length) {
 		vp_wo_pont_bulk_actions.init();
 	}
+
+	//Background generate actions
+	var vp_woo_pont_background_actions = {
+		$menu_bar_item: $('#wp-admin-bar-vp-woo-pont-bg-generate-loading'),
+		$link_stop: $('#vp-woo-pont-bg-generate-stop'),
+		$link_refresh: $('#vp-woo-pont-bg-generate-refresh'),
+		finished: false,
+		nonce: '',
+		init: function() {
+			this.$link_stop.on( 'click', this.stop );
+			this.$link_refresh.on( 'click', this.reload_page );
+
+			//Store nonce
+			this.nonce = this.$link_stop.data('nonce');
+
+			//Refresh status every 5 second
+			var refresh_action = this.refresh;
+			setTimeout(refresh_action, 5000);
+
+		},
+		reload_page: function() {
+			location.reload();
+			return false;
+		},
+		stop: function() {
+			var data = {
+				action: 'vp_woo_pont_bg_generate_stop',
+				nonce: vp_woo_pont_background_actions.nonce,
+			}
+
+			$.post(ajaxurl, data, function(response) {
+				vp_woo_pont_background_actions.mark_stopped();
+			});
+			return false;
+		},
+		refresh: function() {
+			var data = {
+				action: 'vp_woo_pont_bg_generate_status',
+				nonce: vp_woo_pont_background_actions.nonce,
+			}
+
+			if(!vp_woo_pont_background_actions.finished) {
+				$.post(ajaxurl, data, function(response) {
+					if(response.data.finished) {
+						vp_woo_pont_background_actions.mark_finished();
+					} else {
+						//Repeat after 5 seconds
+						setTimeout(vp_woo_pont_background_actions.refresh, 5000);
+					}
+
+				});
+			}
+		},
+		mark_finished: function() {
+			this.finished = true;
+			this.$menu_bar_item.addClass('finished');
+		},
+		mark_stopped: function() {
+			this.mark_finished();
+			this.$menu_bar_item.addClass('stopped');
+		}
+	}
+
 
 });

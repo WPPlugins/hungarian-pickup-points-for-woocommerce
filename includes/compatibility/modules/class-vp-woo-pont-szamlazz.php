@@ -32,7 +32,7 @@ class Vp_Woo_Pont_Szamlazz_Compatibility {
 	}
 
 	public static function set_condition($order_details, $order) {
-		$order_details['vp_woo_pont'] = $order->get_meta('_vp_woo_pont_provider');
+		$order_details['vp_woo_pont'] = $order->get_meta('_vp_woo_pont_point_name');
 		return $order_details;
 	}
 
@@ -40,7 +40,7 @@ class Vp_Woo_Pont_Szamlazz_Compatibility {
 		if(is_a($order_item, 'WC_Order_Item_Shipping')) {
 
 			//Check if order has a point provider
-			if($provider_id = $order->get_meta('_vp_woo_pont_provider')) {
+			if($provider_id = $order->get_meta('_vp_woo_pont_provider') && $order->get_meta('_vp_woo_pont_point_name')) {
 				$providers = VP_Woo_Pont_Helpers::get_supported_providers();
 				$provider_name = $providers[$provider_id];
 				$provider_name .= ', '.$order->get_meta('_vp_woo_pont_point_name');

@@ -16,7 +16,7 @@ if(!$saved_values) {
 	<th scope="row" class="titledesc"><?php echo esc_html($data['title']); ?></th>
 	<td class="forminp <?php echo esc_attr( $data['class'] ); ?>">
 
-		<ul class="vp-woo-pont-settings-checkbox-group">
+		<ul class="vp-woo-pont-settings-checkbox-group vp-woo-pont-settings-checkbox-group-<?php echo esc_attr($key); ?>">
 		<?php foreach ($data['options'] as $option_id => $option): ?>
 			<li>
 				<label>

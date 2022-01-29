@@ -10,7 +10,7 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 	public function __construct( $instance_id = 0 ) {
 		$this->id                 = 'vp_pont';
 		$this->instance_id        = absint( $instance_id );
-		$this->method_title       = _x( 'Pickup point', 'admin', 'vp-woo-pont' );
+		$this->method_title       = _x( 'Pickup points & labels', 'admin', 'vp-woo-pont' );
 		$this->method_description = __( 'You can find some extra options under Appearance / WooCommerce / Pickup Points. ', 'vp-woo-pont' );
 		$this->supports           = array(
 			'shipping-zones',
@@ -83,6 +83,16 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 	}
 
 	//Generate html for custom settings fields
+	public function generate_vp_woo_pont_settings_home_delivery_html( $key, $data) {
+		return $this->render_custom_setting_html($key, $data);
+	}
+
+	//Generate html for custom settings fields
+	public function generate_vp_woo_pont_settings_packeta_carriers_html( $key, $data) {
+		return $this->render_custom_setting_html($key, $data);
+	}
+
+	//Generate html for custom settings fields
 	public function render_custom_setting_html($key, $data) {
 		$field_key = $this->get_field_key( $key );
 		$defaults = array(
@@ -95,6 +105,7 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 			'desc_tip' => false,
 			'description' => '',
 			'custom_attributes' => array(),
+			'options' => array()
 		);
 		$data = wp_parse_args( $data, $defaults );
 		$template_name = str_replace('vp_woo_pont_settings_', '', $data['type']);
@@ -222,7 +233,7 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 		update_option( 'vp_woo_pont_automations', $automations );
 
 		//Save checkbox groups
-		$checkbox_groups = array('enabled_providers');
+		$checkbox_groups = array('enabled_providers', 'packeta_countries', 'free_shipping');
 		foreach ($checkbox_groups as $checkbox_group) {
 			$checkbox_values = array();
 			if ( isset( $_POST['vp_woo_pont_'.$checkbox_group] ) ) {
@@ -239,18 +250,29 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 			VP_Woo_Pont_Import_Database::get_packeta_json($new_api_key);
 		}
 
+		//Save home delivery options
+		$home_delivery = array();
+		if ( isset( $_POST['vp_woo_pont_home_delivery'] ) ) {
+			foreach ($_POST['vp_woo_pont_home_delivery'] as $shipping_method_id => $provider_id) {
+				$home_delivery[sanitize_text_field($shipping_method_id)] = sanitize_text_field($provider_id);
+			}
+			update_option('vp_woo_pont_home_delivery', $home_delivery);
+		}
+
+		//Save packeta home delivery carriers
+		$packeta_carriers = array();
+		if ( isset( $_POST['wc_billingo_plus_packeta_carriers'] ) ) {
+			foreach ($_POST['wc_billingo_plus_packeta_carriers'] as $country_group => $info) {
+				$packeta_carriers[sanitize_text_field($info['country'])] = sanitize_text_field($info['carrier']);
+			}
+			update_option('vp_woo_pont_packeta_carriers', $packeta_carriers);
+		}
+
 	}
 
 	public function get_available_providers() {
 		$providers = VP_Woo_Pont_Helpers::get_supported_providers();
 		return $providers;
-	}
-
-	//Get IPN url
-	public function get_webhook_url($provider) {
-		$ipn_id = add_option( '_vp_woo_pont_'.$provider.'_webhook_url', substr(md5(rand()),5)); //this will only store it if doesn't exists yet
-		$url = get_admin_url().'admin-post.php?action=vp_woo_pont_webhook_'.$provider.'&id='.get_option('_vp_woo_pont_'.$provider.'_webhook_url').'&provider='.$provider;
-		return $url;
 	}
 
 	public function get_bulk_zip_error() {
@@ -273,6 +295,37 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 		} else {
 			return wc_get_order_statuses();
 		}
+	}
+
+	public function get_supported_packeta_carriers() {
+
+		//Get the JSON file based on the provider type
+		$download_folders = VP_Woo_Pont_Helpers::get_download_folder();
+		$filename = get_option('_vp_woo_pont_file_packeta_carriers');
+		$filepath = $download_folders['dir'].$filename;
+		$json_file = file_get_contents($filepath);
+
+		//Check if file exists
+		if($json_file === false) {
+			return array();
+		}
+
+		//Check if its a valid json file
+		$json = json_decode($json_file, true);
+		if ($json === null) {
+			return array();
+		}
+
+		//Group by countries
+		$carriers = array();
+		foreach ($json as $carrier) {
+			if(!isset($carriers[$carrier['country']])) {
+				$carriers[$carrier['country']] = array();
+			}
+			$carriers[$carrier['country']][$carrier['id']] = $carrier['name'];
+		}
+
+		return array();
 	}
 
 }

@@ -37,6 +37,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 					<p class="description">A Packeta átvevőpont lista letöltéséhez szükség van az API kulcsodra. Lépj be a Packeta fiókodba, kattints a nevedre jobb felül és ott látni fogod az API kulcsot.</p>
 				</div>
+				<div class="step-dpd">
+					<h3>Add meg a DPD Weblabel belépési adataidat</h3>
+					<div class="vp-woo-pont-walkthrough-step-field">
+						<input type="text" name="dpd_username" placeholder="Weblabel felhasználónév">
+						<input type="text" name="dpd_password" placeholder="Weblabel jelszó">
+					</div>
+					<p class="description">A DPD átvevőpont lista letöltéséhez szükség van a Weblabel-es felhasználónévre és jelszóra.</p>
+				</div>
 			</div>
 			<div class="vp-woo-pont-walkthrough-step vp-woo-pont-walkthrough-step-cost">
 				<h3>Mennyi legyen a szállítási költség?</h3>

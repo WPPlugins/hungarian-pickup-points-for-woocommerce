@@ -12,7 +12,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 
 			//Only load this if needed
 			if(!get_option('_vp_woo_pont_walkthrough_finished')) {
-				
+
 				//Admin assets
 				add_action( 'admin_init', array( __CLASS__, 'assets' ) );
 
@@ -81,9 +81,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 				}
 			}
 
-			//Packate api key
-			if(isset($_POST['packeta_api_key']) && !empty($_POST['packeta_api_key'])) {
-				$options['packeta_api_key'] = sanitize_text_field($_POST['packeta_api_key']);
+			//Packate api key, DPD Weblabel login
+			$text_fields = ['packeta_api_key', 'dpd_username', 'dpd_password'];
+			foreach ($text_fields as $field_id) {
+				if(isset($_POST[$field_id]) && !empty($_POST[$field_id])) {
+					$options[$field_id] = sanitize_text_field($_POST[$field_id]);
+				}
 			}
 
 			//Title
@@ -131,6 +134,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 			update_option('vp_woo_pont_pricing', $costs );
 			update_option('woocommerce_vp_pont_settings', $options );
 			update_option('_vp_woo_pont_walkthrough_finished', true);
+
+			//Run import again
+			VP_Woo_Pont_Import_Database::schedule_actions();
 
 			//Return response
 			wp_send_json_success();

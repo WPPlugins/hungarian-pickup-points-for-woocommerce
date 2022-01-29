@@ -68,6 +68,12 @@ $settings = array(
 			'high'    => _x( 'Highest', 'Tax status', 'vp-woo-pont' ),
 		),
 	),
+	'free_shipping' => array(
+		'type' => 'vp_woo_pont_settings_checkboxes',
+		'title' => __( 'Free shipping coupon applies to the following providers', 'vp-woo-pont' ),
+		'options' => $this->get_available_providers(),
+		'default' => array()
+	),
 	'points_manager' => array(
 		'title' => _x('Pickup points', 'admin', 'vp-woo-pont'),
 		'type' => 'vp_woo_pont_settings_points_table',
@@ -82,6 +88,11 @@ $settings = array(
 		'title' => __( 'Label generator', 'vp-woo-pont' ).$pro_icon,
 		'type' => 'vp_woo_pont_settings_title',
 		'description' => __( 'Settings related to automations and labels. Every function in this section will only work if you have the PRO version activated.', 'vp-woo-pont' ),
+	),
+	'home_delivery_providers' => array(
+		'type' => 'vp_woo_pont_settings_home_delivery',
+		'title' => __('Home delivery providers', 'vp-woo-pont'),
+		'description' => __( 'Pair your existing shipping methods with home delivery providers. If you are using the automated label generation, it will use this provider to generate the label if the shipping method is a match.', 'vp-woo-pont' ),
 	),
 	'automations' => array(
 		'type' => 'vp_woo_pont_settings_automations',
@@ -118,174 +129,7 @@ $settings = array(
 		'disabled' => (!class_exists('ZipArchive')),
 		'desc_tip' => __( 'If you want to download multiple shipping labels at once, this option will create a ZIP file with separate PDF files(the default option will merge all invoices into a single PDF).', 'vp-woo-pont' ),
 		'description' => $this->get_bulk_zip_error()
-	),
-
-	'section_packeta' => array(
-		'title' => __( 'Packeta settings', 'vp-woo-pont' ),
-		'type' => 'vp_woo_pont_settings_title',
-		'description' => __( 'Settings related to the Packeta provider.', 'vp-woo-pont' ),
-	),
-	'packeta_api_key' => array(
-		'title' => __('Packeta API key', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __('Please enter your Packeta API key if you plan to use it. This is required to get an up to date list of pickup points. Sign in into your Packeta account, click on your name top right and you can find the API key there.', 'vp-woo-pont')
-	),
-	'packeta_api_password' => array(
-		'title' => __('Packeta API password', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __('Please enter your Packeta API password. This is required to generate labels for packages. Sign in into your Packeta account, click on your name top right and you can find the API key password there.', 'vp-woo-pont')
-	),
-	'packeta_sender' => array(
-		'title' => __('Sender ID', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __('Please enter your SenderID. Sign in into your Packeta account and click User Informations / Senders.', 'vp-woo-pont')
-	),
-	'packeta_label_format' => array(
-		'type' => 'select',
-		'class' => 'wc-enhanced-select',
-		'title' => __( 'Label format', 'vp-woo-pont' ),
-		'default' => 'XS',
-		'options' => array(
-			'A6 on A6' => __( 'A6 on A6', 'vp-woo-pont' ),
-			'A7 on A7' => __( 'A7 on A7', 'vp-woo-pont' ),
-			'A6 on A4' => __( 'A6 on A4', 'vp-woo-pont' ),
-			'A7 on A4' => __( 'A7 on A4', 'vp-woo-pont' ),
-			'105x35mm on A4' => __( '105x35mm on A4', 'vp-woo-pont' ),
-			'A8 on A8' => __( 'A8', 'vp-woo-pont' ),
-		),
-	),
-	'section_foxpost' => array(
-		'title' => __( 'Foxpost settings', 'vp-woo-pont' ),
-		'type' => 'vp_woo_pont_settings_title',
-		'description' => __( 'Settings related to the Foxpost provider.', 'vp-woo-pont' ),
-	),
-	'foxpost_username' => array(
-		'title' => __('Foxpost e-mail', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __("Enter your Foxpost account's e-mail address.", 'vp-woo-pont')
-	),
-	'foxpost_webhook_url' => array(
-		'title' => __( 'Foxpost Webhook URL', 'vp-woo-pont' ),
-		'type' => 'vp_woo_pont_settings_webhook',
-		'default' => $this->get_webhook_url('foxpost'),
-		'custom_attributes' => array(
-			'readonly' => 'readonly'
-		),
-		'description' => __( 'Your webshop can get notified when a label has been created or when the tracking status changed. Sign in into your Foxpost account and enter this URL on the Settings / Webhook URL field.', 'vp-woo-pont' )
-	),
-	'foxpost_api_key' => array(
-		'title' => __('Foxpost API key', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __('Please enter your Foxpost API key. This is required for to generate a label. Sign in into your Foxpost account, click Settings and enter an API key there. Use the same value in this field.', 'vp-woo-pont')
-	),
-	'foxpost_parcel_size' => array(
-		'type' => 'select',
-		'class' => 'wc-enhanced-select',
-		'title' => __( 'Parcel size', 'vp-woo-pont' ),
-		'default' => 'XS',
-		'options' => array(
-			'XS' => __( 'XS', 'vp-woo-pont' ),
-			'S' => __( 'S', 'vp-woo-pont' ),
-			'M' => __( 'M', 'vp-woo-pont' ),
-			'L' => __( 'L', 'vp-woo-pont' ),
-			'XL' => __( 'XL', 'vp-woo-pont' ),
-		),
-	),
-	'foxpost_sticker_size' => array(
-		'type' => 'select',
-		'class' => 'wc-enhanced-select',
-		'title' => __( 'Sticker size', 'vp-woo-pont' ),
-		'default' => 'A7',
-		'options' => array(
-			'a7' => __( 'A7', 'vp-woo-pont' ),
-			'a5' => __( 'A5', 'vp-woo-pont' ),
-		),
-	),
-	'section_gls' => array(
-		'title' => __( 'GLS settings', 'vp-woo-pont' ),
-		'type' => 'vp_woo_pont_settings_title',
-		'description' => __( 'Settings related to the GLS provider.', 'vp-woo-pont' ),
-	),
-	'gls_username' => array(
-		'title' => __('GLS Username', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __("Enter your GLS account's e-mail address.", 'vp-woo-pont')
-	),
-	'gls_password' => array(
-		'title' => __('GLS Password', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __("Enter your GLS account's password.", 'vp-woo-pont')
-	),
-	'gls_client_id' => array(
-		'title' => __('GLS Customer Number', 'vp-woo-pont'),
-		'type' => 'text',
-		'description' => __("Enter your GLS customer number.", 'vp-woo-pont')
-	),
-	'gls_dev_mode' => array(
-		'title'    => __( 'Enable DEV mode', 'vp-woo-pont' ),
-		'type'     => 'checkbox'
-	),
-	'gls_sender_name' => array(
-		'title' => __('Sender name', 'vp-woo-pont'),
-		'type' => 'text',
-	),
-	'gls_sender_street' => array(
-		'title' => __('Sender address(street)', 'vp-woo-pont'),
-		'type' => 'text',
-	),
-	'gls_sender_address' => array(
-		'title' => __('Sender address(just the number)', 'vp-woo-pont'),
-		'type' => 'text',
-	),
-	'gls_sender_address_2' => array(
-		'title' => __('Sender address info(building, stairway, etc...)', 'vp-woo-pont'),
-		'type' => 'text',
-	),
-	'gls_sender_city' => array(
-		'title' => __('Sender city', 'vp-woo-pont'),
-		'type' => 'text',
-	),
-	'gls_sender_postcode' => array(
-		'title' => __('Sender postcode', 'vp-woo-pont'),
-		'type' => 'text',
-	),
-	'gls_sender_phone' => array(
-		'title' => __('Sender phone number', 'vp-woo-pont'),
-		'type' => 'text',
-	),
-	'gls_sender_email' => array(
-		'title' => __('Sender email address', 'vp-woo-pont'),
-		'type' => 'text',
-		'default' => get_bloginfo('admin_email')
-	),
-	'gls_package_contents' => array(
-		'title' => __('Package contents text', 'vp-woo-pont'),
-		'type' => 'textarea',
-		'description' => __('You can use the following shortcodes: {order_number}, {order_items}, {customer_note}', 'vp-woo-pont')
-	),
-	'gls_sticker_size' => array(
-		'type' => 'select',
-		'class' => 'wc-enhanced-select',
-		'title' => __( 'Sticker size', 'vp-woo-pont' ),
-		'default' => 'A4_2x2',
-		'options' => array(
-			'A4_2x2' => __( 'A4_2x2', 'vp-woo-pont' ),
-			'A4_4x1' => __( 'A4_4x1', 'vp-woo-pont' ),
-			'Connect' => __( 'Connect', 'vp-woo-pont' ),
-			'Thermo' => __( 'Thermo', 'vp-woo-pont' ),
-		),
-	),
-	'gls_extra_services' => array(
-		'type' => 'multiselect',
-		'title' => __( 'Enabled services', 'vp-woo-pont' ),
-		'class' => 'wc-enhanced-select',
-		'default' => array(),
-		'options' => array(
-			'FDS' => __('Flexible Delivery Service', 'vp-woo-pont'),
-			'CS1' => __('Contact Service', 'vp-woo-pont'),
-			'SM2' => __('SMS service', 'vp-woo-pont'),
-		)
-	),
+	)
 );
 
-return $settings;
+return apply_filters('vp_woo_pont_global_settings', $settings);

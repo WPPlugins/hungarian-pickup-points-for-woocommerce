@@ -4,59 +4,127 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class VP_Woo_Pont_Foxpost {
-	protected $api_url = 'https://api.csomagvarazslo.hu/v2/';
+	protected $api_url = 'https://webapi.foxpost.hu/api/';
 	protected $username = '';
+	protected $password = '';
 	protected $api_key = '';
-	protected $webhook_url = '';
 
 	public function __construct() {
 		$this->username = VP_Woo_Pont_Helpers::get_option('foxpost_username');
+		$this->password = VP_Woo_Pont_Helpers::get_option('foxpost_password');
 		$this->api_key = VP_Woo_Pont_Helpers::get_option('foxpost_api_key');
-		$this->webhook_url = get_option( '_vp_woo_pont_foxpost_webhook_url');
 
-		//Process IPN requests
-		add_action( 'admin_post_vp_woo_pont_webhook_foxpost', array( $this, 'ipn_process' ) );
-		add_action( 'admin_post_nopriv_vp_woo_pont_webhook_foxpost', array( $this, 'ipn_process' ) );
+		//Load settings
+		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
 
+	}
+
+	public function get_settings($settings) {
+		$foxpost_settings = array(
+			'section_foxpost' => array(
+				'title' => __( 'Foxpost settings', 'vp-woo-pont' ),
+				'type' => 'vp_woo_pont_settings_title',
+				'description' => __( 'Settings related to the Foxpost provider.', 'vp-woo-pont' ),
+			),
+			'foxpost_username' => array(
+				'title' => __('Ecomm code', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'foxpost_password' => array(
+				'title' => __('Ecomm password', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'foxpost_api_key' => array(
+				'title' => __('Ecomm API key', 'vp-woo-pont'),
+				'type' => 'text',
+			),
+			'foxpost_parcel_size' => array(
+				'type' => 'select',
+				'class' => 'wc-enhanced-select',
+				'title' => __( 'Parcel size', 'vp-woo-pont' ),
+				'default' => 'XS',
+				'options' => array(
+					'XS' => __( 'XS', 'vp-woo-pont' ),
+					'S' => __( 'S', 'vp-woo-pont' ),
+					'M' => __( 'M', 'vp-woo-pont' ),
+					'L' => __( 'L', 'vp-woo-pont' ),
+					'XL' => __( 'XL', 'vp-woo-pont' ),
+				),
+			),
+			'foxpost_sticker_size' => array(
+				'type' => 'select',
+				'class' => 'wc-enhanced-select',
+				'title' => __( 'Sticker size', 'vp-woo-pont' ),
+				'default' => 'A7',
+				'options' => array(
+					'a7' => __( 'A7', 'vp-woo-pont' ),
+					'a5' => __( 'A5', 'vp-woo-pont' ),
+					'a6' => __( 'A6', 'vp-woo-pont' ),
+					'_85X85' => __( '_85X85', 'vp-woo-pont' )
+				),
+			),
+			'foxpost_package_contents' => array(
+				'title' => __('Package contents text', 'vp-woo-pont'),
+				'type' => 'textarea',
+				'description' => __('You can use the following shortcodes: {order_number}, {order_items}, {customer_note}', 'vp-woo-pont')
+			),
+		);
+
+		return $settings+$foxpost_settings;
 	}
 
 	public function create_label($data) {
 
 		//Create item
+		$comment = VP_Woo_Pont()->labels->get_package_contents_label($data, 'foxpost');
 		$item = array(
-			'apiExternalId' => $data['order_id'],
+			'comment' => substr($comment,0,50), //50 character limit
+			'deliveryNote' => $data['order']->get_customer_note(),
+			'orderId' => $data['order_id'],
 			'recipientName' => $data['customer']['name'],
 			'recipientPhone' => $data['customer']['phone'],
 			'recipientEmail' => $data['customer']['email'],
-			'aptIdentifier' => $data['point_id'],
-			'parcelSizeId' => VP_Woo_Pont_Helpers::get_option('foxpost_parcel_size', 'XS'),
-			'parcelType' => 'apt'
+			'size' => strtolower(VP_Woo_Pont_Helpers::get_option('foxpost_parcel_size', 'XS')),
 		);
+
+		//If its a point order
+		if($data['point_id']) {
+			$item['destination'] = $data['point_id'];
+			$item['sendType'] = 'APM';
+		}
+
+		//If its home delivery
+		if(!$data['point_id']) {
+			$order = $data['order'];
+			$item['sendType'] = 'HD';
+			$item['recipientAddress'] = implode(' ', array($order->get_shipping_address_1(), $order->get_shipping_address_2()));
+			$item['recipientCity'] = $order->get_shipping_city();
+			$item['recipientZip'] = $order->get_shipping_postcode();
+		}
 
 		//Check for COD
 		if($data['package']['cod']) {
-			$item['cashOnDeliveryMoney'] = $data['package']['total'];
+			$item['cod'] = $data['package']['total'];
 		}
 
 		//Create request data
-		$options = array(
-			'items' => array($item)
-		);
+		$options = array($item);
 
 		//So developers can modify
 		$options = apply_filters('vp_woo_pont_foxpost_label', $options, $data);
-		$auth_header = apply_filters('vp_woo_pont_foxpost_auth_header', 'Basic ' . base64_encode( $this->username . ':' . $this->api_key ), $options);
+		$auth_header = apply_filters('vp_woo_pont_foxpost_auth_header', 'Basic ' . base64_encode( $this->username . ':' . $this->password ), $options);
 
 		//Logging
 		VP_Woo_Pont()->log_debug_messages($options, 'foxpost-create-label');
 
 		//Submit request
-		$request = wp_remote_post( $this->api_url.'parcel/mass-create-parcel', array(
+		$request = wp_remote_post( $this->api_url.'parcel', array(
 			'body'    => json_encode($options),
 			'headers' => array(
 				'Authorization' => $auth_header,
 				'Content-Type' => 'application/json',
 				'Accept' => 'application/json',
+				'api-key' => $this->api_key
 			),
 		));
 
@@ -65,70 +133,121 @@ class VP_Woo_Pont_Foxpost {
 			return $request;
 		}
 
-		//Check for API errors
-		if(wp_remote_retrieve_response_code( $request ) != 202) {
+		//Parse response
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_decode( $response, true );
+
+		//Check for HTTP errors
+		if(wp_remote_retrieve_response_code( $request ) != 201) {
 			VP_Woo_Pont()->log_error_messages($response, 'foxpost-create-label');
-			$response = wp_remote_retrieve_body( $request );
-			$response = json_decode( $response, true );
-			if($response && $response['errorMessage']) {
-				return new WP_Error( 'foxpost_error_'.$response['error'], $response['errorMessage'] );
+			if(isset($response['error'])) {
+				return new WP_Error( 'foxpost_error_unknown', $response['error'] );
 			} else {
 				return new WP_Error( 'foxpost_error_unknown', __('Unknown error', 'vp-woo-pont') );
 			}
 		}
 
-		//Check for success
-		$response = wp_remote_retrieve_body( $request );
-		$response = json_decode( $response, true );
-		$label = array();
-		$label['success'] = true;
-		$label['pending'] = true;
+		//Check for errors
+		if(!$response['valid']) {
+			VP_Woo_Pont()->log_error_messages($response, 'packeta-create-label');
+			$package = $response['parcels'][0];
+			$error_messages = array();
+			if(isset($package['errors'])) {
+				foreach ($package['errors'] as $fault) {
+					$error_messages[] = $fault['message'];
+					$error_messages[] = $fault['field'];
+				}
+			}
+			return new WP_Error( 'bad_request', implode('; ', $error_messages) );
+		}
 
+		//Else, it was successful
+		$parcel_number = $response['parcels'][0]['clFoxId'];
+
+		//Next, generate the PDF label
+		$label_size = VP_Woo_Pont_Helpers::get_option('foxpost_sticker_size', 'A5');
+		$request = wp_remote_post( $this->api_url.'label/'.strtoupper($label_size), array(
+			'body'    => json_encode(array($parcel_number)),
+			'headers' => array(
+				'Authorization' => $auth_header,
+				'Content-Type' => 'application/json',
+				'api-key' => $this->api_key
+			),
+		));
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Parse response
+		$response = wp_remote_retrieve_body( $request );
+
+		//Check for errors
+		if(wp_remote_retrieve_response_code( $request ) != 200) {
+			$response = json_decode( $response, true );
+			VP_Woo_Pont()->log_error_messages($response, 'foxpost-download-label');
+			return new WP_Error( $response['statusCode'], $response['statusCodeValue'] );
+		}
+
+		//Now we have the PDF as base64, save it
+		$pdf = $response;
+
+		//Try to save PDF file
+		$pdf_file = VP_Woo_Pont_Labels::get_pdf_file_path('foxpost', $data['order_id']);
+		VP_Woo_Pont_Labels::save_pdf_file($pdf, $pdf_file);
+
+		//Create response
+		$label = array();
+		$label['id'] = $parcel_number;
+		$label['number'] = $parcel_number;
+		$label['pdf'] = $pdf_file['name'];
+
+		//Return file name, package ID, tracking number which will be stored in order meta
 		return $label;
 	}
 
 	public function void_label($data) {
 
 		//Create request data
-		$options = array(
-			'items' => array(
-				array(
-					'clfoxId' => $data['parcel_number'],
-					'apiExternalId' => $data['order_id']
-				)
-			)
-		);
-
-		VP_Woo_Pont()->log_debug_messages($options, 'foxpost-void-label-request');
+		VP_Woo_Pont()->log_debug_messages($data, 'foxpost-void-label-request');
 
 		//So developers can modify
-		$options = apply_filters('vp_woo_pont_foxpost_void_label', $options, $data);
-		$auth_header = apply_filters('vp_woo_pont_foxpost_auth_header', 'Basic ' . base64_encode( $this->username . ':' . $this->api_key ), $options);
+		$options = apply_filters('vp_woo_pont_foxpost_void_label', $data, $data);
+		$auth_header = apply_filters('vp_woo_pont_foxpost_auth_header', 'Basic ' . base64_encode( $this->username . ':' . $this->password ), $options);
 
 		//Submit request
-		$request = wp_remote_post( $this->api_url.'parcel/mass-delete-parcel', array(
-			'body'    => json_encode($options),
+		$request = wp_remote_request( $this->api_url.'parcel/'.$options['parcel_number'], array(
+			'method' => 'DELETE',
 			'headers' => array(
 				'Authorization' => $auth_header,
 				'Content-Type' => 'application/json',
 				'Accept' => 'application/json',
+				'api-key' => $this->api_key
 			),
 		));
-
 		//Check for errors
 		if(is_wp_error($request)) {
 			return $request;
 		}
 
 		//Check for API errors
-		if(wp_remote_retrieve_response_code( $request ) != 202) {
-			VP_Woo_Pont()->log_error_messages($response, 'foxpost-delete-label');
+		if(wp_remote_retrieve_response_code( $request ) != 204) {
 			$response = wp_remote_retrieve_body( $request );
 			$response = json_decode( $response, true );
-			if($response && $response['errorMessage']) {
-				return new WP_Error( 'foxpost_error_'.$response['error'], $response['errorMessage'] );
+
+			//If INVALID_PARCEL_ID, that means it was deleted on foxpost already
+			if($response['error'] == 'INVALID_PARCEL_ID') {
+				$label = array();
+				$label['success'] = true;
+				return $label;
 			} else {
-				return new WP_Error( 'foxpost_error_unknown', __('Unknown error', 'vp-woo-pont') );
+				VP_Woo_Pont()->log_error_messages($response, 'foxpost-delete-label');
+				if($response && $response['error']) {
+					return new WP_Error( 'foxpost_error_'.$response['status'], $response['error'] );
+				} else {
+					return new WP_Error( 'foxpost_error_unknown', __('Unknown error', 'vp-woo-pont') );
+				}
 			}
 		}
 
@@ -141,127 +260,6 @@ class VP_Woo_Pont_Foxpost {
 		VP_Woo_Pont()->log_debug_messages($response, 'foxpost-void-label-response');
 
 		return $label;
-	}
-
-	//Process webhook request
-	public function ipn_process() {
-
-		//Set response header
-		status_header(200);
-
-		//Retrieve JSON payload
-		$data = json_decode(file_get_contents('php://input'));
-
-		//Check if data exists
-		if(!$data) {
-			exit();
-		}
-
-		//Logging
-		VP_Woo_Pont()->log_debug_messages($data, 'foxpost-ipn-process');
-
-		//Check for webhook action, if not create-parcel, cancel processing
-		if(!isset($data->webHookAction) && !$data->webHookAction == 'create-parcel') {
-			exit();
-		}
-
-		//API returns an array, we only need one item
-		$item = $data->items[0];
-
-		//Get order
-		$order_id = $item->apiExternalId;
-		$order = wc_get_order($order_id);
-
-		//Make sure the order still exists
-		if(!$order) {
-			exit();
-		}
-
-		//Check for errors. If there is an error, log it
-		if($item->error) {
-			$error_code = $item->message;
-			$order->add_order_note(sprintf(esc_html__('Unable to create shipping label. Error code: %s', 'vp-woo-pont'), urldecode($error_code)));
-			$order->delete_meta_data('_vp_woo_pont_parcel_id');
-			$order->delete_meta_data('_vp_woo_pont_parcel_pdf');
-			$order->delete_meta_data('_vp_woo_pont_parcel_number');
-			$order->delete_meta_data('_vp_woo_pont_parcel_pending');
-			$order->save();
-			exit();
-		}
-
-		//If all goes well, get the package info, ids and stuff
-		$parcel_id = $item->parcelSendingCode;
-		$parcel_number = $item->clfoxId;
-
-		//Save these infos
-		$order->update_meta_data('_vp_woo_pont_parcel_id', $parcel_id);
-		$order->update_meta_data('_vp_woo_pont_parcel_number', $parcel_number);
-		$order->save();
-
-		//And try to generate a label
-		$options = array(
-			'stickerSize' => VP_Woo_Pont_Helpers::get_option('foxpost_sticker_size', 'a7'),
-			'items' => array(
-				array(
-					'clfoxId' => $parcel_number
-				)
-			)
-		);
-
-		//Submit request
-		$request = wp_remote_post( $this->api_url.'parcel/create-sticker', array(
-			'body'    => json_encode($options),
-			'headers' => array(
-				'Authorization' => 'Basic ' . base64_encode( $this->username . ':' . $this->api_key ),
-				'Content-Type' => 'application/json',
-				'Accept' => 'application/json',
-			),
-		));
-
-		//Check for errors
-		$has_error = false;
-		if(is_wp_error($request)) {
-			$has_error = $request;
-		}
-
-		//Get response
-		$response = wp_remote_retrieve_body( $request );
-		$response = json_decode( $response, true );
-
-		//Check for API errors
-		if(wp_remote_retrieve_response_code( $request ) != 200) {
-			VP_Woo_Pont()->log_error_messages($response, 'foxpost-download-label');
-			if($response && $response['error']) {
-				$has_error = new WP_Error( 'foxpost_create_sticker_error', $response['message'] );
-			} else {
-				$has_error = new WP_Error( 'foxpost_create_sticker_error', __('Unknown error', 'vp-woo-pont') );
-			}
-		}
-
-		//Check for erros
-		if($has_error) {
-			$order->add_order_note(sprintf(esc_html__('Unable to create shipping label. Error code: %s', 'vp-woo-pont'), urldecode($has_error->get_error_message())));
-			exit();
-		}
-
-		//Get PDF file content
-		$attachment = $response['attachments'][0];
-		$pdf = base64_decode($attachment['content']);
-
-		//Try to save PDF file
-		$pdf_file = VP_Woo_Pont_Labels::get_pdf_file_path('foxpost', $order_id);
-		VP_Woo_Pont_Labels::save_pdf_file($pdf, $pdf_file);
-
-		//Update meta
-		$order->update_meta_data('_vp_woo_pont_parcel_pending', false);
-		$order->update_meta_data('_vp_woo_pont_parcel_pdf', $pdf_file['name']);
-		$order->save();
-		$order->add_order_note(sprintf(esc_html__('Shipping label generated successfully. ID number: %s', 'vp-woo-pont'), $parcel_number));
-
-		//So developers can hook in here
-		do_action('vp_woo_pont_label_created', $order, array('number' => $parcel_number), 'foxpost');
-
-		exit();
 	}
 
 	//Return tracking link

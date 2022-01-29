@@ -74,8 +74,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 			//If we found some automations, try to generate documents
 			if(count($final_automations) > 0) {
 
+				//Get provider saved
+				$provider = VP_Woo_Pont_Helpers::get_provider_from_order($order);
+
 				//Loop through documents(usually it will be only one, but who knows)
-				if($order->get_meta('_vp_woo_pont_provider')) {
+				if($provider) {
 					self::run_automations($order_id, $final_automations);
 				}
 
@@ -112,7 +115,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 				if($generated) continue;
 
 				//For postapont orders, just use the postapont part from the provider name, its the same for all
-				$provider = $order->get_meta('_vp_woo_pont_provider');
+				$provider = VP_Woo_Pont_Helpers::get_provider_from_order($order);
 				if(strpos($provider, 'postapont') !== false) {
 					$provider = 'postapont';
 				}

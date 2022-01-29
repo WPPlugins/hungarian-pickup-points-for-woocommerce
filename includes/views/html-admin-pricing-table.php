@@ -47,7 +47,7 @@ $pickup_providers = $this->get_available_providers();
 							<label><?php _e('Apply to the following pickup points:', 'vp-woo-pont'); ?></label>
 							<ul>
 								<?php foreach ($pickup_providers as $id => $label): ?>
-									<li>
+									<li class="provider-<?php echo esc_attr($id); ?>">
 										<label>
 											<input type="checkbox" data-name="vp_woo_pont_pricing[X][providers][]" <?php checked( in_array($id, $automation['providers']) ); ?> value="<?php echo esc_attr($id); ?>">
 											<span><?php echo esc_html($label); ?></span>
@@ -97,7 +97,7 @@ $pickup_providers = $this->get_available_providers();
 			<label><?php _e('Apply to the following pickup points:', 'vp-woo-pont'); ?></label>
 			<ul>
 				<?php foreach ($pickup_providers as $id => $label): ?>
-					<li>
+					<li class="provider-<?php echo esc_attr($id); ?>">
 						<label>
 							<input type="checkbox" data-name="vp_woo_pont_pricing[X][providers][]" value="<?php echo esc_attr($id); ?>">
 							<span><?php echo esc_html($label); ?></span>

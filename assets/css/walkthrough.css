@@ -159,6 +159,11 @@
 .about__container .vp-woo-pont-walkthrough-step-providers .step-packeta {
   padding: 2rem 0 0 0;
   display: none; }
+.about__container .vp-woo-pont-walkthrough-step-providers .step-dpd {
+  padding: 2rem 0 0 0;
+  display: none; }
+  .about__container .vp-woo-pont-walkthrough-step-providers .step-dpd input:first-child {
+    margin-bottom: 1em; }
 .about__container .vp-woo-pont-walkthrough-step-zone ul {
   display: flex;
   flex-wrap: wrap;
@@ -287,7 +292,7 @@
   display: none; }
   .about__container .vp-woo-pont-walkthrough-step.active {
     display: block; }
-.about__container .vp-woo-pont-walkthrough .fail {
+.about__container.vp-woo-pont-walkthrough .fail {
   animation: vp_woo_pont_walkthrough_shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;

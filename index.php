@@ -1,12 +1,12 @@
 <?php
 /*
-Plugin Name: Hungarian Pickup Points for WooCommerce
+Plugin Name: Hungarian Pickup Points & Shipping labels for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.4.2
+Version: 1.5
 WC requires at least: 5.0
-WC tested up to: 5.5.2
+WC tested up to: 6.1.1
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -52,14 +52,14 @@ class VP_Woo_Pont {
 		//Register activation hook
 		register_activation_hook( __FILE__, array( $this, 'on_activate') );
 
-		//Runs when plugin is successfulyl activated
+		//Runs when plugin is successfully activated
 		add_action( 'activated_plugin', array( $this, 'on_activate_success') );
 
 		//Default variables
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.4.2';
+		self::$version = '1.5';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -83,6 +83,12 @@ class VP_Woo_Pont {
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-walkthrough.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-automations.php' );
 
+		//Background label generator
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-background-generator.php' );
+
+		//Load provider classes
+		$this->load_provider_classes();
+
 		//Init label generators
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-labels.php' );
 		$this->labels = new VP_Woo_Pont_Labels();
@@ -96,11 +102,8 @@ class VP_Woo_Pont {
 			VP_Woo_Pont_Compatibility::instance();
 		}
 
-		//Load provider classes
-		$this->load_provider_classes();
-
 		//Plugin loaded
-		add_action( 'plugins_loaded', array( $this, 'init' ) );
+		add_action( 'plugins_loaded', array( $this, 'init' ), 11 );
 
 		//Admin assets
 		add_action( 'admin_init', array( $this, 'admin_js' ) );
@@ -153,6 +156,7 @@ class VP_Woo_Pont {
 		//Ajax function to remove selected point from order
 		add_action( 'wp_ajax_vp_woo_pont_remove_point', array( $this, 'remove_pont_from_order' ) );
 		add_action( 'wp_ajax_vp_woo_pont_replace_point', array( $this, 'replace_pont_in_order' ) );
+		add_action( 'wp_ajax_vp_woo_pont_save_provider', array( $this, 'save_provider_in_order' ) );
 
 		//Filter orders bassed on provider type
 		add_action( 'restrict_manage_posts', array( $this, 'display_provider_filter' ) );
@@ -196,8 +200,13 @@ class VP_Woo_Pont {
 			}
 		}
 
-		//Download json files on activation
-		VP_Woo_Pont_Import_Database::schedule_actions();
+		//Store and check version number
+		$version = get_option('vp_woo_pont_version_number');
+
+		//If plugin is reinstall while it was already installed once, re-run the import
+		if($version && $version == self::$version) {
+			VP_Woo_Pont_Import_Database::schedule_actions();
+		}
 
 	}
 
@@ -213,14 +222,21 @@ class VP_Woo_Pont {
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-foxpost.php' );
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-packeta.php' );
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-gls.php' );
+		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-posta.php' );
+		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-dpd.php' );
 		$this->providers['foxpost'] = new VP_Woo_Pont_Foxpost();
 		$this->providers['packeta'] = new VP_Woo_Pont_Packeta();
 		$this->providers['gls'] = new VP_Woo_Pont_GLS();
+		$this->providers['posta'] = new VP_Woo_Pont_Posta();
+		$this->providers['dpd'] = new VP_Woo_Pont_DPD();
 	}
 
-	//Load locale
+	//Loads when plugins initialized
 	public function init() {
+
+		//Load translations
 		load_plugin_textdomain( 'vp-woo-pont', false, basename( dirname( __FILE__ ) ) . '/languages/' );
+
 	}
 
 	//Add Admin CSS & JS
@@ -238,8 +254,17 @@ class VP_Woo_Pont {
 		//Load json file urls
 		$json_files = VP_Woo_Pont_Helpers::get_json_files();
 		$vp_woo_pont_local['files'] = $json_files;
-
 		wp_localize_script( 'vp_woo_pont_admin_js', 'vp_woo_pont_params', $vp_woo_pont_local );
+
+		//Store and check version number
+		$version = get_option('vp_woo_pont_version_number');
+
+		//If plugin is updated, schedule imports(maybe a new provider was added for example)
+		if(!$version || ($version != self::$version)) {
+			update_option('vp_woo_pont_version_number', self::$version);
+			VP_Woo_Pont_Import_Database::schedule_actions();
+		}
+
 	}
 
 	//Frontend CSS & JS
@@ -625,6 +650,11 @@ class VP_Woo_Pont {
 			'country'    => 'HU'
 		);
 
+		//If the point contaisn country info(at the moment packeta), update the address to include that too
+		if(isset($point['country'])) {
+			$address['country'] = $point['country'];
+		}
+
 		//Set shipping address to the same as the point's address
 		$order->set_address( $address, 'shipping' );
 
@@ -696,6 +726,25 @@ class VP_Woo_Pont {
 		wp_send_json_success($response);
 	}
 
+	public function save_provider_in_order() {
+
+		//Security check
+		check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
+
+		//Get order id
+		$order_id = intval($_POST['order']);
+		$order = wc_get_order($order_id);
+		$provider = sanitize_text_field($_POST['provider']);
+
+		//Update provider
+		$order->update_meta_data('_vp_woo_pont_provider', $provider);
+
+		//And save the order
+		$order->save();
+
+		//Send success response
+		wp_send_json_success($response);
+	}
 
 	public function display_provider_filter(){
 		global $pagenow, $post_type;

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 	class VP_Woo_Pont_Import_Database {
-		private static $pont_types = array('foxpost', 'postapont', 'packeta', 'sprinter', 'expressone', 'gls');
+		private static $pont_types = array('foxpost', 'postapont', 'packeta', 'sprinter', 'expressone', 'gls', 'dpd');
 
 		public static function init() {
 
@@ -22,14 +22,18 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function schedule_actions() {
+
+			foreach (self::$pont_types as $pont_type) {
+				WC()->queue()->cancel_all( 'vp_woo_pont_update_'.$pont_type.'_list' );
+			}
+
 			foreach (self::$pont_types as $pont_type) {
 
 				//Download postapont list on activation
-				WC()->queue()->cancel_all( 'vp_woo_pont_update_'.$pont_type.'_list' );
 				WC()->queue()->add( 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
 
 				//Setup scheduled actions
-				WC()->queue()->schedule_recurring( time(), DAY_IN_SECONDS, 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
+				WC()->queue()->schedule_recurring( time()+DAY_IN_SECONDS, DAY_IN_SECONDS, 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
 
 			}
 		}
@@ -142,13 +146,21 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				return false;
 			}
 
-			//Make request for json file
+			//Make request for branches json file
 			$download_folder = VP_Woo_Pont_Helpers::get_download_folder('packeta');
-			$filename = $download_folder['dir'].'packeta-source-file.json';
+			$file_branch = $download_folder['dir'].'packeta-source-file.json';
 			$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?lang=hu', array(
 				'timeout' => 100,
 				'stream' => true,
-				'filename' => $filename
+				'filename' => $file_branch
+			));
+
+			//Download address delivery list too
+			$file_address_delivery = $download_folder['dir'].'packeta-source-address-delivery.json';
+			$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?address-delivery&lang=hu', array(
+				'timeout' => 100,
+				'stream' => true,
+				'filename' => $file_address_delivery
 			));
 
 			//Check for errors
@@ -158,7 +170,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			}
 
 			//Get body
-			$body = file_get_contents($filename);
+			$body = file_get_contents($file_branch);
 
 			//Try to convert into json
 			$json = json_decode( $body );
@@ -171,11 +183,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			//Create a new json
 			$results = array();
 
+			//Get supported countries
+			$enabled_countries = get_option('vp_woo_pont_packeta_countries', array('HU'));
+
 			//Simplify json, so its smaller to store, faster to load
 			foreach ($json->data as $place) {
 
 				//For now, only hungarian points
-				if($place->country == 'hu' && $place->status->statusId == '1') {
+				if(in_array(strtoupper($place->country), $enabled_countries) && $place->status->statusId == '1') {
 					$result = array(
 						'id' => $place->id,
 						'lat' => number_format($place->latitude, 5, '.', ''),
@@ -183,7 +198,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 						'name' => $place->place,
 						'zip' => $place->zip,
 						'addr' => $place->street,
-						'city' => $place->city
+						'city' => $place->city,
+						'country' => strtoupper($place->country)
 					);
 
 					if(isset($place->directions) && $place->directions != new stdClass()) {
@@ -198,8 +214,42 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			//Save stuff
 			self::save_json_file('packeta', $results);
 
+			//Parse home delivery stuff too
+			$body = file_get_contents($file_address_delivery);
+
+			//Try to convert into json
+			$json = json_decode( $body );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json->carriers as $carrier) {
+
+				//For now, only hungarian points
+				if($carrier->pickupPoints == 'false') {
+					$result = array(
+						'id' => $carrier->id,
+						'name' => $carrier->name,
+						'country' => strtoupper($carrier->country),
+						'currency' => $carrier->currency
+					);
+					$results[] = $result;
+				}
+
+			}
+
+			//Save stuff
+			self::save_json_file('packeta_carriers', $results);
+
 			//Delete source file
-			unlink($filename);
+			unlink($file_branch);
+			unlink($file_address_delivery);
 
 			return true;
 
@@ -357,6 +407,75 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Save stuff
 			self::save_json_file('gls', $results);
+			return true;
+
+		}
+
+		public static function get_dpd_json($username = false, $password = false) {
+
+			//Check API key
+			if(!$username || !$password) {
+				$username = VP_Woo_Pont_Helpers::get_option('dpd_username');
+				$password = VP_Woo_Pont_Helpers::get_option('dpd_password');
+			}
+
+			//If theres no api key, return error
+			if(!$username || !$password) {
+				return false;
+			}
+
+			$request = wp_remote_post('https://weblabel.dpd.hu/dpd_wow/parcelshop_info.php', array(
+				'headers' => array(
+					'Content-Type' => 'application/x-www-form-urlencoded;charset=UTF-8'
+				),
+				'body' => 'username='.$username.'&password='.$password,
+				'httpversion' => '1.1'
+			));
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'dpd-import-points');
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Try to convert into json
+			$json = json_decode( $body, true );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Check if we have data
+			if(!isset($json['parcelshops'])) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json['parcelshops'] as $place) {
+
+				//For now, only hungarian points
+				$result = array(
+					'id' => $place['parcelshop_id'],
+					'lat' => number_format($place['gpslat'], 5, '.', ''),
+					'lon' => number_format($place['gpslong'], 5, '.', ''),
+					'name' => $place['company'],
+					'zip' => $place['pcode'],
+					'addr' => $place['street'],
+					'city' => $place['city']
+				);
+
+				$results[] = $result;
+			}
+
+			//Save stuff
+			self::save_json_file('dpd', $results);
 			return true;
 
 		}

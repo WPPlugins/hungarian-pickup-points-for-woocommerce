@@ -6,16 +6,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 
 <?php
-$provider_id = $order->get_meta('_vp_woo_pont_provider');
+
+//Get some default options
+$provider_id = VP_Woo_Pont_Helpers::get_provider_from_order($order);
 $providers = VP_Woo_Pont_Helpers::get_supported_providers();
 $provider_name = $providers[$provider_id];
 $has_label = $order->get_meta( '_vp_woo_pont_parcel_pdf' );
 $pending = $order->get_meta('_vp_woo_pont_parcel_pending');
+$providers_for_home_delivery = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
+
+//For home delivery, set default provider_id if possible
+if(!$order->get_meta('_vp_woo_pont_point_id')) {
+	$provider_name = $providers_for_home_delivery[$provider_id];
+}
+
+//Fix name for MPL
+if($provider_id == 'posta') {
+	$provider_name = __('MPL', 'vo-woo-pont');
+}
+
 ?>
 
-<?php if(!in_array($provider_id, $this->supported_providers)): //TODO: check for api keys for labels ?>
-	<p class="vp-woo-pont-metabox-unsupported">A kiválasztott szolgáltatóhoz(<?php echo esc_html($provider_name); ?>) jelenleg nem érhető el a címkenyomtatás funkció. Ha van szerződésed az adott szolgáltatóval, lépj kapcsolatba velem a <a href="mailto:support@visztpeter.me">support@visztpeter.me</a> címen és a Te fiókod segítségével be tudom integrálni a bővítménybe ezt a funkciót is.</p>
-<?php endif; ?>
+	<?php if(!in_array($provider_id, $this->supported_providers) && $order->get_meta('_vp_woo_pont_point_name')): //TODO: check for api keys for labels ?>
+		<p class="vp-woo-pont-metabox-unsupported">A kiválasztott szolgáltatóhoz(<?php echo esc_html($provider_name); ?>) jelenleg nem érhető el a címkenyomtatás funkció.</p>
+	<?php endif; ?>
 
 	<div class="vp-woo-pont-metabox-content" data-order="<?php echo $order->get_id(); ?>" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_manage" ); ?>">
 		<div class="vp-woo-pont-metabox-messages vp-woo-pont-metabox-messages-success" style="display:none;">
@@ -26,6 +40,36 @@ $pending = $order->get_meta('_vp_woo_pont_parcel_pending');
 		</div>
 
 		<ul class="vp-woo-pont-metabox-rows">
+
+			<?php //If its a normal shipping ?>
+			<?php if(!$order->get_meta('_vp_woo_pont_point_id')): ?>
+			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-provider <?php if($provider_id): ?>show<?php endif; ?>">
+				<div class="vp-woo-pont-metabox-rows-data-inside">
+					<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i>
+					<strong><?php echo $provider_name; ?></strong>
+					<?php if(!$has_label): ?>
+						<a href="#" id="vp_woo_pont_modify_provider"><?php echo esc_html('Modify', 'vp-woo-pont'); ?></a>
+					<?php endif; ?>
+				</div>
+			</li>
+			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-home-delivery-providers <?php if(!$provider_id): ?>show<?php endif; ?>">
+				<ul>
+					<?php if(!$provider_id) $provider_id = 'gls'; ?>
+					<?php foreach ($providers_for_home_delivery as $id => $name): ?>
+						<li>
+							<input type="radio" name="home_delivery_provider" data-label="<?php echo esc_attr($name); ?>" id="home_delivery_provider_<?php echo esc_attr($id); ?>" <?php checked($id, $provider_id); ?> value="<?php echo esc_attr($id); ?>">
+							<label for="home_delivery_provider_<?php echo esc_attr($id); ?>">
+								<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($id); ?>"></i>
+								<?php echo esc_html($name); ?>
+							</label>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</li>
+			<?php endif; ?>
+
+			<?php //If its a pickup point ?>
+			<?php if($order->get_meta('_vp_woo_pont_point_id')): ?>
 			<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-provider show">
 				<div class="vp-woo-pont-metabox-rows-data-inside">
 					<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i>
@@ -43,8 +87,10 @@ $pending = $order->get_meta('_vp_woo_pont_parcel_pending');
 					<a href="#"><?php esc_html_e('Replace selected point','vp-woo-pont'); ?></a>
 				</div>
 			</li>
+			<?php endif; ?>
 
-			<?php if(VP_Woo_Pont_Helpers::is_pro_enabled() && in_array($provider_id, $this->supported_providers)): ?>
+			<?php //Shipping label data, tracking number, delete button ?>
+			<?php if(VP_Woo_Pont_Helpers::is_pro_enabled()): ?>
 				<li class="vp-woo-pont-metabox-rows-link vp-woo-pont-metabox-rows-link-pdf <?php if($has_label || $pending): ?>show<?php endif; ?> <?php if($pending): ?>pending<?php endif; ?>">
 					<a target="_blank" href="<?php echo $this->generate_download_link($order); ?>">
 						<span><?php esc_html_e('Shipping label', 'vp-woo-pont'); ?></span>
@@ -64,8 +110,9 @@ $pending = $order->get_meta('_vp_woo_pont_parcel_pending');
 					</div>
 				</li>
 			<?php endif; ?>
+
 		</ul>
-		<?php if(VP_Woo_Pont_Helpers::is_pro_enabled() && in_array($provider_id, $this->supported_providers) && !$pending): ?>
+		<?php if(VP_Woo_Pont_Helpers::is_pro_enabled() && !$pending && in_array($provider_id, $this->supported_providers)): ?>
 		<div class="vp-woo-pont-metabox-generate <?php if(!$has_label): ?>show<?php endif; ?>">
 			<div class="vp-woo-pont-metabox-generate-buttons">
 				<a href="#" id="vp_woo_pont_label_generate" class="button button-primary" target="_blank" data-question="<?php echo esc_attr_x('Are you sure?', 'Generate label', 'vp-woo-pont'); ?>">

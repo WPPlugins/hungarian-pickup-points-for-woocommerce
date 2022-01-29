@@ -18,9 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<a href="<?php echo $pdf_file_url; ?>" id="vp-woo-pont-bulk-download" download data-pdf="<?php echo $pdf_file_url; ?>"><?php esc_html_e('Download', 'vp-woo-pont'); ?></a>
 		</p>
 	<?php elseif($action == 'generate'): ?>
-		<?php if(count($documents) > apply_filters('vp_woo_pont_generate_defer_limit', 2)): ?>
+		<?php if(count($documents) > apply_filters('vp_woo_pont_generate_defer_limit', 3)): ?>
 			<p>
-				<svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9.375 0 5.625 5.4v10.8c0 .99-.84375 1.8-1.875 1.8h-11.259375c-1.03125 0-1.865625-.81-1.865625-1.8v-14.4c0-.99.84375-1.8 1.875-1.8zm4.125 16.5v-10.3125h-5v-4.6875h-7v15zm-9.06-5.4458599 1.72666667 1.6433122 4.39333333-4.1974523.94.9044586-5.33333333 5.0955414-2.66666667-2.5477708z" fill="#2371B1"/></svg>
 				<span><?php echo sprintf( esc_html__( '%1$s order(s) selected to create shipping labels. Documents are being created in the background.', 'vp-woo-pont' ), count($documents)); ?></span>
 			</p>
 		<?php else: ?>
@@ -33,7 +32,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php if($temp_order): ?>
 					<p>
 						<a href="<?php echo esc_url($temp_order->get_edit_order_url()); ?>"><?php echo esc_html($temp_order->get_order_number()); ?></a> -
-						<?php if($temp_order->get_meta('_vp_woo_pont_provider')): ?>
+						<?php $provider = $temp_order->get_meta('_vp_woo_pont_provider'); ?>
+						<?php if(!$provider) $provider = $this->get_paired_provider($temp_order); ?>
+						<?php if($provider): ?>
 							<?php if($temp_order->get_meta('_vp_woo_pont_parcel_number')): ?>
 								<?php echo esc_html($temp_order->get_meta('_vp_woo_pont_parcel_number')); ?>
 							<?php elseif ($temp_order->get_meta('_vp_woo_pont_parcel_pending')): ?>

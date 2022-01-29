@@ -8,6 +8,15 @@
     }
   }
 
+	&-checkbox-group {
+		margin-top: 4px;
+
+		&-free_shipping,
+		&-enabled_providers {
+			column-count: 3;
+		}
+	}
+
   &-content {
 		max-width: 1200px;
 		width: 100%;
@@ -495,6 +504,25 @@
 				}
 			}
 
+			select {
+				line-height: normal !important;
+				border:none;
+				width: 100% !important;
+				max-width: none;
+				box-shadow: inset 0 2px 3px 0 rgba(0,0,0,0.07);
+				border-radius: 0;
+				min-height: 0px;
+				padding: 12px 24px 11px 10px;
+
+				&.placeholder {
+					color: #72777C;
+				}
+
+				&:focus {
+					box-shadow: 0 0 0 1px #007cba;
+				}
+			}
+
 			a.delete-row {
 				width: 39px;
 				height: 39px;
@@ -503,6 +531,36 @@
 				justify-content: center;
 				color: #CCCCCC;
 				text-decoration: none;
+			}
+
+			a.delete-row,
+			a.add-row {
+				width: 30px;
+				height: 30px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #CCCCCC;
+				text-decoration: none;
+			}
+		}
+
+		&-packeta-carriers {
+
+			tbody tr td:last-child {
+				width: 60px;
+
+				a {
+					float: left;
+				}
+			}
+
+			tbody tr:first-child td:last-child a:first-child {
+				display: none;
+			}
+
+			p {
+				margin: 0 !important;
 			}
 		}
 
@@ -1159,6 +1217,103 @@
 				}
 			}
 
+		}
+	}
+
+	&-home-deliveries {
+		tr td:first-child {
+			padding: 10px;
+		}
+
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			margin: 0 !important;
+			padding: 10px 10px 0 10px;
+			list-style-type: none;
+
+			li {
+				margin: 0 10px 10px 0;
+				padding: 0;
+				list-style-type: none;
+
+				input[type="radio"] {
+					display: none;
+				}
+
+				input[type="radio"]:checked + label:after {
+					display: block;
+				}
+
+				input[type="radio"]:checked + label:before {
+					background: rgba(35, 113, 177, 1);
+				}
+
+				input[type="radio"]:checked + label {
+					background: rgba(35, 113, 177, 0.1);
+					box-shadow: none;
+				}
+
+				label {
+					display: block;
+					margin: 0;
+					padding: 7px 10px 7px 36px;
+					line-height: 1;
+					box-shadow: inset 0px 0px 0px 1px rgba(35, 113, 177, 0.2);
+					border-radius: 4px;
+					position: relative;
+					cursor: pointer;
+					width: auto;
+					display: flex;
+					align-items: center;
+
+					i {
+						width: 24px;
+						height: 24px;
+						background-position: center;
+						background-size: 100% auto;
+						background-repeat: no-repeat;
+						display: block;
+						margin-right: 10px;
+
+						&.vp-woo-pont-provider-icon-none {
+							display: none;
+						}
+					}
+
+					&:before {
+						width: 16px;
+						height: 16px;
+						border-radius: 8px;
+						box-shadow: inset 0px 0px 0px 2px rgba(35, 113, 177, 1);;
+						left: 10px;
+						top: 50%;
+						margin-top: -8px;
+						position: absolute;
+						display: block;
+						content: '';
+						box-sizing: border-box;
+					}
+
+					&:after {
+						display: none;
+						left: 15px;
+						top: 50%;
+						margin: -3px 0;
+						position: absolute;
+						width: 6px;
+						height: 6px;
+						border-radius: 50%;
+						background: #fff;
+						content: '';
+						box-sizing: border-box;
+					}
+
+					strong {
+						padding: 5px 0;
+					}
+				}
+			}
 		}
 	}
 }

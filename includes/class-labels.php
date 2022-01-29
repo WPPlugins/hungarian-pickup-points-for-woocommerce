@@ -12,7 +12,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 	class VP_Woo_Pont_Labels {
 		public $bulk_actions = array();
-		public $supported_providers = array('foxpost', 'packeta', 'gls');
+		public $supported_providers = array('foxpost', 'packeta', 'gls', 'postapont_10', 'postapont_20', 'postapont_30', 'postapont_50', 'postapont_70', 'posta', 'dpd');
 
 		public function __construct() {
 
@@ -155,21 +155,20 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					$processed = array();
 
 					//Check if we need to defer
-					$defer_limit = apply_filters('vp_woo_pont_generate_defer_limit', 2);
+					$defer_limit = apply_filters('vp_woo_pont_generate_defer_limit', 3);
 
 					//Loop throguh order ids, check if its vp pont and group by providers and prepare data for generating labels
 					foreach ($post_ids as $order_id) {
 
 						//Check if its a vp_pont order
-						$order = wc_get_order($order_id);
-						$provider = $order->get_meta('_vp_woo_pont_provider');
+						$provider = VP_Woo_Pont_Helpers::get_provider_from_order($order_id);
 
 						//If it is, check if a label is generated already or not
 						if($provider && !$this->is_label_generated($order) && in_array($provider, $this->supported_providers)) {
 
 							//For postapont orders, just use the postapont part from the provider name, its the same for all
 							if(strpos($provider, 'postapont') !== false) {
-								$provider = 'postapont';
+								$provider = 'posta';
 							}
 
 							//Append to future processing
@@ -182,7 +181,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					//If we need to process more than the defer limit, do it in the backgorund
 					if(count($needs_processing) > $defer_limit) {
 						foreach ( $needs_processing as $label_data ) {
-							WC()->queue()->add( 'vp_woo_pont_generate_label_async', $label_data, 'vp-woo-pont' );
+							WC()->queue()->add( 'vp_woo_pont_generate_label_async', array( 'order_id' => $label_data['order_id'], 'provider' => $label_data['provider'] ), 'vp-woo-pont' );
 							$processed[] = $label_data['order_id'];
 						}
 					} else {
@@ -241,7 +240,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$order = wc_get_order($order_id);
 
 			//If provider not set, find it
-			if(!$provider) $provider = $order->get_meta('_vp_woo_pont_provider');
+			if(!$provider) {
+				$provider = VP_Woo_Pont_Helpers::get_provider_from_order($order);
+			}
+
+			//Fix for postaponts... provider id
+			if(strpos($provider, 'postapont') !== false) {
+				$provider = 'posta';
+			}
 
 			//Set label data
 			$data = $this->prepare_order_data($order);
@@ -259,6 +265,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				$order->add_order_note(sprintf(esc_html__('Unable to create shipping label. Error code: %s', 'vp-woo-pont'), urldecode($label->get_error_code())));
 
 				return $response;
+			}
+
+			//Save provider if not saved yet
+			if(!$order->get_meta('_vp_woo_pont_provider')) {
+				$order->update_meta_data('_vp_woo_pont_provider', $provider);
 			}
 
 			//If generation is still pending(foxpost for example only works async and takes a few minutes)
@@ -315,7 +326,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$order = wc_get_order($order_id);
 
 			//If provider not set, find it
-			if(!$provider) $provider = $order->get_meta('_vp_woo_pont_provider');
+			if(!$provider) $provider = VP_Woo_Pont_Helpers::get_provider_from_order($order);
+
+			//Fix for postaponts... provider id
+			if(strpos($provider, 'postapont') !== false) {
+				$provider = 'posta';
+			}
 
 			//Set label data
 			$data = $this->prepare_order_data($order);
@@ -375,12 +391,15 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 			//Calculate weight
 			$total_weight = 0;
+			$order_items = $order->get_items();
 			foreach ( $order_items as $item_id => $product_item ) {
 				$product = $product_item->get_product();
 				if($product) {
 					$product_weight = $product->get_weight();
 					$quantity = $product_item->get_quantity();
-					$total_weight += floatval( $product_weight * $quantity );
+					if($product_weight) {
+						$total_weight += floatval( $product_weight * $quantity );
+					}
 				}
 			}
 
@@ -457,8 +476,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		//Meta box on order page
 		public function add_metabox( $post_type, $post ) {
 			$order = wc_get_order($post->ID);
-			if($order && $order->get_meta('_vp_woo_pont_provider')) {
-				add_meta_box('vp_woo_pont_metabox', __('Pickup point', 'vp-woo-pont'), array( $this, 'render_metabox_content' ), 'shop_order', 'side');
+			if($order) {
+				add_meta_box('vp_woo_pont_metabox', __('Shipping informations', 'vp-woo-pont'), array( $this, 'render_metabox_content' ), 'shop_order', 'side');
 			}
 		}
 
@@ -553,6 +572,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			if($this->is_label_generated($order)) {
 				$provider_id = $order->get_meta('_vp_woo_pont_provider');
 				$parcel_number = $order->get_meta('_vp_woo_pont_parcel_number');
+
+				//Fix for postaponts... provider id
+				if(strpos($provider_id, 'postapont') !== false) {
+					$provider_id = 'posta';
+				}
+
 				$link = VP_Woo_Pont()->providers[$provider_id]->get_tracking_link($parcel_number);
 			}
 
@@ -567,6 +592,15 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				if($provider_id = $the_order->get_meta('_vp_woo_pont_provider')) {
 					$providers = VP_Woo_Pont_Helpers::get_supported_providers();
 					$provider_name = $providers[$provider_id];
+
+					if(!$the_order->get_meta('_vp_woo_pont_point_id')) {
+						$providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
+						$provider_name = $providers[$provider_id];
+						if($provider_id == 'posta') {
+							$provider_name = __('MPL', 'vo-woo-pont');
+						}
+					}
+
 					?>
 					<div class="vp-woo-pont-order-column">
 						<?php if($this->is_label_generated($the_order)): ?>
@@ -608,6 +642,40 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					wc_get_template( 'emails/email-vp-woo-pont-section.php', $params, '', plugin_dir_path( __FILE__ ) );
 				}
 			}
+		}
+
+		//Replace placeholder in shipping label conents string
+		public function get_package_contents_label($data, $provider) {
+
+			//Get order
+			$order = $data['order'];
+			$note = VP_Woo_Pont_Helpers::get_option($provider.'_package_contents', '');
+			$order_items = $order->get_items();
+			$order_items_strings = array();
+
+			//Setup order items
+			foreach( $order_items as $order_item ) {
+				$order_item_string = $order_item->get_quantity().'x '.$order_item->get_name();
+				if($order_item->get_product()) {
+					$product = $order_item->get_product();
+					if($product->get_sku()) {
+						$order_item_string .= ' ('.$product->get_sku().')';
+					}
+				}
+				$order_items_strings[] = $order_item_string;
+			}
+
+			//Setup replacements
+			$note_replacements = apply_filters('vp_woo_pont_'.$provider.'_label_placeholders', array(
+				'{order_number}' => $order->get_order_number(),
+				'{customer_note}' => $order->get_customer_note(),
+				'{order_items}' => implode(', ', $order_items_strings)
+			), $order, $data);
+
+			//Replace stuff:
+			$note = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $note);
+
+			return $note;
 		}
 
 	}

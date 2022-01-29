@@ -26,6 +26,13 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			return apply_filters('vp_woo_pont_get_option', $value, $key);
 		}
 
+		//Get IPN url
+		public function get_webhook_url($provider) {
+			$ipn_id = add_option( '_vp_woo_pont_'.$provider.'_webhook_url', substr(md5(rand()),5)); //this will only store it if doesn't exists yet
+			$url = get_admin_url().'admin-post.php?action=vp_woo_pont_webhook_'.$provider.'&id='.get_option('_vp_woo_pont_'.$provider.'_webhook_url').'&provider='.$provider;
+			return $url;
+		}
+
 		//Helper function to query supported providers
 		public static function get_external_provider_groups() {
 			return array(
@@ -35,6 +42,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				'sprinter' => __('Pick Pack Pont', 'vp-woo-pont'),
 				'expressone' => __('Express One', 'vp-woo-pont'),
 				'gls' => __('GLS ParcelShop', 'vp-woo-pont'),
+				'dpd' => __('DPD', 'vp-woo-pont'),
 			);
 		}
 
@@ -51,7 +59,19 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				'sprinter' => __('Pick Pack Pont', 'vp-woo-pont'),
 				'expressone' => __('Express One', 'vp-woo-pont'),
 				'gls' => __('GLS ParcelShop', 'vp-woo-pont'),
+				'dpd' => __('DPD', 'vp-woo-pont'),
 				'custom' => self::get_option('custom_title', __( 'Store Pickup', 'vp-woo-pont' ))
+			);
+		}
+
+		//Returns providers that supports home delivery
+		public static function get_supported_providers_for_home_delivery() {
+			return array(
+				'gls' => __('GLS', 'vp-woo-pont'),
+				'posta' => __('MPL', 'vp-woo-pont'),
+				'packeta' => __('Packeta', 'vp-woo-pont'),
+				'foxpost' => __('Foxpost', 'vp-woo-pont'),
+				'dpd' => __('DPD', 'vp-woo-pont'),
 			);
 		}
 
@@ -170,7 +190,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 				}
 
-				//If its not conditional, or there is a conditiona match, just simply append provider prices
+				//If its not conditional, or there is a conditional match, just simply append provider prices
 				foreach ($cost['providers'] as $provider) {
 
 					//Make it an array, so if multiple prices are matched, we can later decide which one to use
@@ -188,7 +208,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			//Get available providers, and if one is missing from the matched prices, use the default price instead.
 			//If theres no default price, that means the specific shipping provider is unavailable
 			foreach ($enabled_providers as $enabled_provider) {
-				if(!isset($matched_provider_prices[$enabled_provider]) && $default_cost) {
+				if(!isset($matched_provider_prices[$enabled_provider])) {
 					$matched_provider_prices[$enabled_provider] = array($default_cost);
 				}
 			}
@@ -204,9 +224,21 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 					$cost = max($costs);
 				}
 
-				//Calculate taxes
-				$tax = WC_Tax::calc_shipping_tax( $cost, WC_Tax::get_shipping_tax_rates() );
+				//Allow plugins to customize
+				$cost = apply_filters( 'vp_woo_pont_shipping_cost', $cost);
+
+				//Calculate taxes, if enabled
+				$tax = array();
+				if(wc_tax_enabled()) {
+					$tax = WC_Tax::calc_shipping_tax( $cost, WC_Tax::get_shipping_tax_rates() );
+				}
 				if(!$tax) $tax = array();
+
+				//Check if a free coupon is used and can overwrite the cost
+				if(self::order_has_free_shipping_coupon() && in_array($provider_id, self::get_option('vp_woo_pont_free_shipping', array()))) {
+					$cost = 0;
+					$tax = array(0);
+				}
 
 				//Calculate taxes too
 				$provider_costs[$provider_id] = array(
@@ -218,7 +250,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				);
 			}
 
-			return $provider_costs;
+			return apply_filters( 'vp_woo_pont_provider_costs', $provider_costs);
 		}
 
 		public static function get_shipping_cost() {
@@ -236,6 +268,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				//Find the related provider to the selected point
 				if(isset($shipping_costs[$selected_pont['provider']])) {
 					$shipping_cost = $shipping_costs[$selected_pont['provider']];
+				}
+
+			} else {
+
+				//If point is not selected yet, and only one price set, use that
+				$shipping_costs = self::calculate_shipping_costs();
+				if(count($shipping_costs) == 1) {
+					$shipping_cost = current($shipping_costs);
 				}
 
 			}
@@ -271,6 +311,112 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			}
 
 			return $has_payment_method_condition;
+		}
+
+		//Get shipping methods, except pont methods
+		public static function get_available_shipping_methods() {
+			$active_methods = array();
+			$custom_zones = WC_Shipping_Zones::get_zones();
+			$worldwide_zone = new WC_Shipping_Zone( 0 );
+			$worldwide_methods = $worldwide_zone->get_shipping_methods();
+
+			foreach ( $custom_zones as $zone ) {
+				$shipping_methods = $zone['shipping_methods'];
+				foreach ($shipping_methods as $shipping_method) {
+					if ( isset( $shipping_method->enabled ) && 'yes' === $shipping_method->enabled ) {
+						$method_title = $shipping_method->method_title;
+						if(strpos($shipping_method->id, 'vp_pont') !== 0) {
+							$active_methods[$shipping_method->id.':'.$shipping_method->instance_id] = $method_title.' ('.$zone['zone_name'].')';
+						}
+					}
+				}
+			}
+
+			foreach ($worldwide_methods as $shipping_method_id => $shipping_method) {
+				if ( isset( $shipping_method->enabled ) && 'yes' === $shipping_method->enabled ) {
+					$method_title = $shipping_method->method_title;
+					if(strpos($shipping_method->id, 'vp_pont') !== 0) {
+						$active_methods[$shipping_method->id.':'.$shipping_method->instance_id] = $method_title.' (Worldwide)';
+					}
+				}
+			}
+
+			return $active_methods;
+		}
+
+		//Currency converter
+		//Query MNB for new rates
+		public static function convert_currency($to, $amount) {
+			$transient_name = 'vp_woo_pont_currency_rate_'.strtolower($to);
+			$exchange_rate = get_transient( $transient_name );
+			if(!$exchange_rate) {
+				$client = new SoapClient("http://www.mnb.hu/arfolyamok.asmx?wsdl");
+				$soap_response = $client->GetCurrentExchangeRates()->GetCurrentExchangeRatesResult;
+				$xml = simplexml_load_string($soap_response);
+				foreach($xml->Day->Rate as $rate) {
+					$attributes = $rate->attributes();
+					if((string)$attributes->curr == $to) {
+						$exchange_rate = (string) $rate;
+						$exchange_rate = str_replace(',','.',$exchange_rate);
+						set_transient( $transient_name, $exchange_rate, 60*60*12 );
+					}
+				}
+			}
+
+			return $amount/$exchange_rate;
+		}
+
+		//Get provider from order
+		public static function get_provider_from_order($order) {
+
+			//Check if an order id was submitted instead of an order
+			if(is_int($order)) $order = wc_get_order($order);
+
+			//Check for the meta first, this is stored on checkout when the user selects a pickup point provider
+			$provider = $order->get_meta('_vp_woo_pont_provider');
+
+			//If no provider set, use default one set based on shipping method
+			if(!$provider) $provider = self::get_paired_provider($order);
+
+			//And return it. This is false if no provider has been set
+			return $provider;
+		}
+
+		//Helper function to get paired provider for shipping method
+		public function get_paired_provider($order) {
+
+			//Get saved settings
+			$home_delivery_pairs = get_option('vp_woo_pont_home_delivery', array());
+
+			//Get shipping method id
+			$shipping_method = '';
+			$shipping_methods = $order->get_shipping_methods();
+			if($shipping_methods) {
+				foreach( $shipping_methods as $shipping_method_obj ){
+					$shipping_method = $shipping_method_obj->get_method_id().':'.$shipping_method_obj->get_instance_id();
+				}
+			}
+
+			//Check if we have a provider set for the shipping method
+			if($shipping_method != '' && isset($home_delivery_pairs[$shipping_method]) && $home_delivery_pairs[$shipping_method] != '') {
+				return $home_delivery_pairs[$shipping_method];
+			} else {
+				return 'gls';
+			}
+
+		}
+
+		public static function order_has_free_shipping_coupon() {
+			$has_free_shipping = false;
+			$applied_coupons = WC()->cart->get_applied_coupons();
+			foreach( $applied_coupons as $coupon_code ){
+				$coupon = new WC_Coupon($coupon_code);
+				if($coupon->get_free_shipping()){
+					$has_free_shipping = true;
+					break;
+				}
+			}
+			return $has_free_shipping;
 		}
 
 	}
