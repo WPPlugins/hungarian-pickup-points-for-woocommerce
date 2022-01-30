@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points & Shipping labels for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.5
+Version: 1.5.1
 WC requires at least: 5.0
 WC tested up to: 6.1.1
 */
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.5';
+		self::$version = '1.5.1';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -933,7 +933,7 @@ class VP_Woo_Pont {
 
 	}
 
-	function shipping_method_selected( $chosen_method ) {
+	function shipping_method_selected( $post_data ) {
 
 		//Check if the user is signed in
 		if(is_user_logged_in()) {
@@ -960,6 +960,31 @@ class VP_Woo_Pont {
 
 			}
 
+		}
+
+		//Get selected shipping methd
+		$chosen_methods = WC()->session->get( 'chosen_shipping_methods' );
+
+		//If vp_pont is chosen
+		$is_vp_pont_selected = false;
+		foreach ($chosen_methods as $chosen_method) {
+			if(strpos($chosen_method, 'vp_pont') !== false) {
+				$is_vp_pont_selected = true;
+			}
+		}
+
+		//Check if we are changeing to VP shipping
+		if(!$is_vp_pont_selected && $post_data && strpos($post_data, 'vp_pont') !== false) {
+			$is_vp_pont_selected = true;
+		}
+
+		//If Vp pont is selected, invalidate cache
+		if($is_vp_pont_selected) {
+			$packages = WC()->cart->get_shipping_packages();
+			foreach ($packages as $key => $value) {
+				$shipping_session = "shipping_for_package_$key";
+				unset(WC()->session->$shipping_session);
+			}
 		}
 
 	}
