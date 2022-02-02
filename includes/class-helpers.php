@@ -376,14 +376,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			$provider = $order->get_meta('_vp_woo_pont_provider');
 
 			//If no provider set, use default one set based on shipping method
-			if(!$provider) $provider = self::get_paired_provider($order);
+			if(!$provider) $provider = self::get_paired_provider($order, false);
 
 			//And return it. This is false if no provider has been set
 			return $provider;
 		}
 
 		//Helper function to get paired provider for shipping method
-		public function get_paired_provider($order) {
+		public static function get_paired_provider($order, $default = 'gls') {
 
 			//Get saved settings
 			$home_delivery_pairs = get_option('vp_woo_pont_home_delivery', array());
@@ -401,7 +401,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			if($shipping_method != '' && isset($home_delivery_pairs[$shipping_method]) && $home_delivery_pairs[$shipping_method] != '') {
 				return $home_delivery_pairs[$shipping_method];
 			} else {
-				return 'gls';
+				return $default;
 			}
 
 		}
