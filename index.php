@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points & Shipping labels for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.5.2
+Version: 1.5.3
 WC requires at least: 5.0
 WC tested up to: 6.1.1
 */
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.5.2';
+		self::$version = '1.5.3';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -670,7 +670,7 @@ class VP_Woo_Pont {
 
 	public function format_shipping_address($address, $raw_address, $order) {
 		$prepend = '';
-		if($provider_id = $order->get_meta('_vp_woo_pont_provider')) {
+		if($provider_id = $order->get_meta('_vp_woo_pont_point_id')) {
 			$providers = VP_Woo_Pont_Helpers::get_supported_providers();
 			$address = $providers[$provider_id].'<br>'.$address;
 		}
