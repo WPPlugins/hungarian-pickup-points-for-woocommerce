@@ -67,7 +67,7 @@ jQuery(document).ready(function($) {
 				});
 
 				if(table.find('.vp-woo-pont-settings-'+singular).length < 1) {
-					$('.vp-woo-pont-settings-'+singular+'-add a:not([data-disabled]').trigger('click');
+					//$('.vp-woo-pont-settings-'+singular+'-add a:not([data-disabled]').trigger('click');
 				}
 
 				//Reindex the fields

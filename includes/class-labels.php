@@ -164,7 +164,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 						$provider = VP_Woo_Pont_Helpers::get_provider_from_order($order_id);
 
 						//If it is, check if a label is generated already or not
-						if($provider && !$this->is_label_generated($order) && in_array($provider, $this->supported_providers)) {
+						if($provider && !$this->is_label_generated($order_id) && in_array($provider, $this->supported_providers)) {
 
 							//For postapont orders, just use the postapont part from the provider name, its the same for all
 							if(strpos($provider, 'postapont') !== false) {
@@ -562,6 +562,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 		//Check if it was already generated or not
 		public function is_label_generated( $order) {
+			if(is_int($order)) $order = wc_get_order($order);
 			return ($order->get_meta('_vp_woo_pont_parcel_pdf'));
 		}
 
