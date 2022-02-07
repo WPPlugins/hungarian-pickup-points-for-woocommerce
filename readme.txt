@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one
 Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 1.5.4
+Stable tag: 1.5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,13 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.5.6
+- Hibajavítás MPL címkegeneráláshoz
+- Foxpost ügyfél megjegyzés limitálva 50 karakterre
+
+1.5.5
+- PRO verzió hibajavítás
 
 1.5.4
 - Tömeges címkegenerálás hibajavítás

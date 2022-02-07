@@ -121,6 +121,12 @@ class VP_Woo_Pont_Posta {
 					'L' => __( 'L', 'vp-woo-pont' ),
 				),
 			),
+			'posta_default_weight' => array(
+				'type' => 'text',
+				'title' => __( 'Default package weight(g)', 'vp-woo-pont' ),
+				'default' => '1000',
+				'description' => __('The weight is a required parameter. If it is missing, this value will be used instead. Enter a value in gramms.', 'vp-woo-pont')
+			),
 			'posta_extra_services' => array(
 				'type' => 'multiselect',
 				'title' => __( 'Enabled services', 'vp-woo-pont' ),
@@ -152,17 +158,29 @@ class VP_Woo_Pont_Posta {
 
 	public function create_label($data) {
 
-		//Get point info
-		$point = VP_Woo_Pont()->find_point_info('postapont', $data['point_id']);
-		$point_type = $point['group'];
-		$deliveryModes = array(
-			10 => 'PM',
-			20 => 'PP',
-			30 => 'CS',
-			50 => 'PP',
-			70 => 'PP'
-		);
-		$deliveryMode = $deliveryModes[$point_type];
+		//Set delivery mode
+		$deliveryMode = 'HA'; //Home delivrey
+
+		//Get point info, in that case we need to change the delivery mode too
+		if($data['point_id']) {
+			$point = VP_Woo_Pont()->find_point_info('postapont', $data['point_id']);
+			$point_type = $point['group'];
+			$deliveryModes = array(
+				10 => 'PM',
+				20 => 'PP',
+				30 => 'CS',
+				50 => 'PP',
+				70 => 'PP'
+			);
+			$deliveryMode = $deliveryModes[$point_type];
+		}
+
+		//Get package weight in gramms
+		if(!$data['package']['weight']) {
+			$data['package']['weight'] = (int)VP_Woo_Pont_Helpers::get_option('posta_default_weight', 1000);
+		} else {
+			$data['package']['weight'] = wc_get_weight($data['package']['weight'], 'g');
+		}
 
 		//Create packet data
 		$parcel = array(
@@ -190,7 +208,7 @@ class VP_Woo_Pont_Posta {
 					'customData1' => '',
 					'customData2' => '',
 					'weight' => array(
-						'value' => wc_get_weight($data['package']['weight'], 'g'),
+						'value' => $data['package']['weight'],
 						'unit' => 'g'
 					),
 					'size' => VP_Woo_Pont_Helpers::get_option('posta_size', 'M'),

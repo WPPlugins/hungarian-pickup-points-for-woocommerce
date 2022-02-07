@@ -4,7 +4,7 @@ Plugin Name: Hungarian Pickup Points & Shipping labels for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.5.4
+Version: 1.5.6
 WC requires at least: 5.0
 WC tested up to: 6.1.1
 */
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.5.4';
+		self::$version = '1.5.6';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -81,7 +81,14 @@ class VP_Woo_Pont {
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-import.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-customizer.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-walkthrough.php' );
-		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-automations.php' );
+
+		//Check if pro enabled
+		$is_pro = VP_Woo_Pont_Helpers::is_pro_enabled();
+
+		//Load automations only if pro enabled
+		if($is_pro) {
+			require_once( plugin_dir_path( __FILE__ ) . 'includes/class-automations.php' );
+		}
 
 		//Background label generator
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-background-generator.php' );
@@ -92,9 +99,6 @@ class VP_Woo_Pont {
 		//Init label generators
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-labels.php' );
 		$this->labels = new VP_Woo_Pont_Labels();
-
-		//Check if pro enabled
-		$is_pro = VP_Woo_Pont_Helpers::is_pro_enabled();
 
 		//Include compatibility modules if pro enabled
 		if($is_pro) {
