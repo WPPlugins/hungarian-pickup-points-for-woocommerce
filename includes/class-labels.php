@@ -407,6 +407,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$data = array(
 				'order_id' => $order->get_id(),
 				'order_number' => $order->get_order_number(),
+				'reference_number' => $this->get_reference_number($order),
 				'order' => $order,
 				'customer' => array(
 					'name' => $order->get_formatted_billing_full_name(),
@@ -677,6 +678,37 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$note = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $note);
 
 			return $note;
+		}
+
+		//Get reference number based on settings
+		public function get_reference_number($order) {
+			$ref = '';
+			$number_type = VP_Woo_Pont_Helpers::get_option('label_reference_number', 'order_number');
+			$order_number = $order->get_order_number();
+			$order_id = $order->get_id();
+			$invoice_number_szamlazz = $order->get_meta('_wc_szamlazz_invoice');
+			$invoice_number_billingo = $order->get_meta('_wc_billingo_plus_invoice_name');
+
+			if($number_type == 'order_number') {
+				return $order_number;
+			}
+
+			if($number_type == 'order_id') {
+				return $order_id;
+			}
+
+			//For számlázz.hu
+			if($number_type == 'invoice_number' && $invoice_number_szamlazz) {
+				return $invoice_number_szamlazz;
+			}
+
+			//For woo billingo plus
+			if($number_type == 'invoice_number' && $invoice_number_billingo) {
+				return $invoice_number_billingo;
+			}
+
+			//If invoice is missing, return the order number as a default
+			return $order_number;
 		}
 
 	}

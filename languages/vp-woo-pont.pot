@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-28 21:09+0000\n"
+"POT-Creation-Date: 2022-02-08 15:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -226,7 +226,7 @@ msgstr ""
 msgid "Automations"
 msgstr ""
 
-#: includes/providers/class-posta.php:145
+#: includes/providers/class-posta.php:151
 msgid "Bank account number for payments"
 msgstr ""
 
@@ -250,7 +250,7 @@ msgstr ""
 msgid "Cart Total"
 msgstr ""
 
-#: includes/providers/class-posta.php:141
+#: includes/providers/class-posta.php:147
 msgid "Cash"
 msgstr ""
 
@@ -268,7 +268,7 @@ msgstr ""
 msgid "Close modal panel"
 msgstr ""
 
-#: includes/providers/class-posta.php:137
+#: includes/providers/class-posta.php:143
 msgid "COD payment handling"
 msgstr ""
 
@@ -335,6 +335,10 @@ msgstr ""
 msgid "Default cost"
 msgstr ""
 
+#: includes/providers/class-posta.php:126
+msgid "Default package weight(g)"
+msgstr ""
+
 #: includes/views/html-admin-automations.php:54
 #: includes/views/html-admin-automations.php:102
 #: includes/views/html-admin-points-table.php:36
@@ -375,7 +379,7 @@ msgstr ""
 msgid "Display tracking numbers"
 msgstr ""
 
-#: index.php:299 includes/views/html-admin-sidebar.php:126
+#: index.php:303 includes/views/html-admin-sidebar.php:126
 msgid "Documentation"
 msgstr ""
 
@@ -424,7 +428,7 @@ msgstr ""
 msgid "Enable DEV mode"
 msgstr ""
 
-#: includes/providers/class-packeta.php:38
+#: includes/providers/class-packeta.php:53
 msgid "Enabled countries"
 msgstr ""
 
@@ -432,7 +436,7 @@ msgstr ""
 msgid "Enabled providers"
 msgstr ""
 
-#: includes/providers/class-posta.php:126 includes/providers/class-gls.php:104
+#: includes/providers/class-posta.php:132 includes/providers/class-gls.php:104
 msgid "Enabled services"
 msgstr ""
 
@@ -485,7 +489,7 @@ msgstr ""
 msgid "Express One"
 msgstr ""
 
-#: index.php:756
+#: index.php:761
 msgid "Filter shipping providers"
 msgstr ""
 
@@ -502,7 +506,7 @@ msgstr ""
 msgid "Foxpost settings"
 msgstr ""
 
-#: includes/providers/class-posta.php:131
+#: includes/providers/class-posta.php:137
 msgid "Fragile handling"
 msgstr ""
 
@@ -601,6 +605,9 @@ msgid "http://visztpeter.me"
 msgstr ""
 
 #. Name of the plugin
+msgid "Hungarian Pickup Points & Shipping labels for WooCommerce"
+msgstr ""
+
 #: includes/views/html-notice-welcome.php:9
 msgid "Hungarian Pickup Points for WooCommerce"
 msgstr ""
@@ -621,7 +628,7 @@ msgid ""
 "will be logged in WooCommerce / Status / Logs. Can be used to debug issues."
 msgstr ""
 
-#: includes/providers/class-packeta.php:47
+#: includes/providers/class-packeta.php:62
 msgid ""
 "If you are planning to ship worldwide with home delivery, select the "
 "provider you want to use in each country."
@@ -679,6 +686,10 @@ msgstr ""
 
 #: includes/class-conditions.php:62
 msgid "Inside the EU"
+msgstr ""
+
+#: includes/settings-global.php:142
+msgid "Invoice number"
 msgstr ""
 
 #: includes/views/html-admin-sidebar.php:100
@@ -806,6 +817,14 @@ msgstr ""
 msgid "One"
 msgstr ""
 
+#: includes/settings-global.php:141
+msgid "Order ID"
+msgstr ""
+
+#: includes/settings-global.php:140
+msgid "Order number"
+msgstr ""
+
 #: includes/class-conditions.php:25
 msgid "Order type"
 msgstr ""
@@ -832,11 +851,11 @@ msgstr ""
 msgid "Packeta"
 msgstr ""
 
-#: includes/providers/class-packeta.php:50
+#: includes/providers/class-packeta.php:37
 msgid "Packeta API key"
 msgstr ""
 
-#: includes/providers/class-packeta.php:55
+#: includes/providers/class-packeta.php:42
 msgid "Packeta API password"
 msgstr ""
 
@@ -872,27 +891,27 @@ msgstr ""
 msgid "Pickup point name"
 msgstr ""
 
-#: includes/providers/class-packeta.php:52
+#: includes/providers/class-packeta.php:39
 msgid ""
 "Please enter your Packeta API key if you plan to use it. This is required to "
 "get an up to date list of pickup points. Sign in into your Packeta account, "
 "click on your name top right and you can find the API key there."
 msgstr ""
 
-#: includes/providers/class-packeta.php:57
+#: includes/providers/class-packeta.php:44
 msgid ""
 "Please enter your Packeta API password. This is required to generate labels "
 "for packages. Sign in into your Packeta account, click on your name top "
 "right and you can find the API key password there."
 msgstr ""
 
-#: includes/providers/class-packeta.php:62
+#: includes/providers/class-packeta.php:49
 msgid ""
 "Please enter your SenderID. Sign in into your Packeta account and click User "
 "Informations / Senders."
 msgstr ""
 
-#: index.php:608
+#: index.php:612
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
@@ -944,7 +963,7 @@ msgstr ""
 msgid "PRO version"
 msgstr ""
 
-#: index.php:303
+#: index.php:307
 msgid "Pro version"
 msgstr ""
 
@@ -959,6 +978,10 @@ msgstr ""
 
 #: includes/views/html-admin-sidebar.php:114
 msgid "Rating"
+msgstr ""
+
+#: includes/settings-global.php:136
+msgid "Reference number"
 msgstr ""
 
 #: includes/class-background-generator.php:76
@@ -1061,7 +1084,7 @@ msgstr ""
 msgid "Sender email address"
 msgstr ""
 
-#: includes/providers/class-packeta.php:60
+#: includes/providers/class-packeta.php:47
 msgid "Sender ID"
 msgstr ""
 
@@ -1081,7 +1104,7 @@ msgstr ""
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:298
+#: index.php:302
 msgid "Settings"
 msgstr ""
 
@@ -1115,30 +1138,30 @@ msgstr ""
 msgid "Setup wizard"
 msgstr ""
 
-#: index.php:545
+#: index.php:549
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:560
+#: index.php:564
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:565
+#: index.php:569
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:555
+#: index.php:559
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:550
+#: index.php:554
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1149,11 +1172,11 @@ msgstr ""
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:480
+#: includes/class-labels.php:481
 msgid "Shipping informations"
 msgstr ""
 
-#: includes/class-labels.php:611 includes/views/html-admin-automations.php:36
+#: includes/class-labels.php:613 includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:96
 msgid "Shipping label"
 msgstr ""
@@ -1252,7 +1275,7 @@ msgstr[1] ""
 msgid "Support"
 msgstr ""
 
-#: includes/providers/class-packeta.php:45
+#: includes/providers/class-packeta.php:60
 msgid "Supported carriers"
 msgstr ""
 
@@ -1298,7 +1321,7 @@ msgid ""
 "Developer Portal by selecting the Applications menu item after logging in."
 msgstr ""
 
-#: includes/providers/class-packeta.php:41
+#: includes/providers/class-packeta.php:56
 msgid "The map will show pickup points from these countries."
 msgstr ""
 
@@ -1308,6 +1331,12 @@ msgstr ""
 
 #: includes/views/html-admin-sidebar.php:12
 msgid "The PRO version is active"
+msgstr ""
+
+#: includes/providers/class-posta.php:128
+msgid ""
+"The weight is a required parameter. If it is missing, this value will be "
+"used instead. Enter a value in gramms."
 msgstr ""
 
 #: includes/providers/class-gls.php:99
@@ -1350,7 +1379,7 @@ msgstr ""
 msgid "Tracking information in e-mails"
 msgstr ""
 
-#: includes/class-labels.php:607 includes/views/html-metabox.php:103
+#: includes/class-labels.php:609 includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr ""
 
@@ -1390,9 +1419,9 @@ msgstr ""
 msgid "Unique ID"
 msgstr ""
 
-#: includes/providers/class-posta.php:389
-#: includes/providers/class-foxpost.php:143
-#: includes/providers/class-foxpost.php:245
+#: includes/providers/class-posta.php:407
+#: includes/providers/class-foxpost.php:147
+#: includes/providers/class-foxpost.php:250
 msgid "Unknown error"
 msgstr ""
 
@@ -1404,7 +1433,7 @@ msgstr ""
 msgid "Update Foxpost settings"
 msgstr ""
 
-#: includes/providers/class-posta.php:130
+#: includes/providers/class-posta.php:136
 msgid "Value insurance"
 msgstr ""
 
@@ -1412,15 +1441,15 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:299
+#: index.php:303
 msgid "VP Woo Pont Documentation"
 msgstr ""
 
-#: index.php:303
+#: index.php:307
 msgid "VP Woo Pont Pro version"
 msgstr ""
 
-#: index.php:298
+#: index.php:302
 msgid "VP Woo Pont Settings"
 msgstr ""
 
@@ -1449,8 +1478,15 @@ msgstr ""
 msgid "Why should I use the PRO version?"
 msgstr ""
 
-#: includes/providers/class-posta.php:140
+#: includes/providers/class-posta.php:146
 msgid "Wire transfer"
+msgstr ""
+
+#: includes/settings-global.php:137
+msgid ""
+"With most providers, theres an extra field where you can store a reference "
+"number to connect the label with an order. You can select what value to use "
+"in this field."
 msgstr ""
 
 #: includes/views/html-notice-bulk.php:41
@@ -1490,7 +1526,7 @@ msgid ""
 "Provider\" name."
 msgstr ""
 
-#: includes/class-labels.php:636 includes/settings-global.php:123
+#: includes/class-labels.php:638 includes/settings-global.php:123
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr ""

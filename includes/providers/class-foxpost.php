@@ -85,6 +85,7 @@ class VP_Woo_Pont_Foxpost {
 			'recipientPhone' => $data['customer']['phone'],
 			'recipientEmail' => $data['customer']['email'],
 			'size' => strtolower(VP_Woo_Pont_Helpers::get_option('foxpost_parcel_size', 'XS')),
+			'refCode' => $data['reference_number']
 		);
 
 		//If its a point order

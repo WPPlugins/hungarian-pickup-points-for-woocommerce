@@ -11,14 +11,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 		//Setup triggers
 		public static function init() {
 
-			//When order created
-			add_action( 'woocommerce_checkout_order_processed', array( __CLASS__, 'on_order_created' ), 10, 3 );
+			//When order created(priority set to 12, so it will run after the invoice is generated)
+			add_action( 'woocommerce_checkout_order_processed', array( __CLASS__, 'on_order_created' ), 12, 3 );
 
 			//On successful payment
-			add_action( 'woocommerce_payment_complete', array( __CLASS__, 'on_payment_complete' ) );
+			add_action( 'woocommerce_payment_complete', array( __CLASS__, 'on_payment_complete' ), 12 );
 
 			//On status change
-			add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_change' ), 10, 3 );
+			add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_change' ), 12, 3 );
 
 		}
 

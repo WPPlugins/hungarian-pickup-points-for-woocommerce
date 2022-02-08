@@ -63,7 +63,7 @@ class VP_Woo_Pont_DPD {
 			'remark' => $comment,
 			'weight' => wc_get_weight($data['package']['weight'], 'kg'),
 			'num_of_parcel' => 1,
-			'order_number' => $data['order_number'],
+			'order_number' => $data['reference_number'],
 			'parcel_type' => 'D'
 		);
 

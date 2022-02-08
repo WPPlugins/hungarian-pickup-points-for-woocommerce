@@ -129,6 +129,18 @@ $settings = array(
 		'disabled' => (!class_exists('ZipArchive')),
 		'desc_tip' => __( 'If you want to download multiple shipping labels at once, this option will create a ZIP file with separate PDF files(the default option will merge all invoices into a single PDF).', 'vp-woo-pont' ),
 		'description' => $this->get_bulk_zip_error()
+	),
+	'label_reference_number' => array(
+		'type' => 'select',
+		'class' => 'wc-enhanced-select',
+		'title' => __( 'Reference number', 'vp-woo-pont' ),
+		'desc_tip' => __( 'With most providers, theres an extra field where you can store a reference number to connect the label with an order. You can select what value to use in this field.', 'vp-woo-pont' ),
+		'default' => 'order_number',
+		'options' => array(
+			'order_number' => __( 'Order number', 'vp-woo-pont' ),
+			'order_id' => __( 'Order ID', 'vp-woo-pont' ),
+			'invoice_number' => __( 'Invoice number', 'vp-woo-pont' ),
+		),
 	)
 );
 

@@ -200,7 +200,7 @@ class VP_Woo_Pont_Posta {
 				)
 			),
 			'orderId' => $data['order_id'],
-			'webshopId' => $data['order_number'],
+			'webshopId' => $data['reference_number'],
 			'developer' => 'vp-woo-pont',
 			'labelType' => VP_Woo_Pont_Helpers::get_option('posta_sticker_size', 'A5'),
 			'item' => array(

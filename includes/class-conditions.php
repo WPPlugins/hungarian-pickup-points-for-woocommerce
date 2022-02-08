@@ -160,7 +160,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 			$cart_volume = VP_Woo_Pont_Helpers::get_cart_volume();
 
 			//Get cart total
-			$cart_total = WC()->cart->cart_contents_total;
+			$cart_total = WC()->cart->get_displayed_subtotal('raw');
 
 			//Get cart categories
 			$cart_categories = array();
@@ -235,12 +235,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 								}
 								break;
 							case 'greater':
-								if($condition['value'] < $order_details[$condition['category']]) {
+								if((float)$condition['value'] < $order_details[$condition['category']]) {
 									$items[$item_id]['conditions'][$condition_id]['match'] = true;
 								}
 								break;
 							default:
-								if($condition['value'] > $order_details[$condition['category']]) {
+								if((float)$condition['value'] > $order_details[$condition['category']]) {
 									$items[$item_id]['conditions'][$condition_id]['match'] = true;
 								}
 								break;

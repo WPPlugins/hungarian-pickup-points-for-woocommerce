@@ -90,7 +90,7 @@ class VP_Woo_Pont_Packeta {
 
 		//Set packat attributes
 		$attributes = $packet->addChild('packetAttributes');
-		$attributes->addChild('number', $data['order_id']);
+		$attributes->addChild('number', $data['reference_number']);
 		$attributes->addChild('name', $data['customer']['first_name']);
 		$attributes->addChild('surname', $data['customer']['last_name']);
 		if($data['customer']['company']) {

@@ -120,7 +120,7 @@ class VP_Woo_Pont_GLS {
 		//Create packet data
 		$parcel = array(
 			'ClientNumber' => intval($this->api_client_number),
-			'ClientReference' => $data['order_id'],
+			'ClientReference' => $data['reference_number'],
 			'Content' => VP_Woo_Pont()->labels->get_package_contents_label($data, 'gls'),
 			'PickupAddress' => array(
 				'Name' => VP_Woo_Pont_Helpers::get_option('gls_sender_name'),

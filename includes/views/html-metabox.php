@@ -48,7 +48,7 @@ if($provider_id == 'posta') {
 					<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i>
 					<strong><?php echo $provider_name; ?></strong>
 					<?php if(!$has_label): ?>
-						<a href="#" id="vp_woo_pont_modify_provider"><?php echo esc_html('Modify', 'vp-woo-pont'); ?></a>
+						<a href="#" id="vp_woo_pont_modify_provider"><?php echo esc_html__('Modify', 'vp-woo-pont'); ?></a>
 					<?php endif; ?>
 				</div>
 			</li>
