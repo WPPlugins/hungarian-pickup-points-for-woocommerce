@@ -124,7 +124,7 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 
 				$cost = wc_clean($pricing['cost']);
 				$prices[$pricing_id] = array(
-					'cost' => $cost,
+					'cost' => (float)$cost,
 					'conditional' => false,
 					'providers' => array()
 				);

@@ -272,6 +272,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				$order->update_meta_data('_vp_woo_pont_provider', $provider);
 			}
 
+			//Save MPL closing info
+			if(isset($label['mpl'])) {
+				$order->update_meta_data('_vp_woo_pont_mpl_closed', 'no');
+			}
+
 			//If generation is still pending(foxpost for example only works async and takes a few minutes)
 			if(isset($label['pending']) && $label['pending']) {
 

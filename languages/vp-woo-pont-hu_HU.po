@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2022-02-08 15:46+0000\n"
+"PO-Revision-Date: 2022-02-15 14:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
 "Language: hu_HU\n"
@@ -44,11 +44,11 @@ msgstr "%s címke kijelölve letöltésre."
 msgid "%s shipping label(s) selected for printing."
 msgstr "%s címke kijelölése nyomtatáshoz"
 
-#: includes/providers/class-posta.php:108
+#: includes/providers/class-posta.php:112
 msgid "0 day"
 msgstr "0 nap"
 
-#: includes/providers/class-posta.php:110
+#: includes/providers/class-posta.php:114
 msgid "10 days"
 msgstr "10 nap"
 
@@ -61,7 +61,7 @@ msgstr "10.000 Ft / év"
 msgid "105x35mm on A4"
 msgstr "105x35mm A4-es lapon"
 
-#: includes/providers/class-posta.php:109
+#: includes/providers/class-posta.php:113
 msgid "5 days"
 msgstr "5 nap"
 
@@ -69,7 +69,7 @@ msgstr "5 nap"
 msgid "_85X85"
 msgstr "_85X85"
 
-#: includes/providers/class-posta.php:92
+#: includes/providers/class-posta.php:96
 msgid "A4"
 msgstr "A4"
 
@@ -85,23 +85,23 @@ msgstr "A4_4x1"
 msgid "A5"
 msgstr "A5"
 
-#: includes/providers/class-posta.php:93
+#: includes/providers/class-posta.php:97
 msgid "A5 at the top of an A4 page"
 msgstr "A4-es lapon A5 méretben felül"
 
-#: includes/providers/class-posta.php:95
+#: includes/providers/class-posta.php:99
 msgid "A5 landscape"
 msgstr "A5 méretű fekvő"
 
-#: includes/providers/class-posta.php:96
+#: includes/providers/class-posta.php:100
 msgid "A5 landscape(with comments)"
 msgstr "A5 méretű fekvő(két kiegészítő fülrésszel)"
 
-#: includes/providers/class-posta.php:97
+#: includes/providers/class-posta.php:101
 msgid "A5 portrait"
 msgstr "A5 méretű, álló"
 
-#: includes/providers/class-posta.php:98
+#: includes/providers/class-posta.php:102
 #: includes/providers/class-foxpost.php:62
 msgid "A6"
 msgstr "A6"
@@ -176,7 +176,7 @@ msgstr "Csomagpontok és címkék"
 msgid "after %1$s status"
 msgstr "%1$s státusznál"
 
-#: includes/providers/class-posta.php:47
+#: includes/providers/class-posta.php:51
 msgid "Agreement code"
 msgstr "Megállapodásszám"
 
@@ -187,11 +187,11 @@ msgstr "Megállapodásszám"
 msgid "All"
 msgstr "Összes"
 
-#: includes/providers/class-posta.php:32
+#: includes/providers/class-posta.php:36
 msgid "API key"
 msgstr "API kulcs"
 
-#: includes/providers/class-posta.php:37
+#: includes/providers/class-posta.php:41
 msgid "API password"
 msgstr "API jelszó"
 
@@ -227,11 +227,11 @@ msgstr "Rendelés létrehozásakor"
 msgid "Automations"
 msgstr "Automatizálás"
 
-#: includes/providers/class-posta.php:151
+#: includes/providers/class-posta.php:155
 msgid "Bank account number for payments"
 msgstr "Számlaszám az utánvét átutalásához"
 
-#: includes/class-conditions.php:60
+#: includes/class-conditions.php:60 includes/providers/class-mpl.php:193
 msgid "Billing address"
 msgstr "Számlázási cím"
 
@@ -251,7 +251,7 @@ msgstr "Szolgáltató"
 msgid "Cart Total"
 msgstr "Kosár végösszeg"
 
-#: includes/providers/class-posta.php:147
+#: includes/providers/class-posta.php:151
 msgid "Cash"
 msgstr "Készpénz"
 
@@ -269,7 +269,11 @@ msgstr "Cloning this object is forbidden."
 msgid "Close modal panel"
 msgstr "Bezárás"
 
-#: includes/providers/class-posta.php:143
+#: includes/views/html-admin-mpl.php:38
+msgid "Closed packages"
+msgstr "Lezárt csomagok"
+
+#: includes/providers/class-posta.php:147
 msgid "COD payment handling"
 msgstr "Utánvét kifizetés"
 
@@ -320,7 +324,7 @@ msgstr "Csomagpontos szállítási módok WooCommerce webáruházhoz"
 msgid "Custom provider name"
 msgstr "Saját átvételi helyek elnevezése"
 
-#: includes/providers/class-posta.php:42
+#: includes/providers/class-posta.php:46
 msgid "Customer code"
 msgstr "Ügyfélazonosító"
 
@@ -336,7 +340,7 @@ msgstr "Deaktiválás"
 msgid "Default cost"
 msgstr "Alapértelmezett szállítási költség"
 
-#: includes/providers/class-posta.php:126
+#: includes/providers/class-posta.php:130
 msgid "Default package weight(g)"
 msgstr "Alapértelmezett csomag súly(gramm)"
 
@@ -363,6 +367,14 @@ msgctxt "Delete point"
 msgid "Are you sure?"
 msgstr "Biztos törlöd?"
 
+#: includes/providers/class-mpl.php:9 includes/providers/class-mpl.php:88
+msgid "Delivery note"
+msgstr "Szállítólevél"
+
+#: includes/providers/class-mpl.php:10
+msgid "Delivery notes"
+msgstr "Szállítólevelek"
+
 #: includes/settings-global.php:57
 msgid "Detailed cost"
 msgstr "Részletes árazás"
@@ -380,11 +392,11 @@ msgstr "Bezárás"
 msgid "Display tracking numbers"
 msgstr "Követési szám megjelenítése"
 
-#: index.php:303 includes/views/html-admin-sidebar.php:126
+#: index.php:322 includes/views/html-admin-sidebar.php:126
 msgid "Documentation"
 msgstr "Dokumentáció"
 
-#: includes/views/html-notice-bulk.php:18
+#: includes/providers/class-mpl.php:78 includes/views/html-notice-bulk.php:18
 msgid "Download"
 msgstr "Letöltés"
 
@@ -425,7 +437,7 @@ msgstr "Ecomm kód"
 msgid "Ecomm password"
 msgstr "Ecomm jelszó"
 
-#: includes/providers/class-posta.php:53 includes/providers/class-gls.php:49
+#: includes/providers/class-posta.php:57 includes/providers/class-gls.php:49
 msgid "Enable DEV mode"
 msgstr "Fejlesztő mód"
 
@@ -437,7 +449,7 @@ msgstr "Engedélyezett országok"
 msgid "Enabled providers"
 msgstr "Engedélyezett szolgáltatók"
 
-#: includes/providers/class-posta.php:132 includes/providers/class-gls.php:104
+#: includes/providers/class-posta.php:136 includes/providers/class-gls.php:104
 msgid "Enabled services"
 msgstr "Engedélyezett szolgáltatások"
 
@@ -495,7 +507,7 @@ msgstr "Export"
 msgid "Express One"
 msgstr "Express One"
 
-#: index.php:761
+#: index.php:780
 msgid "Filter shipping providers"
 msgstr "Szűrés csomagpont szerint"
 
@@ -512,7 +524,7 @@ msgstr "Foxpost"
 msgid "Foxpost settings"
 msgstr "Foxpost beállítások"
 
-#: includes/providers/class-posta.php:137
+#: includes/providers/class-posta.php:141
 msgid "Fragile handling"
 msgstr "Törékeny"
 
@@ -534,6 +546,18 @@ msgstr "Átvételi hely"
 #: includes/settings-global.php:13
 msgid "General settings"
 msgstr "Általános beállítások"
+
+#: includes/views/html-admin-mpl.php:22
+msgid ""
+"Generate at least one MPL label, after that, you can generate the necessary "
+"delivery note for them."
+msgstr ""
+"Még nem hoztál létre egy címkét sem MPL-es szállításhoz, ezért még nincs egy "
+"lezárásra váró csomagod sem."
+
+#: includes/views/html-admin-mpl.php:32
+msgid "Generate delivery note"
+msgstr "Feladójegyzék zárása"
 
 #: includes/views/html-metabox.php:119
 msgid "Generate label"
@@ -623,6 +647,10 @@ msgstr "Csomagpontos átvételi módok WooCommerce-hez"
 msgid "Hungary"
 msgstr "Magyarország"
 
+#: includes/providers/class-mpl.php:84
+msgid "ID"
+msgstr "Azonosító"
+
 #: includes/settings-global.php:65
 msgid ""
 "If theres multiple matches for the shipping cost, use the lowest or the "
@@ -644,9 +672,8 @@ msgid ""
 "If you are planning to ship worldwide with home delivery, select the "
 "provider you want to use in each country."
 msgstr ""
-"Ha Magyarországon kívül is biztosítasz házhozszállítást a Packeta-n "
-"keresztül, akkor válaszd ki az országokat és a hozzájuk tartozó szolgáltatót."
-" "
+"Ha biztosítasz házhozszállítást a Packeta-n keresztül, akkor válaszd ki az "
+"országokat és a hozzájuk tartozó szolgáltatót. "
 
 #: includes/views/html-admin-sidebar.php:49
 msgid ""
@@ -729,7 +756,7 @@ msgstr ""
 "manuálisan is tudod futtatni az importot. A WooCommerce / Állapot / "
 "Időzített műveletek menüben láthatod az import műveleteket. "
 
-#: includes/providers/class-posta.php:121
+#: includes/providers/class-posta.php:125
 #: includes/providers/class-foxpost.php:50
 msgid "L"
 msgstr "L"
@@ -771,7 +798,7 @@ msgstr "Licensz kulcs"
 msgid "Lowest"
 msgstr "Legolcsóbb"
 
-#: includes/providers/class-posta.php:120
+#: includes/providers/class-posta.php:124
 #: includes/providers/class-foxpost.php:49
 msgid "M"
 msgstr "M"
@@ -788,7 +815,7 @@ msgstr "Térkép közepes csoport színe"
 msgid "Method title"
 msgstr "Szállítási mód neve"
 
-#: templates/checkout/pont.php:28
+#: includes/views/html-metabox.php:51 templates/checkout/pont.php:28
 msgid "Modify"
 msgstr "Módosítás"
 
@@ -799,6 +826,15 @@ msgstr "Mol"
 #: includes/class-helpers.php:71
 msgid "MPL"
 msgstr "MPL"
+
+#: includes/views/html-admin-mpl.php:6
+msgid "MPL Delivery notes"
+msgstr "MPL Szállítólevelek"
+
+#: includes/providers/class-posta.php:522
+#, php-format
+msgid "MPL shipment closed. Generated delivery note ID: %s"
+msgstr "MPL feladás lezárva. Szállítólevél azonosító: %s "
 
 #: includes/settings-global.php:61
 msgid "Multiple cost logic"
@@ -847,7 +883,7 @@ msgstr "Egyik"
 msgid "Order ID"
 msgstr "Rendelés azonosítója"
 
-#: includes/settings-global.php:140
+#: includes/settings-global.php:140 includes/providers/class-mpl.php:192
 msgid "Order number"
 msgstr "Rendelés száma"
 
@@ -855,11 +891,19 @@ msgstr "Rendelés száma"
 msgid "Order type"
 msgstr "Rendelés típusa"
 
+#: includes/providers/class-mpl.php:86
+msgid "Orders"
+msgstr "Rendelések"
+
 #: includes/class-conditions.php:63
 msgid "Outside of the EU"
 msgstr "EU-n kívüli "
 
-#: includes/providers/class-posta.php:82 includes/providers/class-dpd.php:38
+#: includes/providers/class-mpl.php:133
+msgid "Package"
+msgstr "Csomag"
+
+#: includes/providers/class-posta.php:86 includes/providers/class-dpd.php:38
 #: includes/providers/class-gls.php:86 includes/providers/class-foxpost.php:67
 msgid "Package contents text"
 msgstr "Csomag tartalma szöveg"
@@ -871,6 +915,10 @@ msgstr "Csomag térfogat"
 #: includes/class-conditions.php:44
 msgid "Package weight"
 msgstr "Csomag súly"
+
+#: includes/providers/class-mpl.php:87 includes/providers/class-mpl.php:134
+msgid "Packages"
+msgstr "Csomagok"
 
 #: includes/class-helpers.php:41 includes/class-helpers.php:58
 #: includes/class-helpers.php:72
@@ -899,7 +947,7 @@ msgstr ""
 "amelyikkel címkét szeretnél nyomtatni hozzá. Ezeket a beállításokat "
 "használja az automata címkenyomtatáshoz. "
 
-#: includes/providers/class-posta.php:116
+#: includes/providers/class-posta.php:120
 #: includes/providers/class-foxpost.php:44
 msgid "Parcel size"
 msgstr "Csomagméret"
@@ -949,7 +997,7 @@ msgstr ""
 "Add meg a feladó azonosítót. Lépj be a Packeta fiókodba és a Felhasználó "
 "információk / Feladók menüpontban megtalálod. "
 
-#: index.php:612
+#: index.php:631
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 
@@ -961,7 +1009,7 @@ msgstr "Mozgasd a térképet a megfelelő helyre."
 msgid "Posta"
 msgstr "Posta"
 
-#: includes/providers/class-posta.php:27
+#: includes/providers/class-posta.php:31
 msgid "Posta settings"
 msgstr "Posta(MPL) beállítások"
 
@@ -1001,7 +1049,7 @@ msgstr "Címkék nyomtatása"
 msgid "PRO version"
 msgstr "PRO verzió"
 
-#: index.php:307
+#: index.php:326
 msgid "Pro version"
 msgstr "Pro verzió"
 
@@ -1035,7 +1083,7 @@ msgstr "Kiválasztott pont törlése"
 msgid "Replace selected point"
 msgstr "Kiválasztott pont cseréje"
 
-#: includes/providers/class-posta.php:105
+#: includes/providers/class-posta.php:109
 msgid "Retention period"
 msgstr "Csomag őrzési ideje"
 
@@ -1048,7 +1096,7 @@ msgstr "Románia"
 msgid "Run this automation, if"
 msgstr "Automatizmus futtatása, ha"
 
-#: includes/providers/class-posta.php:119
+#: includes/providers/class-posta.php:123
 #: includes/providers/class-foxpost.php:48
 msgid "S"
 msgstr "S"
@@ -1102,7 +1150,7 @@ msgstr ""
 "Válaszd ki azokat a WooCommerce e-maileket, amelyekbe be szeretnéd rakni a "
 "csomag követési számát és linkjét. "
 
-#: includes/providers/class-posta.php:61
+#: includes/providers/class-posta.php:65
 msgid "Sender address"
 msgstr "Feladó címe"
 
@@ -1118,11 +1166,11 @@ msgstr "Feladó házszám"
 msgid "Sender address(street)"
 msgstr "Feladó közterület neve"
 
-#: includes/providers/class-posta.php:65 includes/providers/class-gls.php:69
+#: includes/providers/class-posta.php:69 includes/providers/class-gls.php:69
 msgid "Sender city"
 msgstr "Feladó város"
 
-#: includes/providers/class-posta.php:77 includes/providers/class-gls.php:81
+#: includes/providers/class-posta.php:81 includes/providers/class-gls.php:81
 msgid "Sender email address"
 msgstr "Feladó e-mail címe"
 
@@ -1130,15 +1178,15 @@ msgstr "Feladó e-mail címe"
 msgid "Sender ID"
 msgstr "Feladó azonosító"
 
-#: includes/providers/class-posta.php:57 includes/providers/class-gls.php:53
+#: includes/providers/class-posta.php:61 includes/providers/class-gls.php:53
 msgid "Sender name"
 msgstr "Feladó neve"
 
-#: includes/providers/class-posta.php:73 includes/providers/class-gls.php:77
+#: includes/providers/class-posta.php:77 includes/providers/class-gls.php:77
 msgid "Sender phone number"
 msgstr "Feladó telefonszáma"
 
-#: includes/providers/class-posta.php:69 includes/providers/class-gls.php:73
+#: includes/providers/class-posta.php:73 includes/providers/class-gls.php:73
 msgid "Sender postcode"
 msgstr "Feladó irányítószáma"
 
@@ -1146,7 +1194,7 @@ msgstr "Feladó irányítószáma"
 msgid "Set as my pick-up point"
 msgstr "Átvétel itt"
 
-#: index.php:302
+#: index.php:321
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -1174,7 +1222,7 @@ msgstr "Beállítások a GLS-es szállítási móddal kapcsolatban."
 msgid "Settings related to the Packeta provider."
 msgstr "A Packeta-val kapcsolatos beállítási lehetőségek."
 
-#: includes/providers/class-posta.php:29
+#: includes/providers/class-posta.php:33
 msgid "Settings related to the Posta provider."
 msgstr "Az MPL-el kapcsolatos beállítások."
 
@@ -1182,30 +1230,34 @@ msgstr "Az MPL-el kapcsolatos beállítások."
 msgid "Setup wizard"
 msgstr "Telepítés varázsló"
 
-#: index.php:549
+#: includes/providers/class-mpl.php:194
+msgid "Shipping address"
+msgstr "Szállítási cím"
+
+#: index.php:568
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr "ingyenes"
 
-#: index.php:564
+#: index.php:583
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr "ingyen vagy %s"
 
-#: index.php:569
+#: index.php:588
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr "ingyen vagy %s-tól"
 
-#: index.php:559
+#: index.php:578
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr "%s-tól"
 
-#: index.php:554
+#: index.php:573
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1216,35 +1268,36 @@ msgstr "%s"
 msgid "Shipping cost(net)"
 msgstr "Szállítási költség(nettó)"
 
-#: includes/class-labels.php:481
+#: includes/class-labels.php:486
 msgid "Shipping informations"
 msgstr "Szállítás és csomag"
 
-#: includes/class-labels.php:613 includes/views/html-admin-automations.php:36
+#: includes/class-labels.php:618 includes/providers/class-mpl.php:195
+#: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:96
 msgid "Shipping label"
 msgstr "Címke"
 
-#: includes/class-labels.php:303
+#: includes/class-labels.php:308
 msgid "Shipping label generated successfully."
 msgstr "Címke sikeresen létrehozva."
 
-#: includes/class-labels.php:298
+#: includes/class-labels.php:303
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr "Címke sikeresen generálva. Azonosító: %s"
 
-#: includes/class-labels.php:287
+#: includes/class-labels.php:292
 msgid "Shipping label generating is in progress."
 msgstr "A címke generálása folyamatban van."
 
-#: includes/class-labels.php:283
+#: includes/class-labels.php:288
 msgid ""
 "Shipping label generating is in progress. It might take a couple of minutes "
 "to show up here."
 msgstr "A címke generálása folyamatban van. Pár perc, amíg itt is megjelenik. "
 
-#: includes/class-labels.php:366
+#: includes/class-labels.php:371
 #, php-format
 msgid ""
 "Shipping label removed from the order only. You still need to remove it in "
@@ -1253,7 +1306,7 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell. Azonosító: %s"
 
-#: includes/class-labels.php:369
+#: includes/class-labels.php:374
 msgid ""
 "Shipping label removed from WooCommerce. You still need to remove it in the "
 "provider's system."
@@ -1261,11 +1314,11 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell."
 
-#: includes/class-labels.php:377
+#: includes/class-labels.php:382
 msgid "Shipping label removed successfully."
 msgstr "Címke sikeresen törölve."
 
-#: includes/class-labels.php:374
+#: includes/class-labels.php:379
 #, php-format
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr "Címke sikeresen törölve. Csomag azonosító: %s"
@@ -1278,7 +1331,7 @@ msgstr "Szolgáltatók ikonjainak megjelenítése a szállítási mód neve alat
 msgid "Show the selector on the cart page too"
 msgstr "Térképes választó a kosár oldalon is látszódjon"
 
-#: includes/providers/class-posta.php:99
+#: includes/providers/class-posta.php:103
 msgid "Six A6 on an A4 page"
 msgstr "A4-es lapon négy darab A6-os"
 
@@ -1294,7 +1347,7 @@ msgstr "Térkép kis csoport színe"
 msgid "SMS service"
 msgstr "SMS szolgáltatás"
 
-#: includes/providers/class-posta.php:89 includes/providers/class-gls.php:93
+#: includes/providers/class-posta.php:93 includes/providers/class-gls.php:93
 #: includes/providers/class-foxpost.php:57
 msgid "Sticker size"
 msgstr "Címkeméret"
@@ -1368,14 +1421,19 @@ msgstr ""
 "funkciók, mint a címkenyomtatás még hiányzik belőle. Ez később elérhető lesz "
 "a PRO verzióban. "
 
-#: includes/providers/class-posta.php:34 includes/providers/class-posta.php:39
-#: includes/providers/class-posta.php:44 includes/providers/class-posta.php:49
+#: includes/providers/class-posta.php:38 includes/providers/class-posta.php:43
+#: includes/providers/class-posta.php:48 includes/providers/class-posta.php:53
 msgid ""
 "The developer representing the company can access these APIs on the "
 "Developer Portal by selecting the Applications menu item after logging in."
 msgstr ""
 "Ezeket a céget képviselő fejlesztő a Fejlesztői Portálon az Alkalmazások "
 "menüpont alatt tudja elérni bejelentkezést követően. "
+
+#: includes/views/html-admin-mpl.php:28
+msgid "The following packages are waiting for closing and a delivery note."
+msgstr ""
+"Az alábbi csomagok még nem lettek lezárva, nem kerültek rá szállítólevélre"
 
 #: includes/providers/class-packeta.php:56
 msgid "The map will show pickup points from these countries."
@@ -1389,7 +1447,7 @@ msgstr "A PDF letöltése folyamatban van"
 msgid "The PRO version is active"
 msgstr "A PRO verzió aktív"
 
-#: includes/providers/class-posta.php:128
+#: includes/providers/class-posta.php:132
 msgid ""
 "The weight is a required parameter. If it is missing, this value will be "
 "used instead. Enter a value in gramms."
@@ -1445,11 +1503,11 @@ msgstr "Csomag követése"
 msgid "Tracking information in e-mails"
 msgstr "Csomagkövetési információ az e-mailekben"
 
-#: includes/class-labels.php:609 includes/views/html-metabox.php:103
+#: includes/class-labels.php:614 includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr "Követési szám"
 
-#: includes/providers/class-posta.php:94
+#: includes/providers/class-posta.php:98
 msgid "Two A5 landscape on an A4 page"
 msgstr "Két A5-ös fekvő egy A4-es lapon"
 
@@ -1479,7 +1537,7 @@ msgstr "Nem sikerült deaktiválni a licenszet. Lépj kapcsolatba velem!"
 msgid "Unable to run the import tool for some reason."
 msgstr "Nem sikerült futtatni az import eszközt. "
 
-#: includes/class-labels.php:351
+#: includes/class-labels.php:356
 #, php-format
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr "Nem sikerült törölni a címkét. Hibakód: %s"
@@ -1488,7 +1546,8 @@ msgstr "Nem sikerült törölni a címkét. Hibakód: %s"
 msgid "Unique ID"
 msgstr "Egyedi azonosító"
 
-#: includes/providers/class-posta.php:407
+#: includes/providers/class-posta.php:401
+#: includes/providers/class-posta.php:465
 #: includes/providers/class-foxpost.php:147
 #: includes/providers/class-foxpost.php:250
 msgid "Unknown error"
@@ -1502,7 +1561,11 @@ msgstr "Unserializing instances of this class is forbidden."
 msgid "Update Foxpost settings"
 msgstr "Foxpost beállítások frissítése"
 
-#: includes/providers/class-posta.php:136
+#: includes/providers/class-mpl.php:85
+msgid "Uploaded"
+msgstr "Beküldve"
+
+#: includes/providers/class-posta.php:140
 msgid "Value insurance"
 msgstr "Értéknyilvántartás"
 
@@ -1510,21 +1573,25 @@ msgstr "Értéknyilvántartás"
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: index.php:303
+#: index.php:322
 msgid "VP Woo Pont Documentation"
 msgstr "Dokumentáció"
 
-#: index.php:307
+#: index.php:326
 msgid "VP Woo Pont Pro version"
 msgstr "PRO verzió"
 
-#: index.php:302
+#: index.php:321
 msgid "VP Woo Pont Settings"
 msgstr "VP Woo Pont Beállítások"
 
 #: includes/class-walkthrough.php:43 includes/class-walkthrough.php:44
 msgid "Vp Woo Pont Walkthrough"
 msgstr "Beállítás varázsló"
+
+#: includes/views/html-admin-mpl.php:27
+msgid "Waiting for closing"
+msgstr "Lezárásra váró csomagok"
 
 #: includes/providers/class-dpd.php:33
 msgid "Weblabel Password"
@@ -1547,7 +1614,7 @@ msgstr "Hol legyen benne a szöveg az e-mailben?"
 msgid "Why should I use the PRO version?"
 msgstr "Miért érdemes a PRO verziót használni?"
 
-#: includes/providers/class-posta.php:146
+#: includes/providers/class-posta.php:150
 msgid "Wire transfer"
 msgstr "Átutalás"
 
@@ -1582,6 +1649,10 @@ msgstr ""
 "Ezekkel a beállításokkal módosíthatod a térképes csomagpont választó "
 "megjelenését."
 
+#: includes/views/html-admin-mpl.php:39
+msgid "You can find all your closed packages and delivery notes here."
+msgstr "Itt találod a lezárt csomagfeladásokat és a szállítóleveleket."
+
 #: includes/class-wc-shipping-pont.php:14
 msgid ""
 "You can find some extra options under Appearance / WooCommerce / Pickup "
@@ -1609,12 +1680,12 @@ msgstr ""
 "átvételi helyek elnevezése\" mezőben lévő kategória alatt fognak megjelenni. "
 "A kategóriához a Testreszabás menüben állíthatsz be saját ikont is. "
 
-#: includes/class-labels.php:638 includes/settings-global.php:123
+#: includes/class-labels.php:643 includes/settings-global.php:123
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr "A csomagot az alábbi linken keresztül tudod követni: {tracking_number}"
 
-#: includes/providers/class-posta.php:84 includes/providers/class-dpd.php:40
+#: includes/providers/class-posta.php:88 includes/providers/class-dpd.php:40
 #: includes/providers/class-gls.php:88 includes/providers/class-foxpost.php:69
 msgid ""
 "You can use the following shortcodes: {order_number}, {order_items}, "

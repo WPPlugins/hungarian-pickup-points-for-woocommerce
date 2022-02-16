@@ -113,6 +113,10 @@ th .vp_woo_pont_pro_label,
 		background-image: url(../images/icon-label.svg);
 	}
 
+	.column-tracking & {
+		padding-top: 0;
+	}
+
 }
 
 .vp-woo-pont-print {
@@ -228,4 +232,62 @@ th .vp_woo_pont_pro_label,
   100% {
     transform: rotate(360deg);
   }
+}
+
+.vp-woo-pont-admin-mpl {
+
+	&-no-results {
+		text-align: center;
+		min-height: 80vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		p {
+			max-width: 400px;
+			padding: 20px;
+			margin: 0 auto;
+		}
+
+		p:before {
+			width: 72px;
+			height: 60px;
+			background: url(../images/icon-label.svg) no-repeat center;
+			background-size: contain;
+			content: '';
+			display: block;
+			margin: 0 auto 20px;
+		}
+	}
+
+	&-table {
+		.column-billing {
+			span.description {
+				display: block;
+				color: #999;
+			}
+		}
+
+		ul {
+			margin: 0;
+			padding: 0;
+		}
+
+		.tablenav.top {
+			display: none;
+		}
+
+		.tablenav.bottom {
+			display: none;
+		}
+
+		#vp_woo_pont_mpl_close_shipments {
+			margin: 20px 0 0 0;
+		}
+
+		&+hr {
+			margin: 20px 0;
+		}
+	}
+
 }

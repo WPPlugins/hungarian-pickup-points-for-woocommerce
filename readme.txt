@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one
 Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 1.5.7
+Stable tag: 1.5.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,12 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.5.8
+- Külön MPL szállítólevél / jegyzék zárás funkció és menüpont
+- Térképes választó a kosár oldalon is látszódjon opció javítása
+- Packeta beállítások hibajavítása
+- Kompatibilitás megjelölése WC 6.2-vel
 
 1.5.7
 - A címkebeállításokban kiválasztható, hogy melyik értéket használja referenciaszámként a címkén: rendelésszám, rendelés azonosító vagy számla(számlázz.hu és woo billingo plus) sorszáma

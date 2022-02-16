@@ -4,9 +4,9 @@ Plugin Name: Hungarian Pickup Points & Shipping labels for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.5.7
+Version: 1.5.8
 WC requires at least: 5.0
-WC tested up to: 6.1.1
+WC tested up to: 6.2
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -59,7 +59,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.5.7';
+		self::$version = '1.5.8';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Setup appsero for activation and updates
@@ -212,6 +212,22 @@ class VP_Woo_Pont {
 			VP_Woo_Pont_Import_Database::schedule_actions();
 		}
 
+		//Create table related to MPL
+		global $wpdb;
+		$charset_collate = $wpdb->get_charset_collate();
+		$table_name = $wpdb->prefix . 'vp_woo_pont_mpl_shipments';
+
+		$sql = "CREATE TABLE $table_name (
+			id mediumint(9) NOT NULL AUTO_INCREMENT,
+			time datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+			packages longtext NOT NULL,
+			orders longtext NOT NULL,
+			pdf varchar(255) NOT NULL,
+			PRIMARY KEY (id)
+		) $charset_collate;";
+
+		require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+		dbDelta( $sql );
 	}
 
 	public function on_activate_success($plugin) {
@@ -241,12 +257,15 @@ class VP_Woo_Pont {
 		//Load translations
 		load_plugin_textdomain( 'vp-woo-pont', false, basename( dirname( __FILE__ ) ) . '/languages/' );
 
+		//Create custom admin menus
+		add_action('admin_menu', array( $this, 'create_menu' ));
+
 	}
 
 	//Add Admin CSS & JS
 	public function admin_js() {
 		wp_enqueue_script( 'vp_woo_pont_print_js', plugins_url( '/assets/js/print.min.js',__FILE__ ), array('jquery'), VP_Woo_Pont::$version, TRUE );
-		wp_enqueue_script( 'vp_woo_pont_admin_js', plugins_url( '/assets/js/admin.min.js',__FILE__ ), array('jquery', 'wc-backbone-modal'), VP_Woo_Pont::$version, TRUE );
+		wp_enqueue_script( 'vp_woo_pont_admin_js', plugins_url( '/assets/js/admin.min.js',__FILE__ ), array('jquery', 'wc-backbone-modal', 'jquery-blockui'), VP_Woo_Pont::$version, TRUE );
 		wp_enqueue_style( 'vp_woo_pont_admin_css', plugins_url( '/assets/css/admin.css',__FILE__ ), array(), VP_Woo_Pont::$version );
 
 		$vp_woo_pont_local = array(
@@ -807,13 +826,17 @@ class VP_Woo_Pont {
 		$shipping_costs = VP_Woo_Pont_Helpers::calculate_shipping_costs();
 		$shipping_cost = VP_Woo_Pont_Helpers::get_shipping_cost();
 
-		//Use wc_get_template, so it can be overwritten from a theme if needed
-		wc_get_template('checkout/pont.php', array(
-			'is_vp_pont_selected' => $is_vp_pont_selected,
-			'selected_vp_pont' => $selected_pont,
-			'shipping_costs' => $shipping_costs,
-			'shipping_cost' => $shipping_cost
-		), false, VP_Woo_Pont::$plugin_path . '/templates/');
+		//Show only if option is enabled in customizer
+		if(is_cart() && get_option('vp_woo_pont_show_on_cart', 'yes') == 'yes') {
+			//Use wc_get_template, so it can be overwritten from a theme if needed
+			wc_get_template('checkout/pont.php', array(
+				'is_vp_pont_selected' => $is_vp_pont_selected,
+				'selected_vp_pont' => $selected_pont,
+				'shipping_costs' => $shipping_costs,
+				'shipping_cost' => $shipping_cost
+			), false, VP_Woo_Pont::$plugin_path . '/templates/');
+		}
+
 	}
 
 	public function export_settings() {
@@ -1054,6 +1077,29 @@ class VP_Woo_Pont {
 				array( 'source' => 'vp_woo_pont' )
 			);
 		}
+	}
+
+	//Create submenu in WooCommerce
+	public function create_menu() {
+		$hook = add_submenu_page( 'woocommerce', __('MPL Delivery notes', 'vp-woo-pont'), __('MPL Delivery notes', 'vp-woo-pont'), 'edit_shop_orders', 'vp-woo-pont-mpl-shipments', array( $this, 'generate_page_content' ) );
+	}
+
+	//Render submenu content with a wp_list_table class
+	public function generate_page_content() {
+
+		// Include WP_List_Table class.
+		if ( ! class_exists( 'WP_List_Table' ) ) {
+			require_once( ABSPATH . 'wp-admin/includes/class-wp-list-table.php' );
+		}
+
+		// Include the Form_Locations_Table class.
+		if ( ! class_exists( 'VP_Woo_Pont_MPL_Shipments_Table' ) ) {
+			require_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-mpl.php' );
+		}
+
+		?>
+		<?php require_once plugin_dir_path( __FILE__ ) . 'includes/views/html-admin-mpl.php'; ?>
+		<?php
 	}
 
 }

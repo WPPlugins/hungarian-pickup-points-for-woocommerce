@@ -693,13 +693,17 @@ jQuery(document).ready(function($) {
 		},
 		index_packeta_carrier_fields: function() {
 			vp_woo_pont_settings.$packeta_carriers_table.find('tbody tr').each(function(index, row){
-				$(this).find('select').each(function(){
+				$(this).find('select, input[type="hidden"]').each(function(){
 					var name = $(this).data('name');
 					name = name.replace('X', index);
 					$(this).attr('name', name);
 				});
 
 				var selected_country = $(this).find('.vp-woo-pont-packeta-carriers-table-country select').val();
+				if(!$(this).find('.vp-woo-pont-packeta-carriers-table-country select').length) {
+					selected_country = $(this).find('.vp-woo-pont-packeta-carriers-table-country input').val();
+				}
+
 				var $carrier_select = $(this).find('.vp-woo-pont-packeta-carriers-table-carrier select');
 				var selected_carrier = $carrier_select.val();
 
@@ -1278,5 +1282,77 @@ jQuery(document).ready(function($) {
 		}
 	}
 
+	//Init background generate loading indicator
+	if($('#wp-admin-bar-vp-woo-pont-bg-generate-loading').length) {
+		vp_woo_pont_background_actions.init();
+	}
+
+	//Background generate actions
+	var vp_woo_pont_mpl_actions = {
+		$button: $('#vp_woo_pont_mpl_close_shipments'),
+		$table: $('.wp-list-table.csomagok'),
+		$error: $('.vp-woo-pont-admin-mpl-notice'),
+		nonce: '',
+		init: function() {
+
+			//Store nonce
+			this.nonce = this.$button.data('nonce');
+
+			//Refresh status every 5 second
+			this.$button.on('click', this.close_shipments);
+
+		},
+		reload_page: function() {
+			location.reload();
+			return false;
+		},
+		close_shipments: function() {
+
+			//Setup request data
+			var data = {
+				action: 'vp_woo_pont_mpl_close_shipments',
+				nonce: vp_woo_pont_mpl_actions.nonce,
+				packages: []
+			}
+
+			//Get checked orders
+			vp_woo_pont_mpl_actions.$table.find('input[name="selected_packages"]:checked').each(function(){
+				var package_number = $(this).val();
+				data.packages.push(package_number);
+			});
+
+			//Show loading indicator
+			vp_woo_pont_mpl_actions.$table.block({
+				message: null,
+				overlayCSS: {
+					background: '#F5F5F5 url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			//Make ajax request
+			$.post(ajaxurl, data, function(response) {
+
+				//Check for errors
+				if(response.success) {
+					vp_woo_pont_mpl_actions.reload_page();
+				} else {
+					vp_woo_pont_mpl_actions.$error.find('p').text(response.data.message);
+					vp_woo_pont_mpl_actions.$error.show();
+				}
+
+				//Hide loading indicator
+				vp_woo_pont_mpl_actions.$table.unblock();
+
+			});
+			return false;
+		},
+	}
+
+	//Init background generate loading indicator
+	if($('#vp_woo_pont_mpl_close_shipments').length) {
+		vp_woo_pont_mpl_actions.init();
+	}
 
 });

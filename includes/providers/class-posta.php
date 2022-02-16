@@ -19,6 +19,10 @@ class VP_Woo_Pont_Posta {
 		if(VP_Woo_Pont_Helpers::get_option('posta_dev_mode', 'no') == 'yes') {
 			$this->api_url = 'https://sandbox.api.posta.hu/';
 		}
+
+		//Ajax function to handle shipment closing
+		add_action( 'wp_ajax_vp_woo_pont_mpl_close_shipments', array( $this, 'ajax_close_shipments' ) );
+
 	}
 
 	public function get_settings($settings) {
@@ -346,17 +350,7 @@ class VP_Woo_Pont_Posta {
 		$label['id'] = $parcel_data['trackingNumber'];
 		$label['number'] = $parcel_data['trackingNumber'];
 		$label['pdf'] = $pdf_file['name'];
-
-		//Close shipments
-		$request = wp_remote_post( $this->api_url.'v2/mplapi/shipments/close', array(
-			'headers' => array(
-				'Content-Type' => 'application/json',
-				'Accept' => 'application/json',
-				'X-Request-Id' => wp_generate_uuid4(),
-				'X-Accounting-Code' => VP_Woo_Pont_Helpers::get_option('posta_customer_code', ''),
-				'Authorization' => $auth_header
-			),
-		));
+		$label['mpl'] = true;
 
 		//Return file name, package ID, tracking number which will be stored in order meta
 		return $label;
@@ -419,6 +413,120 @@ class VP_Woo_Pont_Posta {
 		return $label;
 	}
 
+	public function close_shipments($packages = array()) {
+		global $wpdb;
+
+		//Get auth token
+		$token = $this->get_access_token();
+
+		//If no auth token, wrong api keys or sometihng like that
+		if(is_wp_error($token)) {
+			return $token;
+		}
+
+		//So developers can modify
+		$auth_header = apply_filters('vp_woo_pont_posta_auth_header', 'Bearer ' . $token, $data);
+
+		//Set package numbers if needed
+		$options = [];
+		if(!empty($packages)) {
+			$options['trackingNumbers'] = $packages;
+		}
+
+		//Close shipments
+		$request = wp_remote_post( $this->api_url.'v2/mplapi/shipments/close', array(
+			'body'    => json_encode($options),
+			'headers' => array(
+				'Content-Type' => 'application/json',
+				'Accept' => 'application/json',
+				'X-Request-Id' => wp_generate_uuid4(),
+				'X-Accounting-Code' => VP_Woo_Pont_Helpers::get_option('posta_customer_code', ''),
+				'Authorization' => $auth_header
+			),
+		));
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		VP_Woo_Pont()->log_debug_messages($request, 'posta-close-shipments');
+
+		//Check for API errors
+		if(wp_remote_retrieve_response_code( $request ) != 200) {
+			$response = wp_remote_retrieve_body( $request );
+			$response = json_decode( $response, true );
+			VP_Woo_Pont()->log_error_messages($response, 'posta-close-shipments');
+
+			if(isset($response['fault'])) {
+				$error = $response['fault'];
+				return new WP_Error( 'posta_error_'.$error['detail']['errorcode'], $error['faultstring'] );
+			} else {
+				return new WP_Error( 'posta_error_unknown', __('Unknown error', 'vp-woo-pont') );
+			}
+		}
+
+		//Check for success
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_decode( $response, true );
+
+		//Save manifest PDF
+		$attachment = $response['manifest'];
+		$pdf = base64_decode($attachment);
+
+		//Try to save PDF file
+		$pdf_file = VP_Woo_Pont_Labels::get_pdf_file_path('mpl-manifest', 0);
+		VP_Woo_Pont_Labels::save_pdf_file($pdf, $pdf_file);
+
+		//Mark the closing on the orders
+		$order_ids = array();
+		$orders = array();
+		$shipments = array();
+		foreach ($response['trackingNrPrices'] as $package) {
+			$shipments[] = array(
+				'tracking' => $package['trackingNumber'],
+				'cost' => $package['price']
+			);
+
+			$order = wc_get_orders( array(
+				'limit'        => 1,
+				'orderby'      => 'date',
+				'order'        => 'DESC',
+				'meta_key'     => '_vp_woo_pont_parcel_number',
+				'meta_value' 	 => $package['trackingNumber'],
+			));
+
+			if(!empty($order)) {
+				$order = $order[0];
+				$orders[] = $order;
+				$order_ids[] = $order->get_id();
+			}
+
+		}
+
+		//Save stuff to custom database
+		$mpl_shipment = array(
+			'packages' => json_encode($shipments),
+			'orders' => json_encode($order_ids),
+			'pdf' => $pdf_file['name'],
+		);
+
+		//Save to db
+		$table_name = $wpdb->prefix . 'vp_woo_pont_mpl_shipments';
+		$wpdb->insert($this->table_name, $mpl_shipment);
+		$shipment_id = $wpdb->insert_id;
+
+		//Update orders
+		foreach ($orders as $order) {
+			$order->update_meta_data('_vp_woo_pont_mpl_closed', $shipment_id);
+			$order->add_order_note(sprintf(esc_html__('MPL shipment closed. Generated delivery note ID: %s', 'vp-woo-pont'), $shipment_id));
+			$order->save();
+		}
+
+		//Success
+		return true;
+	}
+
 	public function get_access_token($refresh = false) {
 		$access_token = get_transient( '_vp_woo_pont_posta_access_token' );
 		if(!$access_token || $refresh) {
@@ -450,5 +558,33 @@ class VP_Woo_Pont_Posta {
 	public function get_tracking_link($parcel_number) {
 		return 'https://www.posta.hu/nyomkovetes/nyitooldal?searchvalue='.esc_attr($parcel_number);
 	}
+
+	//Ajax function to close shipments
+	public function ajax_close_shipments() {
+
+		//Security check
+		check_ajax_referer( 'vp-woo-pont-mpl-close-shipments', 'nonce' );
+
+		//Get selected packages
+		$selected = array();
+		if(isset($_POST['packages'])) {
+			foreach ($_POST['packages'] as $package) {
+				$selected[] = sanitize_text_field($package);
+			}
+		}
+
+		//Run closing
+		$results = $this->close_shipments($selected);
+
+		//Check for errors
+		if(is_wp_error($results)) {
+			wp_send_json_error(array('message' => $results->get_error_message()));
+		}
+
+		//Success
+		wp_send_json_success();
+
+	}
+
 
 }
