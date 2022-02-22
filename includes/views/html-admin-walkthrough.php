@@ -108,7 +108,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<li>Webshippy kompatibilitás és még sok más</li>
 				</ul>
 				<div class="vp-woo-pont-walkthrough-step-pro-cta">
-					<a href="https://visztpeter.me/vp-woo-pont/"><span class="dashicons dashicons-cart"></span> <span><?php esc_html_e( 'Purchase PRO version', 'vp-woo-pont' ); ?></span></a>
+					<a href="https://visztpeter.me/woocommerce-csomagpont-integracio/"><span class="dashicons dashicons-cart"></span> <span><?php esc_html_e( 'Purchase PRO version', 'vp-woo-pont' ); ?></span></a>
 					<span>
 						<small><?php esc_html_e( 'net', 'vp-woo-pont' ); ?></small>
 						<strong><?php esc_html_e( '10.000 Ft / year', 'vp-woo-pont' ); ?></strong>

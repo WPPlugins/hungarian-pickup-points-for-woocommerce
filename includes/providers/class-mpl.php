@@ -203,7 +203,7 @@ class VP_Woo_Pont_MPL_Pending_Table extends WP_List_Table {
 		$sortable = $this->get_sortable_columns();
 		$hidden = array();
 
-		$per_page = 20;
+		$per_page = 1000;
 		$data = $this->get_packages();
 		$total_items = count( $data );
 

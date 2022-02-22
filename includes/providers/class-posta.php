@@ -219,7 +219,8 @@ class VP_Woo_Pont_Posta {
 					'services' => array(
 						'basic' => 'A_175_UZL',
 						'extra' => array(),
-						'deliveryMode' => $deliveryMode
+						'deliveryMode' => $deliveryMode,
+						'value' => $data['package']['total']
 					)
 				)
 			),
@@ -251,8 +252,8 @@ class VP_Woo_Pont_Posta {
 			$parcel['recipient']['address'] = array(
 				'postCode' => $order->get_shipping_postcode(),
 				'city' => $order->get_shipping_city(),
-				'address' => implode(' ', array($order->get_shipping_address_1(), $order->get_shipping_address_2())),
-				'remark' => '',
+				'address' => $order->get_shipping_address_1(),
+				'remark' => $order->get_shipping_address_2(),
 				'countryCode' => $order->get_shipping_country()
 			);
 		}
@@ -260,7 +261,6 @@ class VP_Woo_Pont_Posta {
 		//Check for COD
 		if($data['package']['cod']) {
 			$parcel['item'][0]['services']['cod'] = $data['package']['total'];
-			$parcel['item'][0]['services']['value'] = $data['package']['total'];
 			$parcel['item'][0]['services']['extra'][] = 'K_UVT';
 		}
 
