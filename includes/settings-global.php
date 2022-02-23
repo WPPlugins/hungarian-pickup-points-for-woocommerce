@@ -84,6 +84,11 @@ $settings = array(
 		'type' => 'checkbox',
 		'desc_tip' => __( 'If turned on, the data sent to the provider during when createing a label will be logged in WooCommerce / Status / Logs. Can be used to debug issues.', 'vp-woo-pont' ),
 	),
+	'uninstall' => array(
+		'title' => __( 'Delete settings on uninstall', 'vp-woo-pont' ),
+		'type' => 'checkbox',
+		'desc_tip' => __( 'If turned on, during plugin uninstall it will also delete all settings from the database', 'vp-woo-pont' ),
+	),
 	'section_automation' => array(
 		'title' => __( 'Label generator', 'vp-woo-pont' ).$pro_icon,
 		'type' => 'vp_woo_pont_settings_title',

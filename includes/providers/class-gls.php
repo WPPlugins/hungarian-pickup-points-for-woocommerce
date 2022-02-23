@@ -18,6 +18,11 @@ class VP_Woo_Pont_GLS {
 			$this->api_url = 'https://api.test.mygls.hu/ParcelService.svc/json/';
 		}
 
+		//Set country for api url
+		$country = VP_Woo_Pont_Helpers::get_option('gls_sender_country', 'HU');
+		$domain = strtolower($country);
+		$this->api_url = str_replace('.hu', '.'.$domain, $this->api_url);
+
 		//Load settings
 		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
 
@@ -82,6 +87,20 @@ class VP_Woo_Pont_GLS {
 				'type' => 'text',
 				'default' => get_bloginfo('admin_email')
 			),
+			'gls_sender_country' => array(
+				'title' => __('Sender country', 'vp-woo-pont'),
+				'type' => 'select',
+				'class' => 'wc-enhanced-select',
+				'default' => 'HU',
+				'options' => array(
+					'HU' => __( 'Hungary', 'vp-woo-pont' ),
+					'RO' => __( 'Romania', 'vp-woo-pont' ),
+					'HR' => __( 'Croatia', 'vp-woo-pont' ),
+					'CZ' => __( 'Czechia', 'vp-woo-pont' ),
+					'SI' => __( 'Slovenia', 'vp-woo-pont' ),
+					'SK' => __( 'Slovakia', 'vp-woo-pont' ),
+				),
+			),
 			'gls_package_contents' => array(
 				'title' => __('Package contents text', 'vp-woo-pont'),
 				'type' => 'textarea',
@@ -129,7 +148,7 @@ class VP_Woo_Pont_GLS {
 				'HouseNumberInfo' => VP_Woo_Pont_Helpers::get_option('gls_sender_address_2'),
 				'City' => VP_Woo_Pont_Helpers::get_option('gls_sender_city'),
 				'ZipCode' => VP_Woo_Pont_Helpers::get_option('gls_sender_postcode'),
-				'CountryIsoCode' => 'HU',
+				'CountryIsoCode' => VP_Woo_Pont_Helpers::get_option('gls_sender_country', 'HU'),
 				'ContactName' => VP_Woo_Pont_Helpers::get_option('gls_sender_name'),
 				'ContactPhone' => VP_Woo_Pont_Helpers::get_option('gls_sender_phone'),
 				'ContactEmail' => VP_Woo_Pont_Helpers::get_option('gls_sender_email')

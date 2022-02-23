@@ -205,7 +205,15 @@ class VP_Woo_Pont_MPL_Pending_Table extends WP_List_Table {
 
 		$per_page = 1000;
 		$data = $this->get_packages();
+		$orders = array();
 		$total_items = count( $data );
+
+		//Filter out items with deleted labels
+		foreach ($data as $order) {
+			if($order->get_meta('_vp_woo_pont_parcel_id')) {
+				$orders[] = $order;
+			}
+		}
 
 		$this->set_pagination_args(
 			array(
@@ -215,7 +223,7 @@ class VP_Woo_Pont_MPL_Pending_Table extends WP_List_Table {
 		);
 
 		$this->_column_headers = array( $columns, $hidden, $hidden );
-		$this->items = array_slice( $data, ( ( $current_page - 1 ) * $per_page ), $per_page );
+		$this->items = array_slice( $orders, ( ( $current_page - 1 ) * $per_page ), $per_page );
 	}
 
 }

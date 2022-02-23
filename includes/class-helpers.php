@@ -324,9 +324,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				$shipping_methods = $zone['shipping_methods'];
 				foreach ($shipping_methods as $shipping_method) {
 					if ( isset( $shipping_method->enabled ) && 'yes' === $shipping_method->enabled ) {
-						$method_title = $shipping_method->method_title;
+						$method_title = $shipping_method->title;
 						if(strpos($shipping_method->id, 'vp_pont') !== 0) {
-							$active_methods[$shipping_method->id.':'.$shipping_method->instance_id] = $method_title.' ('.$zone['zone_name'].')';
+							$active_methods[$shipping_method->id.':'.$shipping_method->instance_id] = $method_title.' ('.$zone['zone_name'].' zóna)';
 						}
 					}
 				}
@@ -334,7 +334,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 			foreach ($worldwide_methods as $shipping_method_id => $shipping_method) {
 				if ( isset( $shipping_method->enabled ) && 'yes' === $shipping_method->enabled ) {
-					$method_title = $shipping_method->method_title;
+					$method_title = $shipping_method->title;
 					if(strpos($shipping_method->id, 'vp_pont') !== 0) {
 						$active_methods[$shipping_method->id.':'.$shipping_method->instance_id] = $method_title.' (Worldwide)';
 					}

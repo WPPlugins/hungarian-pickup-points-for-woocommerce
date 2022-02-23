@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one
 Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 1.5.9
+Stable tag: 1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,17 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.6
+- GLS-nél lehet feladó országot választani
+- Beállítások törlése opció
+- Packeta beállításoknál az egyedi szállítási módok neve látszik sima Átalány helyett
+- Címke törléskor megfelelő módon eltárolja a törölt csomagazonosítót(rendelés jegyzetekben látszik)
+- Packeta-nál a csomag súlyát kg-ra konvertálja, ha esetleg grammban van megadva WooCommerce-ben
+- Packeta import hibajavítás
+- MPL szállítólevélkezelőben nem látszódnak azok a rendelések, amiknél törölve lett a címke
+- MPL szállítólevél generálás / mentés hibajavítás
+- A rendeléskezelőben MPL-es csomagoknál látszik, hogy lett e hozzá szállítólevél generálva vagy sem
 
 1.5.9
 - MPL szállítólevél kezelőben a lezárásra váró csomagok nincsenek limitálva max 20-ra

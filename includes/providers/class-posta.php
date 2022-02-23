@@ -450,6 +450,7 @@ class VP_Woo_Pont_Posta {
 			return $request;
 		}
 
+		//Log if development mode enabled
 		VP_Woo_Pont()->log_debug_messages($request, 'posta-close-shipments');
 
 		//Check for API errors
@@ -469,6 +470,7 @@ class VP_Woo_Pont_Posta {
 		//Check for success
 		$response = wp_remote_retrieve_body( $request );
 		$response = json_decode( $response, true );
+		$response = $response[0];
 
 		//Save manifest PDF
 		$attachment = $response['manifest'];
@@ -493,7 +495,7 @@ class VP_Woo_Pont_Posta {
 				'orderby'      => 'date',
 				'order'        => 'DESC',
 				'meta_key'     => '_vp_woo_pont_parcel_number',
-				'meta_value' 	 => $package['trackingNumber'],
+				'meta_value' 	 => substr($package['trackingNumber'], 0, 13),
 			));
 
 			if(!empty($order)) {
@@ -509,11 +511,12 @@ class VP_Woo_Pont_Posta {
 			'packages' => json_encode($shipments),
 			'orders' => json_encode($order_ids),
 			'pdf' => $pdf_file['name'],
+			'time' => current_time( 'mysql' )
 		);
 
 		//Save to db
 		$table_name = $wpdb->prefix . 'vp_woo_pont_mpl_shipments';
-		$wpdb->insert($this->table_name, $mpl_shipment);
+		$wpdb->insert($table_name, $mpl_shipment);
 		$shipment_id = $wpdb->insert_id;
 
 		//Update orders

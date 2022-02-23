@@ -368,7 +368,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			if(isset($label['deleted_locally'])) {
 
 				//Save order note
-				$order->add_order_note(sprintf(esc_html__("Shipping label removed from the order only. You still need to remove it in the provider's system. ID number: %s", 'vp-woo-pont'), $data['label_id']));
+				$order->add_order_note(sprintf(esc_html__("Shipping label removed from the order only. You still need to remove it in the provider's system. ID number: %s", 'vp-woo-pont'), $data['parcel_id']));
 
 				//Create response
 				$response['messages'][] = esc_html__("Shipping label removed from WooCommerce. You still need to remove it in the provider's system.",'vp-woo-pont');
@@ -376,7 +376,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			} else {
 
 				//Save order note
-				$order->add_order_note(sprintf(esc_html__('Shipping label removed successfully. ID number: %s', 'vp-woo-pont'), $data['label_id']));
+				$order->add_order_note(sprintf(esc_html__('Shipping label removed successfully. ID number: %s', 'vp-woo-pont'), $data['parcel_id']));
 
 				//Create response
 				$response['messages'][] = esc_html__('Shipping label removed successfully.','vp-woo-pont');
@@ -623,6 +623,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 							<span class="vp-woo-pont-order-column-label">
 								<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i>
 								<span><?php echo esc_html($provider_name); ?></span>
+
+								<?php if($provider_id == 'posta'): ?>
+									<?php $mpl_closed = $the_order->get_meta('_vp_woo_pont_mpl_closed'); ?>
+									<?php if($mpl_closed == 'no'): ?><em class="vp-woo-pont-mpl-status pending">Lezárásra vár</em><?php endif; ?>
+									<?php if($mpl_closed && $mpl_closed != 'no'): ?><em class="vp-woo-pont-mpl-status closed">Feladás lezárva</em><?php endif; ?>
+								<?php endif; ?>
 							</span>
 						<?php endif; ?>
 					</div>

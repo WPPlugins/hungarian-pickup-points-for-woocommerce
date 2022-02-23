@@ -106,7 +106,7 @@ class VP_Woo_Pont_Packeta {
 		if($data['package']['weight'] == 0) {
 			$attributes->addChild('weight', 1);
 		} else {
-			$attributes->addChild('weight', $data['package']['weight']);
+			$attributes->addChild('weight', wc_get_weight($data['package']['weight'], 'kg'));
 		}
 
 		//Check for COD
@@ -269,6 +269,10 @@ class VP_Woo_Pont_Packeta {
 		//Get the JSON file based on the provider type
 		$download_folders = VP_Woo_Pont_Helpers::get_download_folder();
 		$filename = get_option('_vp_woo_pont_file_packeta_carriers');
+		if(!$filename) {
+			return array();
+		}
+
 		$filepath = $download_folders['dir'].$filename;
 		$json_file = file_get_contents($filepath);
 
