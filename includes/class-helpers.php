@@ -346,21 +346,31 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 		//Currency converter
 		//Query MNB for new rates
-		public static function convert_currency($to, $amount) {
+		public static function convert_currency($from, $to, $amount) {
 			$transient_name = 'vp_woo_pont_currency_rate_'.strtolower($to);
 			$exchange_rate = get_transient( $transient_name );
 			if(!$exchange_rate) {
 				$client = new SoapClient("http://www.mnb.hu/arfolyamok.asmx?wsdl");
 				$soap_response = $client->GetCurrentExchangeRates()->GetCurrentExchangeRatesResult;
 				$xml = simplexml_load_string($soap_response);
+				$compare = $to;
+				if($from != 'HUF') $compare = $from;
+
 				foreach($xml->Day->Rate as $rate) {
 					$attributes = $rate->attributes();
-					if((string)$attributes->curr == $to) {
+					if((string)$attributes->curr == $compare) {
 						$exchange_rate = (string) $rate;
 						$exchange_rate = str_replace(',','.',$exchange_rate);
 						set_transient( $transient_name, $exchange_rate, 60*60*12 );
 					}
 				}
+			}
+
+			//Just to revent possible errors
+			if(empty($exchange_rate)) $exchange_rate = 1;
+
+			if($from != 'HUF') {
+				return $amount*$exchange_rate;
 			}
 
 			return $amount/$exchange_rate;

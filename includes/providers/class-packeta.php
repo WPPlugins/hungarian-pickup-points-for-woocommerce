@@ -101,6 +101,7 @@ class VP_Woo_Pont_Packeta {
 		$attributes->addChild('addressId', $data['point_id']);
 		$attributes->addChild('value', $data['package']['total']);
 		$attributes->addChild('eshop_id', $this->sender_id);
+		$attributes->addChild('currency', $this->get_packeta_package_currency($data['package'], false));
 
 		//Set default weight if not exists
 		if($data['package']['weight'] == 0) {
@@ -111,22 +112,28 @@ class VP_Woo_Pont_Packeta {
 
 		//Check for COD
 		if($data['package']['cod']) {
-			$attributes->addChild('currency', $data['package']['currency']);
-			$attributes->addChild('cod', $data['package']['total_rounded']);
+			//Rounded for HUF, normal for rest of the currencies
+			if($data['package']['currency'] == 'HUF') {
+				$attributes->addChild('cod', $data['package']['total_rounded']);
+			} else {
+				$attributes->addChild('cod', $data['package']['total']);
+			}
 		}
 
 		//Use a different point id, if its home delivery and define shipping address too
 		//ID in this case is the carrier ID set in settings
 		if(!$data['point_id']) {
 			$order = $data['order'];
+			$shipping_address = $this->get_shipping_address($order);
 			$carrier_id = $this->get_packeta_carrier_from_order($order);
 			$attributes->addressId = $carrier_id;
-			$attributes->addChild('note', $order->get_customer_note());
-			$attributes->addChild('street', $order->get_shipping_address_1());
-			$attributes->addChild('houseNumber', $order->get_shipping_address_2());
+			$attributes->addChild('note', implode(', ', $shipping_address['comment']));
+			$attributes->addChild('street', $shipping_address['street']);
+			$attributes->addChild('houseNumber', $shipping_address['number']);
 			$attributes->addChild('city', $order->get_shipping_city());
 			$attributes->addChild('zip', $order->get_shipping_postcode());
 			$attributes->value = $this->get_packeta_package_value($data['package'], $carrier_id);
+			$attributes->currency = $this->get_packeta_package_currency($data['package'], $carrier_id);
 		}
 
 		//Convert to xml string
@@ -314,7 +321,7 @@ class VP_Woo_Pont_Packeta {
 		return $carrier;
 	}
 
-	public function get_packeta_package_value($package, $carrier_id) {
+	public function get_packeta_package_currency($package, $carrier_id) {
 		$carriers = $this->get_supported_carriers(true);
 		$carrier_currency = $package['currency'];
 		foreach ($carriers as $carrier) {
@@ -322,14 +329,47 @@ class VP_Woo_Pont_Packeta {
 				$carrier_currency = $carrier['currency'];
 			}
 		}
+		return $carrier_currency;
+	}
+
+	public function get_packeta_package_value($package, $carrier_id) {
+		$carrier_currency = $this->get_packeta_package_currency($package, $carrier_id);
 
 		//Check if we need to convert value
 		if($carrier_currency != $package['currency']) {
-			return VP_Woo_Pont_Helpers::convert_currency($carrier_currency, $package['total']);
+			return VP_Woo_Pont_Helpers::convert_currency($package['currency'], $carrier_currency, $package['total']);
 		} else {
 			return $package['total'];
 		}
 
+	}
+
+	public function get_shipping_address($order) {
+		$shipping_addres_1 = $order->get_shipping_address_1();
+		$shipping_addres_2 = $order->get_shipping_address_2();
+		$shipping_address = array(
+			'street' => $shipping_addres_1,
+			'number' => '-',
+			'comment' => array()
+		);
+
+		//Try to split the shipping address at the first number
+		if (preg_match('/\d/', $shipping_addres_1)) {
+			$components = preg_split('/(?=\d)/', $shipping_addres_1, 2);
+			if(!empty($components[0])) $shipping_address['street'] = $components[0];
+			if(!empty($components[1])) $shipping_address['number'] = $components[1];
+		}
+
+		//Add customer note too
+		if(!empty($shipping_addres_2)) {
+			$shipping_address['comment'][] = $shipping_addres_2;
+		}
+
+		if(!empty($order->get_customer_note())) {
+			$shipping_address['comment'][] = $order->get_customer_note();
+		}
+
+		return $shipping_address;
 	}
 
 }

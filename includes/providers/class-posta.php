@@ -22,6 +22,7 @@ class VP_Woo_Pont_Posta {
 
 		//Ajax function to handle shipment closing
 		add_action( 'wp_ajax_vp_woo_pont_mpl_close_shipments', array( $this, 'ajax_close_shipments' ) );
+		add_action( 'wp_ajax_vp_woo_pont_mpl_close_orders', array( $this, 'ajax_close_orders' ) );
 
 	}
 
@@ -582,6 +583,28 @@ class VP_Woo_Pont_Posta {
 		//Check for errors
 		if(is_wp_error($results)) {
 			wp_send_json_error(array('message' => $results->get_error_message()));
+		}
+
+		//Success
+		wp_send_json_success();
+
+	}
+
+	//Ajax function to close shipments
+	public function ajax_close_orders() {
+
+		//Security check
+		check_ajax_referer( 'vp-woo-pont-mpl-close-shipments', 'nonce' );
+
+		//Get selected packages
+		$selected = array();
+		if(isset($_POST['orders'])) {
+			foreach ($_POST['orders'] as $order_id) {
+				$order_id = sanitize_text_field($order_id);
+				$order = wc_get_order($order_id);
+				$order->update_meta_data('_vp_woo_pont_mpl_closed', 'yes');
+				$order->save();
+			}
 		}
 
 		//Success

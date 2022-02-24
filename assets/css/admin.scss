@@ -296,8 +296,13 @@ th .vp_woo_pont_pro_label,
 			display: none;
 		}
 
-		#vp_woo_pont_mpl_close_shipments {
+		#vp_woo_pont_mpl_close_shipments,
+		#vp_woo_pont_mpl_close_orders {
 			margin: 20px 0 0 0;
+		}
+		
+		#vp_woo_pont_mpl_close_orders {
+			float: right;
 		}
 
 		&+hr {

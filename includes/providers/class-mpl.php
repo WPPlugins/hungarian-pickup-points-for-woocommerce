@@ -18,16 +18,11 @@ class VP_Woo_Pont_MPL_Shipments_Table extends WP_List_Table {
 	public function get_shipments() {
 		global $wpdb;
 		$sql = "SELECT * FROM {$wpdb->prefix}vp_woo_pont_mpl_shipments";
-
-		if ( ! empty( $_REQUEST['orderby'] ) ) {
-			$orderby = 'time';
-			$order   = 'DESC';
-			$sql .= ' ORDER BY ' . esc_sql( $orderby );
-			$sql .= ' ' . esc_sql( $order );
-		}
-
+		$orderby = 'time';
+		$order   = 'DESC';
+		$sql .= ' ORDER BY ' . esc_sql( $orderby );
+		$sql .= ' ' . esc_sql( $order );
 		$result = $wpdb->get_results( $sql, 'ARRAY_A' );
-
 		return $result;
 	}
 
@@ -90,20 +85,9 @@ class VP_Woo_Pont_MPL_Shipments_Table extends WP_List_Table {
 		return $columns;
 	}
 
-	//Sortable columns
-	public function get_sortable_columns() {
-		$sortable_columns = array(
-			'time' => array( 'time', true ),
-			'id' => array( 'id', false )
-		);
-
-		return $sortable_columns;
-	}
-
 	//Setup items to display
 	function prepare_items() {
 		$columns = $this->get_columns();
-		$sortable = $this->get_sortable_columns();
 		$hidden = array();
 
 		$per_page = 20;
@@ -118,7 +102,7 @@ class VP_Woo_Pont_MPL_Shipments_Table extends WP_List_Table {
 			)
 		);
 
-		$this->_column_headers = array( $columns, $hidden, $sortable );
+		$this->_column_headers = array( $columns, $hidden, array() );
 		$this->items = array_slice( $data, ( ( $current_page - 1 ) * $per_page ), $per_page );
 	}
 
@@ -182,7 +166,7 @@ class VP_Woo_Pont_MPL_Pending_Table extends WP_List_Table {
 
 	//Checkbox column
 	function column_cb( $order ) {
-		return '<input type="checkbox" value="'.esc_attr($order->get_meta('_vp_woo_pont_parcel_id')).'" checked name="selected_packages" />';
+		return '<input type="checkbox" value="'.esc_attr($order->get_meta('_vp_woo_pont_parcel_id')).'" data-order="'.esc_attr($order->get_id()).'" checked name="selected_packages" />';
 	}
 
 	//Setup columns

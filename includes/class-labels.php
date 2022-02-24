@@ -16,6 +16,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 		public function __construct() {
 
+			$is_pro = VP_Woo_Pont_Helpers::is_pro_enabled();
+
 			//Set bulk action values
 			$this->bulk_actions = array(
 				'vp_woo_pont_generate_labels' => __( 'Generate shipping labels', 'vp-woo-pont' ),
@@ -24,9 +26,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			);
 
 			//Add bulk action to print labels
-			add_filter( 'bulk_actions-edit-shop_order', array( $this, 'add_bulk_options'), 20, 1);
-			add_filter( 'handle_bulk_actions-edit-shop_order', array( $this, 'handle_bulk_actions'), 10, 3 );
-			add_action( 'admin_notices', array( $this, 'bulk_actions_results') );
+			if($is_pro) {
+				add_filter( 'bulk_actions-edit-shop_order', array( $this, 'add_bulk_options'), 20, 1);
+				add_filter( 'handle_bulk_actions-edit-shop_order', array( $this, 'handle_bulk_actions'), 10, 3 );
+				add_action( 'admin_notices', array( $this, 'bulk_actions_results') );
+			}
 
 			//Create metabox for labels on order edit page
 			add_action( 'add_meta_boxes', array( $this, 'add_metabox' ), 10, 2 );

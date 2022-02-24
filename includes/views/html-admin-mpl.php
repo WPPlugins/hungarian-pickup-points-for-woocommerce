@@ -30,6 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 		<div class="vp-woo-pont-admin-mpl-table">
 			<?php $orders_table->display(); ?>
 			<a class="button button-primary button-large" href="#" id="vp_woo_pont_mpl_close_shipments" data-nonce="<?php echo wp_create_nonce( 'vp-woo-pont-mpl-close-shipments' )?>"><?php esc_html_e( 'Generate delivery note', 'vp-woo-pont' ); ?></a>
+			<a class="button button-secondary button-large" href="#" id="vp_woo_pont_mpl_close_orders" data-nonce="<?php echo wp_create_nonce( 'vp-woo-pont-mpl-close-shipments' )?>"><?php esc_html_e( 'Mark as shipped', 'vp-woo-pont' ); ?></a>
 		</div>
 		<hr>
 	<?php endif; ?>

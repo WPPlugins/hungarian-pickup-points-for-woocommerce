@@ -1290,6 +1290,7 @@ jQuery(document).ready(function($) {
 	//Background generate actions
 	var vp_woo_pont_mpl_actions = {
 		$button: $('#vp_woo_pont_mpl_close_shipments'),
+		$button_alt: $('#vp_woo_pont_mpl_close_orders'),
 		$table: $('.wp-list-table.csomagok'),
 		$error: $('.vp-woo-pont-admin-mpl-notice'),
 		nonce: '',
@@ -1300,13 +1301,55 @@ jQuery(document).ready(function($) {
 
 			//Refresh status every 5 second
 			this.$button.on('click', this.close_shipments);
+			this.$button_alt.on('click', this.close_orders);
 
 		},
 		reload_page: function() {
 			location.reload();
 			return false;
 		},
-		close_shipments: function() {
+		close_orders: function() {
+			//Setup request data
+			var data = {
+				action: 'vp_woo_pont_mpl_close_orders',
+				nonce: vp_woo_pont_mpl_actions.nonce,
+				orders: []
+			}
+
+			//Get checked orders
+			vp_woo_pont_mpl_actions.$table.find('input[name="selected_packages"]:checked').each(function(){
+				var package_number = $(this).data('order');
+				data.orders.push(package_number);
+			});
+
+			//Show loading indicator
+			vp_woo_pont_mpl_actions.$table.block({
+				message: null,
+				overlayCSS: {
+					background: '#F5F5F5 url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			//Make ajax request
+			$.post(ajaxurl, data, function(response) {
+
+				//Check for errors
+				if(response.success) {
+					vp_woo_pont_mpl_actions.reload_page();
+				} else {
+					vp_woo_pont_mpl_actions.$error.find('p').text(response.data.message);
+					vp_woo_pont_mpl_actions.$error.show();
+				}
+
+				//Hide loading indicator
+				vp_woo_pont_mpl_actions.$table.unblock();
+
+			});
+			return false;
+		},
+		close_shipments: function(action) {
 
 			//Setup request data
 			var data = {
