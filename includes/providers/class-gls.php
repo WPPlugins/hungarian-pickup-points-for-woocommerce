@@ -201,6 +201,11 @@ class VP_Woo_Pont_GLS {
 				$value = $data['customer']['phone'];
 			}
 
+			//Replace SM1 with SM2, previously wrong service was used
+			if($service_id == 'SM1') {
+				$service_id == 'SM2';
+			}
+
 			if($value) {
 				$parcel['ServiceList'][] = array(
 					'Code' => $service_id,
@@ -316,8 +321,13 @@ class VP_Woo_Pont_GLS {
 	}
 
 	//Return tracking link
-	public function get_tracking_link($parcel_number) {
-		return 'https://gls-group.eu/HU/hu/csomagkovetes.html?match='.esc_attr($parcel_number);
+	public function get_tracking_link($parcel_number, $order = false) {
+		$country = VP_Woo_Pont_Helpers::get_option('gls_sender_country', 'HU');
+		if($country == 'HU') {
+			return 'https://gls-group.eu/HU/hu/csomagkovetes.html?match='.esc_attr($parcel_number);
+		} else {
+			return 'https://gls-group.eu/'.$country.'/en/parcel-tracking?match='.esc_attr($parcel_number);
+		}
 	}
 
 	//Replace placeholder in shipping label conents string

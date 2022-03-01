@@ -74,12 +74,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="vp-woo-pont-walkthrough-step-field">
 					<input type="text" name="primary_color" class="color-picker vp-woo-pont-color-picker" placeholder="#2371B1" value="#2371B1">
 				</div>
-				<p class="description">A csomagpont választó felületen ez a szín fog dominálni(gombot, címek színe). További szín és betűméret beállításokat a <strong>Megjelenés / Testreszabás / WooCommerce / Csomagpont</strong> menüben találsz.</p>
+				<p class="description">A csomagpont választó felületen ez a szín fog dominálni(gombok, címek színe). További szín és betűméret beállításokat a <strong>Megjelenés / Testreszabás / WooCommerce / Csomagpont</strong> menüben találsz.</p>
 			</div>
 			<div class="vp-woo-pont-walkthrough-step vp-woo-pont-walkthrough-step-zone">
 				<h3>Melyik szállítási zónában legyen elérhető ez a szállítási mód?</h3>
 				<?php $delivery_zones = WC_Shipping_Zones::get_zones(); ?>
 				<ul>
+					<?php if(empty($delivery_zones)): ?>
+						<li class="empty">Még nincs zóna létrehozva. A WooCommerce Szállítás beállításokban hozz létre egyet.</li>
+					<?php endif; ?>
 					<?php foreach ((array) $delivery_zones as $key => $the_zone): ?>
 					<li>
 						<input type="checkbox" id="zone-<?php echo esc_attr($the_zone['id']); ?>" name="zones[]" value="<?php echo esc_attr($the_zone['id']); ?>">
@@ -90,7 +93,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</li>
 					<?php endforeach; ?>
 				</ul>
+				<?php if(!empty($delivery_zones)): ?>
 				<p class="description">Pipáld be a megfelelő zónákat</p>
+				<?php endif; ?>
 			</div>
 			<div class="vp-woo-pont-walkthrough-step vp-woo-pont-walkthrough-step-pro">
 				<h3>Rendelkezel a PRO verziós licensz kulccsal?</h3>

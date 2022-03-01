@@ -267,7 +267,7 @@ class VP_Woo_Pont_Packeta {
 	}
 
 	//Return tracking link
-	public function get_tracking_link($parcel_number) {
+	public function get_tracking_link($parcel_number, $order = false) {
 		return 'https://tracking.packeta.com/hu/?id='.esc_attr($parcel_number);
 	}
 

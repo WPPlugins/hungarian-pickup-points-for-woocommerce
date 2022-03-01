@@ -559,7 +559,7 @@ class VP_Woo_Pont_Posta {
 	}
 
 	//Return tracking link
-	public function get_tracking_link($parcel_number) {
+	public function get_tracking_link($parcel_number, $order = false) {
 		return 'https://www.posta.hu/nyomkovetes/nyitooldal?searchvalue='.esc_attr($parcel_number);
 	}
 

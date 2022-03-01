@@ -7,11 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 	class VP_Woo_Pont_Helpers {
-
-		public static function is_pro_enabled() {
-			return VP_Woo_Pont::$license->is_valid();
-		}
-
+		
 		//Get options stored
 		public static function get_option($key, $default = '') {
 			$settings = get_option( 'woocommerce_vp_pont_settings', null );

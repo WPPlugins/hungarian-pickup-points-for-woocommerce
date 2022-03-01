@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 //Get some default options
 $provider_id = VP_Woo_Pont_Helpers::get_provider_from_order($order);
+if(!$provider_id) $provider_id = 'gls';
 $providers = VP_Woo_Pont_Helpers::get_supported_providers();
 $provider_name = $providers[$provider_id];
 $has_label = $order->get_meta( '_vp_woo_pont_parcel_pdf' );
@@ -90,7 +91,7 @@ if($provider_id == 'posta') {
 			<?php endif; ?>
 
 			<?php //Shipping label data, tracking number, delete button ?>
-			<?php if(VP_Woo_Pont_Helpers::is_pro_enabled()): ?>
+			<?php if(VP_Woo_Pont_Pro::is_pro_enabled()): ?>
 				<li class="vp-woo-pont-metabox-rows-link vp-woo-pont-metabox-rows-link-pdf <?php if($has_label || $pending): ?>show<?php endif; ?> <?php if($pending): ?>pending<?php endif; ?>">
 					<a target="_blank" href="<?php echo $this->generate_download_link($order); ?>">
 						<span><?php esc_html_e('Shipping label', 'vp-woo-pont'); ?></span>
@@ -112,7 +113,7 @@ if($provider_id == 'posta') {
 			<?php endif; ?>
 
 		</ul>
-		<?php if(VP_Woo_Pont_Helpers::is_pro_enabled() && !$pending && in_array($provider_id, $this->supported_providers)): ?>
+		<?php if(VP_Woo_Pont_Pro::is_pro_enabled() && !$pending && in_array($provider_id, $this->supported_providers)): ?>
 		<div class="vp-woo-pont-metabox-generate <?php if(!$has_label): ?>show<?php endif; ?>">
 			<div class="vp-woo-pont-metabox-generate-buttons">
 				<a href="#" id="vp_woo_pont_label_generate" class="button button-primary" target="_blank" data-question="<?php echo esc_attr_x('Are you sure?', 'Generate label', 'vp-woo-pont'); ?>">

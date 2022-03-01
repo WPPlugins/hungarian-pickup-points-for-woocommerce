@@ -3,7 +3,7 @@ defined( 'ABSPATH' ) || exit;
 
 $pro_required = false;
 $pro_icon = false;
-if(!VP_Woo_Pont_Helpers::is_pro_enabled()) {
+if(!VP_Woo_Pont_Pro::is_pro_enabled()) {
 	$pro_required = true;
 	$pro_icon = '<i class="vp_woo_pont_pro_label">PRO</i>';
 }

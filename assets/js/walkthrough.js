@@ -172,6 +172,11 @@ jQuery(document).ready(function($) {
 					break;
 				case 'zone':
 
+					//If no checkbox, that means theres no zones setup, so lets just continue instead
+					if($('input[name="zones[]"]').length == 0) {
+						return true;
+					}
+
 					//At least 1 checkbox selected
 					if($('input[name="zones[]"]:checked').length == 0) {
 						vp_woo_pont_walkthrough.shake($step.find('ul'));

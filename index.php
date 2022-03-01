@@ -4,12 +4,19 @@ Plugin Name: Hungarian Pickup Points & Shipping labels for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
-Version: 1.6.1
+Author URI: https://visztpeter.me
+Text Domain: vp-woo-pont
+Domain Path: /languages/
+Version: 1.6.2
 WC requires at least: 5.0
 WC tested up to: 6.2
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+if ( ! defined( 'VP_WOO_PONT_PLUGIN_FILE' ) ) {
+	define( 'VP_WOO_PONT_PLUGIN_FILE', __FILE__ );
+}
 
 class VP_Woo_Pont {
 	public static $plugin_prefix;
@@ -59,31 +66,19 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.6.1';
+		self::$version = '1.6.2';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
-		//Setup appsero for activation and updates
-		if ( ! class_exists( 'Appsero\Client' ) ) {
-			require_once __DIR__ . '/appsero/src/Client.php';
-		}
-		self::$appsero = new Appsero\Client( 'fdc2f165-b64b-4287-8789-e86fa9722611', 'VP Woo Pont', __FILE__ );
-
-		// Active automatic updater
-		self::$appsero->updater();
-
-		//Set license check
-		self::$license = self::$appsero->license();
-
 		//Helper functions & classes
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-pro.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-helpers.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-conditions.php' );
-		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-pro.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-import.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-customizer.php' );
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-walkthrough.php' );
 
 		//Check if pro enabled
-		$is_pro = VP_Woo_Pont_Helpers::is_pro_enabled();
+		$is_pro = VP_Woo_Pont_Pro::is_pro_enabled();
 
 		//Load automations only if pro enabled
 		if($is_pro) {
@@ -127,6 +122,7 @@ class VP_Woo_Pont {
 
 		//Plugin links
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'plugin_action_links' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
 
 		//Create new shipping method
 		add_action( 'woocommerce_shipping_init', array( $this, 'shipping_init' ) );
@@ -180,6 +176,9 @@ class VP_Woo_Pont {
 
 		//Get email ids
 		add_action( 'wp_ajax_vp_woo_pont_get_email_ids', array( $this, 'get_email_ids_with_ajax' ) );
+
+		//Hide rate request
+		add_action( 'wp_ajax_vp_woo_pont_hide_rate_request', array( __CLASS__, 'hide_rate_request' ) );
 
 	}
 
@@ -237,7 +236,7 @@ class VP_Woo_Pont {
 
 	public function on_activate_success($plugin) {
 		//Redirect to setup wizard if not run already
-		if(!get_option('_vp_woo_pont_walkthrough_finished') && $plugin == 'vp-woo-pont/index.php') {
+		if(!get_option('_vp_woo_pont_walkthrough_finished') && $plugin == 'hungarian-pickup-points-for-woocommerce/index.php') {
 			exit( wp_redirect( admin_url( 'options.php?page=vp-woo-pont-walkthrough' ) ) );
 		}
 	}
@@ -293,6 +292,9 @@ class VP_Woo_Pont {
 		if(!$version || ($version != self::$version)) {
 			update_option('vp_woo_pont_version_number', self::$version);
 			VP_Woo_Pont_Import_Database::schedule_actions();
+
+			//And check if its an old pro version
+			VP_Woo_Pont_Pro::migrate_appsero();
 		}
 
 	}
@@ -326,14 +328,26 @@ class VP_Woo_Pont {
 	public function plugin_action_links( $links ) {
 		$action_links = array(
 			'settings' => '<a href="' . esc_url(admin_url( 'admin.php?page=wc-settings&tab=shipping&section=vp_pont' )) . '" aria-label="' . esc_attr__( 'VP Woo Pont Settings', 'vp-woo-pont' ) . '">' . esc_html__( 'Settings', 'vp-woo-pont' ) . '</a>',
+		);
+
+		return array_merge( $action_links, $links );
+	}
+
+	public static function plugin_row_meta( $links, $file ) {
+		$basename = plugin_basename( VP_WOO_PONT_PLUGIN_FILE );
+		if ( $basename !== $file ) {
+			return $links;
+		}
+
+		$row_meta = array(
 			'documentation' => '<a href="https://visztpeter.me/dokumentacio/" target="_blank" aria-label="' . esc_attr__( 'VP Woo Pont Documentation', 'vp-woo-pont' ) . '">' . esc_html__( 'Documentation', 'vp-woo-pont' ) . '</a>'
 		);
 
-		if (!VP_Woo_Pont_Helpers::is_pro_enabled() ) {
-			$action_links['get-pro'] = '<a target="_blank" rel="noopener noreferrer" style="color:#46b450;" href="https://visztpeter.me/woocommerce-csomagpont-integracio/" aria-label="' . esc_attr__( 'VP Woo Pont Pro version', 'vp-woo-pont' ) . '">' . esc_html__( 'Pro version', 'vp-woo-pont' ) . '</a>';
+		if (!VP_Woo_Pont_Pro::is_pro_enabled() ) {
+			$row_meta['get-pro'] = '<a target="_blank" rel="noopener noreferrer" style="color:#46b450;" href="https://visztpeter.me/woocommerce-csomagpont-integracio/" aria-label="' . esc_attr__( 'VP Woo Pont Pro version', 'vp-woo-pont' ) . '">' . esc_html__( 'Pro version', 'vp-woo-pont' ) . '</a>';
 		}
 
-		return array_merge( $action_links, $links );
+		return array_merge( $links, $row_meta );
 	}
 
 	//Load gateway class
@@ -1109,6 +1123,13 @@ class VP_Woo_Pont {
 		?>
 		<?php require_once plugin_dir_path( __FILE__ ) . 'includes/views/html-admin-mpl.php'; ?>
 		<?php
+	}
+
+	//Save an option with ajax, so the rate request widget can be hidden
+	public static function hide_rate_request() {
+		check_ajax_referer( 'vp-woo-pont-hide-rate-request', 'nonce' );
+		update_option('_vp_woo_pont_hide_rate_request', true);
+		wp_send_json_success();
 	}
 
 }

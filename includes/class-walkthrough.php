@@ -100,7 +100,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 			}
 
 			//Try to activate the pro version
-			if(!VP_Woo_Pont_Helpers::is_pro_enabled() && isset($_POST['pro_key']) && !empty($_POST['pro_key'])) {
+			if(!VP_Woo_Pont_Pro::is_pro_enabled() && isset($_POST['pro_key']) && !empty($_POST['pro_key'])) {
 				VP_Woo_Pont::$license->license_form_submit([
 					'_nonce'      => wp_create_nonce( VP_Woo_Pont::$appsero->name ),
 					'_action'     => 'active',

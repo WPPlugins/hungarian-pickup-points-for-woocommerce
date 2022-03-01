@@ -200,7 +200,7 @@ class VP_Woo_Pont_DPD {
 	}
 
 	//Return tracking link
-	public function get_tracking_link($parcel_number) {
+	public function get_tracking_link($parcel_number, $order = false) {
 		return 'https://www.dpdgroup.com/hu/mydpd/my-parcels/track?lang=hu&parcelNumber='.esc_attr($parcel_number);
 	}
 

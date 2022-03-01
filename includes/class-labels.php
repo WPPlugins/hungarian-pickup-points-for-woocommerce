@@ -16,7 +16,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 		public function __construct() {
 
-			$is_pro = VP_Woo_Pont_Helpers::is_pro_enabled();
+			$is_pro = VP_Woo_Pont_Pro::is_pro_enabled();
 
 			//Set bulk action values
 			$this->bulk_actions = array(
@@ -420,7 +420,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				'order' => $order,
 				'customer' => array(
 					'name' => $order->get_formatted_billing_full_name(),
-					'phone' => $this->format_phone_number($order->get_billing_phone()),
+					'phone' => $this->format_phone_number($order),
 					'email' => $order->get_billing_email(),
 					'first_name' => $order->get_billing_first_name(),
 					'last_name' => $order->get_billing_last_name(),
@@ -557,16 +557,23 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		}
 
 		//Helper function to force correct phone number format for FoxPost API
-		public function format_phone_number($number) {
+		public function format_phone_number($order) {
+			$number = $order->get_billing_phone();
+			$country = $order->get_shipping_country();
 			$number = preg_replace( '/[^0-9]/', '', $number );
-			$number = str_replace('+36', '', $number);
-			$prefixes = array('+36', '36', '06');
-			foreach ($prefixes as $prefix) {
-				if (substr($number, 0, strlen($prefix)) == $prefix && strlen($number) > 7) {
-					$number = substr($number, strlen($prefix));
+
+			//Fix hungarian format
+			if(!$country || $country == 'HU') {
+				$number = str_replace('+36', '', $number);
+				$prefixes = array('+36', '36', '06');
+				foreach ($prefixes as $prefix) {
+					if (substr($number, 0, strlen($prefix)) == $prefix && strlen($number) > 7) {
+						$number = substr($number, strlen($prefix));
+					}
 				}
+				$number = '+36'.$number;
 			}
-			$number = '+36'.$number;
+
 			return $number;
 		}
 
@@ -589,7 +596,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					$provider_id = 'posta';
 				}
 
-				$link = VP_Woo_Pont()->providers[$provider_id]->get_tracking_link($parcel_number);
+				$link = VP_Woo_Pont()->providers[$provider_id]->get_tracking_link($parcel_number, $order);
 			}
 
 			return esc_url($link);

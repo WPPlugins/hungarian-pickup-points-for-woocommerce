@@ -264,7 +264,7 @@ class VP_Woo_Pont_Foxpost {
 	}
 
 	//Return tracking link
-	public function get_tracking_link($parcel_number) {
+	public function get_tracking_link($parcel_number, $order = false) {
 		return 'https://foxpost.hu/csomagkovetes/?code='.esc_attr($parcel_number);
 	}
 

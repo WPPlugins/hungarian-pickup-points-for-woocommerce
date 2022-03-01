@@ -6,37 +6,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div class="vp-woo-pont-settings-sidebar">
 
-	<?php if(VP_Woo_Pont_Helpers::is_pro_enabled()): ?>
+	<?php if(VP_Woo_Pont_Pro::is_pro_enabled() || (!VP_Woo_Pont_Pro::is_pro_enabled() && VP_Woo_Pont_Pro::get_license_key())): ?>
 
-		<div class="vp-woo-pont-settings-widget vp-woo-pont-settings-widget-pro vp-woo-pont-settings-widget-pro-active vp-woo-pont-settings-widget-pro-state-active">
-			<h3><span class="dashicons dashicons-yes-alt"></span> <?php _e('The PRO version is active', 'vp-woo-pont'); ?></h3>
-			<p><?php _e('You have successfully activated the PRO version.', 'vp-woo-pont'); ?></p>
+		<div class="vp-woo-pont-settings-widget vp-woo-pont-settings-widget-pro vp-woo-pont-settings-widget-pro-active vp-woo-pont-settings-widget-pro-<?php if(VP_Woo_Pont_Pro::is_pro_enabled()): ?>state-active<?php else: ?>state-expired<?php endif; ?>">
+
+			<?php if(VP_Woo_Pont_Pro::is_pro_enabled()): ?>
+				<h3><span class="dashicons dashicons-yes-alt"></span> <?php _e('The PRO version is active', 'vp-woo-pont'); ?></h3>
+				<p><?php _e('You have successfully activated the PRO version.', 'vp-woo-pont'); ?></p>
+			<?php else: ?>
+				<h3><span class="dashicons dashicons-warning"></span> <?php _e('The PRO version is expired', 'vp-woo-pont'); ?></h3>
+				<p><?php _e('The following license key is expired.', 'vp-woo-pont'); ?></p>
+			<?php endif; ?>
+
 			<p>
 				<span class="vp-woo-pont-settings-widget-pro-label"><?php _e('License key', 'vp-woo-pont'); ?></span><br>
-				<?php echo esc_html(VP_Woo_Pont::$license->get_license()['key']); ?>
+				<?php echo esc_html(VP_Woo_Pont_Pro::get_license_key()); ?>
 			</p>
 
-			<?php $license = VP_Woo_Pont::$license->get_license(); ?>
+			<?php $license = VP_Woo_Pont_Pro::get_license_key_meta(); ?>
+			<?php if(isset($license['type'])): ?>
 			<p class="single-license-info">
-				<span class="vp-woo-pont-settings-widget-pro-label"><?php _e('Activations Remaining', 'vp-woo-pont'); ?></span><br>
-				<?php if ( empty( $license['activation_limit'] ) ) { ?>
-						<p><?php _e( 'Unlimited' ); ?></p>
-				<?php } else { ?>
-					<?php printf( __( '%1$d out of %2$d', 'vp-woo-pont'), $license['remaining'], $license['activation_limit'] ); ?>
-				<?php } ?>
+				<span class="vp-woo-pont-settings-widget-pro-label"><?php _e('License type', 'vp-woo-pont'); ?></span><br>
+				<?php if ( $license['type'] == 'unlimited' ): ?>
+					<?php _e( 'Unlimited', 'vp-woo-pont' ); ?>
+				<?php else: ?>
+					<?php _e( 'Subscription', 'vp-woo-pont' ); ?>
+				<?php endif; ?>
 			</p>
+			<?php endif; ?>
+
+			<?php if(isset($license['next_payment'])): ?>
 			<p class="single-license-info">
-					<span class="vp-woo-pont-settings-widget-pro-label"><?php _e( 'Expires in', 'vp-woo-pont' ); ?></span><br>
-					<?php if ( false !== $license['expiry_days'] ) { ?>
-						<?php $occupied = $license['expiry_days'] > 21 ? '' : 'occupied'; ?>
-						<span class="<?php echo esc_attr($occupied); ?>"><?php echo sprintf( _nx( 'day', '%s days', $license['expiry_days'], 'Subscription billing period.', 'vp-woo-pont' ), $license['expiry_days'] ); ?></p>
-					<?php } else { ?>
-						<?php _e( 'Never', 'vp-woo-pont'); ?>
-					<?php } ?>
+				<span class="vp-woo-pont-settings-widget-pro-label"><?php _e('Next payment', 'vp-woo-pont'); ?></span><br>
+				<?php echo esc_html($license['next_payment']); ?>
 			</p>
+			<?php endif; ?>
+
 			<div class="vp-woo-pont-settings-widget-pro-deactivate">
 				<p>
 					<a class="button-secondary" id="vp_woo_pont_deactivate_pro"><?php esc_html_e( 'Deactivate license', 'vp-woo-pont' ); ?></a>
+					<a class="button-secondary" id="vp_woo_pont_validate_pro"><?php esc_html_e( 'Reload license', 'vp-woo-pont' ); ?></a>
 				</p>
 				<p><small><?php esc_html_e( 'If you want to activate the license on another website, you must first deactivate it on this website.', 'vp-woo-pont' ); ?></small></p>
 			</div>

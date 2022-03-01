@@ -32,6 +32,7 @@ jQuery(document).ready(function($) {
 			$('#woocommerce_vp_woo_pont_pro_email').keypress(this.submit_pro_on_enter);
 			$('#vp_woo_pont_activate_pro').on('click', this.submit_activate_form);
 			$('#vp_woo_pont_deactivate_pro').on('click', this.submit_deactivate_form);
+			$('#vp_woo_pont_validate_pro').on('click', this.submit_validate_form);
 
 			//Conditional logic controls
 			var conditional_fields = [this.$pricing_table, this.$automations_table];
@@ -226,7 +227,7 @@ jQuery(document).ready(function($) {
 			var form = button.parents('.vp-woo-pont-settings-widget');
 
 			var data = {
-				action: 'vp_woo_pont_pro_check',
+				action: 'vp_woo_pont_license_activate',
 				key: key
 			};
 
@@ -260,7 +261,7 @@ jQuery(document).ready(function($) {
 			var form = button.parents('.vp-woo-pont-settings-widget');
 
 			var data = {
-				action: 'vp_woo_pont_pro_deactivate'
+				action: 'vp_woo_pont_license_deactivate'
 			};
 
 			form.block({
@@ -284,6 +285,30 @@ jQuery(document).ready(function($) {
 					form.find('.notice').show();
 				}
 				form.unblock();
+			});
+			return false;
+		},
+		submit_validate_form: function() {
+			var button = $(this);
+			var form = button.parents('.vp-woo-pont-settings-widget');
+
+			var data = {
+				action: 'vp_woo_pont_license_validate'
+			};
+
+			form.block({
+				message: null,
+				overlayCSS: {
+					background: '#ffffff url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			form.find('.notice').hide();
+
+			$.post(ajaxurl, data, function(response) {
+				window.location.reload();
 			});
 			return false;
 		},
