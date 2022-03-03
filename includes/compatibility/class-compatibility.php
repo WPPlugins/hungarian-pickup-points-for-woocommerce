@@ -49,6 +49,11 @@ class VP_Woo_Pont_Compatibility {
 			$module_paths['yith_tracking'] = 'modules/class-vp-woo-pont-yith-tracking.php';
 		}
 
+		//Yith WooCommerce Shipment Tracking compatibility
+		if ( defined('webshippy_url') ) {
+			$module_paths['webshippy'] = 'modules/class-vp-woo-pont-webshippy.php';
+		}
+
 		$module_paths = apply_filters( 'vp_woo_pont_compatibility_modules', $module_paths );
 		foreach ( $module_paths as $name => $path ) {
 			require_once $path;

@@ -41,13 +41,15 @@ if ( ! class_exists( 'VP_Woo_Pont_Pro', false ) ) :
 			return get_option('_'.self::$id.'_pro_meta', array());
 		}
 
-		public static function pro_activate() {
+		public static function pro_activate($pro_key = false) {
 			if ( !current_user_can( 'edit_shop_orders' ) ) {
 				wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
 			}
 
 			//Get submitted key
-			$pro_key = sanitize_text_field($_POST['key']);
+			if(!$pro_key) {
+				$pro_key = sanitize_text_field($_POST['key']);
+			}
 
 			//Execute request
 			$response = wp_remote_get( self::$activation_url.'activate/'.$pro_key.'/'.self::$name );

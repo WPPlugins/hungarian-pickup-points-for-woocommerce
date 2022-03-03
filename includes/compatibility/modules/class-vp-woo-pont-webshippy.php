@@ -1,0 +1,39 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+//Webshippy Compatibility
+class Vp_Woo_Pont_Woo_Webshippy_Compatibility {
+
+	public static function init() {
+
+		//Add condition for pickup point for order notes
+		add_filter( 'http_request_args', array( __CLASS__, 'add_point_data'), 10, 2 );
+
+	}
+
+	public static function add_point_data($parsed_args, $url) {
+
+		//Continue if not webshippy request
+		if($url != webshippy_url) return $parsed_args;
+
+		//Get body parameters
+		$body = json_decode($parsed_args['body'], true);
+
+		//Get order
+		$order = wc_get_order($body['order_id']);
+		if($order->get_meta('_vp_woo_pont_point_id')) {
+			$body['wc_selected_pont'] = $order->get_meta('_vp_woo_pont_point_id');
+		}
+
+		//Set body again
+		$parsed_args['body'] = json_encode($body);
+
+		return $parsed_args;
+	}
+
+}
+
+Vp_Woo_Pont_Woo_Webshippy_Compatibility::init();

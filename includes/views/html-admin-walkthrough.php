@@ -100,7 +100,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="vp-woo-pont-walkthrough-step vp-woo-pont-walkthrough-step-pro">
 				<h3>Rendelkezel a PRO verziós licensz kulccsal?</h3>
 				<div class="vp-woo-pont-walkthrough-step-field">
-					<input type="text" name="pro_key" placeholder="Licensz kulcs" value="<?php echo esc_attr(VP_Woo_Pont::$license->get_license()['key']); ?>">
+					<input type="text" name="pro_key" placeholder="Licensz kulcs" value="<?php echo esc_attr(VP_Woo_Pont_Pro::get_license_key()); ?>">
 				</div>
 				<p>Miért érdemes a PRO verziót használni?</p>
 				<ul>
@@ -126,7 +126,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<p>A beállítások között még sok fontos dolgot találsz, a címkenyomtatás beállításait például.</p>
 				<nav>
 					<a href="<?php echo esc_url(admin_url( 'admin.php?page=wc-settings&tab=shipping&section=vp_pont' )); ?>" class="button button-primary button-hero">Tovább a beállításokhoz</a>
-					<a href="<?php echo esc_url(get_permalink( woocommerce_get_page_id( 'shop' ) )); ?>" class="button button-hero">Kipróbálom a pénztár oldalon</a>
+					<a href="<?php echo esc_url(get_permalink( wc_get_page_id( 'shop' ) )); ?>" class="button button-hero">Kipróbálom a pénztár oldalon</a>
 				</nav>
 			</div>
 		</div>
