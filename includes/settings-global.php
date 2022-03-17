@@ -146,7 +146,20 @@ $settings = array(
 			'order_id' => __( 'Order ID', 'vp-woo-pont' ),
 			'invoice_number' => __( 'Invoice number', 'vp-woo-pont' ),
 		),
+	),
+	'auto_order_status' => array(
+		'type' => 'select',
+		'class' => 'wc-enhanced-select',
+		'title' => __( 'Change order status after label generated', 'vp-woo-pont' ),
+		'options' => $this->get_order_statuses(__('None', 'Order status after label generated', 'vp-woo-pont')),
+		'description' => __( 'If a label was generated for the order, change the order status automatically.', 'vp-woo-pont' ),
+	),
+	/*
+	'tracking_automations' => array(
+		'type' => 'vp_woo_pont_settings_tracking_automations',
+		'title' => __( 'Tracking automations', 'vp-woo-pont' )
 	)
+	*/
 );
 
 return apply_filters('vp_woo_pont_global_settings', $settings);

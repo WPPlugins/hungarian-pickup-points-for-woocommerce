@@ -6,6 +6,10 @@ namespace Composer\Autoload;
 
 class ComposerStaticInit2af81a98345aa7a3b7a107e92fa22189
 {
+    public static $files = array (
+        '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
         's' => 
         array (
@@ -14,6 +18,18 @@ class ComposerStaticInit2af81a98345aa7a3b7a107e92fa22189
         'i' => 
         array (
             'iio\\libmergepdf\\' => 16,
+        ),
+        'P' => 
+        array (
+            'Psr\\Log\\' => 8,
+        ),
+        'M' => 
+        array (
+            'Mpdf\\' => 5,
+        ),
+        'D' => 
+        array (
+            'DeepCopy\\' => 9,
         ),
     );
 
@@ -25,6 +41,18 @@ class ComposerStaticInit2af81a98345aa7a3b7a107e92fa22189
         'iio\\libmergepdf\\' => 
         array (
             0 => __DIR__ . '/..' . '/iio/libmergepdf/src',
+        ),
+        'Psr\\Log\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
+        ),
+        'Mpdf\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/mpdf/mpdf/src',
+        ),
+        'DeepCopy\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),
     );
 

@@ -31,7 +31,7 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 								</label>
 							</li>
 							<?php foreach ($providers as $provider_id => $label): ?>
-								<?php if($provider_id != 'custom'): ?>
+								<?php if($provider_id != 'custom' && VP_Woo_Pont_Helpers::is_provider_configured($provider_id)): ?>
 									<li>
 										<input type="radio" id="provider-<?php echo esc_attr($shipping_method_id); ?>-<?php echo esc_attr($provider_id); ?>" <?php checked($saved_values[$shipping_method_id], $provider_id); ?> name="vp_woo_pont_home_delivery[<?php echo esc_attr($shipping_method_id); ?>]" value="<?php echo esc_attr($provider_id); ?>">
 										<label for="provider-<?php echo esc_attr($shipping_method_id); ?>-<?php echo esc_attr($provider_id); ?>">

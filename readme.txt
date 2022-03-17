@@ -1,13 +1,13 @@
 === Csomagpontok és szállítási címkék WooCommerce-hez ===
 Contributors: passatgt
-Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one
+Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 1.6.3
+Stable tag: 1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Térképes csomagpont választó és címkenyomtató WooCommerce webáruházakhoz. Foxpost, Postapont, Packeta(Csomagküldő), GLS, DPD, Pick Pack Pont, Express One, DPD
+Térképes csomagpont választó és címkenyomtató WooCommerce webáruházakhoz. Foxpost, Postapont, Packeta(Csomagküldő), GLS, DPD, Pick Pack Pont, Express One, DPD, Sameday(easybox)
 
 == Description ==
 
@@ -20,7 +20,7 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 
 = Funkciók =
 
-* Postapont, Foxpost, Packeta(Csomagküldő), GLS, Express One, DPD és Pick Pack Pont(Sprinter) és DPD választó egy térképen
+* Postapont, Foxpost, Packeta(Csomagküldő), GLS, Express One, DPD és Pick Pack Pont(Sprinter), DPD és Sameday(easybox) választó egy térképen
 * A PRO verzióban lehetőség van Foxpost, Packeta, GLS, DPD és Posta(MPL) címkét generálni, nyomtatni, házhozszállításra is, nem csak csomagpontra
 * A csomagpont listát minden nap automatikusan szinkronizálja, így mindig az aktuálisat mutatja bővítmény frissítése nélkül
 * Jól kinéző, gyors, egyszerű térképes felület(az Alza oldalán lévőre hasonlít)
@@ -48,6 +48,19 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.7
+- Sameday(easybox) csomagpont választó és címkenyomtatás csomagpontra(beta!)
+- PRO verzióban lehet automata rendelés státusz módosítást beállítani címkegenerálás után
+- GLS-nél az extra szolgáltatások külön beállíthatók házhozszállításnál és csomagpontra szállításnál
+- GLS nyomtatásnál 1 lapra rak több címkét a beállításoknak megfelelően(ez majd a többi szolgáltatónál is menni fog később)
+- DPD napi zárás gomb
+- MPL szállítólevél számát kiírja rendelés oldalon is
+- MPL szállítólevél készítés hibakezelés javítás
+- Házhozszállítás konfigurálásnál csak azok a szolgáltatók látszódnak, amelyek konfigurálva is vannak címkenyomtatáshoz
+- A csomagpont adatbázis frissítés csak azoknál a szolgáltatóknál fut le automatán, amelyek be vannak kapcsolva
+- A WooCommerce / MPL menüpont csak akkor látszik, ha ténylegesen használva van az MPL
+- Ha negatív érték van megadva szállítási költségnek, akkor elrejti a szolgáltatót
 
 1.6.3
 - Webshippy kompatibilitás

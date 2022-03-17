@@ -52,6 +52,24 @@ class ComposerAutoloaderInit2af81a98345aa7a3b7a107e92fa22189
 
         $loader->register(true);
 
+        if ($useStaticLoader) {
+            $includeFiles = Composer\Autoload\ComposerStaticInit2af81a98345aa7a3b7a107e92fa22189::$files;
+        } else {
+            $includeFiles = require __DIR__ . '/autoload_files.php';
+        }
+        foreach ($includeFiles as $fileIdentifier => $file) {
+            composerRequire2af81a98345aa7a3b7a107e92fa22189($fileIdentifier, $file);
+        }
+
         return $loader;
+    }
+}
+
+function composerRequire2af81a98345aa7a3b7a107e92fa22189($fileIdentifier, $file)
+{
+    if (empty($GLOBALS['__composer_autoload_files'][$fileIdentifier])) {
+        require $file;
+
+        $GLOBALS['__composer_autoload_files'][$fileIdentifier] = true;
     }
 }

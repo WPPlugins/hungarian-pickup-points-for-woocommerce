@@ -7,6 +7,7 @@ class VP_Woo_Pont_DPD {
 	protected $api_url = 'https://weblabel.dpd.hu/dpd_wow/';
 	protected $username = '';
 	protected $password = '';
+	public $package_statuses = array();
 
 	public function __construct() {
 		$this->username = VP_Woo_Pont_Helpers::get_option('dpd_username');
@@ -14,6 +15,22 @@ class VP_Woo_Pont_DPD {
 
 		//Load settings
 		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
+
+		//Set supported statuses
+		$this->package_statuses = array(
+			"Shipped" => "Shipped",
+			"Delivered" => "Delivered",
+			"Out for delivery" => "Out for delivery",
+			"Driver's return" => "Driver's return",
+			"Pickup scan" => "Pickup scan",
+			"System return" => "System return",
+			"Outbound" => "Outbound",
+			"HUB-scan" => "HUB-scan",
+		);
+
+		//Display a button in the orders admin page to manually run sync
+		add_action( 'manage_posts_extra_tablenav', array( $this, 'display_sync_button' ), 9 );
+		add_action( 'wp_ajax_vp_woo_pont_dpd_run_sync', array( $this, 'run_sync_with_ajax' ) );
 
 	}
 
@@ -202,6 +219,122 @@ class VP_Woo_Pont_DPD {
 	//Return tracking link
 	public function get_tracking_link($parcel_number, $order = false) {
 		return 'https://www.dpdgroup.com/hu/mydpd/my-parcels/track?lang=hu&parcelNumber='.esc_attr($parcel_number);
+	}
+
+	//Function to get tracking informations using API
+	public function get_tracking_info($order) {
+
+		//Parcel number
+		$parcel_number = $order->get_meta('_vp_woo_pont_parcel_number');
+
+		//Submit request
+		$request = wp_remote_post( $this->api_url.'parcel_status.php', array(
+			'body'    => array(
+				'secret' => 'FcJyN7vU7WKPtUh7m1bx', //Fixed secret based on the Weblabel documentation
+				'parcel_number' => $parcel_number
+			),
+			'headers' => array(
+				'Content-Type: application/x-www-form-urlencoded'
+			),
+		));
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Parse response
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_decode( $response, true );
+
+		//Check for errors
+		if($response['status'] == 'err') {
+			VP_Woo_Pont()->log_error_messages($response, 'dpd-create-label');
+			return new WP_Error( 'dpd_error', $response['errlog'] );
+		}
+
+		//Get existing status updates, since this API only returns the current status of the package, not all
+		$tracking_info = $order->get_meta('_vp_woo_pont_parcel_info');
+		if(!$tracking_info) $tracking_info = array();
+
+		//Check if requested status already saved
+		$status_saved = false;
+		foreach ($tracking_info as $event) {
+			if($event['event'] == $response['parcel_status']) {
+				$status_saved = true;
+			}
+		}
+
+		//If already saved, just return the current tracking info
+		if($status_saved) {
+			return $tracking_info;
+		}
+
+		//Prepend the new event at the beginning
+		$event = array(
+			'date' => strtotime($response['event_date']),
+			'event' => $response['parcel_status'],
+			'label' => ''
+		);
+		array_unshift($tracking_info, $event);
+
+		return $tracking_info;
+	}
+
+	public function display_sync_button() {
+		global $pagenow, $post_type;
+		if( 'shop_order' === $post_type && 'edit.php' === $pagenow && VP_Woo_Pont_Helpers::is_provider_configured('dpd')) {
+			?>
+			<div class="alignleft actions vp-woo-pont-dpd-start-sync">
+				<a href="#" class="button tips" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_dpd_start_sync" ); ?>" data-tip="<?php esc_attr_e('Send parcel data to DPD','vp-woo-pont'); ?>">
+					<i class="vp-woo-pont-provider-icon-dpd"></i>
+					<span><?php esc_html_e('DPD Datasend', 'vp-woo-pont'); ?></span>
+					<span class="dashicons dashicons-yes"></span>
+				</a>
+			</div>
+			<?php
+		}
+	}
+
+	public function run_sync_with_ajax() {
+		check_ajax_referer( 'vp_woo_pont_dpd_start_sync', 'nonce' );
+		$send = $this->parcel_data_send();
+		if(is_wp_error($send)) {
+			wp_send_json_error();
+		} else {
+			wp_send_json_success();
+		}
+	}
+
+	public function parcel_data_send() {
+
+		//Submit request
+		$request = wp_remote_post( $this->api_url.'parceldatasend.php', array(
+			'body'    => array(
+				'username' => $this->username,
+				'password' => $this->password
+			),
+			'headers' => array(
+				'Content-Type: application/x-www-form-urlencoded'
+			),
+		));
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Parse response
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_decode( $response, true );
+
+		//Check for errors
+		if($response['status'] == 'err') {
+			VP_Woo_Pont()->log_error_messages($response, 'dpd-create-label');
+			return new WP_Error( 'dpd_error', $response['errlog'] );
+		}
+
+		return true;
 	}
 
 }

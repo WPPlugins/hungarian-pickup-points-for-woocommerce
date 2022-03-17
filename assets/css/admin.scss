@@ -64,6 +64,7 @@ th .vp_woo_pont_pro_label,
 	&-expressone {background-image: url(../images/icon-expressone.svg);}
 	&-gls {background-image: url(../images/icon-gls.svg);}
 	&-dpd {background-image: url(../images/icon-dpd.svg);}
+	&-sameday {background-image: url(../images/icon-easybox.svg);}
 }
 
 .vp-woo-pont-order-details {
@@ -300,13 +301,82 @@ th .vp_woo_pont_pro_label,
 		#vp_woo_pont_mpl_close_orders {
 			margin: 20px 0 0 0;
 		}
-		
+
 		#vp_woo_pont_mpl_close_orders {
 			float: right;
 		}
 
 		&+hr {
 			margin: 20px 0;
+		}
+	}
+
+}
+
+.vp-woo-pont-dpd-start-sync {
+
+	a.button {
+		min-height: 32px;
+		display: flex;
+		align-items: center;
+		position: relative;
+
+		&:before,
+		.dashicons {
+			position: absolute;
+			width: 20px;
+			height: 20px;
+			background: url(../images/icon-dpd-sync.svg) no-repeat center;
+			background-size: cover;
+			content: '';
+			left: 10px;
+			top: 50%;
+			margin-top: -10px;
+			transition: all ease 0.3s;
+			display: block;
+			opacity: 0;
+		}
+
+		.dashicons-yes {
+			color: #5b841b;
+			background: none;
+			text-align: center;
+			line-height: 20px;
+			font-size: 26px;
+			left: 5px;
+		}
+
+		i {
+			width: 20px;
+	    height: 20px;
+	    background-size: cover;
+	    margin-right: 5px;
+			transition: all ease 0.3s;
+		}
+
+		&.loading {
+			i {
+				opacity: 0;
+			}
+
+			&:before {
+				opacity: 1;
+				animation: vp_woo_pont_spin 1s linear 0s infinite;
+			}
+		}
+
+		&.success.loading {
+			&:before {
+				opacity: 0;
+			}
+
+			i {
+				opacity: 0;
+			}
+
+			.dashicons-yes {
+				opacity: 1;
+			}
 		}
 	}
 

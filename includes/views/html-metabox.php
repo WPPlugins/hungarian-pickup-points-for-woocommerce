@@ -33,7 +33,7 @@ if($provider_id == 'posta') {
 	<?php endif; ?>
 
 	<div class="vp-woo-pont-metabox-content" data-order="<?php echo $order->get_id(); ?>" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_manage" ); ?>">
-		<div class="vp-woo-pont-metabox-messages vp-woo-pont-metabox-messages-success" style="display:none;">
+		<div class="vp-woo-pont-metabox-messages vp-woo-pont-metabox-messages-label vp-woo-pont-metabox-messages-success" style="display:none;">
 			<div class="vp-woo-pont-metabox-messages-content">
 				<ul></ul>
 				<a href="#"><span class="dashicons dashicons-no-alt"></span></a>
@@ -110,6 +110,14 @@ if($provider_id == 'posta') {
 						<a href="#" data-trigger-value="<?php esc_attr_e('Delete label','vp-woo-pont'); ?>" data-question="<?php echo esc_attr_x('Are you sure?', 'Delete label', 'vp-woo-pont'); ?>" class="delete"><?php esc_html_e('Delete label','vp-woo-pont'); ?></a>
 					</div>
 				</li>
+				<?php if($order->get_meta('_vp_woo_pont_mpl_closed') && $order->get_meta('_vp_woo_pont_mpl_closed') != 'no'): ?>
+					<li class="vp-woo-pont-metabox-rows-data show">
+						<div class="vp-woo-pont-metabox-rows-data-inside">
+							<span><?php esc_html_e('Delivery note ID', 'vp-woo-pont'); ?></span>
+							<strong><?php echo esc_html($order->get_meta('_vp_woo_pont_mpl_closed')); ?></strong>
+						</div>
+					</li>
+				<?php endif; ?>
 			<?php endif; ?>
 
 		</ul>

@@ -995,6 +995,140 @@
 
 	}
 
+	&-tracking-automation {
+		border-radius: 4px;
+		border: 1px solid #CCD0D4;
+		background: #fff;
+		margin: 0 0 10px 0;
+
+		&-add {
+			padding: 10px 0 10px 0;
+
+			a {
+				display: flex;
+				align-items: center;
+				text-decoration: none;
+				outline: none;
+
+				&:focus {
+					outline: none;
+					box-shadow: none;
+				}
+
+				span {
+					margin-right: 10px;
+				}
+			}
+		}
+
+		&-title {
+			display: flex;
+			align-items: center;
+			padding: 20px 20px 20px 10px;
+
+			&-left > div {
+				display: flex;
+				align-items: center;
+			}
+
+			span.text {
+				margin: 0 10px;
+			}
+
+			a.delete-tracking-automation {
+				color: #a00;
+				margin-left: auto;
+			}
+
+			.select-field {
+				position: relative;
+				overflow: hidden;
+				text-transform: lowercase;
+
+				label {
+					display: flex;
+					align-items: center;
+					font-weight: 600;
+					color: #2371B1;
+
+					span {
+						position: relative;
+						padding-right: 13px;
+
+						&:after {
+							width: 0;
+							height: 0;
+							border-style: solid;
+							border-width: 5px 4px 0 4px;
+							border-color: #2371B1 transparent transparent transparent;
+							content: '';
+							display: block;
+							position: absolute;
+							right: 0;
+							top: 50%;
+							margin-top: -2px;
+						}
+					}
+				}
+
+				select {
+					position: absolute;
+					top: 0;
+					right: 0;
+					left: 0;
+					opacity: 0.01;
+					margin: 0 !important;
+					width: auto !important;
+				}
+			}
+		}
+
+		&-options {
+			display: flex;
+			flex-wrap: wrap;
+			padding: 20px 0 1px 20px;
+		}
+
+		&-if {
+			padding: 0;
+
+			.text {
+				padding: 10px 20px;
+				display: block;
+			}
+
+			&-group {
+				padding: 20px 20px 12px 20px;
+				border-top: 1px solid #CCD0D4;
+
+				> label {
+					display: flex;
+					align-items: center;
+					margin: 0 0 10px 0;
+
+					i {
+						width: 24px;
+						height: 24px;
+						background-position: center;
+						background-size: 100% auto;
+						background-repeat: no-repeat;
+						display: block;
+						margin-right: 10px;
+
+						&.vp-woo-pont-provider-icon-none {
+							display: none;
+						}
+					}
+				}
+
+				.select2 {
+					width: 100% !important;
+					display: block;
+				}
+			}
+		}
+	}
+
 	&-automation {
 		border-radius: 4px;
 		border: 1px solid #CCD0D4;
@@ -1319,5 +1453,52 @@
 				}
 			}
 		}
+	}
+}
+
+#woocommerce_vp_pont_sameday_pickup_point {
+
+	& ~ span.select2 {
+		float: left;
+	}
+
+	& ~ p.description {
+		clear: both;
+	}
+
+	&_reload {
+		float: left;
+		width: 32px;
+		height: 30px;
+		margin-left: 5px;
+		margin-top: 0;
+		margin-bottom: 10px;
+		text-decoration: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: color ease 0.3s;
+
+		.dashicons {
+			font-size: 24px;
+			width: 24px;
+			height: 24px;
+		}
+
+		&.loading {
+			span {
+				animation: vp_woo_pont_block_spin 1s linear 0s infinite;
+			}
+		}
+
+		&:focus {
+			box-shadow: none;
+		}
+ 	}
+}
+
+@keyframes vp_woo_pont_block_spin {
+	100% {
+		transform: rotate(360deg);
 	}
 }

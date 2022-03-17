@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.6.3
+Version: 1.7
 WC requires at least: 5.0
 WC tested up to: 6.2
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.6.3';
+		self::$version = '1.7';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -248,11 +248,13 @@ class VP_Woo_Pont {
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-gls.php' );
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-posta.php' );
 		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-dpd.php' );
+		include_once( plugin_dir_path( __FILE__ ) . 'includes/providers/class-sameday.php' );
 		$this->providers['foxpost'] = new VP_Woo_Pont_Foxpost();
 		$this->providers['packeta'] = new VP_Woo_Pont_Packeta();
 		$this->providers['gls'] = new VP_Woo_Pont_GLS();
 		$this->providers['posta'] = new VP_Woo_Pont_Posta();
 		$this->providers['dpd'] = new VP_Woo_Pont_DPD();
+		$this->providers['sameday'] = new VP_Woo_Pont_Sameday();
 	}
 
 	//Loads when plugins initialized
@@ -1104,7 +1106,9 @@ class VP_Woo_Pont {
 
 	//Create submenu in WooCommerce
 	public function create_menu() {
-		$hook = add_submenu_page( 'woocommerce', __('MPL Delivery notes', 'vp-woo-pont'), __('MPL Delivery notes', 'vp-woo-pont'), 'edit_shop_orders', 'vp-woo-pont-mpl-shipments', array( $this, 'generate_page_content' ) );
+		if(VP_Woo_Pont_Helpers::is_provider_configured('posta')) {
+			$hook = add_submenu_page( 'woocommerce', __('MPL Delivery notes', 'vp-woo-pont'), __('MPL Delivery notes', 'vp-woo-pont'), 'edit_shop_orders', 'vp-woo-pont-mpl-shipments', array( $this, 'generate_page_content' ) );
+		}
 	}
 
 	//Render submenu content with a wp_list_table class

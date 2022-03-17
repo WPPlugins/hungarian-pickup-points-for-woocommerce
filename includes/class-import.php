@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 	class VP_Woo_Pont_Import_Database {
-		private static $pont_types = array('foxpost', 'postapont', 'packeta', 'sprinter', 'expressone', 'gls', 'dpd');
+	private static $pont_types = array('foxpost', 'postapont', 'packeta', 'sprinter', 'expressone', 'gls', 'dpd', 'sameday');
 
 		public static function init() {
 
@@ -39,6 +39,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function get_postapont_json() {
+			$need_sync = self::check_if_sync_needed('postapont');
+			if(!$need_sync) return false;
+
 			$request = wp_remote_get('https://www.posta.hu/szolgaltatasok/posta-srv-postoffice/rest/postoffice/listPPMarkers?callback');
 
 			//Check for errors
@@ -91,6 +94,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function get_foxpost_json() {
+			$need_sync = self::check_if_sync_needed('foxpost');
+			if(!$need_sync) return false;
+
 			$request = wp_remote_get('https://cdn.foxpost.hu/foxpost_terminals_extended_v3.json');
 
 			//Check for errors
@@ -135,6 +141,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function get_packeta_json($api_key = false) {
+			$need_sync = self::check_if_sync_needed('packeta');
+			if(!$need_sync) return false;
 
 			//Check API key
 			if(!$api_key) {
@@ -256,6 +264,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function get_sprinter_json() {
+			$need_sync = self::check_if_sync_needed('sprinter');
+			if(!$need_sync) return false;
 
 			//Make request for json file
 			$request = wp_remote_get('https://partner.pickpackpont.hu/stores/ShopList.json');
@@ -312,6 +322,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function get_expressone_json() {
+			$need_sync = self::check_if_sync_needed('expressone');
+			if(!$need_sync) return false;
 
 			//Make request for json file
 			$request = wp_remote_post('https://webcas.expressone.hu/eoneshops/eoneshop.php?method=getTofShopPointsAll&lang=hu');
@@ -360,6 +372,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function get_gls_json() {
+			$need_sync = self::check_if_sync_needed('gls');
+			if(!$need_sync) return false;
 
 			//Make request for json file
 			$request = wp_remote_get('https://csomag.hu/api/parcel-shops');
@@ -412,6 +426,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function get_dpd_json($username = false, $password = false) {
+			$need_sync = self::check_if_sync_needed('dpd');
+			if(!$need_sync) return false;
 
 			//Check API key
 			if(!$username || !$password) {
@@ -480,6 +496,76 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 		}
 
+		public static function get_sameday_json() {
+			$need_sync = self::check_if_sync_needed('sameday');
+			if(!$need_sync) return false;
+
+			//If theres no password and username set, return error
+			if(!VP_Woo_Pont()->providers['sameday']->username || !VP_Woo_Pont()->providers['sameday']->password) {
+				return false;
+			}
+
+			//Get auth token
+			$token = VP_Woo_Pont()->providers['sameday']->get_access_token();
+
+			//If no auth token, wrong username/password or sometihng like that
+			if(is_wp_error($token)) {
+				return false;
+			}
+
+			//Get zip code ids - sameday stores the poscodes in a different format, so we need to convert that later into actual postcodes
+			$api_url = VP_Woo_Pont()->providers['sameday']->api_url;
+			$request = wp_remote_get($api_url.'locker/lockers', array(
+				'headers' => array(
+					'Content-Type' => 'application/x-www-form-urlencoded',
+					'X-AUTH-TOKEN' => $token
+				)
+			));
+
+			//Check for errors
+			if( is_wp_error( $request ) ) {
+				VP_Woo_Pont()->log_error_messages($request, 'sameday-import-points');
+				return false;
+			}
+
+			//Get body
+			$body = wp_remote_retrieve_body( $request );
+
+			//Try to convert into json
+			$json = json_decode( $body, true );
+
+			//Check if json exists
+			if($json === null) {
+				return false;
+			}
+
+			//Create a new json
+			$results = array();
+
+			//Simplify json, so its smaller to store, faster to load
+			foreach ($json as $easybox) {
+
+				//Only hungarian points
+				if($easybox['countryId'] != 237) continue;
+
+				$result = array(
+					'id' => $easybox['lockerId'],
+					'lat' => number_format($easybox['lat'], 5, '.', ''),
+					'lon' => number_format($easybox['lng'], 5, '.', ''),
+					'name' => $easybox['name'],
+					'zip' => $easybox['postalCode'],
+					'addr' => $easybox['address'],
+					'city' => $easybox['city']
+				);
+				$results[] = $result;
+			}
+
+			//Save stuff
+			self::save_json_file('sameday', $results);
+			return true;
+
+		}
+
 		public static function save_json_file($provider, $json) {
 
 			//Create smaller json
@@ -527,6 +613,36 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				wp_send_json_error(array(
 					'message' => __('Unable to run the import tool for some reason.', 'vp-woo-pont')
 				));
+			}
+
+		}
+
+		public static function check_if_sync_needed($provider) {
+
+			//Get saved value
+			$saved_file = get_option('_vp_woo_pont_file_'.$provider);
+
+			//Get enabled providers
+			$enabled_providers = get_option('vp_woo_pont_enabled_providers');
+
+			//Check enabled providers
+			$enabled = false;
+			foreach ($enabled_providers as $enabled_provider) {
+				if($provider == 'postapont') {
+					if (strpos($enabled_provider, 'postapont') !== false) {
+						$enabled = true;
+					}
+				} else {
+					if($provider == $enabled_provider) {
+						$enabled = true;
+					}
+				}
+			}
+
+			if($saved_file && !$enabled) {
+				return false;
+			} else {
+				return true;
 			}
 
 		}

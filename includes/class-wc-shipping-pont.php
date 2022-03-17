@@ -93,6 +93,16 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 	}
 
 	//Generate html for custom settings fields
+	public function generate_vp_woo_pont_settings_auto_status_html( $key, $data) {
+		return $this->render_custom_setting_html($key, $data);
+	}
+
+	//Generate html for custom settings fields
+	public function generate_vp_woo_pont_settings_tracking_automations_html( $key, $data) {
+		return $this->render_custom_setting_html($key, $data);
+	}
+
+	//Generate html for custom settings fields
 	public function render_custom_setting_html($key, $data) {
 		$field_key = $this->get_field_key( $key );
 		$defaults = array(
@@ -268,6 +278,34 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 			update_option('vp_woo_pont_packeta_carriers', $packeta_carriers);
 		}
 
+		//Save tracking automations
+		$tracking_automations = array();
+		if ( isset( $_POST['vp_woo_pont_tracking_automation'] ) ) {
+			foreach ($_POST['vp_woo_pont_tracking_automation'] as $automation_id => $automation) {
+
+				$trigger = sanitize_text_field($automation['order_status']);
+				$tracking_automations[$automation_id] = array(
+					'order_status' => $trigger
+				);
+
+				$package_statuses = (isset($automation['package_status']) && count($automation['package_status']) > 0);
+
+				if($package_statuses) {
+					foreach ($automation['package_status'] as $provider_id => $tracking_statuses) {
+						$provider_id = sanitize_text_field($provider_id);
+						$tracking_automations[$automation_id][$provider_id] = array();
+
+						foreach ($tracking_statuses as $tracking_status) {
+							$tracking_status = sanitize_text_field($tracking_status);
+							$tracking_automations[$automation_id][$provider_id][] = $tracking_status;
+						}
+					}
+				}
+			}
+		}
+
+		update_option( 'vp_woo_pont_tracking_automations', $tracking_automations );
+
 	}
 
 	public function get_available_providers() {
@@ -284,17 +322,24 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 	}
 
 	//Get order statues
-	public function get_order_statuses() {
+	public function get_order_statuses($empty = false) {
+		$statuses = array();
 		if(function_exists('wc_order_status_manager_get_order_status_posts')) {
 			$filtered_statuses = array();
 			$custom_statuses = wc_order_status_manager_get_order_status_posts();
 			foreach ($custom_statuses as $status ) {
 				$filtered_statuses[ 'wc-' . $status->post_name ] = $status->post_title;
 			}
-			return $filtered_statuses;
+			$statuses = $filtered_statuses;
 		} else {
-			return wc_get_order_statuses();
+			$statuses = wc_get_order_statuses();
 		}
+
+		if($empty) {
+			$statuses = array('' => $empty) + $statuses;
+		}
+
+		return $statuses;
 	}
 
 	public function get_supported_packeta_carriers() {

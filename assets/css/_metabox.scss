@@ -1,9 +1,22 @@
 //Generate metabox
-#vp_woo_pont_metabox {
+#vp_woo_pont_metabox,
+#vp_woo_pont_metabox_tracking {
 	.inside {
 	  padding: 0;
 	  margin: 0 !important;
 	}
+}
+
+#vp_woo_pont_metabox_tracking .inside ul.order_notes li {
+	padding: 0 10px;
+
+	.note_content {
+		transition: all ease 1s;
+	}
+}
+
+#vp_woo_pont_metabox_tracking .add_note {
+	padding: 10px;
 }
 
 //Invoice order metabox

@@ -7,6 +7,7 @@ class VP_Woo_Pont_Posta {
 	protected $api_url = 'https://core.api.posta.hu/';
 	protected $api_key = '';
 	protected $api_password = '';
+	public $package_statuses = array();
 
 	public function __construct() {
 		$this->api_key = VP_Woo_Pont_Helpers::get_option('posta_api_key');
@@ -24,6 +25,51 @@ class VP_Woo_Pont_Posta {
 		add_action( 'wp_ajax_vp_woo_pont_mpl_close_shipments', array( $this, 'ajax_close_shipments' ) );
 		add_action( 'wp_ajax_vp_woo_pont_mpl_close_orders', array( $this, 'ajax_close_orders' ) );
 
+		//Set supported statuses
+		$this->package_statuses = array(
+			1 => "Postára beszállítás folyamatban",
+			2 => "A küldeményt a feladótól átvettük",
+			3 => "A küldeményt a feladó előrejelezte, az átadást követően megkezdjük a feldolgozást",
+			4 => "A küldemény feldolgozás alatt",
+			5 => "A küldemény Csomagautomatából postára szállítva (műszaki hiba miatt)",
+			6 => "A küldemény Csomagautomatából postára szállítva",
+			7 => "A küldemény Csomagautomatából postára szállítva (lejárt őrzési idő miatt)",
+			8 => "A küldemény szállítás alatt",
+			9 => "A küldemény nem kézbesíthető (megőrzésre továbbítva)",
+			10 => "A küldemény nem kézbesíthető (cég megszűnt)",
+			11 => "A küldemény nem kézbesíthető (elköltözött)",
+			12 => "A küldemény nem kézbesíthető (átvételt megtagadta)",
+			13 => "A küldemény nem kézbesíthető (nincs jogosult átvevő)",
+			14 => "A küldemény nem kézbesíthető (hibás vagy hiányos címzés)",
+			15 => "A küldemény nem kézbesíthető (ismeretlen címzett)",
+			16 => "A küldemény nem kézbesíthető (nem kereste)",
+			17 => "Utánküldés új címre (megrendelés alapján)",
+			18 => "Továbbítás másik kézbesítő postára (címzetti rendelkezés alapján)",
+			19 => "A küldemény nem kézbesíthető (sérülés miatt)",
+			20 => "A küldemény nem kézbesíthető (a feladó visszakérte)",
+			21 => "A küldemény nem kézbesíthető (címzett és feladó ismeretlen), megőrzésre továbbítva",
+			22 => "Ismételt kézbesítésre továbbítás új címre",
+			23 => "A küldemény szállítás alatt (ismételt kézbesítésre)",
+			24 => "A küldemény nem kézbesíthető (kézbesítés akadályozott)",
+			25 => "A küldemény nem kézbesíthető (átvételt megtagadta)",
+			26 => "A küldemény postán átvehető",
+			27 => "Telefonos egyeztetés címzettel",
+			28 => "A küldemény Csomagautomatából átvehető (az sms/email-ben kapott kóddal)",
+			29 => "Sikertelen kézbesítés Csomagautomatából",
+			30 => "A küldemény szállítás alatt",
+			31 => "Másnapi kézbesítésre előkészítve (címzett kérésére)",
+			32 => "Sikertelen kézbesítés",
+			33 => "A küldemény a kézbesítőnél van",
+			34 => "A küldemény PostaPonton 12:00 után átvehető",
+			35 => "Sikeresen kézbesítve Csomagautomatából",
+			36 => "Árufizetési összeg feladónak kifizetve",
+			37 => "Feladónak visszakézbesítve",
+			38 => "Sikeresen kézbesítve",
+			39 => "Sikeresen kézbesítve háznál",
+			40 => "Sikeresen kézbesítve Postahelyen",
+			41 => "Sikeres kézbesítés rögzítése belső rendszerben",
+			42 => "Sikeresen kézbesítve PostaPonton"
+		);
 	}
 
 	public function get_settings($settings) {
@@ -272,7 +318,7 @@ class VP_Woo_Pont_Posta {
 		}
 
 		//Get auth token
-		$token = $this->get_access_token(true);
+		$token = $this->get_access_token();
 
 		//If no auth token, wrong api keys or sometihng like that
 		if(is_wp_error($token)) {
@@ -473,6 +519,15 @@ class VP_Woo_Pont_Posta {
 		$response = json_decode( $response, true );
 		$response = $response[0];
 
+		//Check for more errors
+		if(!isset($response['manifest']) || !isset($response['trackingNrPrices'])) {
+			return new WP_Error( 'posta_error_unknown', __('Unknown error', 'vp-woo-pont') );
+		}
+
+		if((isset($response['manifest']) && empty($response['manifest'])) || (isset($response['trackingNrPrices']) && empty($response['trackingNrPrices']))) {
+			return new WP_Error( 'posta_error_unknown', __('Unknown error', 'vp-woo-pont') );
+		}
+
 		//Save manifest PDF
 		$attachment = $response['manifest'];
 		$pdf = base64_decode($attachment);
@@ -612,5 +667,85 @@ class VP_Woo_Pont_Posta {
 
 	}
 
+	//Function to get tracking informations using API
+	public function get_tracking_info($order) {
+
+		//Parcel number
+		$parcel_id = $order->get_meta('_vp_woo_pont_parcel_id');
+
+		//Get auth token
+		$token = $this->get_access_token();
+
+		//If no auth token, wrong api keys or sometihng like that
+		if(is_wp_error($token)) {
+			return $token;
+		}
+
+		//So developers can modify
+		$auth_header = apply_filters('vp_woo_pont_posta_auth_header', 'Bearer ' . $token, $order);
+
+		//Create parameters
+		$options = array(
+			'language' => 'hu',
+			'ids' => $parcel_id,
+			'state' => 'all'
+		);
+
+		//Setup request
+		$request_params = array(
+			'body'    => json_encode($options),
+			'headers' => array(
+				'Content-Type' => 'application/json',
+				'Accept' => 'application/json',
+				'X-Request-Id' => wp_generate_uuid4(),
+				'X-Accounting-Code' => VP_Woo_Pont_Helpers::get_option('posta_customer_code', ''),
+				'Authorization' => $auth_header
+			),
+		);
+
+		//Run request
+		$request = wp_remote_post( $this->api_url.'v2/nyomkovetes/registered', $request_params);
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Check for API errors
+		if(wp_remote_retrieve_response_code( $request ) != 200) {
+			return new WP_Error( 'posta_error_unknown', __('Unknown error', 'vp-woo-pont') );
+		}
+
+		//Check for success
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_decode( $response, true );
+
+		$events = array();
+		foreach ($response['trackAndTrace'] as $event) {
+			$date = strtotime($event['c11'].' '.$event['c12']);
+			$label = $event['c9'];
+			$events[$date] = array(
+				'date' => $date,
+				'label' => $label
+			);
+		}
+
+		//Sort by keys
+		krsort($events);
+
+		//Create new array for status info
+		$tracking_info = array();
+		foreach ($events as $event) {
+			$event_id = array_search($event['label'], $this->package_statuses);
+			if($event_id) {
+				$tracking_info[] = array(
+					'date' => $event['date'],
+					'event' => array_search($event['label'], $this->package_statuses),
+				);
+			}
+		}
+
+		return $tracking_info;
+	}
 
 }

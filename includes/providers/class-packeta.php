@@ -8,6 +8,7 @@ class VP_Woo_Pont_Packeta {
 	protected $api_key = '';
 	protected $api_password = '';
 	protected $sender_id = '';
+	public $package_statuses = array();
 
 	public function __construct() {
 		$this->api_key = VP_Woo_Pont_Helpers::get_option('packeta_api_key');
@@ -16,6 +17,24 @@ class VP_Woo_Pont_Packeta {
 
 		//Load settings
 		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
+
+		//Set supported statuses
+		$this->package_statuses = array(
+			1 => "We have received the packet data. Freshly created packet.",
+			2 => "Packet has been accepted at our branch.",
+			3 => "Packet is waiting to be dispatched.",
+			4 => "Packet is on the way.",
+			5 => "Packet has been delivered to its destination, the customer has been informed via SMS.",
+			6 => "Packet has been handed over to an external carrier for delivery.",
+			7 => "Packet was picked up by the customer.",
+			9 => "Packet is on the way back to the sender.",
+			10 => "Packet has been returned to the sender.",
+			11 => "Packet has been cancelled.",
+			12 => "Packet has been collected and is on its way.",
+			14 => "Customs declaration process.",
+			15 => "Reverse packet has been accepted at our branch.",
+			999 => "Unknown packet status."
+		);
 
 	}
 
@@ -370,6 +389,62 @@ class VP_Woo_Pont_Packeta {
 		}
 
 		return $shipping_address;
+	}
+
+	//Function to get tracking informations using API
+	public function get_tracking_info($order) {
+
+		//Parcel number
+		$parcel_id = $order->get_meta('_vp_woo_pont_parcel_id');
+
+		//Create a new XML object
+		$packet = new SimpleXMLElement('<packetTracking></packetTracking>');
+
+		//Set password
+		$packet->addChild('apiPassword', $this->api_password);
+
+		//Set package ID
+		$packet->addChild('packetId', $parcel_id);
+
+		//Convert to xml string
+		$packet = apply_filters('vp_woo_pont_packeta_get_tracking_info', $packet, $order);
+		$xml = $packet->asXML();
+
+		//Create APi request
+		$request = wp_remote_post( $this->api_url, array(
+			'body' => $xml
+		));
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Parse response
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_encode(simplexml_load_string($response));
+		$response = json_decode($response,true);
+
+		//Check for errors
+		if($response['status'] == 'fault') {
+			VP_Woo_Pont()->log_error_messages($response, 'packeta-delete-label');
+			return new WP_Error( $response['fault'], $response['string'] );
+		}
+
+		//Collect events
+		$tracking_info = array();
+		foreach ($response['result']['record'] as $event) {
+			$tracking_info[] = array(
+				'date' => strtotime($event['dateTime']),
+				'event' => $event['statusCode'],
+				'label' => ''
+			);
+		}
+
+		//Reverse array, so newest is the first
+		$tracking_info = array_reverse($tracking_info);
+
+		return $tracking_info;
 	}
 
 }

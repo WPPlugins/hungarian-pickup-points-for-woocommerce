@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 	class VP_Woo_Pont_Helpers {
-		
+
 		//Get options stored
 		public static function get_option($key, $default = '') {
 			$settings = get_option( 'woocommerce_vp_pont_settings', null );
@@ -39,6 +39,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				'expressone' => __('Express One', 'vp-woo-pont'),
 				'gls' => __('GLS ParcelShop', 'vp-woo-pont'),
 				'dpd' => __('DPD', 'vp-woo-pont'),
+				'sameday' => __('Easybox', 'vp-woo-pont'),
 			);
 		}
 
@@ -56,6 +57,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				'expressone' => __('Express One', 'vp-woo-pont'),
 				'gls' => __('GLS ParcelShop', 'vp-woo-pont'),
 				'dpd' => __('DPD', 'vp-woo-pont'),
+				'sameday' => __('Easybox', 'vp-woo-pont'),
 				'custom' => self::get_option('custom_title', __( 'Store Pickup', 'vp-woo-pont' ))
 			);
 		}
@@ -221,7 +223,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				}
 
 				//Allow plugins to customize
-				$cost = apply_filters( 'vp_woo_pont_shipping_cost', $cost);
+				$cost = apply_filters( 'vp_woo_pont_shipping_cost', $cost, $matched_provider_prices, $provider_id);
 
 				//Calculate taxes, if enabled
 				$tax = array();
@@ -235,6 +237,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 					$cost = 0;
 					$tax = array(0);
 				}
+
+				//If lower than 0, hide the provider
+				if($cost<0) continue;
 
 				//Calculate taxes too
 				$provider_costs[$provider_id] = array(
@@ -423,6 +428,23 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				}
 			}
 			return $has_free_shipping;
+		}
+
+		public static function is_provider_configured($provider) {
+			$configured = false;
+			$field_to_check = '';
+
+			if($provider == 'dpd') $field_to_check = 'dpd_password';
+			if($provider == 'foxpost') $field_to_check = 'foxpost_password';
+			if($provider == 'gls') $field_to_check = 'gls_password';
+			if($provider == 'packeta') $field_to_check = 'packeta_api_password';
+			if($provider == 'posta') $field_to_check = 'posta_api_password';
+
+			if(self::get_option($field_to_check)) {
+				$configured = true;
+			}
+
+			return $configured;
 		}
 
 	}

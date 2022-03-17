@@ -8,6 +8,7 @@ class VP_Woo_Pont_Foxpost {
 	protected $username = '';
 	protected $password = '';
 	protected $api_key = '';
+	public $package_statuses = array();
 
 	public function __construct() {
 		$this->username = VP_Woo_Pont_Helpers::get_option('foxpost_username');
@@ -16,6 +17,45 @@ class VP_Woo_Pont_Foxpost {
 
 		//Load settings
 		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
+
+		//Set supported statuses
+		$this->package_statuses = array(
+			"BACKLOGINFAIL" => "BACKLOGINFAIL",
+			"BACKLOGINFULL" => "BACKLOGINFULL",
+			"BACKTOSENDER" => "BACKTOSENDER",
+			"C2BIN" => "C2BIN",
+			"C2CIN" => "C2CIN",
+			"COLLECTED" => "COLLECTED",
+			"COLLECTSENT" => "COLLECTSENT",
+			"CREATE" => "CREATE",
+			"EMPTYSLOT" => "EMPTYSLOT",
+			"HDCOURIER" => "HDCOURIER",
+			"HDDEPO" => "HDDEPO",
+			"HDHUBIN" => "HDHUBIN",
+			"HDHUBOUT" => "HDHUBOUT",
+			"HDINTRANSIT" => "HDINTRANSIT",
+			"HDRECEIVE" => "HDRECEIVE",
+			"HDRETURN" => "HDRETURN",
+			"HDSENT" => "HDSENT",
+			"HDUNDELIVERABLE" => "HDUNDELIVERABLE",
+			"INWAREHOUSE" => "INWAREHOUSE",
+			"MISSORT" => "MISSORT",
+			"MPSIN" => "MPSIN",
+			"OPERIN" => "OPERIN",
+			"OPEROUT" => "OPEROUT",
+			"OVERTIMED" => "OVERTIMED",
+			"OVERTIMEOUT" => "OVERTIMEOUT",
+			"PREPAREDFORPD" => "PREPAREDFORPD",
+			"RECEIVE" => "RECEIVE",
+			"REDIRECT" => "REDIRECT",
+			"RESENT" => "RESENT",
+			"RETURN" => "RETURN",
+			"RETURNED" => "RETURNED",
+			"SLOTCHANGE" => "SLOTCHANGE",
+			"SORTIN" => "SORTIN",
+			"SORTOUT" => "SORTOUT",
+			"WBXREDIRECT" => "WBXREDIRECT",
+		);
 
 	}
 
@@ -266,6 +306,65 @@ class VP_Woo_Pont_Foxpost {
 	//Return tracking link
 	public function get_tracking_link($parcel_number, $order = false) {
 		return 'https://foxpost.hu/csomagkovetes/?code='.esc_attr($parcel_number);
+	}
+
+	//Function to get tracking informations using API
+	public function get_tracking_info($order) {
+
+		//Parcel number
+		$parcel_number = $order->get_meta('_vp_woo_pont_parcel_number');
+
+		//So developers can modify
+		$auth_header = apply_filters('vp_woo_pont_foxpost_auth_header', 'Basic ' . base64_encode( $this->username . ':' . $this->password ), $order);
+
+		//Submit request
+		$request = wp_remote_request( $this->api_url.'tracking/'.$parcel_number, array(
+			'method' => 'GET',
+			'headers' => array(
+				'Authorization' => $auth_header,
+				'Content-Type' => 'application/json',
+				'Accept' => 'application/json',
+				'api-key' => $this->api_key
+			),
+		));
+
+		VP_Woo_Pont()->log_debug_messages($request, 'foxpost-get-tracking-info');
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Check for API errors
+		if(wp_remote_retrieve_response_code( $request ) != 200) {
+
+			//If INVALID_PARCEL_ID, that means it was deleted on foxpost already
+			return new WP_Error( 'foxpost_error_unknown', __('Unknown error', 'vp-woo-pont') );
+
+		}
+
+		//Check for success
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_decode( $response, true );
+		$label = array();
+		$label['success'] = true;
+
+		//Check if empty response
+		if(empty($response)) {
+			return new WP_Error( 'foxpost_error_unknown', __('Unknown error', 'vp-woo-pont') );
+		}
+
+		//Collect events
+		$tracking_info = array();
+		foreach ($response['traces'] as $event) {
+			$tracking_info[] = array(
+				'date' => strtotime($event['statusDate']),
+				'event' => $event['status'],
+				'label' => $event['shortName']
+			);
+		}
+
+		return $tracking_info;
 	}
 
 }
