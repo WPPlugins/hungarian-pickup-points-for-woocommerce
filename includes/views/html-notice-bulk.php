@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<a href="<?php echo $pdf_file_url; ?>" id="vp-woo-pont-bulk-download" download data-pdf="<?php echo $pdf_file_url; ?>"><?php esc_html_e('Download', 'vp-woo-pont'); ?></a>
 		</p>
 	<?php elseif($action == 'generate'): ?>
-		<?php if(count($documents) > apply_filters('vp_woo_pont_generate_defer_limit', 3)): ?>
+		<?php if(count($documents) > apply_filters('vp_woo_pont_generate_defer_limit', 5)): ?>
 			<p>
 				<span><?php echo sprintf( esc_html__( '%1$s order(s) selected to create shipping labels. Documents are being created in the background.', 'vp-woo-pont' ), count($documents)); ?></span>
 			</p>
@@ -27,6 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<i class="vp-woo-pont-bulk-actions-icon"></i>
 				<span><?php echo sprintf( esc_html__( '%1$s order(s) selected:', 'vp-woo-pont' ), count($documents)); ?></span>
 			</p>
+			<?php $orders_with_labels = array(); ?>
 			<?php foreach ($documents as $order_id): ?>
 				<?php $temp_order = wc_get_order($order_id); ?>
 				<?php if($temp_order): ?>
@@ -36,6 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php if(!$provider) $provider = $this->get_paired_provider($temp_order); ?>
 						<?php if($provider): ?>
 							<?php if($temp_order->get_meta('_vp_woo_pont_parcel_number')): ?>
+								<?php $orders_with_labels[] = $order_id; ?>
 								<?php echo esc_html($temp_order->get_meta('_vp_woo_pont_parcel_number')); ?>
 							<?php elseif ($temp_order->get_meta('_vp_woo_pont_parcel_pending')): ?>
 								<?php esc_html_e( 'Work in progress', 'vp-woo-pont' ); ?>
@@ -48,6 +50,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</p>
 				<?php endif; ?>
 			<?php endforeach; ?>
+
+			<?php if(count($orders_with_labels)>0): ?>
+				<p>
+					<a href="#" class="button" id="vp-woo-pont-bulk-print-generate" data-orders="<?php echo wc_esc_json(wp_json_encode($orders_with_labels)); ?>" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_print_labels" ); ?>"><?php printf( _n( 'Print %s label', 'Print %s labels', count($orders_with_labels), 'vp-woo-pont' ), count($orders_with_labels) ); ?></a><br>
+				</p>
+			<?php endif; ?>
+
 		<?php endif; ?>
 	<?php endif; ?>
 </div>

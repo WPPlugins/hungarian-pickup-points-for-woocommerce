@@ -277,7 +277,7 @@ class VP_Woo_Pont_GLS {
 		//If its home delivery, define shipping address too
 		if(!$data['point_id']) {
 			$order = wc_get_order($data['order_id']);
-			$parcel['DeliveryAddress']['Name'] = $data['customer']['name'];
+			$parcel['DeliveryAddress']['Name'] = $data['customer']['name_with_company'];
 			$parcel['DeliveryAddress']['Street'] = $order->get_shipping_address_1();
 			$parcel['DeliveryAddress']['HouseNumberInfo'] = $order->get_shipping_address_2();
 			$parcel['DeliveryAddress']['City'] = $order->get_shipping_city();

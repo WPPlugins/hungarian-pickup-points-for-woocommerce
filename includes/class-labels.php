@@ -43,6 +43,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			//Ajax function to generate and remove labels
 			add_action( 'wp_ajax_vp_woo_pont_generate_label', array( $this, 'ajax_generate_label' ) );
 			add_action( 'wp_ajax_vp_woo_pont_void_label', array( $this, 'ajax_void_label' ) );
+			add_action( 'wp_ajax_vp_woo_pont_print_labels', array( $this, 'ajax_print_labels' ) );
 
 			//Update PDF link via heartbeat
 			add_filter( 'heartbeat_received', array( $this, 'add_pdf_to_heartbeat'), 10, 2 );
@@ -122,104 +123,17 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 					} else {
 
-						//Init PDF merger
-						require_once plugin_dir_path(__FILE__) . '../vendor/autoload.php';
-						$merger = new Merger(new TcpdiDriver);
-						$processed = array();
-
-						//Process selected posts, first by grouping them into providers
-						$grouped_by_providers = array();
-						foreach ( $post_ids as $order_id ) {
-							if($this->is_label_generated($order_id)) {
-
-								//Get provider id
-								$order = wc_get_order($order_id);
-								$provider_id = $order->get_meta('_vp_woo_pont_provider');
-								if(!isset($grouped_by_providers[$provider_id])) $grouped_by_providers[$provider_id] = array();
-
-								//And create a new array, which is order ids grouped by providers
-								$grouped_by_providers[$provider_id][] = $order_id;
-							}
-						}
-
-						//Loop through providers and see if we can generate a bulk pdf, or just one by one
-						foreach ($grouped_by_providers as $provider_id => $order_ids) {
-							if(in_array($provider_id, $this->supports_bulk_printing)) {
-								$pdf_labels = $this->download_labels($order_ids, $provider_id);
-								if(isset($pdf_labels['labels'])) {
-									$merger->addFile($pdf_labels['labels']);
-									$processed[] = $processed + $order_ids;
-								}
-							} else {
-								foreach ($order_ids as $order_id) {
-									$order = wc_get_order($order_id);
-									$pdf_file = $this->generate_download_link($order, true);
-									if($pdf_file && file_exists($pdf_file)) {
-										$merger->addFile($pdf_file);
-										$processed[] = $order_id;
-									}
-
-								}
-							}
-						}
+						//Create merged pdf
+						$bulk_results = $this->create_bulk_pdf($post_ids);
 
 						//Bail if theres no $documents
-						if(!$processed) {
+						if(!$bulk_results) {
 							return $redirect_to;
 						}
 
-						//Create bulk pdf file
-						$merged_pdf_file = $merger->merge();
-
-						//Store PDF
-						global $wp_filesystem;
-						if ( !$wp_filesystem ) WP_Filesystem();
-						$wp_filesystem->put_contents( $bulk_pdf_file['path'], $merged_pdf_file );
-
-						//If only GLS, see if we need to merge the documents into a single page with mpdf
-						if(
-							count($grouped_by_providers) == 1 &&
-							isset($grouped_by_providers['gls']) &&
-							VP_Woo_Pont_Helpers::get_option('gls_sticker_merge', 'no') == 'yes' &&
-							in_array(VP_Woo_Pont_Helpers::get_option('gls_sticker_size'), array('A4_2x2', 'A4_4x1'))
-						) {
-
-								//Set page format based on selected sticker type
-								$target_format = 'A4-L';
-								if(VP_Woo_Pont_Helpers::get_option('gls_sticker_size') == 'A4_4x1') {
-									$target_format = 'A4';
-								}
-
-								//Setup mpdf
-								$pdf_path = $bulk_pdf_file['path'];
-								$mpdf = new \Mpdf\Mpdf(array('mode' => 'c', 'format' => $target_format));
-								$page_count = $mpdf->setSourceFile($pdf_path);
-
-								//Loop through the pages
-								for ($i = 0; $i < $page_count; $i++) {
-									$template_id = $mpdf->ImportPage($i + 1);
-									if($target_format == 'A4') {
-										switch ($i % 4) {
-											case 0: $template_x = 0; $template_y = 0; break;
-											case 1: $template_x = 0; $template_y = 74; break;
-											case 2: $template_x = 0; $template_y = 148; break;
-											case 3: $template_x = 0; $template_y = 222; break;
-										}
-									} else {
-										switch ($i % 4) {
-											case 0: $template_x = 0; $template_y = 0; break;
-											case 1: $template_x = 0; $template_y = 105; break;
-											case 2: $template_x = 148; $template_y = 0; break;
-											case 3: $template_x = 148; $template_y = 105; break;
-										}
-									}
-									$mpdf->UseTemplate($template_id, $template_x, $template_y);
-									if ($i % 4 == 3) $mpdf->AddPage();
-								}
-
-								//Save new merged PDF
-								$mpdf->Output($pdf_path, \Mpdf\Output\Destination::FILE);
-						}
+						//Setup the necessary variables
+						$processed = $bulk_results['processed'];
+						$bulk_pdf_file = $bulk_results['bulk_pdf_file'];
 
 					}
 
@@ -238,7 +152,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					$processed = array();
 
 					//Check if we need to defer
-					$defer_limit = apply_filters('vp_woo_pont_generate_defer_limit', 3);
+					$defer_limit = apply_filters('vp_woo_pont_generate_defer_limit', 5);
 
 					//Loop throguh order ids, check if its vp pont and group by providers and prepare data for generating labels
 					foreach ($post_ids as $order_id) {
@@ -551,7 +465,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					'email' => $order->get_billing_email(),
 					'first_name' => $order->get_billing_first_name(),
 					'last_name' => $order->get_billing_last_name(),
-					'company' => $order->get_billing_company()
+					'company' => $order->get_billing_company(),
+					'name_with_company' => $order->get_formatted_billing_full_name()
 				),
 				'package' => array(
 					'total' => $order->get_total(),
@@ -562,6 +477,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				),
 				'point_id' => $order->get_meta('_vp_woo_pont_point_id')
 			);
+
+			if($data['customer']['company']) {
+				$data['customer']['name_with_company'] .= ' ('.$data['customer']['company'].')';
+			}
 
 			return $data;
 		}
@@ -996,6 +915,139 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$this->run_tracking_automation($order, $provider_id, $tracking_info[0]);
 
 			wp_send_json_success($response);
+		}
+
+		//Helper function to create bulk pdf
+		public function create_bulk_pdf($order_ids) {
+
+			//Init PDF merger
+			require_once plugin_dir_path(__FILE__) . '../vendor/autoload.php';
+			$merger = new Merger(new TcpdiDriver);
+			$processed = array();
+
+			//Create bulk pdf file
+			$bulk_pdf_file = $this->get_pdf_file_path('bulk', 0);
+
+			//Process selected posts, first by grouping them into providers
+			$grouped_by_providers = array();
+			foreach ( $order_ids as $order_id ) {
+				if($this->is_label_generated($order_id)) {
+
+					//Get provider id
+					$order = wc_get_order($order_id);
+					$provider_id = $order->get_meta('_vp_woo_pont_provider');
+					if(!isset($grouped_by_providers[$provider_id])) $grouped_by_providers[$provider_id] = array();
+
+					//And create a new array, which is order ids grouped by providers
+					$grouped_by_providers[$provider_id][] = $order_id;
+				}
+			}
+
+			//Loop through providers and see if we can generate a bulk pdf, or just one by one
+			foreach ($grouped_by_providers as $provider_id => $order_ids) {
+				if(in_array($provider_id, $this->supports_bulk_printing)) {
+					$pdf_labels = $this->download_labels($order_ids, $provider_id);
+					if(isset($pdf_labels['labels'])) {
+						$merger->addFile($pdf_labels['labels']);
+						$processed[] = $processed + $order_ids;
+					}
+				} else {
+					foreach ($order_ids as $order_id) {
+						$order = wc_get_order($order_id);
+						$pdf_file = $this->generate_download_link($order, true);
+						if($pdf_file && file_exists($pdf_file)) {
+							$merger->addFile($pdf_file);
+							$processed[] = $order_id;
+						}
+
+					}
+				}
+			}
+
+			//Bail if theres no $documents
+			if(!$processed) {
+				return false;
+			}
+
+			//Create bulk pdf file
+			$merged_pdf_file = $merger->merge();
+
+			//Store PDF
+			global $wp_filesystem;
+			if ( !$wp_filesystem ) WP_Filesystem();
+			$wp_filesystem->put_contents( $bulk_pdf_file['path'], $merged_pdf_file );
+
+			//If only GLS, see if we need to merge the documents into a single page with mpdf
+			if(
+				count($grouped_by_providers) == 1 &&
+				isset($grouped_by_providers['gls']) &&
+				VP_Woo_Pont_Helpers::get_option('gls_sticker_merge', 'no') == 'yes' &&
+				in_array(VP_Woo_Pont_Helpers::get_option('gls_sticker_size'), array('A4_2x2', 'A4_4x1'))
+			) {
+
+					//Set page format based on selected sticker type
+					$target_format = 'A4-L';
+					if(VP_Woo_Pont_Helpers::get_option('gls_sticker_size') == 'A4_4x1') {
+						$target_format = 'A4';
+					}
+
+					//Setup mpdf
+					$pdf_path = $bulk_pdf_file['path'];
+					$mpdf = new \Mpdf\Mpdf(array('mode' => 'c', 'format' => $target_format));
+					$page_count = $mpdf->setSourceFile($pdf_path);
+
+					//Loop through the pages
+					for ($i = 0; $i < $page_count; $i++) {
+						$template_id = $mpdf->ImportPage($i + 1);
+						if($target_format == 'A4') {
+							switch ($i % 4) {
+								case 0: $template_x = 0; $template_y = 0; break;
+								case 1: $template_x = 0; $template_y = 74; break;
+								case 2: $template_x = 0; $template_y = 148; break;
+								case 3: $template_x = 0; $template_y = 222; break;
+							}
+						} else {
+							switch ($i % 4) {
+								case 0: $template_x = 0; $template_y = 0; break;
+								case 1: $template_x = 0; $template_y = 105; break;
+								case 2: $template_x = 148; $template_y = 0; break;
+								case 3: $template_x = 148; $template_y = 105; break;
+							}
+						}
+						$mpdf->UseTemplate($template_id, $template_x, $template_y);
+						if ($i % 4 == 3) $mpdf->AddPage();
+					}
+
+					//Save new merged PDF
+					$mpdf->Output($pdf_path, \Mpdf\Output\Destination::FILE);
+			}
+
+			return array(
+				'processed' => $processed,
+				'bulk_pdf_file' => $bulk_pdf_file
+			);
+		}
+
+		//Ajax function to print labels
+		public function ajax_print_labels() {
+			check_ajax_referer( 'vp_woo_pont_print_labels', 'nonce' );
+			$orders = $_POST['orders'];
+
+			//Sanitize order parameters
+			$orders = wp_parse_id_list($orders);
+
+			//Create merged pdf
+			$bulk_results = $this->create_bulk_pdf($orders);
+
+			//Bail if theres no $documents
+			if(!$bulk_results) {
+				wp_send_json_error();
+			}
+
+			//Get PDF url
+			$pdf = $bulk_results['bulk_pdf_file']['baseurl'].$bulk_results['bulk_pdf_file']['name'];
+
+			wp_send_json_success(array('url' => $pdf));
 		}
 
 	}

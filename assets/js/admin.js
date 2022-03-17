@@ -1341,6 +1341,7 @@ jQuery(document).ready(function($) {
 	//Bulk actions
 	var vp_wo_pont_bulk_actions = {
 		$dpd_button: $('.vp-woo-pont-dpd-start-sync a'),
+		$print_button: $('#vp-woo-pont-bulk-print-generate'),
 		init: function() {
 			var printAction = $('#vp-woo-pont-bulk-print');
 			var downloadAction = $('#vp-woo-pont-bulk-download');
@@ -1349,6 +1350,7 @@ jQuery(document).ready(function($) {
 				printAction.trigger('click');
 			}
 			this.$dpd_button.on('click', this.dpd_sync);
+			this.$print_button.on('click', this.print_generate);
 		},
 		printInvoices: function() {
 			var pdf_url = $(this).data('pdf');
@@ -1380,6 +1382,34 @@ jQuery(document).ready(function($) {
 					$button.removeClass('loading');
 					$button.removeClass('success');
 				}, 3000);
+			});
+
+			return false;
+		},
+		print_generate: function() {
+			var nonce = $(this).data('nonce');
+			var $button = $(this);
+			var orders = $(this).data('orders');
+			var $message = $('.vp-woo-pont-bulk-actions');
+
+			//Create request
+			var data = {
+				action: vp_woo_pont_metabox.prefix+'print_labels',
+				nonce: nonce,
+				orders: orders
+			};
+
+			//Loading indicator
+			vp_woo_pont_metabox.loading_indicator($message, '#fff');
+
+			//Make an ajax call in the background. No error handling, since this usually works just fine
+			$.post(ajaxurl, data, function(response) {
+				$message.unblock();
+
+				if (typeof printJS === 'function') {
+					printJS(response.data.url);
+				}
+				return false;
 			});
 
 			return false;
