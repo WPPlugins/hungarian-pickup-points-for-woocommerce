@@ -77,7 +77,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 		public static function get_download_folder($type = 'postapont') {
 			$upload_dir = wp_upload_dir( null, false );
 			$basedir = $upload_dir['basedir'] . '/vp-woo-pont-db/';
-			$baseurl = $upload_dir['baseurl'] . '/vp-woo-pont-db/';
+			$baseurl = set_url_scheme($upload_dir['baseurl']).'/vp-woo-pont-db/';
 			$random_file_name = substr(md5(rand()),5);
 			$json_file_name = implode( '-', array( $type, $random_file_name ) ).'.json';
 			return array('name' => $json_file_name, 'dir' => $basedir, 'path' => $basedir.$json_file_name, 'url' => $baseurl);
@@ -445,6 +445,111 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			}
 
 			return $configured;
+		}
+
+		public static function get_pdf_label_positions($provider) {
+
+			//Setup PDF details
+			$positions = array(
+				'format' => false,
+				'sections' => 0,
+				'x' => array(),
+				'y' => array()
+			);
+
+			//Get label size from settings
+			$label_size = self::get_option($provider.'_sticker_size');
+
+			//For GLS
+			if($provider == 'gls') {
+				$positions['sections'] = 4;
+
+				//Portrait with 4 labels below each other
+				if($label_size == 'A4_4x1') {
+					$positions['format'] = 'A4';
+					$positions['x'] = array(0, 0, 0, 0);
+					$positions['y'] = array(0, 74, 148, 222);
+				}
+
+				//Landscape with 4 labels in a grid
+				if($label_size == 'A4_2x2') {
+					$positions['format'] = 'A4-L';
+					$positions['x'] = array(0, 0, 148, 148);
+					$positions['y'] = array(0, 105, 0, 105);
+				}
+
+			}
+
+			//For Foxpost
+			if($provider == 'foxpost') {
+
+				//Portrait with 8 labels on a grid
+				if($label_size == 'a7') {
+					$positions['sections'] = 8;
+					$positions['format'] = 'A4';
+					$positions['x'] = array(0, 105, 0, 105, 0, 105, 0, 105);
+					$positions['y'] = array(0, 0, 74, 74, 148, 148, 222, 222);
+				}
+
+				//Portrait with 4 labels in a grid
+				if($label_size == 'a6') {
+					$positions['sections'] = 4;
+					$positions['format'] = 'A4-L';
+					$positions['x'] = array(0, 0, 148, 148);
+					$positions['y'] = array(0, 105, 0, 105);
+				}
+
+				//Portrait with 2 labels below each other
+				if($label_size == 'a5') {
+					$positions['sections'] = 2;
+					$positions['format'] = 'A4';
+					$positions['x'] = array(0, 0);
+					$positions['y'] = array(0, 148);
+				}
+
+			}
+
+			//For Foxpost
+			if($provider == 'packeta') {
+
+				//Portrait with 8 labels on a grid
+				if($label_size == 'A7 on A4') {
+					$positions['sections'] = 8;
+					$positions['format'] = 'A4';
+					$positions['x'] = array(0, 105, 0, 105, 0, 105, 0, 105);
+					$positions['y'] = array(0, 0, 74, 74, 148, 148, 222, 222);
+				}
+
+				//Portrait with 4 labels on a grid
+				if($label_size == 'A6 on A4') {
+					$positions['sections'] = 4;
+					$positions['format'] = 'A4';
+					$positions['x'] = array(0, 105, 0, 105);
+					$positions['y'] = array(0, 0, 148, 148);
+				}
+
+				//Portrait with 8 labels on a grid
+				if($label_size == '105x35mm on A4') {
+					$positions['sections'] = 16;
+					$positions['format'] = 'A4';
+					$positions['x'] = array(0, 105, 0, 105, 0, 105, 0, 105, 0, 105, 0, 105, 0, 105, 0, 105);
+					$positions['y'] = array(0, 0, 37, 37, 74, 74, 111, 111, 148, 148, 185, 185, 222, 222, 259, 259);
+				}
+
+			}
+
+			//For Foxpost
+			if($provider == 'dpd') {
+
+				//Portrait with 4 labels on a grid
+				$positions['sections'] = 4;
+				$positions['format'] = 'A4';
+				$positions['x'] = array(0, 105, 0, 105);
+				$positions['y'] = array(0, 0, 148, 148);
+
+			}
+
+			return apply_filters('vp_woo_pont_merged_pdf_parameters', $positions, $provider, $label_size);
 		}
 
 	}

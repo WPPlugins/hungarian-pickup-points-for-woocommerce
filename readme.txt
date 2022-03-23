@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
 Tested up to: 5.9.2
-Stable tag: 1.7.1
+Stable tag: 1.7.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,17 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.7.3
+- A több címke 1 lapra nyomtatása működik DPD-val, Packeta-val és Foxpost-al is.
+
+1.7.2
+- GLS +1 üres lap bug javítása címkenyomtatáskor
+- https bug javítása a csomagpontos json fájlok betöltésénél
+- vp_woo_pont_prepare_label_data filter
+- Címkén szállítási név használata, ha külön meg lett adva
+- GLS telefonszám javítás
+- print.js fájl frissítése
 
 1.7.1
 - GLS házhozszállításnál a cégnevet is feltünteti zárójelben a név után

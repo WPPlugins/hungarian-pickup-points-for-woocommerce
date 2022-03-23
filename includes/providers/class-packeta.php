@@ -80,11 +80,11 @@ class VP_Woo_Pont_Packeta {
 				'options' => $this->get_supported_carriers(),
 				'description' => __('If you are planning to ship worldwide with home delivery, select the provider you want to use in each country.', 'vp-woo-pont')
 			),
-			'packeta_label_format' => array(
+			'packeta_sticker_size' => array(
 				'type' => 'select',
 				'class' => 'wc-enhanced-select',
 				'title' => __( 'Label format', 'vp-woo-pont' ),
-				'default' => 'XS',
+				'default' => VP_Woo_Pont_Helpers::get_option('packeta_label_format', 'A7 on A4'),
 				'options' => array(
 					'A6 on A6' => __( 'A6 on A6', 'vp-woo-pont' ),
 					'A7 on A7' => __( 'A7 on A7', 'vp-woo-pont' ),
@@ -93,7 +93,12 @@ class VP_Woo_Pont_Packeta {
 					'105x35mm on A4' => __( '105x35mm on A4', 'vp-woo-pont' ),
 					'A8 on A8' => __( 'A8', 'vp-woo-pont' ),
 				),
-			)
+			),
+			'packeta_sticker_merge' => array(
+				'title'    => __( 'Merge stickers on a single page', 'vp-woo-pont' ),
+				'type'     => 'checkbox',
+				'description' => __('If you are using the A6 on A4, A7 on A4 or the 105x35mm on A4 format, this option will merge multiple stickers on a single A4 page during bulk printing & printing.', 'vp-woo-pont')
+			),
 		);
 
 		return $settings+$packeta_settings;
@@ -196,7 +201,7 @@ class VP_Woo_Pont_Packeta {
 		//Set password and packet id
 		$packet_label->addChild('apiPassword', $this->api_password);
 		$packet_label->addChild('packetId', $parcel_number);
-		$packet_label->addChild('format', VP_Woo_Pont_Helpers::get_option('packeta_label_format', 'A7 on A4'));
+		$packet_label->addChild('format', VP_Woo_Pont_Helpers::get_option('packeta_sticker_size', VP_Woo_Pont_Helpers::get_option('packeta_label_format', 'A7 on A4')));
 		$packet_label->addChild('offset', '0');
 
 		//Convert to xml string

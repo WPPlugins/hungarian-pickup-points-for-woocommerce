@@ -56,7 +56,11 @@ class VP_Woo_Pont_DPD {
 				'type' => 'textarea',
 				'description' => __('You can use the following shortcodes: {order_number}, {order_items}, {customer_note}', 'vp-woo-pont')
 			),
-
+			'dpd_sticker_merge' => array(
+				'title'    => __( 'Merge stickers on a single page', 'vp-woo-pont' ),
+				'type'     => 'checkbox',
+				'description' => __('This option will merge multiple stickers on a single A4 page during bulk printing & printing.', 'vp-woo-pont')
+			),
 		);
 
 		return $settings+$dpd_settings;

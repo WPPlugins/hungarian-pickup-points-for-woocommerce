@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2022-03-17 12:26+0000\n"
+"PO-Revision-Date: 2022-03-23 15:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
 "Language: hu_HU\n"
@@ -275,7 +275,7 @@ msgstr "Cloning this object is forbidden."
 msgid "Close modal panel"
 msgstr "Bezárás"
 
-#: includes/views/html-admin-mpl.php:43
+#: includes/views/html-admin-mpl.php:62
 msgid "Closed packages"
 msgstr "Lezárt csomagok"
 
@@ -428,7 +428,7 @@ msgstr "Dokumentáció"
 msgid "Download"
 msgstr "Letöltés"
 
-#: includes/class-labels.php:27 includes/class-labels.php:71
+#: includes/class-labels.php:28 includes/class-labels.php:73
 msgid "Download shipping labels"
 msgstr "Címkék letöltése"
 
@@ -437,7 +437,7 @@ msgstr "Címkék letöltése"
 msgid "DPD"
 msgstr "DPD"
 
-#: includes/providers/class-dpd.php:291
+#: includes/providers/class-dpd.php:295
 msgid "DPD Datasend"
 msgstr "DPD Adatküldés"
 
@@ -588,7 +588,7 @@ msgstr "Átvételi hely"
 msgid "General settings"
 msgstr "Általános beállítások"
 
-#: includes/views/html-admin-mpl.php:26
+#: includes/views/html-admin-mpl.php:45
 msgid ""
 "Generate at least one MPL label, after that, you can generate the necessary "
 "delivery note for them."
@@ -596,7 +596,7 @@ msgstr ""
 "Még nem hoztál létre egy címkét sem MPL-es szállításhoz, ezért még nincs egy "
 "lezárásra váró csomagod sem."
 
-#: includes/views/html-admin-mpl.php:36
+#: includes/views/html-admin-mpl.php:55
 msgid "Generate delivery note"
 msgstr "Feladójegyzék zárása"
 
@@ -613,7 +613,7 @@ msgstr "Biztos generálsz egy címkét?"
 msgid "Generate shipping label"
 msgstr "Címke generálása"
 
-#: includes/class-labels.php:25 includes/class-labels.php:69
+#: includes/class-labels.php:26 includes/class-labels.php:71
 #: includes/views/html-admin-sidebar.php:73
 #| msgid "Generate pont shipping labels"
 msgid "Generate shipping labels"
@@ -742,7 +742,24 @@ msgid ""
 "multiple stickers on a single A4 page during bulk printing & printing."
 msgstr ""
 "Ha az A4-es formátumok egyikét használod, akkor ez az opció egy A4-es "
-"oldalra rak 4 címkét a csoportos nyomtatásnál és letöltsénél."
+"oldalra rak 4 címkét a csoportos nyomtatásnál és letöltésnél."
+
+#: includes/providers/class-packeta.php:100
+msgid ""
+"If you are using the A6 on A4, A7 on A4 or the 105x35mm on A4 format, this "
+"option will merge multiple stickers on a single A4 page during bulk printing "
+"& printing."
+msgstr ""
+"Ha az A4-es formátumok egyikét használod, akkor ez az opció egy A4-es "
+"oldalra rak 4 címkét a csoportos nyomtatásnál és letöltésnél."
+
+#: includes/providers/class-foxpost.php:109
+msgid ""
+"If you are using the A7, A6 or the A5 format, this option will merge "
+"multiple stickers on a single A4 page during bulk printing & printing."
+msgstr ""
+"Ez az opció egy A4-es oldalra rak 4 címkét a csoportos nyomtatásnál és "
+"letöltésnél."
 
 #: includes/views/html-admin-sidebar.php:58
 msgid ""
@@ -880,7 +897,7 @@ msgstr "Legolcsóbb"
 msgid "M"
 msgstr "M"
 
-#: includes/views/html-admin-mpl.php:37
+#: includes/views/html-admin-mpl.php:56
 msgid "Mark as shipped"
 msgstr "Megjelölés szállítottként"
 
@@ -892,7 +909,9 @@ msgstr "Mediamarkt"
 msgid "Medium cluster color"
 msgstr "Térkép közepes csoport színe"
 
+#: includes/providers/class-packeta.php:98 includes/providers/class-dpd.php:60
 #: includes/providers/class-gls.php:209
+#: includes/providers/class-foxpost.php:107
 msgid "Merge stickers on a single page"
 msgstr "Több címke egy oldalon"
 
@@ -938,7 +957,7 @@ msgstr "Következő fizetés"
 msgid "None"
 msgstr "Ne generáljon címkét"
 
-#: includes/views/html-notice-bulk.php:46
+#: includes/views/html-notice-bulk.php:48
 msgid "Not a pickup point order"
 msgstr "Nem csomagpontos rendelés"
 
@@ -990,7 +1009,7 @@ msgstr "Csomag"
 
 #: includes/providers/class-posta.php:133 includes/providers/class-dpd.php:55
 #: includes/providers/class-gls.php:192
-#: includes/providers/class-foxpost.php:107
+#: includes/providers/class-foxpost.php:112
 msgid "Package contents text"
 msgstr "Csomag tartalma szöveg"
 
@@ -1139,7 +1158,14 @@ msgstr "Elsődleges szín"
 msgid "Print"
 msgstr "Nyomtatás"
 
-#: includes/class-labels.php:26 includes/class-labels.php:70
+#: includes/views/html-admin-mpl.php:29 includes/views/html-notice-bulk.php:56
+#, php-format
+msgid "Print %s label"
+msgid_plural "Print %s labels"
+msgstr[0] "%s címke nyomtatása"
+msgstr[1] "%s címke nyomtatása"
+
+#: includes/class-labels.php:27 includes/class-labels.php:72
 msgid "Print shipping labels"
 msgstr "Címkék nyomtatása"
 
@@ -1260,7 +1286,7 @@ msgstr ""
 "Válaszd ki azokat a WooCommerce e-maileket, amelyekbe be szeretnéd rakni a "
 "csomag követési számát és linkjét. "
 
-#: includes/providers/class-dpd.php:289
+#: includes/providers/class-dpd.php:293
 msgid "Send parcel data to DPD"
 msgstr "Csomag adatok átküldése a DPD-nek"
 
@@ -1390,36 +1416,36 @@ msgstr "%s"
 msgid "Shipping cost(net)"
 msgstr "Szállítási költség(nettó)"
 
-#: includes/class-labels.php:619
+#: includes/class-labels.php:543
 msgid "Shipping informations"
 msgstr "Szállítás és csomag"
 
-#: includes/class-labels.php:770 includes/providers/class-mpl.php:179
+#: includes/class-labels.php:694 includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:97
 msgid "Shipping label"
 msgstr "Címke"
 
-#: includes/class-labels.php:391
+#: includes/class-labels.php:306
 msgid "Shipping label generated successfully."
 msgstr "Címke sikeresen létrehozva."
 
-#: includes/class-labels.php:386
+#: includes/class-labels.php:301
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr "Címke sikeresen generálva. Azonosító: %s"
 
-#: includes/class-labels.php:375
+#: includes/class-labels.php:290
 msgid "Shipping label generating is in progress."
 msgstr "A címke generálása folyamatban van."
 
-#: includes/class-labels.php:371
+#: includes/class-labels.php:286
 msgid ""
 "Shipping label generating is in progress. It might take a couple of minutes "
 "to show up here."
 msgstr "A címke generálása folyamatban van. Pár perc, amíg itt is megjelenik. "
 
-#: includes/class-labels.php:466
+#: includes/class-labels.php:381
 #, php-format
 msgid ""
 "Shipping label removed from the order only. You still need to remove it in "
@@ -1428,7 +1454,7 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell. Azonosító: %s"
 
-#: includes/class-labels.php:469
+#: includes/class-labels.php:384
 msgid ""
 "Shipping label removed from WooCommerce. You still need to remove it in the "
 "provider's system."
@@ -1436,11 +1462,11 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell."
 
-#: includes/class-labels.php:477
+#: includes/class-labels.php:392
 msgid "Shipping label removed successfully."
 msgstr "Címke sikeresen törölve."
 
-#: includes/class-labels.php:474
+#: includes/class-labels.php:389
 #, php-format
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr "Címke sikeresen törölve. Csomag azonosító: %s"
@@ -1560,7 +1586,7 @@ msgstr ""
 msgid "The following license key is expired."
 msgstr "Az alábbi licenc kulcs lejárt."
 
-#: includes/views/html-admin-mpl.php:32
+#: includes/views/html-admin-mpl.php:51
 msgid "The following packages are waiting for closing and a delivery note."
 msgstr ""
 "Az alábbi csomagok még nem lettek lezárva, nem kerültek rá szállítólevélre"
@@ -1614,6 +1640,14 @@ msgstr ""
 "weboldaladon. Kérd meg a tárhelyszolgáltatód, hogy engedélyezzék a "
 "tárhelyeden ezt a funkciót."
 
+#: includes/providers/class-dpd.php:62
+msgid ""
+"This option will merge multiple stickers on a single A4 page during bulk "
+"printing & printing."
+msgstr ""
+"Ez az opció egy A4-es oldalra rak 4 címkét a csoportos nyomtatásnál és "
+"letöltésnél."
+
 #: includes/settings-global.php:129
 msgid ""
 "This text will be included in the selected e-mails. Use the {tracking_number}"
@@ -1636,7 +1670,7 @@ msgstr ""
 msgid "Title font size"
 msgstr "Cím betűméret"
 
-#: includes/class-labels.php:987
+#: includes/class-labels.php:911
 msgid "Tracking info updated successfully"
 msgstr "Csomagkövetés sikeresen frissítve"
 
@@ -1649,11 +1683,11 @@ msgstr "Csomag követése"
 msgid "Tracking information in e-mails"
 msgstr "Csomagkövetési információ az e-mailekben"
 
-#: includes/class-labels.php:624
+#: includes/class-labels.php:548
 msgid "Tracking informations"
 msgstr "Csomagkövetés"
 
-#: includes/class-labels.php:766 includes/views/html-metabox.php:104
+#: includes/class-labels.php:690 includes/views/html-metabox.php:104
 msgid "Tracking number"
 msgstr "Követési szám"
 
@@ -1661,12 +1695,12 @@ msgstr "Követési szám"
 msgid "Two A5 landscape on an A4 page"
 msgstr "Két A5-ös fekvő egy A4-es lapon"
 
-#: includes/views/html-notice-bulk.php:43
+#: includes/views/html-notice-bulk.php:45
 msgid "Unable to create a label, check the order notes for more info"
 msgstr ""
 "Nem sikerült létrehozni a címkét. A rendelés jegyzetekben találsz több infót."
 
-#: includes/class-labels.php:348
+#: includes/class-labels.php:263
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr "Unable to create shipping label. Error code: %s"
@@ -1675,7 +1709,7 @@ msgstr "Unable to create shipping label. Error code: %s"
 msgid "Unable to run the import tool for some reason."
 msgstr "Nem sikerült futtatni az import eszközt. "
 
-#: includes/class-labels.php:450
+#: includes/class-labels.php:365
 #, php-format
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr "Nem sikerült törölni a címkét. Hibakód: %s"
@@ -1693,10 +1727,10 @@ msgstr "Egyedi azonosító"
 #: includes/providers/class-sameday.php:194
 #: includes/providers/class-sameday.php:201
 #: includes/providers/class-sameday.php:291
-#: includes/providers/class-foxpost.php:187
-#: includes/providers/class-foxpost.php:290
-#: includes/providers/class-foxpost.php:342
-#: includes/providers/class-foxpost.php:354
+#: includes/providers/class-foxpost.php:192
+#: includes/providers/class-foxpost.php:295
+#: includes/providers/class-foxpost.php:347
+#: includes/providers/class-foxpost.php:359
 msgid "Unknown error"
 msgstr "Ismeretlen hiba"
 
@@ -1744,7 +1778,7 @@ msgstr "VP Woo Pont Beállítások"
 msgid "Vp Woo Pont Walkthrough"
 msgstr "Beállítás varázsló"
 
-#: includes/views/html-admin-mpl.php:31
+#: includes/views/html-admin-mpl.php:50
 msgid "Waiting for closing"
 msgstr "Lezárásra váró csomagok"
 
@@ -1789,7 +1823,7 @@ msgstr ""
 "kiválaszthatod, hogy melyik adat kerüljön a címkékre. A számla sorszáma "
 "opció a Számlázz.hu és a Woo Billingo Plus bővítménnyel kompatibilis."
 
-#: includes/views/html-notice-bulk.php:41
+#: includes/views/html-notice-bulk.php:43
 msgid "Work in progress"
 msgstr "Folyamatban"
 
@@ -1809,7 +1843,7 @@ msgstr ""
 "Ezekkel a beállításokkal módosíthatod a térképes csomagpont választó "
 "megjelenését."
 
-#: includes/views/html-admin-mpl.php:44
+#: includes/views/html-admin-mpl.php:63
 msgid "You can find all your closed packages and delivery notes here."
 msgstr "Itt találod a lezárt csomagfeladásokat és a szállítóleveleket."
 
@@ -1840,14 +1874,14 @@ msgstr ""
 "átvételi helyek elnevezése\" mezőben lévő kategória alatt fognak megjelenni. "
 "A kategóriához a Testreszabás menüben állíthatsz be saját ikont is. "
 
-#: includes/class-labels.php:801 includes/settings-global.php:128
+#: includes/class-labels.php:725 includes/settings-global.php:128
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr "A csomagot az alábbi linken keresztül tudod követni: {tracking_number}"
 
 #: includes/providers/class-posta.php:135 includes/providers/class-dpd.php:57
 #: includes/providers/class-gls.php:194
-#: includes/providers/class-foxpost.php:109
+#: includes/providers/class-foxpost.php:114
 msgid ""
 "You can use the following shortcodes: {order_number}, {order_items}, "
 "{customer_note}"

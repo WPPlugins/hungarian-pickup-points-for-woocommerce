@@ -14,6 +14,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		public $bulk_actions = array();
 		public $supported_providers = array('foxpost', 'packeta', 'gls', 'postapont_10', 'postapont_20', 'postapont_30', 'postapont_50', 'postapont_70', 'posta', 'dpd', 'sameday');
 		public $supports_bulk_printing = array();
+		public $supports_merged_printing = array('foxpost', 'packeta', 'gls', 'dpd');
 		public $supports_tracking_automations = array();
 
 		public function __construct() {
@@ -460,13 +461,13 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				'reference_number' => $this->get_reference_number($order),
 				'order' => $order,
 				'customer' => array(
-					'name' => $order->get_formatted_billing_full_name(),
+					'name' => $order->get_formatted_shipping_full_name(),
 					'phone' => $this->format_phone_number($order),
 					'email' => $order->get_billing_email(),
-					'first_name' => $order->get_billing_first_name(),
-					'last_name' => $order->get_billing_last_name(),
-					'company' => $order->get_billing_company(),
-					'name_with_company' => $order->get_formatted_billing_full_name()
+					'first_name' => $order->get_shipping_first_name(),
+					'last_name' => $order->get_shipping_last_name(),
+					'company' => $order->get_shipping_company(),
+					'name_with_company' => $order->get_formatted_shipping_full_name()
 				),
 				'package' => array(
 					'total' => $order->get_total(),
@@ -478,11 +479,18 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				'point_id' => $order->get_meta('_vp_woo_pont_point_id')
 			);
 
+			//If empty, try to set it to billing
+			if(!$data['customer']['name'] || $data['customer']['name'] == ' ') $data['customer']['name'] = $order->get_formatted_billing_full_name();
+			if(!$data['customer']['first_name']) $data['customer']['first_name'] = $order->get_billing_first_name();
+			if(!$data['customer']['last_name']) $data['customer']['last_name'] = $order->get_billing_last_name();
+			if(!$data['customer']['company']) $data['customer']['company'] = $order->get_billing_company();
+			if(!$data['customer']['name_with_company']) $data['customer']['name_with_company'] = $order->get_formatted_billing_full_name();
+
 			if($data['customer']['company']) {
 				$data['customer']['name_with_company'] .= ' ('.$data['customer']['company'].')';
 			}
 
-			return $data;
+			return apply_filters('vp_woo_pont_prepare_label_data', $data, $order);
 		}
 
 		//Create download link for the PDF file
@@ -977,49 +985,43 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			if ( !$wp_filesystem ) WP_Filesystem();
 			$wp_filesystem->put_contents( $bulk_pdf_file['path'], $merged_pdf_file );
 
-			//If only GLS, see if we need to merge the documents into a single page with mpdf
-			if(
-				count($grouped_by_providers) == 1 &&
-				isset($grouped_by_providers['gls']) &&
-				VP_Woo_Pont_Helpers::get_option('gls_sticker_merge', 'no') == 'yes' &&
-				in_array(VP_Woo_Pont_Helpers::get_option('gls_sticker_size'), array('A4_2x2', 'A4_4x1'))
-			) {
+			//If theres only one type of labels, check if we can print it on a single page
+			if(count($grouped_by_providers) == 1) {
 
-					//Set page format based on selected sticker type
-					$target_format = 'A4-L';
-					if(VP_Woo_Pont_Helpers::get_option('gls_sticker_size') == 'A4_4x1') {
-						$target_format = 'A4';
-					}
+				//Get provider type
+				$provider = array_key_first($grouped_by_providers);
 
-					//Setup mpdf
-					$pdf_path = $bulk_pdf_file['path'];
-					$mpdf = new \Mpdf\Mpdf(array('mode' => 'c', 'format' => $target_format));
-					$page_count = $mpdf->setSourceFile($pdf_path);
+				//Check if merged printing is enabled
+				if(in_array($provider, $this->supports_merged_printing) && VP_Woo_Pont_Helpers::get_option($provider.'_sticker_merge', 'no') == 'yes') {
 
-					//Loop through the pages
-					for ($i = 0; $i < $page_count; $i++) {
-						$template_id = $mpdf->ImportPage($i + 1);
-						if($target_format == 'A4') {
-							switch ($i % 4) {
-								case 0: $template_x = 0; $template_y = 0; break;
-								case 1: $template_x = 0; $template_y = 74; break;
-								case 2: $template_x = 0; $template_y = 148; break;
-								case 3: $template_x = 0; $template_y = 222; break;
-							}
-						} else {
-							switch ($i % 4) {
-								case 0: $template_x = 0; $template_y = 0; break;
-								case 1: $template_x = 0; $template_y = 105; break;
-								case 2: $template_x = 148; $template_y = 0; break;
-								case 3: $template_x = 148; $template_y = 105; break;
-							}
+					//Get sticker parameters
+					$sticker_parameters = VP_Woo_Pont_Helpers::get_pdf_label_positions($provider);
+
+					//If we don't have parameters, the selected label size doesn't support A4 format
+					if($sticker_parameters['format']) {
+
+						//Setup mpdf
+						$pdf_path = $bulk_pdf_file['path'];
+						$mpdf = new \Mpdf\Mpdf(array('mode' => 'c', 'format' => $sticker_parameters['format']));
+						$page_count = $mpdf->setSourceFile($pdf_path);
+						$processed = 0;
+
+						//Loop through the pages and merge them onto new A4 pages
+						for ($i = 0; $i < $page_count; $i++) {
+							$processed++;
+							$template_id = $mpdf->ImportPage($i + 1);
+							$position_id = ($i % $sticker_parameters['sections']);
+							$mpdf->UseTemplate($template_id, $sticker_parameters['x'][$position_id], $sticker_parameters['y'][$position_id]);
+							if ($i % $sticker_parameters['sections'] == $sticker_parameters['sections']-1 && $page_count > $processed) $mpdf->AddPage();
 						}
-						$mpdf->UseTemplate($template_id, $template_x, $template_y);
-						if ($i % 4 == 3) $mpdf->AddPage();
+
+						//Save new merged PDF
+						$mpdf->Output($pdf_path, \Mpdf\Output\Destination::FILE);
+
 					}
 
-					//Save new merged PDF
-					$mpdf->Output($pdf_path, \Mpdf\Output\Destination::FILE);
+				}
+
 			}
 
 			return array(

@@ -1417,7 +1417,7 @@ jQuery(document).ready(function($) {
 	}
 
 	//Init bulk actions
-	if($('.vp-woo-pont-bulk-actions').length || $('.vp-woo-pont-dpd-start-sync').length) {
+	if($('.vp-woo-pont-bulk-actions').length || $('.vp-woo-pont-dpd-start-sync').length || $('#vp-woo-pont-bulk-print-generate').length) {
 		vp_wo_pont_bulk_actions.init();
 	}
 

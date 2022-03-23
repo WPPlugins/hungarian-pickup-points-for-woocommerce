@@ -103,6 +103,11 @@ class VP_Woo_Pont_Foxpost {
 					'_85X85' => __( '_85X85', 'vp-woo-pont' )
 				),
 			),
+			'foxpost_sticker_merge' => array(
+				'title'    => __( 'Merge stickers on a single page', 'vp-woo-pont' ),
+				'type'     => 'checkbox',
+				'description' => __('If you are using the A7, A6 or the A5 format, this option will merge multiple stickers on a single A4 page during bulk printing & printing.', 'vp-woo-pont')
+			),
 			'foxpost_package_contents' => array(
 				'title' => __('Package contents text', 'vp-woo-pont'),
 				'type' => 'textarea',

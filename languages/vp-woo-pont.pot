@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-03-17 12:26+0000\n"
+"POT-Creation-Date: 2022-03-23 15:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -274,7 +274,7 @@ msgstr ""
 msgid "Close modal panel"
 msgstr ""
 
-#: includes/views/html-admin-mpl.php:43
+#: includes/views/html-admin-mpl.php:62
 msgid "Closed packages"
 msgstr ""
 
@@ -427,7 +427,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: includes/class-labels.php:27 includes/class-labels.php:71
+#: includes/class-labels.php:28 includes/class-labels.php:73
 msgid "Download shipping labels"
 msgstr ""
 
@@ -436,7 +436,7 @@ msgstr ""
 msgid "DPD"
 msgstr ""
 
-#: includes/providers/class-dpd.php:291
+#: includes/providers/class-dpd.php:295
 msgid "DPD Datasend"
 msgstr ""
 
@@ -582,13 +582,13 @@ msgstr ""
 msgid "General settings"
 msgstr ""
 
-#: includes/views/html-admin-mpl.php:26
+#: includes/views/html-admin-mpl.php:45
 msgid ""
 "Generate at least one MPL label, after that, you can generate the necessary "
 "delivery note for them."
 msgstr ""
 
-#: includes/views/html-admin-mpl.php:36
+#: includes/views/html-admin-mpl.php:55
 msgid "Generate delivery note"
 msgstr ""
 
@@ -605,7 +605,7 @@ msgstr ""
 msgid "Generate shipping label"
 msgstr ""
 
-#: includes/class-labels.php:25 includes/class-labels.php:69
+#: includes/class-labels.php:26 includes/class-labels.php:71
 #: includes/views/html-admin-sidebar.php:73
 msgid "Generate shipping labels"
 msgstr ""
@@ -720,6 +720,19 @@ msgstr ""
 #: includes/providers/class-gls.php:211
 msgid ""
 "If you are using the A4_2x2 or the A4_4x1 format, this option will merge "
+"multiple stickers on a single A4 page during bulk printing & printing."
+msgstr ""
+
+#: includes/providers/class-packeta.php:100
+msgid ""
+"If you are using the A6 on A4, A7 on A4 or the 105x35mm on A4 format, this "
+"option will merge multiple stickers on a single A4 page during bulk printing "
+"& printing."
+msgstr ""
+
+#: includes/providers/class-foxpost.php:109
+msgid ""
+"If you are using the A7, A6 or the A5 format, this option will merge "
 "multiple stickers on a single A4 page during bulk printing & printing."
 msgstr ""
 
@@ -847,7 +860,7 @@ msgstr ""
 msgid "M"
 msgstr ""
 
-#: includes/views/html-admin-mpl.php:37
+#: includes/views/html-admin-mpl.php:56
 msgid "Mark as shipped"
 msgstr ""
 
@@ -859,7 +872,9 @@ msgstr ""
 msgid "Medium cluster color"
 msgstr ""
 
+#: includes/providers/class-packeta.php:98 includes/providers/class-dpd.php:60
 #: includes/providers/class-gls.php:209
+#: includes/providers/class-foxpost.php:107
 msgid "Merge stickers on a single page"
 msgstr ""
 
@@ -905,7 +920,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: includes/views/html-notice-bulk.php:46
+#: includes/views/html-notice-bulk.php:48
 msgid "Not a pickup point order"
 msgstr ""
 
@@ -957,7 +972,7 @@ msgstr ""
 
 #: includes/providers/class-posta.php:133 includes/providers/class-dpd.php:55
 #: includes/providers/class-gls.php:192
-#: includes/providers/class-foxpost.php:107
+#: includes/providers/class-foxpost.php:112
 msgid "Package contents text"
 msgstr ""
 
@@ -1094,7 +1109,14 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: includes/class-labels.php:26 includes/class-labels.php:70
+#: includes/views/html-admin-mpl.php:29 includes/views/html-notice-bulk.php:56
+#, php-format
+msgid "Print %s label"
+msgid_plural "Print %s labels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-labels.php:27 includes/class-labels.php:72
 msgid "Print shipping labels"
 msgstr ""
 
@@ -1211,7 +1233,7 @@ msgid ""
 "tracking link."
 msgstr ""
 
-#: includes/providers/class-dpd.php:289
+#: includes/providers/class-dpd.php:293
 msgid "Send parcel data to DPD"
 msgstr ""
 
@@ -1339,53 +1361,53 @@ msgstr ""
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:619
+#: includes/class-labels.php:543
 msgid "Shipping informations"
 msgstr ""
 
-#: includes/class-labels.php:770 includes/providers/class-mpl.php:179
+#: includes/class-labels.php:694 includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:97
 msgid "Shipping label"
 msgstr ""
 
-#: includes/class-labels.php:391
+#: includes/class-labels.php:306
 msgid "Shipping label generated successfully."
 msgstr ""
 
-#: includes/class-labels.php:386
+#: includes/class-labels.php:301
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr ""
 
-#: includes/class-labels.php:375
+#: includes/class-labels.php:290
 msgid "Shipping label generating is in progress."
 msgstr ""
 
-#: includes/class-labels.php:371
+#: includes/class-labels.php:286
 msgid ""
 "Shipping label generating is in progress. It might take a couple of minutes "
 "to show up here."
 msgstr ""
 
-#: includes/class-labels.php:466
+#: includes/class-labels.php:381
 #, php-format
 msgid ""
 "Shipping label removed from the order only. You still need to remove it in "
 "the provider's system. ID number: %s"
 msgstr ""
 
-#: includes/class-labels.php:469
+#: includes/class-labels.php:384
 msgid ""
 "Shipping label removed from WooCommerce. You still need to remove it in the "
 "provider's system."
 msgstr ""
 
-#: includes/class-labels.php:477
+#: includes/class-labels.php:392
 msgid "Shipping label removed successfully."
 msgstr ""
 
-#: includes/class-labels.php:474
+#: includes/class-labels.php:389
 #, php-format
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr ""
@@ -1497,7 +1519,7 @@ msgstr ""
 msgid "The following license key is expired."
 msgstr ""
 
-#: includes/views/html-admin-mpl.php:32
+#: includes/views/html-admin-mpl.php:51
 msgid "The following packages are waiting for closing and a delivery note."
 msgstr ""
 
@@ -1543,6 +1565,12 @@ msgid ""
 "is not enabled on your website. You can ask your hosting provider for help."
 msgstr ""
 
+#: includes/providers/class-dpd.php:62
+msgid ""
+"This option will merge multiple stickers on a single A4 page during bulk "
+"printing & printing."
+msgstr ""
+
 #: includes/settings-global.php:129
 msgid ""
 "This text will be included in the selected e-mails. Use the {tracking_number}"
@@ -1560,7 +1588,7 @@ msgstr ""
 msgid "Title font size"
 msgstr ""
 
-#: includes/class-labels.php:987
+#: includes/class-labels.php:911
 msgid "Tracking info updated successfully"
 msgstr ""
 
@@ -1573,11 +1601,11 @@ msgstr ""
 msgid "Tracking information in e-mails"
 msgstr ""
 
-#: includes/class-labels.php:624
+#: includes/class-labels.php:548
 msgid "Tracking informations"
 msgstr ""
 
-#: includes/class-labels.php:766 includes/views/html-metabox.php:104
+#: includes/class-labels.php:690 includes/views/html-metabox.php:104
 msgid "Tracking number"
 msgstr ""
 
@@ -1585,11 +1613,11 @@ msgstr ""
 msgid "Two A5 landscape on an A4 page"
 msgstr ""
 
-#: includes/views/html-notice-bulk.php:43
+#: includes/views/html-notice-bulk.php:45
 msgid "Unable to create a label, check the order notes for more info"
 msgstr ""
 
-#: includes/class-labels.php:348
+#: includes/class-labels.php:263
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr ""
@@ -1598,7 +1626,7 @@ msgstr ""
 msgid "Unable to run the import tool for some reason."
 msgstr ""
 
-#: includes/class-labels.php:450
+#: includes/class-labels.php:365
 #, php-format
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr ""
@@ -1616,10 +1644,10 @@ msgstr ""
 #: includes/providers/class-sameday.php:194
 #: includes/providers/class-sameday.php:201
 #: includes/providers/class-sameday.php:291
-#: includes/providers/class-foxpost.php:187
-#: includes/providers/class-foxpost.php:290
-#: includes/providers/class-foxpost.php:342
-#: includes/providers/class-foxpost.php:354
+#: includes/providers/class-foxpost.php:192
+#: includes/providers/class-foxpost.php:295
+#: includes/providers/class-foxpost.php:347
+#: includes/providers/class-foxpost.php:359
 msgid "Unknown error"
 msgstr ""
 
@@ -1667,7 +1695,7 @@ msgstr ""
 msgid "Vp Woo Pont Walkthrough"
 msgstr ""
 
-#: includes/views/html-admin-mpl.php:31
+#: includes/views/html-admin-mpl.php:50
 msgid "Waiting for closing"
 msgstr ""
 
@@ -1708,7 +1736,7 @@ msgid ""
 "in this field."
 msgstr ""
 
-#: includes/views/html-notice-bulk.php:41
+#: includes/views/html-notice-bulk.php:43
 msgid "Work in progress"
 msgstr ""
 
@@ -1726,7 +1754,7 @@ msgid ""
 "these options."
 msgstr ""
 
-#: includes/views/html-admin-mpl.php:44
+#: includes/views/html-admin-mpl.php:63
 msgid "You can find all your closed packages and delivery notes here."
 msgstr ""
 
@@ -1749,14 +1777,14 @@ msgid ""
 "Provider\" name."
 msgstr ""
 
-#: includes/class-labels.php:801 includes/settings-global.php:128
+#: includes/class-labels.php:725 includes/settings-global.php:128
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr ""
 
 #: includes/providers/class-posta.php:135 includes/providers/class-dpd.php:57
 #: includes/providers/class-gls.php:194
-#: includes/providers/class-foxpost.php:109
+#: includes/providers/class-foxpost.php:114
 msgid ""
 "You can use the following shortcodes: {order_number}, {order_items}, "
 "{customer_note}"

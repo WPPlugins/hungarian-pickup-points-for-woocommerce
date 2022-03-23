@@ -304,7 +304,7 @@ class VP_Woo_Pont_GLS {
 				$value = $data['customer']['email'];
 			}
 
-			if($service_id == 'CS1' || $service_id == 'SM1') {
+			if($service_id == 'CS1' || $service_id == 'SM1' || $service_id == 'SM2') {
 				$value = $data['customer']['phone'];
 			}
 
