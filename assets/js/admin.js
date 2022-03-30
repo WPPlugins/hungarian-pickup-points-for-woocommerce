@@ -1343,14 +1343,24 @@ jQuery(document).ready(function($) {
 		$dpd_button: $('.vp-woo-pont-dpd-start-sync a'),
 		$print_button: $('#vp-woo-pont-bulk-print-generate'),
 		init: function() {
+
+			//Actions for the download and print bulk action notice
 			var printAction = $('#vp-woo-pont-bulk-print');
 			var downloadAction = $('#vp-woo-pont-bulk-download');
 			printAction.on( 'click', this.printInvoices );
 			if(printAction.length) {
 				printAction.trigger('click');
 			}
+
+			//This will sync labels with DPD
 			this.$dpd_button.on('click', this.dpd_sync);
+
+			//Print button after the labels generated notice
 			this.$print_button.on('click', this.print_generate);
+
+			//Function related to the tracking info modal
+			$('.vp-woo-pont-orders-tracking-event-label').on('click', this.show_tracking_modal);
+
 		},
 		printInvoices: function() {
 			var pdf_url = $(this).data('pdf');
@@ -1413,6 +1423,25 @@ jQuery(document).ready(function($) {
 			});
 
 			return false;
+		},
+		show_tracking_modal: function() {
+			var events = $(this).data('events');
+			var order_id = $(this).data('order_id');
+			var link = $(this).data('link');
+			var parcel_number = $(this).data('parcel_number');
+
+			var ul = $('<ul/>');
+			ul.addClass('order_notes');
+
+			$(events).each(function(i) {
+				ul.append('<li class="note"><div class="note_content"><p>'+events[i]['label']+'</p></div><p class="meta">'+events[i]['date']+'</p></li>');
+			});
+
+			$(this).WCBackboneModal({
+				template: 'vp-woo-pont-modal-tracking',
+				variable : {events: ul.prop("outerHTML"), has_events: (events), order_id: order_id, link: link, parcel_number: parcel_number}
+			});
+
 		}
 	}
 

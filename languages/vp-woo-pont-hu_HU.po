@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2022-03-23 15:52+0000\n"
+"PO-Revision-Date: 2022-03-29 19:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
 "Language: hu_HU\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.5.7; wp-5.9\n"
+"X-Loco-Version: 2.6.1; wp-5.9.2\n"
 "X-Domain: vp-woo-pont"
 
 #: includes/views/html-metabox-tracking.php:38
@@ -138,7 +138,7 @@ msgstr "Aktiválás"
 msgid "Add custom pickup point"
 msgstr "Saját átvételi hely hozzáadása"
 
-#: includes/views/html-admin-tracking-automations.php:70
+#: includes/views/html-admin-tracking-automations.php:74
 #: includes/views/html-admin-automations.php:72
 msgid "Add new automation"
 msgstr "Új automatizálás"
@@ -202,11 +202,11 @@ msgstr "Ár alkalmazása, ha"
 msgid "Apply to the following pickup points:"
 msgstr "Érvényes a következő átvételi helyeken:"
 
-#: includes/settings-global.php:121
+#: includes/settings-global.php:153
 msgid "At the beginning"
 msgstr "E-mail elején"
 
-#: includes/settings-global.php:122
+#: includes/settings-global.php:154
 msgid "At the end"
 msgstr "E-mail végén"
 
@@ -252,12 +252,12 @@ msgstr "Kosár végösszeg"
 msgid "Cash"
 msgstr "Készpénz"
 
-#: includes/settings-global.php:153
+#: includes/settings-global.php:128
 msgid "Change order status after label generated"
 msgstr "Rendelés státusz módosítása címkegenerálás után"
 
-#: includes/views/html-admin-tracking-automations.php:32
-#: includes/views/html-admin-tracking-automations.php:81
+#: includes/views/html-admin-tracking-automations.php:36
+#: includes/views/html-admin-tracking-automations.php:85
 msgid "Change order status to"
 msgstr "Rendelés státusz módosítása erre: "
 
@@ -314,7 +314,7 @@ msgstr "Koordináták"
 msgid "Country"
 msgstr "Ország"
 
-#: includes/settings-global.php:132
+#: includes/settings-global.php:107
 msgid "Create a ZIP file during bulk download"
 msgstr "ZIP fájl készítése csoportos letöltésnél"
 
@@ -362,8 +362,8 @@ msgstr "Alapértelmezett csomag súly(gramm)"
 msgid "Default package weight(kg)"
 msgstr "Alapértelmezett csomag súly(kg)"
 
-#: includes/views/html-admin-tracking-automations.php:46
-#: includes/views/html-admin-tracking-automations.php:95
+#: includes/views/html-admin-tracking-automations.php:50
+#: includes/views/html-admin-tracking-automations.php:99
 #: includes/views/html-admin-automations.php:54
 #: includes/views/html-admin-automations.php:102
 #: includes/views/html-admin-points-table.php:36
@@ -420,7 +420,7 @@ msgstr "Bezárás"
 msgid "Display tracking numbers"
 msgstr "Követési szám megjelenítése"
 
-#: index.php:345 includes/views/html-admin-sidebar.php:135
+#: index.php:353 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr "Dokumentáció"
 
@@ -428,7 +428,7 @@ msgstr "Dokumentáció"
 msgid "Download"
 msgstr "Letöltés"
 
-#: includes/class-labels.php:28 includes/class-labels.php:73
+#: includes/class-labels.php:27 includes/class-labels.php:53
 msgid "Download shipping labels"
 msgstr "Címkék letöltése"
 
@@ -449,11 +449,11 @@ msgstr "DPD beállítások"
 msgid "E-mail (support@visztpeter.me)"
 msgstr "E-mail (support@visztpeter.me)"
 
-#: includes/settings-global.php:126
+#: includes/settings-global.php:158
 msgid "E-mail text"
 msgstr "E-mail szöveg"
 
-#: includes/settings-global.php:117
+#: includes/settings-global.php:149
 msgid "E-mail text position"
 msgstr "E-mail szöveg pozíció"
 
@@ -548,7 +548,11 @@ msgstr "Export"
 msgid "Express One"
 msgstr "Express One"
 
-#: index.php:805
+#: includes/settings-global.php:170
+msgid "Fetch tracking information automatically"
+msgstr "Csomagkövetési adatok automata szinkronizálása"
+
+#: index.php:813
 msgid "Filter shipping providers"
 msgstr "Szűrés csomagpont szerint"
 
@@ -613,7 +617,7 @@ msgstr "Biztos generálsz egy címkét?"
 msgid "Generate shipping label"
 msgstr "Címke generálása"
 
-#: includes/class-labels.php:26 includes/class-labels.php:71
+#: includes/class-labels.php:25 includes/class-labels.php:51
 #: includes/views/html-admin-sidebar.php:73
 #| msgid "Generate pont shipping labels"
 msgid "Generate shipping labels"
@@ -696,7 +700,7 @@ msgstr "Magyarország"
 msgid "ID"
 msgstr "Azonosító"
 
-#: includes/settings-global.php:155
+#: includes/settings-global.php:130
 msgid ""
 "If a label was generated for the order, change the order status "
 "automatically."
@@ -727,6 +731,25 @@ msgid ""
 msgstr ""
 "Ha be van kapcsolva, akkor a szolgáltató felé küldött adatokat naplózza a "
 "WooCommerce / Állapot / Naplók menüben. "
+
+#: includes/settings-global.php:171
+msgid ""
+"If turned on, the tracking informations will be downloaded hourly from "
+"supported providers in the background. The tracking info is visible on the "
+"orders table(custom cell) and on the order details page."
+msgstr ""
+"Ha be van kapcsolva, akkor a követési szám alapján a támogatott "
+"szolgáltatóknál óránként lekéri a háttérben a csomag adatait. A csomag "
+"állapota látható a rendelések táblázatban(új oszlopban) és a rendelés "
+"adatainál is."
+
+#: includes/settings-global.php:166
+msgid ""
+"If turned on, the tracking number and the tracking link will be visible in "
+"My Account / Order Details."
+msgstr ""
+"Ha be van kapcsolva, akkor a követési számot a vásárló fiókjában a "
+"rendelések adatainál is mutatja. "
 
 #: includes/providers/class-packeta.php:81
 msgid ""
@@ -783,7 +806,7 @@ msgstr ""
 "Ha egy másik oldalon szeretnéd aktiválni a kulcsot, előtte deaktiválnod kell "
 "ezen az oldalon."
 
-#: includes/settings-global.php:135
+#: includes/settings-global.php:110
 msgid ""
 "If you want to download multiple shipping labels at once, this option will "
 "create a ZIP file with separate PDF files(the default option will merge all "
@@ -824,7 +847,7 @@ msgstr "Magánszemély"
 msgid "Inside the EU"
 msgstr "EU-n belül"
 
-#: includes/settings-global.php:147
+#: includes/settings-global.php:122
 msgid "Invoice number"
 msgstr "Számla sorszáma"
 
@@ -931,7 +954,7 @@ msgstr "Mol"
 msgid "MPL"
 msgstr "MPL"
 
-#: index.php:1110 includes/views/html-admin-mpl.php:6
+#: index.php:1118 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr "MPL Szállítólevelek"
 
@@ -983,11 +1006,11 @@ msgstr "feltétel teljesül"
 msgid "One"
 msgstr "Egyik"
 
-#: includes/settings-global.php:146
+#: includes/settings-global.php:121
 msgid "Order ID"
 msgstr "Rendelés azonosítója"
 
-#: includes/settings-global.php:145 includes/providers/class-mpl.php:176
+#: includes/settings-global.php:120 includes/providers/class-mpl.php:176
 msgid "Order number"
 msgstr "Rendelés száma"
 
@@ -1014,8 +1037,13 @@ msgid "Package contents text"
 msgstr "Csomag tartalma szöveg"
 
 #: includes/views/html-metabox-tracking.php:46
+#: includes/views/html-modal-tracking.php:27
 msgid "Package created. Tracking number:"
 msgstr "Címke létrehozva. Követési szám:"
+
+#: index.php:1183
+msgid "Package details"
+msgstr "Csomag adatai"
 
 #: includes/providers/class-sameday.php:56
 msgid "Package type"
@@ -1114,7 +1142,7 @@ msgstr ""
 "Add meg a feladó azonosítót. Lépj be a Packeta fiókodba és a Felhasználó "
 "információk / Feladók menüpontban megtalálod. "
 
-#: index.php:656
+#: index.php:664
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 
@@ -1165,7 +1193,7 @@ msgid_plural "Print %s labels"
 msgstr[0] "%s címke nyomtatása"
 msgstr[1] "%s címke nyomtatása"
 
-#: includes/class-labels.php:27 includes/class-labels.php:72
+#: includes/class-labels.php:26 includes/class-labels.php:52
 msgid "Print shipping labels"
 msgstr "Címkék nyomtatása"
 
@@ -1173,7 +1201,7 @@ msgstr "Címkék nyomtatása"
 msgid "PRO version"
 msgstr "PRO verzió"
 
-#: index.php:349
+#: index.php:357
 msgid "Pro version"
 msgstr "Pro verzió"
 
@@ -1190,7 +1218,7 @@ msgstr "PRO verzió vásárlása"
 msgid "Rating"
 msgstr "Értékelés"
 
-#: includes/settings-global.php:141
+#: includes/settings-global.php:116
 msgid "Reference number"
 msgstr "Referenciaszám"
 
@@ -1278,7 +1306,7 @@ msgstr "Koordináták kiválasztása"
 msgid "Select the file that you previously exported."
 msgstr "Töltsd fel azt a fájlt, amit korábban exportáltál. "
 
-#: includes/settings-global.php:112
+#: includes/settings-global.php:144
 msgid ""
 "Selected the e-mails where you want to include the tracking number and "
 "tracking link."
@@ -1338,7 +1366,7 @@ msgstr "Feladó irányítószáma"
 msgid "Set as my pick-up point"
 msgstr "Átvétel itt"
 
-#: index.php:332
+#: index.php:340
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -1349,6 +1377,14 @@ msgid ""
 msgstr ""
 "Beállítások a címkenyomtatással kapcsolatban. Ezek a funkciók a PRO "
 "verzióban érhetők el. "
+
+#: includes/settings-global.php:136
+msgid ""
+"Settings related to shipment tracking. Every function in this section will "
+"only work if you have the PRO version activated."
+msgstr ""
+"Beállítások a nyomkövetéssel és csomagkövetési számmal kapcsolatban. Ezek a "
+"funkciók a PRO verzióban érhetők el."
 
 #: includes/providers/class-dpd.php:42
 msgid "Settings related to the DPD provider."
@@ -1378,34 +1414,38 @@ msgstr "Beállítások a Sameday szolgáltatóval kapcsolatban."
 msgid "Setup wizard"
 msgstr "Telepítés varázsló"
 
+#: includes/settings-global.php:134
+msgid "Shipment tracking"
+msgstr "Csomagkövetés"
+
 #: includes/providers/class-mpl.php:178
 msgid "Shipping address"
 msgstr "Szállítási cím"
 
-#: index.php:591
+#: index.php:599
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr "ingyenes"
 
-#: index.php:606
+#: index.php:614
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr "ingyen vagy %s"
 
-#: index.php:611
+#: index.php:619
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr "ingyen vagy %s-tól"
 
-#: index.php:601
+#: index.php:609
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr "%s-tól"
 
-#: index.php:596
+#: index.php:604
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1416,36 +1456,27 @@ msgstr "%s"
 msgid "Shipping cost(net)"
 msgstr "Szállítási költség(nettó)"
 
-#: includes/class-labels.php:543
+#: includes/class-labels.php:501
 msgid "Shipping informations"
 msgstr "Szállítás és csomag"
 
-#: includes/class-labels.php:694 includes/providers/class-mpl.php:179
+#: index.php:1186 includes/class-labels.php:600
+#: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:97
 msgid "Shipping label"
 msgstr "Címke"
 
-#: includes/class-labels.php:306
+#: includes/class-labels.php:271
 msgid "Shipping label generated successfully."
 msgstr "Címke sikeresen létrehozva."
 
-#: includes/class-labels.php:301
+#: includes/class-labels.php:266
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr "Címke sikeresen generálva. Azonosító: %s"
 
-#: includes/class-labels.php:290
-msgid "Shipping label generating is in progress."
-msgstr "A címke generálása folyamatban van."
-
-#: includes/class-labels.php:286
-msgid ""
-"Shipping label generating is in progress. It might take a couple of minutes "
-"to show up here."
-msgstr "A címke generálása folyamatban van. Pár perc, amíg itt is megjelenik. "
-
-#: includes/class-labels.php:381
+#: includes/class-labels.php:339
 #, php-format
 msgid ""
 "Shipping label removed from the order only. You still need to remove it in "
@@ -1454,7 +1485,7 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell. Azonosító: %s"
 
-#: includes/class-labels.php:384
+#: includes/class-labels.php:342
 msgid ""
 "Shipping label removed from WooCommerce. You still need to remove it in the "
 "provider's system."
@@ -1462,11 +1493,11 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell."
 
-#: includes/class-labels.php:392
+#: includes/class-labels.php:350
 msgid "Shipping label removed successfully."
 msgstr "Címke sikeresen törölve."
 
-#: includes/class-labels.php:389
+#: includes/class-labels.php:347
 #, php-format
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr "Címke sikeresen törölve. Csomag azonosító: %s"
@@ -1648,7 +1679,7 @@ msgstr ""
 "Ez az opció egy A4-es oldalra rak 4 címkét a csoportos nyomtatásnál és "
 "letöltésnél."
 
-#: includes/settings-global.php:129
+#: includes/settings-global.php:161
 msgid ""
 "This text will be included in the selected e-mails. Use the {tracking_number}"
 " replacement code for the actual tracking link. This will be replaced with "
@@ -1656,7 +1687,7 @@ msgid ""
 msgstr ""
 "Ez a szöveg lesz benne a kiválasztott e-mailekben. A szövegben lévő "
 "{tracking_number} kódot automatikusan lecseréli a követési számra és a "
-"linkra. "
+"linkre. "
 
 #: includes/views/html-notice-foxpost-update.php:10
 msgid ""
@@ -1670,7 +1701,15 @@ msgstr ""
 msgid "Title font size"
 msgstr "Cím betűméret"
 
-#: includes/class-labels.php:911
+#: includes/settings-global.php:175
+msgid "Tracking automations"
+msgstr "Csomagkövetés automatizálás"
+
+#: includes/views/html-modal-tracking.php:36
+msgid "Tracking externally"
+msgstr "Követés a szolgáltató oldalán"
+
+#: includes/class-tracking.php:172
 msgid "Tracking info updated successfully"
 msgstr "Csomagkövetés sikeresen frissítve"
 
@@ -1679,17 +1718,23 @@ msgstr "Csomagkövetés sikeresen frissítve"
 msgid "Tracking Information"
 msgstr "Csomag követése"
 
-#: includes/settings-global.php:108
-msgid "Tracking information in e-mails"
-msgstr "Csomagkövetési információ az e-mailekben"
-
-#: includes/class-labels.php:548
+#: includes/class-tracking.php:199 includes/class-tracking.php:273
+#: includes/views/html-modal-tracking.php:13
 msgid "Tracking informations"
 msgstr "Csomagkövetés"
 
-#: includes/class-labels.php:690 includes/views/html-metabox.php:104
+#: index.php:1184 includes/class-labels.php:596
+#: includes/views/html-metabox.php:104
 msgid "Tracking number"
 msgstr "Követési szám"
+
+#: includes/settings-global.php:140
+msgid "Tracking number in e-mails"
+msgstr "Követési szám az e-mailekben"
+
+#: includes/settings-global.php:165
+msgid "Tracking numbers in My Orders"
+msgstr "Követési szám a fiókom oldalon"
 
 #: includes/providers/class-posta.php:145
 msgid "Two A5 landscape on an A4 page"
@@ -1700,7 +1745,7 @@ msgid "Unable to create a label, check the order notes for more info"
 msgstr ""
 "Nem sikerült létrehozni a címkét. A rendelés jegyzetekben találsz több infót."
 
-#: includes/class-labels.php:263
+#: includes/class-labels.php:243
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr "Unable to create shipping label. Error code: %s"
@@ -1709,7 +1754,7 @@ msgstr "Unable to create shipping label. Error code: %s"
 msgid "Unable to run the import tool for some reason."
 msgstr "Nem sikerült futtatni az import eszközt. "
 
-#: includes/class-labels.php:365
+#: includes/class-labels.php:323
 #, php-format
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr "Nem sikerült törölni a címkét. Hibakód: %s"
@@ -1762,15 +1807,15 @@ msgstr "Értéknyilvántartás"
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: index.php:345
+#: index.php:353
 msgid "VP Woo Pont Documentation"
 msgstr "Dokumentáció"
 
-#: index.php:349
+#: index.php:357
 msgid "VP Woo Pont Pro version"
 msgstr "PRO verzió"
 
-#: index.php:332
+#: index.php:340
 msgid "VP Woo Pont Settings"
 msgstr "VP Woo Pont Beállítások"
 
@@ -1795,12 +1840,12 @@ msgstr "Weblabel felhasználónév"
 msgid "when"
 msgstr "létrehozása"
 
-#: includes/views/html-admin-tracking-automations.php:44
-#: includes/views/html-admin-tracking-automations.php:93
+#: includes/views/html-admin-tracking-automations.php:48
+#: includes/views/html-admin-tracking-automations.php:97
 msgid "When package status is one of the following"
 msgstr "Ha a csomag állapota az alábbi"
 
-#: includes/settings-global.php:118
+#: includes/settings-global.php:150
 msgid "Where should the tracking numbers be included in the emails?"
 msgstr "Hol legyen benne a szöveg az e-mailben?"
 
@@ -1812,7 +1857,7 @@ msgstr "Miért érdemes a PRO verziót használni?"
 msgid "Wire transfer"
 msgstr "Átutalás"
 
-#: includes/settings-global.php:142
+#: includes/settings-global.php:117
 msgid ""
 "With most providers, theres an extra field where you can store a reference "
 "number to connect the label with an order. You can select what value to use "
@@ -1874,7 +1919,7 @@ msgstr ""
 "átvételi helyek elnevezése\" mezőben lévő kategória alatt fognak megjelenni. "
 "A kategóriához a Testreszabás menüben állíthatsz be saját ikont is. "
 
-#: includes/class-labels.php:725 includes/settings-global.php:128
+#: includes/settings-global.php:160 includes/class-tracking.php:219
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr "A csomagot az alábbi linken keresztül tudod követni: {tracking_number}"

@@ -103,31 +103,6 @@ $settings = array(
 		'type' => 'vp_woo_pont_settings_automations',
 		'title' => __('Automations', 'vp-woo-pont')
 	),
-	'email_tracking_number' => array(
-		'type' => 'multiselect',
-		'title' => __( 'Tracking information in e-mails', 'vp-woo-pont' ),
-		'class' => 'wc-enhanced-select',
-		'default' => array('customer_completed_order'),
-		'options' => array(),
-		'description' => __('Selected the e-mails where you want to include the tracking number and tracking link.', 'vp-woo-pont').'<span id="vp_woo_pont_load_email_ids_nonce" data-nonce="'.wp_create_nonce("vp_woo_pont_load_email_ids").'"></span>'
-	),
-	'email_tracking_number_pos' => array(
-		'type' => 'select',
-		'class' => 'wc-enhanced-select',
-		'title' => __( 'E-mail text position', 'vp-woo-pont' ),
-		'desc_tip' => __( 'Where should the tracking numbers be included in the emails?', 'vp-woo-pont' ),
-		'default' => 'beginning',
-		'options' => array(
-			'beginning' => __( 'At the beginning', 'vp-woo-pont' ),
-			'end' => __( 'At the end', 'vp-woo-pont' ),
-		),
-	),
-	'email_tracking_number_desc' => array(
-		'title' => __( 'E-mail text', 'vp-woo-pont' ),
-		'type' => 'textarea',
-		'placeholder' => __('You can track the order by clicking on the tracking number: {tracking_number}', 'vp-woo-pont'),
-		'desc_tip' => __('This text will be included in the selected e-mails. Use the {tracking_number} replacement code for the actual tracking link. This will be replaced with the package number as a link, redirecting to the providers tracking page.', 'vp-woo-pont')
-	),
 	'bulk_download_zip' => array(
 		'title'    => __( 'Create a ZIP file during bulk download', 'vp-woo-pont' ),
 		'type'     => 'checkbox',
@@ -154,12 +129,51 @@ $settings = array(
 		'options' => $this->get_order_statuses(__('None', 'Order status after label generated', 'vp-woo-pont')),
 		'description' => __( 'If a label was generated for the order, change the order status automatically.', 'vp-woo-pont' ),
 	),
-	/*
+
+	'section_tracking' => array(
+		'title' => __( 'Shipment tracking', 'vp-woo-pont' ).$pro_icon,
+		'type' => 'vp_woo_pont_settings_title',
+		'description' => __( 'Settings related to shipment tracking. Every function in this section will only work if you have the PRO version activated.', 'vp-woo-pont' ),
+	),
+	'email_tracking_number' => array(
+		'type' => 'multiselect',
+		'title' => __( 'Tracking number in e-mails', 'vp-woo-pont' ),
+		'class' => 'wc-enhanced-select',
+		'default' => array('customer_completed_order'),
+		'options' => array(),
+		'description' => __('Selected the e-mails where you want to include the tracking number and tracking link.', 'vp-woo-pont').'<span id="vp_woo_pont_load_email_ids_nonce" data-nonce="'.wp_create_nonce("vp_woo_pont_load_email_ids").'"></span>'
+	),
+	'email_tracking_number_pos' => array(
+		'type' => 'select',
+		'class' => 'wc-enhanced-select',
+		'title' => __( 'E-mail text position', 'vp-woo-pont' ),
+		'desc_tip' => __( 'Where should the tracking numbers be included in the emails?', 'vp-woo-pont' ),
+		'default' => 'beginning',
+		'options' => array(
+			'beginning' => __( 'At the beginning', 'vp-woo-pont' ),
+			'end' => __( 'At the end', 'vp-woo-pont' ),
+		),
+	),
+	'email_tracking_number_desc' => array(
+		'title' => __( 'E-mail text', 'vp-woo-pont' ),
+		'type' => 'textarea',
+		'placeholder' => __('You can track the order by clicking on the tracking number: {tracking_number}', 'vp-woo-pont'),
+		'desc_tip' => __('This text will be included in the selected e-mails. Use the {tracking_number} replacement code for the actual tracking link. This will be replaced with the package number as a link, redirecting to the providers tracking page.', 'vp-woo-pont')
+	),
+	'tracking_my_account' => array(
+		'type'     => 'checkbox',
+		'title' => __( 'Tracking numbers in My Orders', 'vp-woo-pont' ),
+		'description' => __( 'If turned on, the tracking number and the tracking link will be visible in My Account / Order Details.', 'vp-woo-pont' ),
+	),
+	'order_tracking' => array(
+		'type'     => 'checkbox',
+		'title' => __( 'Fetch tracking information automatically', 'vp-woo-pont' ),
+		'description' => __( 'If turned on, the tracking informations will be downloaded hourly from supported providers in the background. The tracking info is visible on the orders table(custom cell) and on the order details page.', 'vp-woo-pont' ),
+	),
 	'tracking_automations' => array(
 		'type' => 'vp_woo_pont_settings_tracking_automations',
 		'title' => __( 'Tracking automations', 'vp-woo-pont' )
 	)
-	*/
 );
 
 return apply_filters('vp_woo_pont_global_settings', $settings);

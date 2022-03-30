@@ -287,7 +287,7 @@ class VP_Woo_Pont_DPD {
 
 	public function display_sync_button() {
 		global $pagenow, $post_type;
-		if( 'shop_order' === $post_type && 'edit.php' === $pagenow && VP_Woo_Pont_Helpers::is_provider_configured('dpd')) {
+		if( 'shop_order' === $post_type && 'edit.php' === $pagenow && VP_Woo_Pont_Helpers::is_provider_configured('dpd') && VP_Woo_Pont_Pro::is_pro_enabled()) {
 			?>
 			<div class="alignleft actions vp-woo-pont-dpd-start-sync">
 				<a href="#" class="button tips" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_dpd_start_sync" ); ?>" data-tip="<?php esc_attr_e('Send parcel data to DPD','vp-woo-pont'); ?>">

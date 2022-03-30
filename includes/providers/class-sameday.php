@@ -5,8 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class VP_Woo_Pont_Sameday {
 	public $api_url = 'https://api.sameday.hu/api/';
-	protected $username = '';
-	protected $password = '';
+	public $username = '';
+	public $password = '';
 
 	public function __construct() {
 		$this->username = VP_Woo_Pont_Helpers::get_option('sameday_username');

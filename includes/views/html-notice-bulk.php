@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<p>
 						<a href="<?php echo esc_url($temp_order->get_edit_order_url()); ?>"><?php echo esc_html($temp_order->get_order_number()); ?></a> -
 						<?php $provider = $temp_order->get_meta('_vp_woo_pont_provider'); ?>
-						<?php if(!$provider) $provider = $this->get_paired_provider($temp_order); ?>
+						<?php if(!$provider) $provider = VP_Woo_Pont_Helpers::get_paired_provider($temp_order); ?>
 						<?php if($provider): ?>
 							<?php if($temp_order->get_meta('_vp_woo_pont_parcel_number')): ?>
 								<?php $orders_with_labels[] = $order_id; ?>

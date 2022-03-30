@@ -102,7 +102,7 @@ if($provider_id == 'posta') {
 				<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-link-tracking <?php if($has_label): ?>show<?php endif; ?>">
 					<div class="vp-woo-pont-metabox-rows-data-inside">
 						<span><?php esc_html_e('Tracking number', 'vp-woo-pont'); ?></span>
-						<strong><a href="<?php echo $this->get_tracking_link($order); ?>" target="_blank"><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_number')); ?></a></strong>
+						<strong><a href="<?php echo VP_Woo_Pont()->tracking->get_tracking_link($order); ?>" target="_blank"><?php echo esc_html($order->get_meta('_vp_woo_pont_parcel_number')); ?></a></strong>
 					</div>
 				</li>
 				<li class="vp-woo-pont-metabox-rows-data vp-woo-pont-metabox-rows-data-void <?php if($has_label): ?>show<?php endif; ?>">

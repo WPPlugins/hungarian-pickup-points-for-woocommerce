@@ -13,7 +13,11 @@ foreach ($this->get_order_statuses() as $key => $label) {
 }
 
 //Get package statuses
-$packages_statuses = VP_Woo_Pont()->labels->get_supported_tracking_statuses();
+if(VP_Woo_Pont()->tracking) {
+	$packages_statuses = VP_Woo_Pont()->tracking->get_supported_tracking_statuses();
+} else {
+	$packages_statuses = array();
+}
 $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 
 ?>

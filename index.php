@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.7.3
+Version: 1.8
 WC requires at least: 5.0
 WC tested up to: 6.3.1
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.7.3';
+		self::$version = '1.8';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -94,6 +94,10 @@ class VP_Woo_Pont {
 		//Init label generators
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-labels.php' );
 		$this->labels = new VP_Woo_Pont_Labels();
+
+		//Load tracking related stuff
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-tracking.php' );
+		$this->tracking = new VP_Woo_Pont_Tracking();
 
 		//Include compatibility modules if pro enabled
 		if($is_pro) {
@@ -179,6 +183,10 @@ class VP_Woo_Pont {
 
 		//Hide rate request
 		add_action( 'wp_ajax_vp_woo_pont_hide_rate_request', array( __CLASS__, 'hide_rate_request' ) );
+
+		//Show package and label details in order preview modal
+		add_filter( 'woocommerce_admin_order_preview_get_order_details', array( $this, 'add_label_in_preview_modal'), 20, 2 );
+		add_action( 'woocommerce_admin_order_preview_end', array( $this, 'show_label_in_preview_modal') );
 
 	}
 
@@ -1134,6 +1142,53 @@ class VP_Woo_Pont {
 		check_ajax_referer( 'vp-woo-pont-hide-rate-request', 'nonce' );
 		update_option('_vp_woo_pont_hide_rate_request', true);
 		wp_send_json_success();
+	}
+
+	public function add_label_in_preview_modal( $fields, $order ) {
+		$data = false;
+		if($provider_id = $order->get_meta('_vp_woo_pont_provider')) {
+			$providers = VP_Woo_Pont_Helpers::get_supported_providers();
+			$provider_name = $providers[$provider_id];
+
+			if(!$order->get_meta('_vp_woo_pont_point_id')) {
+				$providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
+				$provider_name = $providers[$provider_id];
+				if($provider_id == 'posta') {
+					$provider_name = __('MPL', 'vo-woo-pont');
+				}
+			}
+
+			if($this->labels->is_label_generated($order)) {
+				$data['name'] = $provider_name;
+				$data['tracking_link'] = $this->tracking->get_tracking_link($order);
+				$data['tracking_number'] = $order->get_meta('_vp_woo_pont_parcel_number');
+				$data['label_link'] = $this->labels->generate_download_link($order);
+				$data['label_id'] = $order->get_meta('_vp_woo_pont_parcel_id');
+			}
+
+		}
+
+		if($data) {
+			$fields['vp_woo_pont'] = $data;
+		}
+
+		return $fields;
+	}
+
+	public function show_label_in_preview_modal() {
+		?>
+		<# if ( data.vp_woo_pont ) { #>
+		<div class="wc-order-preview-addresses">
+			<div class="wc-order-preview-address">
+				<h2><?php esc_html_e( 'Package details', 'vp-woo-pont' ); ?></h2>
+				<strong><?php esc_attr_e('Tracking number', 'vp-woo-pont'); ?></strong>
+				<a href="{{ data.vp_woo_pont.tracking_link }}" target="_blank">{{ data.vp_woo_pont.tracking_number }}</a>
+				<strong><?php esc_attr_e('Shipping label', 'vp-woo-pont'); ?></strong>
+				<a href="{{ data.vp_woo_pont.label_link }}" target="_blank">{{ data.vp_woo_pont.label_id }}</a>
+			</div>
+		</div>
+		<# } #>
+		<?php
 	}
 
 }

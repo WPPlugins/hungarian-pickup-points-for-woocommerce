@@ -170,7 +170,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 				$terms = get_the_terms ( $cart_item['product_id'], 'product_cat' );
 				if($terms) {
 					foreach ( $terms as $term ) {
-						$cart_categories[] = $term->id;
+						$cart_categories[] = $term->term_id;
 					}
 				}
 			}

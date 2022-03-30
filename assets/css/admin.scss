@@ -381,3 +381,38 @@ th .vp_woo_pont_pro_label,
 	}
 
 }
+
+.vp-woo-pont-orders-tracking-event {
+	align-items: center;
+
+	&-label {
+		color: inherit;
+		padding: 0 10px 0 5px;
+		color: #777;
+	}
+
+	&-external {
+		padding: 0 5px;
+	}
+
+	i {
+		width: 24px;
+		height: 24px;
+		background-position: center;
+		background-size: 100% auto;
+		background-repeat: no-repeat;
+		display: block;
+	}
+}
+
+.vp-woo-pont-modal-tracking {
+	footer .inner {
+		display: flex;
+		text-align: left;
+		align-items: center;
+
+		a {
+			margin-left: auto;
+		}
+	}
+}

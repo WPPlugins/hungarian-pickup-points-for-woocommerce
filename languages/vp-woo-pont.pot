@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-03-23 15:51+0000\n"
+"POT-Creation-Date: 2022-03-29 19:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -137,7 +137,7 @@ msgstr ""
 msgid "Add custom pickup point"
 msgstr ""
 
-#: includes/views/html-admin-tracking-automations.php:70
+#: includes/views/html-admin-tracking-automations.php:74
 #: includes/views/html-admin-automations.php:72
 msgid "Add new automation"
 msgstr ""
@@ -201,11 +201,11 @@ msgstr ""
 msgid "Apply to the following pickup points:"
 msgstr ""
 
-#: includes/settings-global.php:121
+#: includes/settings-global.php:153
 msgid "At the beginning"
 msgstr ""
 
-#: includes/settings-global.php:122
+#: includes/settings-global.php:154
 msgid "At the end"
 msgstr ""
 
@@ -251,12 +251,12 @@ msgstr ""
 msgid "Cash"
 msgstr ""
 
-#: includes/settings-global.php:153
+#: includes/settings-global.php:128
 msgid "Change order status after label generated"
 msgstr ""
 
-#: includes/views/html-admin-tracking-automations.php:32
-#: includes/views/html-admin-tracking-automations.php:81
+#: includes/views/html-admin-tracking-automations.php:36
+#: includes/views/html-admin-tracking-automations.php:85
 msgid "Change order status to"
 msgstr ""
 
@@ -313,7 +313,7 @@ msgstr ""
 msgid "Country"
 msgstr ""
 
-#: includes/settings-global.php:132
+#: includes/settings-global.php:107
 msgid "Create a ZIP file during bulk download"
 msgstr ""
 
@@ -361,8 +361,8 @@ msgstr ""
 msgid "Default package weight(kg)"
 msgstr ""
 
-#: includes/views/html-admin-tracking-automations.php:46
-#: includes/views/html-admin-tracking-automations.php:95
+#: includes/views/html-admin-tracking-automations.php:50
+#: includes/views/html-admin-tracking-automations.php:99
 #: includes/views/html-admin-automations.php:54
 #: includes/views/html-admin-automations.php:102
 #: includes/views/html-admin-points-table.php:36
@@ -419,7 +419,7 @@ msgstr ""
 msgid "Display tracking numbers"
 msgstr ""
 
-#: index.php:345 includes/views/html-admin-sidebar.php:135
+#: index.php:353 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr ""
 
@@ -427,7 +427,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: includes/class-labels.php:28 includes/class-labels.php:73
+#: includes/class-labels.php:27 includes/class-labels.php:53
 msgid "Download shipping labels"
 msgstr ""
 
@@ -448,11 +448,11 @@ msgstr ""
 msgid "E-mail (support@visztpeter.me)"
 msgstr ""
 
-#: includes/settings-global.php:126
+#: includes/settings-global.php:158
 msgid "E-mail text"
 msgstr ""
 
-#: includes/settings-global.php:117
+#: includes/settings-global.php:149
 msgid "E-mail text position"
 msgstr ""
 
@@ -542,7 +542,11 @@ msgstr ""
 msgid "Express One"
 msgstr ""
 
-#: index.php:805
+#: includes/settings-global.php:170
+msgid "Fetch tracking information automatically"
+msgstr ""
+
+#: index.php:813
 msgid "Filter shipping providers"
 msgstr ""
 
@@ -605,7 +609,7 @@ msgstr ""
 msgid "Generate shipping label"
 msgstr ""
 
-#: includes/class-labels.php:26 includes/class-labels.php:71
+#: includes/class-labels.php:25 includes/class-labels.php:51
 #: includes/views/html-admin-sidebar.php:73
 msgid "Generate shipping labels"
 msgstr ""
@@ -687,7 +691,7 @@ msgstr ""
 msgid "ID"
 msgstr ""
 
-#: includes/settings-global.php:155
+#: includes/settings-global.php:130
 msgid ""
 "If a label was generated for the order, change the order status "
 "automatically."
@@ -709,6 +713,19 @@ msgstr ""
 msgid ""
 "If turned on, the data sent to the provider during when createing a label "
 "will be logged in WooCommerce / Status / Logs. Can be used to debug issues."
+msgstr ""
+
+#: includes/settings-global.php:171
+msgid ""
+"If turned on, the tracking informations will be downloaded hourly from "
+"supported providers in the background. The tracking info is visible on the "
+"orders table(custom cell) and on the order details page."
+msgstr ""
+
+#: includes/settings-global.php:166
+msgid ""
+"If turned on, the tracking number and the tracking link will be visible in "
+"My Account / Order Details."
 msgstr ""
 
 #: includes/providers/class-packeta.php:81
@@ -753,7 +770,7 @@ msgid ""
 "deactivate it on this website."
 msgstr ""
 
-#: includes/settings-global.php:135
+#: includes/settings-global.php:110
 msgid ""
 "If you want to download multiple shipping labels at once, this option will "
 "create a ZIP file with separate PDF files(the default option will merge all "
@@ -790,7 +807,7 @@ msgstr ""
 msgid "Inside the EU"
 msgstr ""
 
-#: includes/settings-global.php:147
+#: includes/settings-global.php:122
 msgid "Invoice number"
 msgstr ""
 
@@ -894,7 +911,7 @@ msgstr ""
 msgid "MPL"
 msgstr ""
 
-#: index.php:1110 includes/views/html-admin-mpl.php:6
+#: index.php:1118 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr ""
 
@@ -946,11 +963,11 @@ msgstr ""
 msgid "One"
 msgstr ""
 
-#: includes/settings-global.php:146
+#: includes/settings-global.php:121
 msgid "Order ID"
 msgstr ""
 
-#: includes/settings-global.php:145 includes/providers/class-mpl.php:176
+#: includes/settings-global.php:120 includes/providers/class-mpl.php:176
 msgid "Order number"
 msgstr ""
 
@@ -977,7 +994,12 @@ msgid "Package contents text"
 msgstr ""
 
 #: includes/views/html-metabox-tracking.php:46
+#: includes/views/html-modal-tracking.php:27
 msgid "Package created. Tracking number:"
+msgstr ""
+
+#: index.php:1183
+msgid "Package details"
 msgstr ""
 
 #: includes/providers/class-sameday.php:56
@@ -1065,7 +1087,7 @@ msgid ""
 "Informations / Senders."
 msgstr ""
 
-#: index.php:656
+#: index.php:664
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
@@ -1116,7 +1138,7 @@ msgid_plural "Print %s labels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-labels.php:27 includes/class-labels.php:72
+#: includes/class-labels.php:26 includes/class-labels.php:52
 msgid "Print shipping labels"
 msgstr ""
 
@@ -1124,7 +1146,7 @@ msgstr ""
 msgid "PRO version"
 msgstr ""
 
-#: index.php:349
+#: index.php:357
 msgid "Pro version"
 msgstr ""
 
@@ -1141,7 +1163,7 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: includes/settings-global.php:141
+#: includes/settings-global.php:116
 msgid "Reference number"
 msgstr ""
 
@@ -1227,7 +1249,7 @@ msgstr ""
 msgid "Select the file that you previously exported."
 msgstr ""
 
-#: includes/settings-global.php:112
+#: includes/settings-global.php:144
 msgid ""
 "Selected the e-mails where you want to include the tracking number and "
 "tracking link."
@@ -1285,7 +1307,7 @@ msgstr ""
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:332
+#: index.php:340
 msgid "Settings"
 msgstr ""
 
@@ -1293,6 +1315,12 @@ msgstr ""
 msgid ""
 "Settings related to automations and labels. Every function in this section "
 "will only work if you have the PRO version activated."
+msgstr ""
+
+#: includes/settings-global.php:136
+msgid ""
+"Settings related to shipment tracking. Every function in this section will "
+"only work if you have the PRO version activated."
 msgstr ""
 
 #: includes/providers/class-dpd.php:42
@@ -1323,34 +1351,38 @@ msgstr ""
 msgid "Setup wizard"
 msgstr ""
 
+#: includes/settings-global.php:134
+msgid "Shipment tracking"
+msgstr ""
+
 #: includes/providers/class-mpl.php:178
 msgid "Shipping address"
 msgstr ""
 
-#: index.php:591
+#: index.php:599
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:606
+#: index.php:614
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:611
+#: index.php:619
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:601
+#: index.php:609
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:596
+#: index.php:604
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1361,53 +1393,44 @@ msgstr ""
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:543
+#: includes/class-labels.php:501
 msgid "Shipping informations"
 msgstr ""
 
-#: includes/class-labels.php:694 includes/providers/class-mpl.php:179
+#: index.php:1186 includes/class-labels.php:600
+#: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:97
 msgid "Shipping label"
 msgstr ""
 
-#: includes/class-labels.php:306
+#: includes/class-labels.php:271
 msgid "Shipping label generated successfully."
 msgstr ""
 
-#: includes/class-labels.php:301
+#: includes/class-labels.php:266
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr ""
 
-#: includes/class-labels.php:290
-msgid "Shipping label generating is in progress."
-msgstr ""
-
-#: includes/class-labels.php:286
-msgid ""
-"Shipping label generating is in progress. It might take a couple of minutes "
-"to show up here."
-msgstr ""
-
-#: includes/class-labels.php:381
+#: includes/class-labels.php:339
 #, php-format
 msgid ""
 "Shipping label removed from the order only. You still need to remove it in "
 "the provider's system. ID number: %s"
 msgstr ""
 
-#: includes/class-labels.php:384
+#: includes/class-labels.php:342
 msgid ""
 "Shipping label removed from WooCommerce. You still need to remove it in the "
 "provider's system."
 msgstr ""
 
-#: includes/class-labels.php:392
+#: includes/class-labels.php:350
 msgid "Shipping label removed successfully."
 msgstr ""
 
-#: includes/class-labels.php:389
+#: includes/class-labels.php:347
 #, php-format
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr ""
@@ -1571,7 +1594,7 @@ msgid ""
 "printing & printing."
 msgstr ""
 
-#: includes/settings-global.php:129
+#: includes/settings-global.php:161
 msgid ""
 "This text will be included in the selected e-mails. Use the {tracking_number}"
 " replacement code for the actual tracking link. This will be replaced with "
@@ -1588,7 +1611,15 @@ msgstr ""
 msgid "Title font size"
 msgstr ""
 
-#: includes/class-labels.php:911
+#: includes/settings-global.php:175
+msgid "Tracking automations"
+msgstr ""
+
+#: includes/views/html-modal-tracking.php:36
+msgid "Tracking externally"
+msgstr ""
+
+#: includes/class-tracking.php:172
 msgid "Tracking info updated successfully"
 msgstr ""
 
@@ -1597,16 +1628,22 @@ msgstr ""
 msgid "Tracking Information"
 msgstr ""
 
-#: includes/settings-global.php:108
-msgid "Tracking information in e-mails"
-msgstr ""
-
-#: includes/class-labels.php:548
+#: includes/class-tracking.php:199 includes/class-tracking.php:273
+#: includes/views/html-modal-tracking.php:13
 msgid "Tracking informations"
 msgstr ""
 
-#: includes/class-labels.php:690 includes/views/html-metabox.php:104
+#: index.php:1184 includes/class-labels.php:596
+#: includes/views/html-metabox.php:104
 msgid "Tracking number"
+msgstr ""
+
+#: includes/settings-global.php:140
+msgid "Tracking number in e-mails"
+msgstr ""
+
+#: includes/settings-global.php:165
+msgid "Tracking numbers in My Orders"
 msgstr ""
 
 #: includes/providers/class-posta.php:145
@@ -1617,7 +1654,7 @@ msgstr ""
 msgid "Unable to create a label, check the order notes for more info"
 msgstr ""
 
-#: includes/class-labels.php:263
+#: includes/class-labels.php:243
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr ""
@@ -1626,7 +1663,7 @@ msgstr ""
 msgid "Unable to run the import tool for some reason."
 msgstr ""
 
-#: includes/class-labels.php:365
+#: includes/class-labels.php:323
 #, php-format
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr ""
@@ -1679,15 +1716,15 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:345
+#: index.php:353
 msgid "VP Woo Pont Documentation"
 msgstr ""
 
-#: index.php:349
+#: index.php:357
 msgid "VP Woo Pont Pro version"
 msgstr ""
 
-#: index.php:332
+#: index.php:340
 msgid "VP Woo Pont Settings"
 msgstr ""
 
@@ -1712,12 +1749,12 @@ msgstr ""
 msgid "when"
 msgstr ""
 
-#: includes/views/html-admin-tracking-automations.php:44
-#: includes/views/html-admin-tracking-automations.php:93
+#: includes/views/html-admin-tracking-automations.php:48
+#: includes/views/html-admin-tracking-automations.php:97
 msgid "When package status is one of the following"
 msgstr ""
 
-#: includes/settings-global.php:118
+#: includes/settings-global.php:150
 msgid "Where should the tracking numbers be included in the emails?"
 msgstr ""
 
@@ -1729,7 +1766,7 @@ msgstr ""
 msgid "Wire transfer"
 msgstr ""
 
-#: includes/settings-global.php:142
+#: includes/settings-global.php:117
 msgid ""
 "With most providers, theres an extra field where you can store a reference "
 "number to connect the label with an order. You can select what value to use "
@@ -1777,7 +1814,7 @@ msgid ""
 "Provider\" name."
 msgstr ""
 
-#: includes/class-labels.php:725 includes/settings-global.php:128
+#: includes/settings-global.php:160 includes/class-tracking.php:219
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr ""

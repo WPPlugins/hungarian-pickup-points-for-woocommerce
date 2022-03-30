@@ -23,9 +23,9 @@ class Vp_Woo_Pont_Woo_Webshippy_Compatibility {
 		$body = json_decode($parsed_args['body'], true);
 
 		//Get order
-		$order = wc_get_order($body['order_id']);
-		if($order->get_meta('_vp_woo_pont_point_id')) {
-			$body['wc_selected_pont'] = $order->get_meta('_vp_woo_pont_point_id');
+		$order = wc_get_order($body['order']['order_id']);
+		if($order && $order->get_meta('_vp_woo_pont_point_id')) {
+			$body['order']['wc_selected_pont'] = $order->get_meta('_vp_woo_pont_point_id');
 		}
 
 		//Set body again

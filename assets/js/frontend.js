@@ -54,6 +54,7 @@ jQuery(document).ready(function($) {
 			this.search = new JsSearch.Search('name');
 			this.search.addIndex('name');
 			this.search.addIndex('city');
+			this.search.addIndex('city_nfd');
 			this.search.addIndex('zip');
 			this.search.addIndex('addr');
 
@@ -337,6 +338,9 @@ jQuery(document).ready(function($) {
 				//Hook up click events
 				marker.on('click', vp_woo_pont_frontend.select_in_map);
 
+				//Remove accents from place name
+				a.city_nfd = a.city.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+				
 				//Create markers and create local db for autocomplete search
 				if(provider == 'postapont') {
 					a.provider = provider+'_'+a.group

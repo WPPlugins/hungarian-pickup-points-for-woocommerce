@@ -15,7 +15,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		public $supported_providers = array('foxpost', 'packeta', 'gls', 'postapont_10', 'postapont_20', 'postapont_30', 'postapont_50', 'postapont_70', 'posta', 'dpd', 'sameday');
 		public $supports_bulk_printing = array();
 		public $supports_merged_printing = array('foxpost', 'packeta', 'gls', 'dpd');
-		public $supports_tracking_automations = array();
 
 		public function __construct() {
 
@@ -45,25 +44,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			add_action( 'wp_ajax_vp_woo_pont_generate_label', array( $this, 'ajax_generate_label' ) );
 			add_action( 'wp_ajax_vp_woo_pont_void_label', array( $this, 'ajax_void_label' ) );
 			add_action( 'wp_ajax_vp_woo_pont_print_labels', array( $this, 'ajax_print_labels' ) );
-
-			//Update PDF link via heartbeat
-			add_filter( 'heartbeat_received', array( $this, 'add_pdf_to_heartbeat'), 10, 2 );
-
-			//Include invoices in emails
-			if(VP_Woo_Pont_Helpers::get_option('email_tracking_number')) {
-				if(VP_Woo_Pont_Helpers::get_option('email_tracking_number_pos', 'beginning') == 'beginning') {
-					add_action('woocommerce_email_before_order_table', array( $this, 'email_attachment'), 10, 4);
-					add_action('woocommerce_subscriptions_email_order_details', array( $this, 'email_attachment'), 10, 4);
-				} else {
-					add_action('woocommerce_email_customer_details', array( $this, 'email_attachment'), 30, 4);
-				}
-			}
-
-			//Runs when tracking info needs to be updated for an order(scheduled action)
-			add_action( 'vp_woo_pont_update_tracking_info', array($this, 'update_tracking_info'));
-
-			//Ajax function to reload tracking info
-			add_action( 'wp_ajax_vp_woo_pont_update_tracking_info', array( $this, 'ajax_update_tracking_info' ) );
 
 		}
 
@@ -139,7 +119,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					}
 
 					//Set redirect url that will show the download message notice
-					$redirect_to = add_query_arg( array('vp_woo_pont_bulk_action' => $action, 'vp_woo_pont_results_bulk_count' => count( $processed ), 'vp_woo_pont_results_bulk_pdf' => urlencode($bulk_pdf_file['name'])), $redirect_to );
+					$redirect_to = add_query_arg( array('vp_woo_pont_bulk_action' => $action, 'vp_woo_pont_results_bulk_count' => $processed, 'vp_woo_pont_results_bulk_pdf' => urlencode($bulk_pdf_file['name'])), $redirect_to );
 					return $redirect_to;
 
 				} else if ($action == 'generate') {
@@ -276,44 +256,22 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			}
 
 			//If generation is still pending(foxpost for example only works async and takes a few minutes)
-			if(isset($label['pending']) && $label['pending']) {
+			//If all went good, store the PDF file and shipment info
+			$order->update_meta_data('_vp_woo_pont_parcel_id', $label['id']);
+			$order->update_meta_data('_vp_woo_pont_parcel_pdf', $label['pdf']);
+			$order->update_meta_data('_vp_woo_pont_parcel_number', $label['number']);
+			$order->save();
 
-				//Update metadata
-				$order->update_meta_data('_vp_woo_pont_parcel_pending', true);
-				$order->save();
+			//Save order note
+			$order->add_order_note(sprintf(esc_html__('Shipping label generated successfully. ID number: %s', 'vp-woo-pont'), $label['number']));
 
-				//Save order note
-				$order->add_order_note(esc_html__('Shipping label generating is in progress. It might take a couple of minutes to show up here.', 'vp-woo-pont'));
+			//Create response
+			$response['number'] = $label['number'];
+			$response['pdf'] = $this->generate_download_link($order);
+			$response['messages'][] = esc_html__('Shipping label generated successfully.','vp-woo-pont');
 
-				//Create response
-				$response['pending'] = true;
-				$response['messages'][] = esc_html__('Shipping label generating is in progress.','vp-woo-pont');
-
-			} else {
-
-				//If all went good, store the PDF file and shipment info
-				$order->update_meta_data('_vp_woo_pont_parcel_id', $label['id']);
-				$order->update_meta_data('_vp_woo_pont_parcel_pdf', $label['pdf']);
-				$order->update_meta_data('_vp_woo_pont_parcel_number', $label['number']);
-				$order->save();
-
-				//Save order note
-				$order->add_order_note(sprintf(esc_html__('Shipping label generated successfully. ID number: %s', 'vp-woo-pont'), $label['number']));
-
-				//Create response
-				$response['number'] = $label['number'];
-				$response['pdf'] = $this->generate_download_link($order);
-				$response['messages'][] = esc_html__('Shipping label generated successfully.','vp-woo-pont');
-
-				//So developers can hook in here
-				do_action('vp_woo_pont_label_created', $order, $label, $provider);
-
-			}
-
-			//Setup scheduled actions to update tracking number info, only if supported by the provider
-			if(in_array($provider, $this->supports_tracking_automations)) {
-				WC()->queue()->schedule_recurring( time()+HOUR_IN_SECONDS*2, HOUR_IN_SECONDS*2, 'vp_woo_pont_update_tracking_info', array('order_id' => $order_id), 'vp_woo_pont' );
-			}
+			//So developers can hook in here
+			do_action('vp_woo_pont_label_created', $order, $label, $provider);
 
 			//Change order status if needed based on settings
 			if(!$response['error']) {
@@ -541,12 +499,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$order = wc_get_order($post->ID);
 			if($order) {
 				add_meta_box('vp_woo_pont_metabox', __('Shipping informations', 'vp-woo-pont'), array( $this, 'render_metabox_content' ), 'shop_order', 'side');
-
-				$provider_id = $order->get_meta('_vp_woo_pont_provider');
-				if(strpos($provider_id, 'postapont') !== false) $provider_id = 'posta';
-				if(in_array($provider_id, $this->supports_tracking_automations) && $order->get_meta('_vp_woo_pont_parcel_number')) {
-					add_meta_box('vp_woo_pont_metabox_tracking', __('Tracking informations', 'vp-woo-pont'), array( $this, 'render_tracking_metabox_content' ), 'shop_order', 'side');
-				}
 			}
 		}
 
@@ -554,12 +506,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		public function render_metabox_content($post) {
 			$order = wc_get_order($post->ID);
 			include( dirname( __FILE__ ) . '/views/html-metabox.php' );
-		}
-
-		//Render metabox content
-		public function render_tracking_metabox_content($post) {
-			$order = wc_get_order($post->ID);
-			include( dirname( __FILE__ ) . '/views/html-metabox-tracking.php' );
 		}
 
 		//Ajax function to create label
@@ -576,27 +522,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$order_id = intval($_POST['order']);
 			$response = $this->void_label($order_id);
 			wp_send_json_success($response);
-		}
-
-		//Return the pdf label info with heartbeat
-		public function add_pdf_to_heartbeat($response, $data) {
-
-			//If we didn't receive our data, don't send any back.
-			if ( empty( $data['vp_woo_pont_label_generate'] )) {
-				return $response;
-			}
-
-			//Only on the order page though
-			$order_id = sanitize_text_field($data['vp_woo_pont_order_id']);
-			$order = wc_get_order($order_id);
-
-			//Check if its still pending or not, if not, return the PDF
-			if($order && !$order->get_meta('_vp_woo_pont_parcel_pending')) {
-				$pdf_link = $this->generate_download_link($order);
-				$response['vp_woo_pont_label_pdf'] = $pdf_link;
-			}
-
-			return $response;
 		}
 
 		//Save PDF file
@@ -648,25 +573,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			return ($order->get_meta('_vp_woo_pont_parcel_pdf'));
 		}
 
-		//Function to get a tracking link URL
-		public function get_tracking_link($order) {
-			$link = '';
-
-			if($this->is_label_generated($order)) {
-				$provider_id = $order->get_meta('_vp_woo_pont_provider');
-				$parcel_number = $order->get_meta('_vp_woo_pont_parcel_number');
-
-				//Fix for postaponts... provider id
-				if(strpos($provider_id, 'postapont') !== false) {
-					$provider_id = 'posta';
-				}
-
-				$link = VP_Woo_Pont()->providers[$provider_id]->get_tracking_link($parcel_number, $order);
-			}
-
-			return esc_url($link);
-		}
-
 		//Add icon to order list to show invoice
 		public function add_listing_actions( $column ) {
 			global $the_order;
@@ -687,7 +593,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 					?>
 					<div class="vp-woo-pont-order-column">
 						<?php if($this->is_label_generated($the_order)): ?>
-							<a target="_blank" href="<?php echo $this->get_tracking_link($the_order); ?>" class="vp-woo-pont-order-column-tracking help_tip" data-tip="<?php esc_attr_e('Tracking number', 'vp-woo-pont'); ?>">
+							<a target="_blank" href="<?php echo VP_Woo_Pont()->tracking->get_tracking_link($the_order); ?>" class="vp-woo-pont-order-column-tracking help_tip" data-tip="<?php esc_attr_e('Tracking number', 'vp-woo-pont'); ?>">
 								<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i>
 								<span><?php echo esc_html($the_order->get_meta('_vp_woo_pont_parcel_number')); ?></span>
 							</a>
@@ -709,26 +615,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 						<?php endif; ?>
 					</div>
 				<?php
-				}
-			}
-		}
-
-		//Email attachment
-		public function email_attachment($order, $sent_to_admin, $plain_text, $email){
-			$order_id = $order->get_id();
-			$order = wc_get_order($order_id);
-
-			if(isset($email->id) && is_a( $order, 'WC_Order' ) && $this->is_label_generated($order)) {
-				$tracking_url = $this->get_tracking_link($order);
-				$tracking_number = $order->get_meta('_vp_woo_pont_parcel_number');
-				$tracking_link = '<a target="_blank" href="'.esc_url($tracking_url).'">'.esc_html($tracking_number).'</a>';
-				$text = VP_Woo_Pont_Helpers::get_option('email_tracking_number_desc', __('You can track the order by clicking on the tracking number: {tracking_number}', 'vp-woo-pont'));
-				$params = array( 'order' => $order, 'tracking_url' => $tracking_url, 'tracking_link' => $tracking_link, 'tracking_number' => $tracking_number, 'tracking_text' => $text );
-
-				if($plain_text) {
-					wc_get_template( 'emails/plain/email-vp-woo-pont-section.php', $params, '', plugin_dir_path( __FILE__ ) );
-				} else {
-					wc_get_template( 'emails/email-vp-woo-pont-section.php', $params, '', plugin_dir_path( __FILE__ ) );
 				}
 			}
 		}
@@ -796,133 +682,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 			//If invoice is missing, return the order number as a default
 			return $order_number;
-		}
-
-		//Helper function to get all of the tracking statuses
-		public function get_supported_tracking_statuses() {
-			$statuses = array();
-
-			foreach ($this->supports_tracking_automations as $provider_id) {
-				$statuses[$provider_id] = VP_Woo_Pont()->providers[$provider_id]->package_statuses;
-			}
-
-			return apply_filters('vp_woo_pont_tracking_status_codes', $statuses);
-		}
-
-		//Fetch tracking updates from the tracking number
-		public function update_tracking_info($order_id) {
-			$order = wc_get_order($order_id);
-
-			//If order not found(maybe deleted), cancel and delete scheduled actions too
-			//Also if order exists, but the label was deleted, we can cancel the scheculed action
-			if(!$order || ($order && !$order->get_meta('_vp_woo_pont_parcel_number'))) {
-				WC()->queue()->cancel('vp_woo_pont_update_tracking_info', array('order_id' => $order_id), 'vp_woo_pont' );
-				return false;
-			}
-
-			//If its been 2 weeks, cancel updating the tracking number
-			$order_date = $order->get_date_created()->getTimestamp();
-			$todays_date = time();
-			if($todays_date-$order_date > (WEEK_IN_SECONDS*2)) {
-				WC()->queue()->cancel('vp_woo_pont_update_tracking_info', array('order_id' => $order_id), 'vp_woo_pont' );
-				//return false;
-			}
-
-			//Otherwise, run the API to get fresh tracking info
-			$provider_id = $order->get_meta('_vp_woo_pont_provider');
-			if(strpos($provider_id, 'postapont') !== false) $provider_id = 'posta';
-			$tracking_info = VP_Woo_Pont()->providers[$provider_id]->get_tracking_info($order);
-
-			//Check for errors
-			if(!is_wp_error($tracking_info)) {
-
-				//Update order meta
-				$order->update_meta_data('_vp_woo_pont_parcel_info', $tracking_info);
-				$order->save();
-
-				//Check if order status needs to be updated
-				if($tracking_info && count($tracking_info) > 0) {
-					$this->run_tracking_automation($order, $provider_id, $tracking_info[0]);
-				}
-
-			}
-
-			//Just so the scheduled action knows its the end
-			return false;
-		}
-
-		//This will check if we need to change order status based on the tracking automation settings
-		public function run_tracking_automation($order, $provider, $tracking_info) {
-
-			//Get tracking autoamtions
-			$automations = get_option('vp_woo_pont_tracking_automations', array());
-
-			//Loop through automations
-			foreach ($automations as $automation) {
-
-				//If its an automation set for the provider and the event is set as an option
-				if(
-					isset($automation[$provider]) &&
-					is_array($automation[$provider]) &&
-					in_array($tracking_info['event'], $automation[$provider])) {
-
-						//Change order status
-						$target_status = $automation['order_status'];
-						$tracking_statuses = $this->get_supported_tracking_statuses();
-						$order->update_status($target_status, sprintf(__( 'Order status updated, because of the following tracking status event: %s', 'vp_woo_pont' ), $tracking_statuses[$provider][$tracking_info['event']]));
-						$order->save();
-
-				}
-
-			}
-
-		}
-
-		//Ajax function to update tracking data
-		public function ajax_update_tracking_info() {
-
-			//Validate nonce
-			check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
-
-			//Gather data
-			$order_id = intval($_POST['order']);
-			$order = wc_get_order($order_id);
-			$provider_id = $order->get_meta('_vp_woo_pont_provider');
-			if(strpos($provider_id, 'postapont') !== false) $provider_id = 'posta';
-
-			//Create response object
-			$response = array();
-			$response['error'] = false;
-			$response['messages'] = array();
-
-			//Get tracking info
-			$tracking_info = VP_Woo_Pont()->providers[$provider_id]->get_tracking_info($order);
-			$parcel_statuses = $this->get_supported_tracking_statuses();
-
-			//Check for errors
-			if(is_wp_error($tracking_info)) {
-				$response['error'] = true;
-				$response['messages'][] = $tracking_info->get_error_message();
-				return $response;
-			}
-
-			//Return response
-			$response['tracking_info'] = $tracking_info;
-			$response['messages'][] = __('Tracking info updated successfully', 'vp-woo-pont');
-
-			//Update order meta
-			$order->update_meta_data('_vp_woo_pont_parcel_info', $tracking_info);
-			$order->save();
-
-			//Get label if needed
-			if(!$response['tracking_info']['label']) {
-				$response['tracking_info']['label'] = $parcel_statuses[$provider_id][$tracking_info['event']];
-			}
-
-			//Check if order status needs to be updated
-			$this->run_tracking_automation($order, $provider_id, $tracking_info[0]);
-
-			wp_send_json_success($response);
 		}
 
 		//Helper function to create bulk pdf

@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
 Tested up to: 5.9.2
-Stable tag: 1.7.3
+Stable tag: 1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,20 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.8
+- Csomagkövetés megjelenítése: a címkegenerálás után óránként ellenőrzi a csomag állapotát és eltárolja a rendelés adataiban
+- Automatizálás csomag állapota alapján: beállítható, hogy módosítson rendelés státuszt, ha a csomag állapota megváltozott(például ki lett szállítva)
+- A követési szám megjeleníthető a vásárlói fiók oldalon a rendeléseknél is
+- Webshippy kompatibilitás javítása
+- Címkegenerálás és csomagkövetés beállítások szétbontása
+- Sameday import hibajavítás
+- Hibajavítás csoportos műveleteknél
+- A térképen ékezet nélkül is lehet keresni városnévre
+- Árazásnál termékkategória feltétel javítva
+- DPD adatküldés gomb elrejtése, ha nincs pro verzió
+- A rendelés előnézet ablakban is látszik a követési szám és a címke
+- rendelés státusz figyelés bekapcsolása opció
 
 1.7.3
 - A több címke 1 lapra nyomtatása működik DPD-val, Packeta-val és Foxpost-al is.
