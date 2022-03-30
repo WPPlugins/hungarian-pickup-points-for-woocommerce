@@ -26,6 +26,13 @@ class Vp_Woo_Pont_Woo_Webshippy_Compatibility {
 		$order = wc_get_order($body['order']['order_id']);
 		if($order && $order->get_meta('_vp_woo_pont_point_id')) {
 			$body['order']['wc_selected_pont'] = $order->get_meta('_vp_woo_pont_point_id');
+
+			//Hide shipping company name if it was a point order
+			$body['order']['shipping_address_company'] = '';
+
+			//Use the billing name as the shipping name if it was a point order
+			$body['order']['shipping_address_name'] = $order->get_formatted_billing_full_name();
+
 		}
 
 		//Set body again

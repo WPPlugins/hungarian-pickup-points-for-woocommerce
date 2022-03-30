@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.8
+Version: 1.8.1
 WC requires at least: 5.0
 WC tested up to: 6.3.1
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.8';
+		self::$version = '1.8.1';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -187,6 +187,9 @@ class VP_Woo_Pont {
 		//Show package and label details in order preview modal
 		add_filter( 'woocommerce_admin_order_preview_get_order_details', array( $this, 'add_label_in_preview_modal'), 20, 2 );
 		add_action( 'woocommerce_admin_order_preview_end', array( $this, 'show_label_in_preview_modal') );
+
+		//Hide shipping method if theres no available pickup point to select
+		add_filter( 'woocommerce_package_rates', array( $this, 'hide_shipping_method_if_no_points'), 100 );
 
 	}
 
@@ -846,9 +849,11 @@ class VP_Woo_Pont {
 
 		//If vp_pont is chosen
 		$is_vp_pont_selected = false;
-		foreach ($chosen_methods as $chosen_method) {
-			if(strpos($chosen_method, 'vp_pont') !== false) {
-				$is_vp_pont_selected = true;
+		if($chosen_methods) {
+			foreach ($chosen_methods as $chosen_method) {
+				if(strpos($chosen_method, 'vp_pont') !== false) {
+					$is_vp_pont_selected = true;
+				}
 			}
 		}
 
@@ -1189,6 +1194,23 @@ class VP_Woo_Pont {
 		</div>
 		<# } #>
 		<?php
+	}
+
+	public function hide_shipping_method_if_no_points($rates) {
+		foreach ( $rates as $rate_id => $rate ) {
+			if ( 'vp_pont' === $rate->get_method_id() ) {
+
+				//Get shipping costs
+				$shipping_cost = VP_Woo_Pont_Helpers::calculate_shipping_costs();
+
+				//And if empty, remove option
+				if(empty($shipping_cost)) {
+					unset($rates[$rate_id]);
+				}
+
+			}
+		}
+		return $rates;
 	}
 
 }

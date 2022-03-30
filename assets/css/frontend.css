@@ -651,7 +651,7 @@ html body .marker-cluster {
   background: #fff;
   border-radius: 5px;
   overflow: hidden;
-  display: flex;
+  display: flex !important;
   box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.5);
   visibility: hidden;
   opacity: 0;
@@ -668,7 +668,8 @@ html body .marker-cluster {
       flex-direction: column; } }
   .vp-woo-pont-modal.show {
     visibility: visible;
-    opacity: 1; }
+    opacity: 1;
+    display: flex !important; }
   .admin-bar .vp-woo-pont-modal {
     top: 52px; }
     @media only screen and (max-width: 760px) {
