@@ -250,7 +250,7 @@ class VP_Woo_Pont_Posta {
 					'remark' => VP_Woo_Pont()->labels->get_package_contents_label($data, 'posta')
 				)
 			),
-			'orderId' => $data['order_id'],
+			'orderId' => strval($data['order_id']),
 			'webshopId' => $data['reference_number'],
 			'developer' => 'vp-woo-pont',
 			'labelType' => VP_Woo_Pont_Helpers::get_option('posta_sticker_size', 'A5'),
