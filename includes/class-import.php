@@ -78,7 +78,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 						'lat' => number_format($postapont->lat, 5, '.', ''),
 						'lon' => number_format($postapont->lon, 5, '.', ''),
 						'name' => $postapont->name,
-						'zip' => $postapont->kzip,
+						'zip' => $postapont->zip,
 						'addr' => $postapont->address,
 						'city' => $postapont->county,
 						'comment' => $postapont->phone
