@@ -641,6 +641,9 @@ html body .marker-cluster {
   html body .marker-cluster-large div {
     background-color: var(--vp-woo-pont-cluster-large-color); }
 
+body.vp-woo-pont-modal-visible {
+  height: 100vh; }
+
 .vp-woo-pont-modal {
   position: fixed;
   z-index: 1151;
@@ -875,7 +878,8 @@ html body .marker-cluster {
       overflow: auto;
       list-style-type: none;
       margin: 0;
-      padding: 0 10px !important; }
+      padding: 0 10px !important;
+      -webkit-overflow-scrolling: touch; }
     .vp-woo-pont-modal-sidebar-no-result {
       margin: 0 0 10px 0;
       padding: 8px 10px;

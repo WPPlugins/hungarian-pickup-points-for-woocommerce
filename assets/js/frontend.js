@@ -57,6 +57,7 @@ jQuery(document).ready(function($) {
 			this.search.addIndex('city_nfd');
 			this.search.addIndex('zip');
 			this.search.addIndex('addr');
+			this.search.addIndex('keywords');
 
 			//When map is moved, update sidebar results
 			this.$map.on("moveend", function (e) {
@@ -85,15 +86,15 @@ jQuery(document).ready(function($) {
 			  $(this).select();
 				vp_woo_pont_frontend.$modal.addClass('search-focused');
 				vp_woo_pont_frontend.$search_field.focus();
-				$(this).prop('readonly', false);
+				//$(this).prop('readonly', false);
 			});
 
 			this.$search_field.on('focus', function () {
-				$(this).prop('readonly', false);
+				//$(this).prop('readonly', false);
 			});
 
 			this.$search_field.on('blur', function () {
-				$(this).prop('readonly', true);
+				//$(this).prop('readonly', true);
 			});
 
 			//Prevent hitting enter from refreshing the page
@@ -101,6 +102,14 @@ jQuery(document).ready(function($) {
 				if (e.which == 13) {
 					e.preventDefault();
 				}
+			});
+
+			var element = this.$search_field[0];
+			element.addEventListener('touchstart', (event) => {
+			    event.stopPropagation();
+			    element.style.transform = 'TranslateY(-10000px)'
+			    element.focus();
+			    setTimeout(function () { element.style.transform = 'none' }, 100);
 			});
 
 			//When search field typed, start search with a delay
@@ -154,6 +163,7 @@ jQuery(document).ready(function($) {
 				vp_woo_pont_frontend.$modal.removeClass('has-search-result');
 				vp_woo_pont_frontend.selected_point = false;
 				vp_woo_pont_frontend.$list.find('li.selected').removeClass('selected');
+				$('.leaflet-marker-icon.selected').removeClass('selected');
 				$(this).hide();
 				return false;
 			});
@@ -241,10 +251,14 @@ jQuery(document).ready(function($) {
 			}
 
 			//Disable scrolling
-			bodyScrollLock.disableBodyScroll(vp_woo_pont_frontend.$modal[0]);
+			bodyScrollLock.disableBodyScroll(vp_woo_pont_frontend.$modal[0], {
+				allowTouchMove: vp_woo_pont_frontend.$list
+			});
 
 			//For developers to run extra stuff
 			$( document.body ).trigger( 'vp_woo_pont_modal_shown' );
+
+			$( document.body ).addClass('vp-woo-pont-modal-visible');
 
 			return false;
 		},
@@ -260,6 +274,8 @@ jQuery(document).ready(function($) {
 
 			//Enable scrolling
 			bodyScrollLock.clearAllBodyScrollLocks();
+
+			$( document.body ).removeClass('vp-woo-pont-modal-visible');
 
 		},
 		init_map: function() {
@@ -340,7 +356,7 @@ jQuery(document).ready(function($) {
 
 				//Remove accents from place name
 				a.city_nfd = a.city.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-				
+
 				//Create markers and create local db for autocomplete search
 				if(provider == 'postapont') {
 					a.provider = provider+'_'+a.group
@@ -553,6 +569,10 @@ jQuery(document).ready(function($) {
 			var layer = vp_woo_pont_frontend.markerClusters.getLayer(vp_woo_pont_frontend.selected_point.marker_id);
   		vp_woo_pont_frontend.$map.setView([layer.getLatLng().lat, layer.getLatLng().lng], 17);
 			$(layer._icon).addClass('selected');
+
+			setTimeout(function() {
+				$(layer._icon).addClass('selected');
+			}, 300);
 
 			vp_woo_pont_frontend.clickedMarker = layer;
 

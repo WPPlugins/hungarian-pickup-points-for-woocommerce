@@ -15,6 +15,10 @@
 	}
 }
 
+body.vp-woo-pont-modal-visible {
+	height: 100vh;
+}
+
 .vp-woo-pont-modal {
 	position: fixed;
 	z-index: 1151;
@@ -324,6 +328,7 @@
 			list-style-type: none;
 			margin: 0;
 			padding: 0 10px !important;
+			-webkit-overflow-scrolling: touch;
 		}
 
 		&-no-result {

@@ -99,6 +99,11 @@ class VP_Woo_Pont_Packeta {
 				'type'     => 'checkbox',
 				'description' => __('If you are using the A6 on A4, A7 on A4 or the 105x35mm on A4 format, this option will merge multiple stickers on a single A4 page during bulk printing & printing.', 'vp-woo-pont')
 			),
+			'packeta_hide_zbox' => array(
+				'title'    => __( 'Hide Z-Boxes', 'vp-woo-pont' ),
+				'type'     => 'checkbox',
+				'description' => __('If you are only shipping large packages, you can hide the Z-Box stations on the map.', 'vp-woo-pont')
+			),
 		);
 
 		return $settings+$packeta_settings;

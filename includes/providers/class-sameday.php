@@ -323,13 +323,18 @@ class VP_Woo_Pont_Sameday {
 			));
 
 			if(is_wp_error($request)) {
-				$this->log_error_messages($request, 'sameday-auth');
+				VP_Woo_Pont()->log_error_messages($request, 'sameday-auth');
 				return $request;
 			} else {
-				$response = json_decode( wp_remote_retrieve_body( $request ) );
-				$access_token = $response->token;
-				$expiration = strtotime($response->expire_at)-time();
-				set_transient( '_vp_woo_pont_sameday_access_token', $access_token, $expiration );
+				$response = json_decode( wp_remote_retrieve_body( $request ), true );
+				if(!isset($response['token'])) {
+					VP_Woo_Pont()->log_error_messages($request, 'sameday-auth');
+					return new WP_Error( 'sameday_error_unknown', $response['error']['message'] );
+				} else {
+					$access_token = $response['token'];
+					$expiration = strtotime($response['expire_at'])-time();
+					set_transient( '_vp_woo_pont_sameday_access_token', $access_token, $expiration );
+				}
 			}
 		}
 

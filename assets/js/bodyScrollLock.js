@@ -141,8 +141,8 @@
             innerHeight = _window.innerHeight;
 
         document.body.style.position = 'fixed';
-        document.body.style.top = -scrollY + 'px';
-        document.body.style.left = -scrollX + 'px';
+        document.body.style.top = -scrollY;
+        document.body.style.left = -scrollX;
 
         setTimeout(function () {
           return window.requestAnimationFrame(function () {

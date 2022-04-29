@@ -83,6 +83,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 						'city' => $postapont->county,
 						'comment' => $postapont->phone
 					);
+
+					//If there is a separate zip code, use it for search
+					if($postapont->zip != $postapont->kzip) {
+						$result['keywords'] = $postapont->kzip;
+					}
+
 					$results[] = $result;
 				}
 			}
@@ -193,12 +199,19 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Get supported countries
 			$enabled_countries = get_option('vp_woo_pont_packeta_countries', array('HU'));
+			$skip_zbox = (VP_Woo_Pont_Helpers::get_option('packeta_hide_zbox', 'no') == 'yes');
 
 			//Simplify json, so its smaller to store, faster to load
 			foreach ($json->data as $place) {
 
 				//For now, only hungarian points
 				if(in_array(strtoupper($place->country), $enabled_countries) && $place->status->statusId == '1') {
+
+					//Check if we need to skip Z-Box
+					if($skip_zbox && strpos($place->place, 'Z-BOX') !== false) {
+						continue;
+					}
+
 					$result = array(
 						'id' => $place->id,
 						'lat' => number_format($place->latitude, 5, '.', ''),

@@ -18,7 +18,15 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 			add_action( 'woocommerce_payment_complete', array( __CLASS__, 'on_payment_complete' ), 12 );
 
 			//On status change
-			add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'on_status_change' ), 12, 3 );
+			if(function_exists('wc_get_order_statuses')) {
+				$statuses = wc_get_order_statuses();
+				foreach ($statuses as $status => $label) {
+					$status = str_replace( 'wc-', '', $status );
+					add_action( 'woocommerce_order_status_'.$status, function($order_id) use ($status) {
+						self::on_status_change($order_id, $status);
+					});
+				}
+			}
 
 		}
 
@@ -31,7 +39,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 
 		}
 
-		public static function on_status_change( $order_id, $old_status, $new_status ) {
+		public static function on_status_change( $order_id, $new_status ) {
 			$automations = self::find_automations($order_id, $new_status);
 		}
 
