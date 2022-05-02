@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="vp-woo-pont-modal-sidebar">
 		<div class="vp-woo-pont-modal-sidebar-search">
 			<span class="vp-woo-pont-modal-sidebar-search-icon"></span>
-			<input class="vp-woo-pont-modal-sidebar-search-field search" type="text" placeholder="<?php esc_attr_e('Search for an address', 'vp-woo-pont'); ?>">
+			<input class="vp-woo-pont-modal-sidebar-search-field search" type="text" placeholder="<?php esc_attr_e('Search for an address', 'vp-woo-pont'); ?>" inputmode="search">
 			<div class="vp-woo-pont-modal-sidebar-search-field-focus"></div>
 			<a href="#" class="vp-woo-pont-modal-sidebar-search-clear"></a>
 		</div>

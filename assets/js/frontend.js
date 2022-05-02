@@ -83,34 +83,29 @@ jQuery(document).ready(function($) {
 
 			//Highlight search box text on click
 			this.$search_field.click(function () {
-			  $(this).select();
+//			  $(this).select();
 				vp_woo_pont_frontend.$modal.addClass('search-focused');
-				vp_woo_pont_frontend.$search_field.focus();
-				//$(this).prop('readonly', false);
-			});
-
-			this.$search_field.on('focus', function () {
-				//$(this).prop('readonly', false);
-			});
-
-			this.$search_field.on('blur', function () {
-				//$(this).prop('readonly', true);
+//				vp_woo_pont_frontend.$search_field.focus();
 			});
 
 			//Prevent hitting enter from refreshing the page
 			this.$search_field.keypress(function (e) {
 				if (e.which == 13) {
 					e.preventDefault();
+					vp_woo_pont_frontend.$search_field.blur();
 				}
 			});
 
-			var element = this.$search_field[0];
-			element.addEventListener('touchstart', (event) => {
-			    event.stopPropagation();
-			    element.style.transform = 'TranslateY(-10000px)'
-			    element.focus();
-			    setTimeout(function () { element.style.transform = 'none' }, 100);
-			});
+			//Fix iOS jumping
+			if(this.isiOS()) {
+				var searchFieldElement = this.$search_field[0];
+				searchFieldElement.addEventListener('touchstart', (event) => {
+				    event.stopPropagation();
+				    searchFieldElement.style.transform = 'TranslateY(-10000px)'
+				    searchFieldElement.focus();
+				    setTimeout(function () { searchFieldElement.style.transform = 'none' }, 100);
+				});
+			}
 
 			//When search field typed, start search with a delay
 			var timeout = null;
@@ -715,6 +710,18 @@ jQuery(document).ready(function($) {
 			} else {
 				vp_woo_pont_frontend.$map.setView([47.25525656277509, 19.54590752720833], 8);
 			}
+		},
+		isiOS: function() {
+			return [
+				'iPad Simulator',
+				'iPhone Simulator',
+				'iPod Simulator',
+				'iPad',
+				'iPhone',
+				'iPod'
+			].includes(navigator.platform)
+			// iPad on iOS 13 detection
+			|| (navigator.userAgent.includes("Mac") && "ontouchend" in document)
 		}
 	}
 
