@@ -2,8 +2,8 @@
 Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
-Tested up to: 5.9.2
-Stable tag: 1.8.5
+Tested up to: 6.0
+Stable tag: 1.8.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Térképes csomagpont választó és címkenyomtató WooCommerce webáruházakho
 Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár oldalon, ahol a vásárló a kiválasztott szolgáltatók átvételi helyei közül választhat. A beállításokban minden szolgáltatóhoz külön árazást állíthatsz be és a megjelenő felület színét is módosíthatód a Testreszabás menüpontban.
 
 > **PRO verzió**
-> A bővítménynek elérhető a PRO verziója 10.000 Ft-ért, amelyet itt vásárolhatsz meg: [https://visztpeter.me](https://visztpeter.me/woocommerce-csomagpont-integracio//)
+> A bővítménynek elérhető a PRO verziója 30 Euróért, amelyet itt vásárolhatsz meg: [https://visztpeter.me](https://visztpeter.me/woocommerce-csomagpont-integracio//)
 > A licensz kulcs egy weboldalon aktiválható, 1 évig érvényes és természetesen emailes support is jár hozzá beállításhoz, testreszabáshoz, konfiguráláshoz.
 > A vásárlással támogathatod a fejlesztést akkor is, ha esetleg a PRO verzióban elérhető funkciókra nincs szükséged.
 
@@ -48,6 +48,17 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.8.6 TODO
+- Webshippy javítás
+- Javítás manuális címkegeneráláshoz
+- Automatizálás javítás
+- Beállítások oldal PHP Warning hibajavítás
+- GLS extra szolgáltatások egyértelműsítés
+- Varázslóban a PRO verziós link új ablakban nyílik meg
+- iLogistic kompatibilitás
+- WordPress 6.0 kompatibilitás
+- WooCommerce 6.5.1 kompat
 
 1.8.5
 - Mobilos hibajavítások térképen

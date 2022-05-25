@@ -59,7 +59,7 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 									</label>
 									<select multiple="multiple" class="multiselect wc-enhanced-select" data-name="vp_woo_pont_tracking_automation[X][package_status][<?php echo esc_attr($provider_id); ?>][]">
 										<?php foreach ($statuses as $status_id => $status): ?>
-											<option value="<?php echo esc_attr($status_id); ?>" <?php if($automation[$provider_id]) selected( in_array($status_id, $automation[$provider_id]) ); ?>><?php echo esc_html($status); ?></option>
+											<option value="<?php echo esc_attr($status_id); ?>" <?php if(isset($automation[$provider_id])) selected( in_array($status_id, $automation[$provider_id]) ); ?>><?php echo esc_html($status); ?></option>
 										<?php endforeach; ?>
 									</select>
 								</div>

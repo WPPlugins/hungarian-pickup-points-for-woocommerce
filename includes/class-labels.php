@@ -222,6 +222,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				$provider = VP_Woo_Pont_Helpers::get_provider_from_order($order);
 			}
 
+			//If still not set, check for paramter
+			if(isset($_POST['provider'])) {
+				$provider = sanitize_text_field($_POST['provider']);
+			}
+
 			//Fix for postaponts... provider id
 			if(strpos($provider, 'postapont') !== false) {
 				$provider = 'posta';

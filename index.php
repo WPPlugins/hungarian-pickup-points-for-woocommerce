@@ -7,9 +7,9 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.8.5
+Version: 1.8.6
 WC requires at least: 5.0
-WC tested up to: 6.3.1
+WC tested up to: 6.5.1
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.8.5';
+		self::$version = '1.8.6';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -79,11 +79,6 @@ class VP_Woo_Pont {
 
 		//Check if pro enabled
 		$is_pro = VP_Woo_Pont_Pro::is_pro_enabled();
-
-		//Load automations only if pro enabled
-		if($is_pro) {
-			require_once( plugin_dir_path( __FILE__ ) . 'includes/class-automations.php' );
-		}
 
 		//Background label generator
 		require_once( plugin_dir_path( __FILE__ ) . 'includes/class-background-generator.php' );
@@ -273,6 +268,14 @@ class VP_Woo_Pont {
 
 		//Load translations
 		load_plugin_textdomain( 'vp-woo-pont', false, basename( dirname( __FILE__ ) ) . '/languages/' );
+
+		//Check if pro enabled
+		$is_pro = VP_Woo_Pont_Pro::is_pro_enabled();
+
+		//Load automations only if pro enabled
+		if($is_pro) {
+			require_once( plugin_dir_path( __FILE__ ) . 'includes/class-automations.php' );
+		}
 
 	}
 

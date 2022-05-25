@@ -962,8 +962,12 @@ jQuery(document).ready(function($) {
 			var data = {
 				action: vp_woo_pont_metabox.prefix+'generate_label',
 				nonce: vp_woo_pont_metabox.nonce,
-				order: vp_woo_pont_metabox.order
+				order: vp_woo_pont_metabox.order,
 			};
+
+			if($('input[name="home_delivery_provider"]:checked').val()) {
+				data.provider = $('input[name="home_delivery_provider"]:checked').val();
+			}
 
 			//Show loading indicator
 			vp_woo_pont_metabox.loading_indicator(vp_woo_pont_metabox.$metaboxContent, '#fff');

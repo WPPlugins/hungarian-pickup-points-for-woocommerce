@@ -18,16 +18,28 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 			add_action( 'woocommerce_payment_complete', array( __CLASS__, 'on_payment_complete' ), 12 );
 
 			//On status change
-			if(function_exists('wc_get_order_statuses')) {
-				$statuses = wc_get_order_statuses();
-				foreach ($statuses as $status => $label) {
-					$status = str_replace( 'wc-', '', $status );
-					add_action( 'woocommerce_order_status_'.$status, function($order_id) use ($status) {
-						self::on_status_change($order_id, $status);
-					});
-				}
+			$statuses = self::get_order_statuses();
+			foreach ($statuses as $status => $label) {
+				$status = str_replace( 'wc-', '', $status );
+				add_action( 'woocommerce_order_status_'.$status, function($order_id) use ($status) {
+					self::on_status_change($order_id, $status);
+				});
 			}
 
+		}
+
+		//Get order statues
+		public static function get_order_statuses() {
+			if(function_exists('wc_order_status_manager_get_order_status_posts')) {
+				$filtered_statuses = array();
+				$custom_statuses = wc_order_status_manager_get_order_status_posts();
+				foreach ($custom_statuses as $status ) {
+					$filtered_statuses[ 'wc-' . $status->post_name ] = $status->post_title;
+				}
+				return $filtered_statuses;
+			} else {
+				return apply_filters('vp_woo_pont_get_order_statuses', wc_get_order_statuses());
+			}
 		}
 
 		public static function on_order_created($order_id, $posted_data, $order) {

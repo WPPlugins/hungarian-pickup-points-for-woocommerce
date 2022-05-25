@@ -49,9 +49,14 @@ class VP_Woo_Pont_Compatibility {
 			$module_paths['yith_tracking'] = 'modules/class-vp-woo-pont-yith-tracking.php';
 		}
 
-		//Yith WooCommerce Shipment Tracking compatibility
+		//WooCommerce Webshippy compatibility
 		if ( defined('webshippy_url') ) {
 			$module_paths['webshippy'] = 'modules/class-vp-woo-pont-webshippy.php';
+		}
+
+		//WooCommerce iLogistic compatibility
+		if ( class_exists('Ilogistic\\Ilogistic_Woo_App') ) {
+			$module_paths['ilogistic'] = 'modules/class-vp-woo-pont-ilogistic.php';
 		}
 
 		$module_paths = apply_filters( 'vp_woo_pont_compatibility_modules', $module_paths );

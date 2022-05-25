@@ -227,10 +227,17 @@ class VP_Woo_Pont_GLS {
 				'class' => 'wc-enhanced-select',
 				'default' => array(),
 				'options' => array(
-					'FDS' => __('Flexible Delivery Service', 'vp-woo-pont'),
-					'CS1' => __('Contact Service', 'vp-woo-pont'),
-					'SM2' => __('SMS service', 'vp-woo-pont'),
+					'CS1' => __('Contact Service (CS1)', 'vp-woo-pont'),
+					'FDS' => __('FlexDelivery Service (FDS)', 'vp-woo-pont'),
+					'FSS' => __('FlexDelivery SMS Service (FSS)', 'vp-woo-pont'),
+					'SM2' => __('Preadvice Service (SM2)', 'vp-woo-pont'),
+					'SM1' => __('SMS Service (SM1)', 'vp-woo-pont'),
 				)
+			),
+			'gls_sm1_text' => array(
+				'title' => __('SMS text for the SMS Service (SM1)', 'vp-woo-pont'),
+				'type' => 'textarea',
+				'description' => __('You can use the following shortcodes: #ParcelNr#, #COD#, #PickupDate#, #From_Name#, #ClientRef#.', 'vp-woo-pont')
 			)
 		);
 
@@ -300,17 +307,24 @@ class VP_Woo_Pont_GLS {
 		foreach ($enabled_services as $service_id) {
 			$value = false;
 
+			if($service_id == 'CS1') {
+				$value = $data['customer']['phone'];
+			}
+
 			if($service_id == 'FDS') {
 				$value = $data['customer']['email'];
 			}
 
-			if($service_id == 'CS1' || $service_id == 'SM1' || $service_id == 'SM2') {
+			if($service_id == 'FSS') {
 				$value = $data['customer']['phone'];
 			}
 
-			//Replace SM1 with SM2, previously wrong service was used
 			if($service_id == 'SM1') {
-				$service_id == 'SM2';
+				$value = $data['customer']['phone'].'|'.VP_Woo_Pont_Helpers::get_option('gls_sm1_text', '');
+			}
+
+			if($service_id == 'SM2') {
+				$value = $data['customer']['phone'];
 			}
 
 			if($value) {

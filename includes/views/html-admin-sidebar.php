@@ -79,7 +79,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<a href="https://visztpeter.me/woocommerce-csomagpont-integracio/"><span class="dashicons dashicons-cart"></span> <span><?php esc_html_e( 'Purchase PRO version', 'vp-woo-pont' ); ?></span></a>
 				<span>
 					<small><?php esc_html_e( 'net', 'vp-woo-pont' ); ?></small>
-					<strong><?php esc_html_e( '10.000 Ft / year', 'vp-woo-pont' ); ?></strong>
+					<strong><?php esc_html_e( '30 EUR / year', 'vp-woo-pont' ); ?></strong>
 				</span>
 			</div>
 
