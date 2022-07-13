@@ -268,8 +268,99 @@
 			align-items: center;
 			justify-content: space-between;
 
+			a:first-child {
+				display: flex;
+				font-weight: 600;
+				align-items: center;
+				text-decoration: none;
+				outline: none;
+
+				&:focus {
+					box-shadow: none;
+				}
+
+				span.dashicons {
+					color: #CCD0D4;
+					font-weight: normal;
+					margin-right: 5px;
+					transition: all ease 0.5s;
+				}
+
+				&.active span.dashicons {
+					transform: rotate(45deg);
+					color: #0073AA;
+				}
+			}
+
 			a.button {
 				margin-left: auto;
+			}
+		}
+
+		&-options {
+			margin: 0;
+			padding: 10px 10px 0;
+			border-top: 1px solid #eee;
+
+			li {
+				margin: 0 0 20px 0;
+				position: relative;
+
+				label {
+					display: block;
+					margin: 0 0 5px 0;
+					color: #555D66;
+					white-space: nowrap;
+				}
+
+				em {
+					height: 30px;
+					position: absolute;
+					right: 8px;
+					bottom: 0px;
+					line-height: 30px;
+					opacity: 0.5;
+					font-style: normal;
+				}
+
+				textarea, input[type="number"], input[type="text"], select {
+					width: 100%;
+					margin: 0;
+				}
+
+				select {
+					min-height: 30px;
+					max-width: none;
+				}
+			}
+
+			&-type label {
+				margin: 0 0 5px 0;
+			}
+
+			&-group ul {
+				display: flex;
+
+				li {
+					margin: 0;
+				}
+
+				li:first-child {
+					flex: 1;
+				}
+
+				li:last-child {
+					padding-left: 20px;
+				}
+
+				input[type="number"]::-webkit-outer-spin-button,
+				input[type="number"]::-webkit-inner-spin-button {
+						-webkit-appearance: none;
+						margin: 0;
+				}
+				input[type="number"] {
+						-moz-appearance: textfield;
+				}
 			}
 		}
 	}

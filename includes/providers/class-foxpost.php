@@ -195,7 +195,7 @@ class VP_Woo_Pont_Foxpost {
 
 		//Check for errors
 		if(!$response['valid']) {
-			VP_Woo_Pont()->log_error_messages($response, 'packeta-create-label');
+			VP_Woo_Pont()->log_error_messages($response, 'foxpost-create-label');
 			$package = $response['parcels'][0];
 			$error_messages = array();
 			if(isset($package['errors'])) {

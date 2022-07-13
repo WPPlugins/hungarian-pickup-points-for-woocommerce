@@ -550,6 +550,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			}
 
 			return apply_filters('vp_woo_pont_merged_pdf_parameters', $positions, $provider, $label_size);
+
 		}
 
 	}

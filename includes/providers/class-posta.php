@@ -247,7 +247,7 @@ class VP_Woo_Pont_Posta {
 					'postCode' => VP_Woo_Pont_Helpers::get_option('posta_sender_postcode'),
 					'city' => VP_Woo_Pont_Helpers::get_option('posta_sender_city'),
 					'address' => VP_Woo_Pont_Helpers::get_option('posta_sender_address'),
-					'remark' => VP_Woo_Pont()->labels->get_package_contents_label($data, 'posta')
+					'remark' => ''
 				)
 			),
 			'orderId' => strval($data['order_id']),
@@ -300,7 +300,7 @@ class VP_Woo_Pont_Posta {
 				'postCode' => $order->get_shipping_postcode(),
 				'city' => $order->get_shipping_city(),
 				'address' => $order->get_shipping_address_1(),
-				'remark' => $order->get_shipping_address_2(),
+				'remark' => $order->get_shipping_address_2().VP_Woo_Pont()->labels->get_package_contents_label($data, 'posta'),
 				'countryCode' => $order->get_shipping_country()
 			);
 		}

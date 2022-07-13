@@ -160,16 +160,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				return false;
 			}
 
-			//Make request for branches json file
-			$download_folder = VP_Woo_Pont_Helpers::get_download_folder('packeta');
-			$file_branch = $download_folder['dir'].'packeta-source-file.json';
-			$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?lang=hu', array(
-				'timeout' => 100,
-				'stream' => true,
-				'filename' => $file_branch
-			));
+			//Get supported countries
+			$enabled_countries = get_option('vp_woo_pont_packeta_countries', array('HU'));
+			$skip_zbox = (VP_Woo_Pont_Helpers::get_option('packeta_hide_zbox', 'no') == 'yes');
 
 			//Download address delivery list too
+			$download_folder = VP_Woo_Pont_Helpers::get_download_folder('packeta');
+			$file_branch = $download_folder['dir'].'packeta-source-file.json';
+			$file_branch_polish = $download_folder['dir'].'packeta-source-file-pl.json';
 			$file_address_delivery = $download_folder['dir'].'packeta-source-address-delivery.json';
 			$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?address-delivery&lang=hu', array(
 				'timeout' => 100,
@@ -183,51 +181,105 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				return false;
 			}
 
-			//Get body
-			$body = file_get_contents($file_branch);
-
-			//Try to convert into json
-			$json = json_decode( $body );
-
-			//Check if json exists
-			if($json === null) {
-				return false;
-			}
-
 			//Create a new json
 			$results = array();
 
-			//Get supported countries
-			$enabled_countries = get_option('vp_woo_pont_packeta_countries', array('HU'));
-			$skip_zbox = (VP_Woo_Pont_Helpers::get_option('packeta_hide_zbox', 'no') == 'yes');
+			//For
+			if(in_array('HU', $enabled_countries) || in_array('RO', $enabled_countries) || in_array('SK', $enabled_countries) || in_array('CZ', $enabled_countries)) {
 
-			//Simplify json, so its smaller to store, faster to load
-			foreach ($json->data as $place) {
+				//Make request for branches json file
+				$request = wp_remote_get('https://www.zasilkovna.cz/api/v4/'.$api_key.'/branch.json?lang=hu', array(
+					'timeout' => 100,
+					'stream' => true,
+					'filename' => $file_branch
+				));
 
-				//For now, only hungarian points
-				if(in_array(strtoupper($place->country), $enabled_countries) && $place->status->statusId == '1') {
+				//Get body
+				$body = file_get_contents($file_branch);
 
-					//Check if we need to skip Z-Box
-					if($skip_zbox && strpos($place->place, 'Z-BOX') !== false) {
-						continue;
+				//Try to convert into json
+				$json = json_decode( $body );
+
+				//Check if json exists
+				if($json === null) {
+					return false;
+				}
+
+				//Simplify json, so its smaller to store, faster to load
+				foreach ($json->data as $place) {
+
+					//For now, only hungarian points
+					if(in_array(strtoupper($place->country), $enabled_countries) && $place->status->statusId == '1') {
+
+						//Check if we need to skip Z-Box
+						if($skip_zbox && strpos($place->place, 'Z-BOX') !== false) {
+							continue;
+						}
+
+						$result = array(
+							'id' => $place->id,
+							'lat' => number_format($place->latitude, 5, '.', ''),
+							'lon' => number_format($place->longitude, 5, '.', ''),
+							'name' => $place->place,
+							'zip' => $place->zip,
+							'addr' => $place->street,
+							'city' => $place->city,
+							'country' => strtoupper($place->country)
+						);
+
+						if(isset($place->directions) && $place->directions != new stdClass()) {
+							$result['comment'] = wp_strip_all_tags($place->directions);
+						}
+
+						$results[] = $result;
 					}
 
-					$result = array(
-						'id' => $place->id,
-						'lat' => number_format($place->latitude, 5, '.', ''),
-						'lon' => number_format($place->longitude, 5, '.', ''),
-						'name' => $place->place,
-						'zip' => $place->zip,
-						'addr' => $place->street,
-						'city' => $place->city,
-						'country' => strtoupper($place->country)
-					);
+				}
 
-					if(isset($place->directions) && $place->directions != new stdClass()) {
-						$result['comment'] = wp_strip_all_tags($place->directions);
+			}
+
+			//Download polish pickup points
+			if(in_array('PL', $enabled_countries)) {
+				$request = wp_remote_get('https://www.zasilkovna.cz/api/'.$api_key.'/point.json?ids=3060', array(
+					'timeout' => 100,
+					'stream' => true,
+					'filename' => $file_branch_polish
+				));
+
+				//Check for errors
+				if( is_wp_error( $request ) ) {
+					VP_Woo_Pont()->log_error_messages($request, 'packeta-import-points');
+					return false;
+				}
+
+				//Get body
+				$points = file_get_contents($file_branch_polish);
+
+				//Try to convert into json
+				$json = json_decode( $points );
+
+				//Check if json exists
+				if($json === null) {
+					return false;
+				}
+
+				foreach ($json->carriers[0]->points as $place) {
+
+					//For now, only hungarian points
+					if($place->displayFrontend == '1') {
+						$result = array(
+							'id' => $place->code,
+							'lat' => number_format($place->coordinates->latitude, 5, '.', ''),
+							'lon' => number_format($place->coordinates->longitude, 5, '.', ''),
+							'name' => $place->city.' '.$place->street,
+							'zip' => $place->zip,
+							'addr' => $place->street.' '.$place->streetNumber,
+							'city' => $place->city,
+							'country' => strtoupper($place->country)
+						);
+						$results[] = $result;
 					}
 
-					$results[] = $result;
 				}
 
 			}
@@ -270,6 +322,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Delete source file
 			unlink($file_branch);
+			unlink($file_branch_polish);
 			unlink($file_address_delivery);
 
 			return true;

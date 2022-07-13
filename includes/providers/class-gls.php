@@ -216,9 +216,11 @@ class VP_Woo_Pont_GLS {
 				'class' => 'wc-enhanced-select',
 				'default' => array(),
 				'options' => array(
-					'FDS' => __('Flexible Delivery Service', 'vp-woo-pont'),
-					'CS1' => __('Contact Service', 'vp-woo-pont'),
-					'SM2' => __('SMS service', 'vp-woo-pont'),
+					'CS1' => __('Contact Service (CS1)', 'vp-woo-pont'),
+					'FDS' => __('FlexDelivery Service (FDS)', 'vp-woo-pont'),
+					'FSS' => __('FlexDelivery SMS Service (FSS)', 'vp-woo-pont'),
+					'SM2' => __('Preadvice Service (SM2)', 'vp-woo-pont'),
+					'SM1' => __('SMS Service (SM1)', 'vp-woo-pont'),
 				)
 			),
 			'gls_extra_services_points' => array(
@@ -279,6 +281,17 @@ class VP_Woo_Pont_GLS {
 					'StringValue' => $data['point_id']
 				)
 			);
+		}
+
+		//If package count set
+		if($data['options']['package_count'] && $data['options']['package_count'] > 1) {
+			$parcel['Count'] = $data['options']['package_count'];
+		}
+
+		//If pickup date set
+		if($data['options']['pickup_date'] && $data['options']['pickup_date'] != '') {
+			$datetime = DateTime::createFromFormat('Y-m-d', $data['options']['pickup_date']);
+			$parcel['PickupDate'] = '/Date(' . $datetime->format('UvO') . ')/';
 		}
 
 		//If its home delivery, define shipping address too

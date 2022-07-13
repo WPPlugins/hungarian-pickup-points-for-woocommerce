@@ -899,8 +899,11 @@ jQuery(document).ready(function($) {
 		prefix: 'vp_woo_pont_',
 		prefix_id: '#vp_woo_pont_',
 		prefix_class: '.vp-woo-pont-',
+		selected_provider: '',
 		$metaboxContent: $('#vp_woo_pont_metabox .inside'),
+		$optionsContent: $('.vp-woo-pont-metabox-generate-options'),
 		$generateContent: $('.vp-woo-pont-metabox-generate'),
+		$optionsButton: $('#vp_woo_pont_label_options'),
 		$generateButtonLabel: $('#vp_woo_pont_label_generate'),
 		$pointRow: $('.vp-woo-pont-metabox-rows-data-provider'),
 		$labelRow: $('.vp-woo-pont-metabox-rows-link-pdf'),
@@ -920,6 +923,7 @@ jQuery(document).ready(function($) {
 		$trackingMessages: $('.vp-woo-pont-metabox-messages-tracking'),
 		selected_replacement: false,
 		init: function() {
+			this.$optionsButton.on( 'click', this.show_options );
 			this.$generateButtonLabel.on( 'click', this.generate_label );
 			this.$removeRow.find('a').on( 'click', this.remove_point );
 			this.$replaceRow.find('a').on( 'click', this.replace_point );
@@ -939,6 +943,10 @@ jQuery(document).ready(function($) {
 				}
 			});
 
+			//Set provider id
+			this.selected_provider = $('.vp-woo-pont-metabox-content').data('provider_id');
+			vp_woo_pont_metabox.toggle_options();
+
 		},
 		loading_indicator: function(button, color) {
 			vp_woo_pont_metabox.hide_message();
@@ -951,6 +959,27 @@ jQuery(document).ready(function($) {
 				}
 			});
 		},
+		show_options: function() {
+			vp_woo_pont_metabox.$optionsButton.toggleClass('active');
+			vp_woo_pont_metabox.$optionsContent.slideToggle();
+			return false;
+		},
+		toggle_options: function() {
+			vp_woo_pont_metabox.$optionsContent.find('li').each(function(){
+				var $item = $(this);
+				var supported_providers = $item.data('providers');
+				var selected_provider = vp_woo_pont_metabox.selected_provider;
+
+				//Show all
+				$item.show();
+
+				//Hide if not supported
+				if(supported_providers && !supported_providers.includes(selected_provider)) {
+					$item.hide();
+				}
+
+			});
+		},
 		generate_label: function() {
 			var $this = $(this);
 			var r = confirm($this.data('question'));
@@ -958,13 +987,22 @@ jQuery(document).ready(function($) {
 				return false;
 			}
 
+			//Set custom options
+			var package_count = $('#vp_woo_pont_package_count').val();
+			var pickup_date = $('#vp_woo_pont_pickup_date').val();
+			var package_contents = $('#vp_woo_pont_package_contents').val();
+
 			//Create request
 			var data = {
 				action: vp_woo_pont_metabox.prefix+'generate_label',
 				nonce: vp_woo_pont_metabox.nonce,
 				order: vp_woo_pont_metabox.order,
+				package_count: package_count,
+				pickup_date: pickup_date,
+				package_contents: package_contents
 			};
 
+			//If a custom provider is set
 			if($('input[name="home_delivery_provider"]:checked').val()) {
 				data.provider = $('input[name="home_delivery_provider"]:checked').val();
 			}
@@ -1224,6 +1262,10 @@ jQuery(document).ready(function($) {
 				point_id: vp_woo_pont_metabox.selected_replacement.id
 			};
 
+			//Set selected provider id
+			vp_woo_pont_metabox.selected_provider = vp_woo_pont_metabox.selected_replacement.provider;
+			vp_woo_pont_metabox.toggle_options();
+
 			$.post(ajaxurl, data, function(response) {
 
 				//Hide loading indicator
@@ -1272,6 +1314,10 @@ jQuery(document).ready(function($) {
 				order: vp_woo_pont_metabox.order,
 				provider: id
 			};
+
+			//Set selected provider id
+			vp_woo_pont_metabox.selected_provider = id;
+			vp_woo_pont_metabox.toggle_options();
 
 			//Not that important, so just do it in the background without any loading indicator
 			$.post(ajaxurl, data);

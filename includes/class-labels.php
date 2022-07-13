@@ -453,6 +453,17 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 				$data['customer']['name_with_company'] .= ' ('.$data['customer']['company'].')';
 			}
 
+			//If custom options set(manual label generate)
+			$package_count = 1;
+			$pickup_date = '';
+			$package_contents = '';
+			if(isset($_POST['package_count'])) $package_count = sanitize_text_field($_POST['package_count']);
+			if(isset($_POST['pickup_date'])) $pickup_date = sanitize_text_field($_POST['pickup_date']);
+			if(isset($_POST['package_contents'])) $package_contents = sanitize_text_field($_POST['package_contents']);
+			$data['options']['package_count'] = intval($package_count);
+			$data['options']['pickup_date'] = $pickup_date;
+			$data['options']['package_contents'] = $package_contents;
+
 			return apply_filters('vp_woo_pont_prepare_label_data', $data, $order);
 		}
 
@@ -585,7 +596,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			if ( 'shipping_address' === $column) {
 				if($provider_id = $the_order->get_meta('_vp_woo_pont_provider')) {
 					$providers = VP_Woo_Pont_Helpers::get_supported_providers();
-					$provider_name = $providers[$provider_id];
+					$provider_name = '';
+					if(isset($providers[$provider_id])) {
+						$provider_name = $providers[$provider_id];
+					}
 
 					if(!$the_order->get_meta('_vp_woo_pont_point_id')) {
 						$providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
@@ -654,6 +668,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 			//Replace stuff:
 			$note = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $note);
+
+			//If custom option set(manual generate)
+			if($data['options']['package_contents'] && $data['options']['package_contents'] != '') {
+				$note = $data['options']['package_contents'];
+			}
 
 			return $note;
 		}

@@ -3,9 +3,9 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2022-05-24 20:51+0000\n"
+"PO-Revision-Date: 2022-07-13 12:14+0000\n"
 "Last-Translator: \n"
-"Language-Team: Magyar\n"
+"Language-Team: Hungarian\n"
 "Language: hu_HU\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "MIME-Version: 1.0\n"
@@ -52,7 +52,7 @@ msgstr "0 nap"
 msgid "10 days"
 msgstr "10 nap"
 
-#: includes/providers/class-packeta.php:93
+#: includes/providers/class-packeta.php:94
 msgid "105x35mm on A4"
 msgstr "105x35mm A4-es lapon"
 
@@ -106,11 +106,11 @@ msgstr "A5 méretű, álló"
 msgid "A6"
 msgstr "A6"
 
-#: includes/providers/class-packeta.php:91
+#: includes/providers/class-packeta.php:92
 msgid "A6 on A4"
 msgstr "A6 A4-es lapon"
 
-#: includes/providers/class-packeta.php:89
+#: includes/providers/class-packeta.php:90
 msgid "A6 on A6"
 msgstr "A6 A6-os lapon"
 
@@ -118,15 +118,15 @@ msgstr "A6 A6-os lapon"
 msgid "A7"
 msgstr "A7"
 
-#: includes/providers/class-packeta.php:92
+#: includes/providers/class-packeta.php:93
 msgid "A7 on A4"
 msgstr "A7 A4-es lapon"
 
-#: includes/providers/class-packeta.php:90
+#: includes/providers/class-packeta.php:91
 msgid "A7 on A7"
 msgstr "A7 A7-es lapon"
 
-#: includes/providers/class-packeta.php:94
+#: includes/providers/class-packeta.php:95
 msgid "A8"
 msgstr "A8"
 
@@ -298,11 +298,7 @@ msgstr "Feltételes mód"
 msgid "Connect"
 msgstr "Connect"
 
-#: includes/providers/class-gls.php:220
-msgid "Contact Service"
-msgstr "Telefonos értesítő"
-
-#: includes/providers/class-gls.php:230
+#: includes/providers/class-gls.php:219 includes/providers/class-gls.php:232
 msgid "Contact Service (CS1)"
 msgstr "Contact Service (CS1)"
 
@@ -424,7 +420,7 @@ msgstr "Bezárás"
 msgid "Display tracking numbers"
 msgstr "Követési szám megjelenítése"
 
-#: index.php:359 includes/views/html-admin-sidebar.php:135
+#: index.php:358 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr "Dokumentáció"
 
@@ -482,7 +478,7 @@ msgstr "Ecomm jelszó"
 msgid "Enable DEV mode"
 msgstr "Fejlesztő mód"
 
-#: includes/providers/class-packeta.php:72
+#: includes/providers/class-packeta.php:73
 msgid "Enabled countries"
 msgstr "Engedélyezett országok"
 
@@ -498,7 +494,7 @@ msgstr "Engedélyezett szolgáltatások"
 msgid "Enabled services for home delivery"
 msgstr "Extra szolgáltatások házhozszállításnál"
 
-#: includes/providers/class-gls.php:226
+#: includes/providers/class-gls.php:228
 msgid "Enabled services for point delivery"
 msgstr "Extra szolgáltatások csomagpontra szállításnál"
 
@@ -556,21 +552,17 @@ msgstr "Express One"
 msgid "Fetch tracking information automatically"
 msgstr "Csomagkövetési adatok automata szinkronizálása"
 
-#: index.php:819
+#: index.php:818
 msgid "Filter shipping providers"
 msgstr "Szűrés csomagpont szerint"
 
-#: includes/providers/class-gls.php:231
+#: includes/providers/class-gls.php:220 includes/providers/class-gls.php:233
 msgid "FlexDelivery Service (FDS)"
 msgstr "FlexDelivery Service (FDS)"
 
-#: includes/providers/class-gls.php:232
+#: includes/providers/class-gls.php:221 includes/providers/class-gls.php:234
 msgid "FlexDelivery SMS Service (FSS)"
 msgstr "FlexDelivery SMS Service (FSS)"
-
-#: includes/providers/class-gls.php:219
-msgid "Flexible Delivery Service"
-msgstr "Rugalmas kézbesítés"
 
 #: includes/class-helpers.php:35 includes/class-helpers.php:49
 #: includes/class-helpers.php:71
@@ -616,11 +608,11 @@ msgstr ""
 msgid "Generate delivery note"
 msgstr "Feladójegyzék zárása"
 
-#: includes/views/html-metabox.php:128
+#: includes/views/html-metabox.php:131
 msgid "Generate label"
 msgstr "Címke generálása"
 
-#: includes/views/html-metabox.php:127
+#: includes/views/html-metabox.php:130
 msgctxt "Generate label"
 msgid "Are you sure?"
 msgstr "Biztos generálsz egy címkét?"
@@ -684,7 +676,7 @@ msgstr "Átvételi pont elrejtése"
 msgid "Hide this message"
 msgstr "Üzenet elrejtése"
 
-#: includes/providers/class-packeta.php:103
+#: includes/providers/class-packeta.php:104
 msgid "Hide Z-Boxes"
 msgstr "Z-Boxok elrejtése"
 
@@ -767,14 +759,14 @@ msgstr ""
 "Ha be van kapcsolva, akkor a követési számot a vásárló fiókjában a "
 "rendelések adatainál is mutatja. "
 
-#: includes/providers/class-packeta.php:105
+#: includes/providers/class-packeta.php:106
 msgid ""
 "If you are only shipping large packages, you can hide the Z-Box stations on "
 "the map."
 msgstr ""
 "Ha csak nagyobb csomagokat szállítasz, elrejtheted a Z-BOX átvételi helyeket"
 
-#: includes/providers/class-packeta.php:81
+#: includes/providers/class-packeta.php:82
 msgid ""
 "If you are planning to ship worldwide with home delivery, select the "
 "provider you want to use in each country."
@@ -790,7 +782,7 @@ msgstr ""
 "Ha az A4-es formátumok egyikét használod, akkor ez az opció egy A4-es "
 "oldalra rak 4 címkét a csoportos nyomtatásnál és letöltésnél."
 
-#: includes/providers/class-packeta.php:100
+#: includes/providers/class-packeta.php:101
 msgid ""
 "If you are using the A6 on A4, A7 on A4 or the 105x35mm on A4 format, this "
 "option will merge multiple stickers on a single A4 page during bulk printing "
@@ -849,7 +841,7 @@ msgstr "Import"
 msgid "Import failed or not finished yet"
 msgstr "Az import nem sikerült, vagy még nem lett kész"
 
-#: includes/class-import.php:623
+#: includes/class-import.php:676
 msgid "Import run successfully."
 msgstr "Importálás sikeres."
 
@@ -893,7 +885,7 @@ msgstr ""
 msgid "L"
 msgstr "L"
 
-#: includes/providers/class-packeta.php:86
+#: includes/providers/class-packeta.php:87
 msgid "Label format"
 msgstr "Címke formátum"
 
@@ -955,7 +947,7 @@ msgstr "Mediamarkt"
 msgid "Medium cluster color"
 msgstr "Térkép közepes csoport színe"
 
-#: includes/providers/class-packeta.php:98 includes/providers/class-dpd.php:60
+#: includes/providers/class-packeta.php:99 includes/providers/class-dpd.php:60
 #: includes/providers/class-gls.php:209
 #: includes/providers/class-foxpost.php:107
 msgid "Merge stickers on a single page"
@@ -977,7 +969,7 @@ msgstr "Mol"
 msgid "MPL"
 msgstr "MPL"
 
-#: index.php:1126 includes/views/html-admin-mpl.php:6
+#: index.php:1125 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr "MPL Szállítólevelek"
 
@@ -1015,6 +1007,10 @@ msgstr "nem egyenlő"
 msgid "Note"
 msgstr "Megjegyzés"
 
+#: includes/views/html-metabox.php:137
+msgid "Number of packages"
+msgstr "Csomagok száma"
+
 #: includes/views/html-admin-automations.php:63
 #: includes/views/html-admin-automations.php:111
 #: includes/views/html-admin-pricing-table.php:42
@@ -1028,6 +1024,10 @@ msgstr "feltétel teljesül"
 #: includes/views/html-admin-pricing-table.php:90
 msgid "One"
 msgstr "Egyik"
+
+#: includes/views/html-metabox.php:128
+msgid "Options"
+msgstr "Beállítások"
 
 #: includes/settings-global.php:121
 msgid "Order ID"
@@ -1053,6 +1053,10 @@ msgstr "EU-n kívüli "
 msgid "Package"
 msgstr "Csomag"
 
+#: includes/views/html-metabox.php:145
+msgid "Package contents"
+msgstr "Csomag tartalma"
+
 #: includes/providers/class-posta.php:133 includes/providers/class-dpd.php:55
 #: includes/providers/class-gls.php:192
 #: includes/providers/class-foxpost.php:112
@@ -1064,7 +1068,7 @@ msgstr "Csomag tartalma szöveg"
 msgid "Package created. Tracking number:"
 msgstr "Címke létrehozva. Követési szám:"
 
-#: index.php:1191
+#: index.php:1190
 msgid "Package details"
 msgstr "Csomag adatai"
 
@@ -1089,15 +1093,15 @@ msgstr "Csomagok"
 msgid "Packeta"
 msgstr "Packeta"
 
-#: includes/providers/class-packeta.php:56
+#: includes/providers/class-packeta.php:57
 msgid "Packeta API key"
 msgstr "Packeta API kulcs"
 
-#: includes/providers/class-packeta.php:61
+#: includes/providers/class-packeta.php:62
 msgid "Packeta API password"
 msgstr "Packeta API jelszó"
 
-#: includes/providers/class-packeta.php:51
+#: includes/providers/class-packeta.php:52
 msgid "Packeta settings"
 msgstr "Packeta beállítások"
 
@@ -1128,6 +1132,10 @@ msgstr "Fizetési mód"
 msgid "Pick Pack Pont"
 msgstr "Pick Pack Pont"
 
+#: includes/views/html-metabox.php:141
+msgid "Pickup date"
+msgstr "Felvétel napja"
+
 #: includes/views/html-admin-sidebar.php:91
 msgid "Pickup point list"
 msgstr "Átvételi hely lista"
@@ -1136,7 +1144,7 @@ msgstr "Átvételi hely lista"
 msgid "Pickup point name"
 msgstr "Átvételi hely neve"
 
-#: includes/providers/class-packeta.php:58
+#: includes/providers/class-packeta.php:59
 msgid ""
 "Please enter your Packeta API key if you plan to use it. This is required to "
 "get an up to date list of pickup points. Sign in into your Packeta account, "
@@ -1147,7 +1155,7 @@ msgstr ""
 "Packeta fiókodba, jobb felül kattints a nevedre és itt megtalálod az API "
 "kulcsot. "
 
-#: includes/providers/class-packeta.php:63
+#: includes/providers/class-packeta.php:64
 msgid ""
 "Please enter your Packeta API password. This is required to generate labels "
 "for packages. Sign in into your Packeta account, click on your name top "
@@ -1157,7 +1165,7 @@ msgstr ""
 "generálni. Lépj be a Packeta fiókodba, kattints a nevedre jobb felül és ott "
 "megtalálod az API jelszót."
 
-#: includes/providers/class-packeta.php:68
+#: includes/providers/class-packeta.php:69
 msgid ""
 "Please enter your SenderID. Sign in into your Packeta account and click User "
 "Informations / Senders."
@@ -1165,9 +1173,13 @@ msgstr ""
 "Add meg a feladó azonosítót. Lépj be a Packeta fiókodba és a Felhasználó "
 "információk / Feladók menüpontban megtalálod. "
 
-#: index.php:670
+#: index.php:669
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
+
+#: includes/providers/class-packeta.php:47
+msgid "Poland(InPost)"
+msgstr "Legnyel(InPost)"
 
 #: includes/views/html-modal-coordinates.php:22
 msgid "Position the location to the center of the map."
@@ -1189,7 +1201,7 @@ msgstr "Postapont"
 msgid "Postcode"
 msgstr "Irányítószám"
 
-#: includes/providers/class-gls.php:233
+#: includes/providers/class-gls.php:222 includes/providers/class-gls.php:235
 msgid "Preadvice Service (SM2)"
 msgstr "Preadvice Service (SM2)"
 
@@ -1228,7 +1240,7 @@ msgstr "Címkék nyomtatása"
 msgid "PRO version"
 msgstr "PRO verzió"
 
-#: index.php:363
+#: index.php:362
 msgid "Pro version"
 msgstr "Pro verzió"
 
@@ -1373,7 +1385,7 @@ msgstr "Feladó ország"
 msgid "Sender email address"
 msgstr "Feladó e-mail címe"
 
-#: includes/providers/class-packeta.php:66
+#: includes/providers/class-packeta.php:67
 msgid "Sender ID"
 msgstr "Feladó azonosító"
 
@@ -1393,7 +1405,7 @@ msgstr "Feladó irányítószáma"
 msgid "Set as my pick-up point"
 msgstr "Átvétel itt"
 
-#: index.php:346
+#: index.php:345
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -1425,7 +1437,7 @@ msgstr "Beállítások a Foxpost-al kapcsolatban"
 msgid "Settings related to the GLS provider."
 msgstr "Beállítások a GLS-es szállítási móddal kapcsolatban."
 
-#: includes/providers/class-packeta.php:53
+#: includes/providers/class-packeta.php:54
 msgid "Settings related to the Packeta provider."
 msgstr "A Packeta-val kapcsolatos beállítási lehetőségek."
 
@@ -1449,30 +1461,30 @@ msgstr "Csomagkövetés"
 msgid "Shipping address"
 msgstr "Szállítási cím"
 
-#: index.php:605
+#: index.php:604
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr "ingyenes"
 
-#: index.php:620
+#: index.php:619
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr "ingyen vagy %s"
 
-#: index.php:625
+#: index.php:624
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr "ingyen vagy %s-tól"
 
-#: index.php:615
+#: index.php:614
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr "%s-tól"
 
-#: index.php:610
+#: index.php:609
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1483,11 +1495,11 @@ msgstr "%s"
 msgid "Shipping cost(net)"
 msgstr "Szállítási költség(nettó)"
 
-#: includes/class-labels.php:506
+#: includes/class-labels.php:517
 msgid "Shipping informations"
 msgstr "Szállítás és csomag"
 
-#: index.php:1194 includes/class-labels.php:605
+#: index.php:1193 includes/class-labels.php:619
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:97
@@ -1557,15 +1569,11 @@ msgstr "Térkép kis csoport színe"
 msgid "Small package"
 msgstr "Kis csomag"
 
-#: includes/providers/class-gls.php:221
-msgid "SMS service"
-msgstr "SMS szolgáltatás"
-
-#: includes/providers/class-gls.php:234
+#: includes/providers/class-gls.php:223 includes/providers/class-gls.php:236
 msgid "SMS Service (SM1)"
 msgstr "SMS Service (SM1)"
 
-#: includes/providers/class-gls.php:238
+#: includes/providers/class-gls.php:240
 msgid "SMS text for the SMS Service (SM1)"
 msgstr "SMS szöveg az SMS Service (SM1) szolgáltatáshoz"
 
@@ -1594,7 +1602,7 @@ msgstr "Előfizetés"
 msgid "Support"
 msgstr "Támogatás"
 
-#: includes/providers/class-packeta.php:79
+#: includes/providers/class-packeta.php:80
 msgid "Supported carriers"
 msgstr "Támogatott szolgáltatók"
 
@@ -1657,7 +1665,7 @@ msgid "The following packages are waiting for closing and a delivery note."
 msgstr ""
 "Az alábbi csomagok még nem lettek lezárva, nem kerültek rá szállítólevélre"
 
-#: includes/providers/class-packeta.php:75
+#: includes/providers/class-packeta.php:76
 msgid "The map will show pickup points from these countries."
 msgstr "A térképen az átvételi pontok ezekben az országokban látszanak."
 
@@ -1758,7 +1766,7 @@ msgstr "Csomag követése"
 msgid "Tracking informations"
 msgstr "Csomagkövetés"
 
-#: index.php:1192 includes/class-labels.php:601
+#: index.php:1191 includes/class-labels.php:615
 #: includes/views/html-metabox.php:104
 msgid "Tracking number"
 msgstr "Követési szám"
@@ -1785,7 +1793,7 @@ msgstr ""
 msgid "Unable to create shipping label. Error code: %s"
 msgstr "Unable to create shipping label. Error code: %s"
 
-#: includes/class-import.php:627
+#: includes/class-import.php:680
 msgid "Unable to run the import tool for some reason."
 msgstr "Nem sikerült futtatni az import eszközt. "
 
@@ -1842,15 +1850,15 @@ msgstr "Értéknyilvántartás"
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: index.php:359
+#: index.php:358
 msgid "VP Woo Pont Documentation"
 msgstr "Dokumentáció"
 
-#: index.php:363
+#: index.php:362
 msgid "VP Woo Pont Pro version"
 msgstr "PRO verzió"
 
-#: index.php:346
+#: index.php:345
 msgid "VP Woo Pont Settings"
 msgstr "VP Woo Pont Beállítások"
 
@@ -1959,7 +1967,7 @@ msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr "A csomagot az alábbi linken keresztül tudod követni: {tracking_number}"
 
-#: includes/providers/class-gls.php:240
+#: includes/providers/class-gls.php:242
 msgid ""
 "You can use the following shortcodes: #ParcelNr#, #COD#, #PickupDate#, "
 "#From_Name#, #ClientRef#."

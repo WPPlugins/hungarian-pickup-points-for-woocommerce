@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.8.6
+Version: 1.8.7
 WC requires at least: 5.0
 WC tested up to: 6.5.1
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.8.6';
+		self::$version = '1.8.7';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -95,10 +95,8 @@ class VP_Woo_Pont {
 		$this->tracking = new VP_Woo_Pont_Tracking();
 
 		//Include compatibility modules if pro enabled
-		if($is_pro) {
-			require_once( plugin_dir_path( __FILE__ ) . 'includes/compatibility/class-compatibility.php' );
-			VP_Woo_Pont_Compatibility::instance();
-		}
+		require_once( plugin_dir_path( __FILE__ ) . 'includes/compatibility/class-compatibility.php' );
+		VP_Woo_Pont_Compatibility::instance();
 
 		//Plugin loaded
 		add_action( 'plugins_loaded', array( $this, 'init' ), 11 );
@@ -333,9 +331,10 @@ class VP_Woo_Pont {
 				'custom_points' => VP_Woo_Pont_Helpers::get_option('vp_woo_pont_points'),
 				'enabled_providers' => VP_Woo_Pont_Helpers::get_option('vp_woo_pont_enabled_providers'),
 				'prices_including_tax' => WC()->cart->display_prices_including_tax(),
-				'refresh_payment_methods' => VP_Woo_Pont_Helpers::pricing_has_payment_method_condition()
+				'refresh_payment_methods' => VP_Woo_Pont_Helpers::pricing_has_payment_method_condition(),
+				'default_center_position' => array(47.25525656277509, 19.54590752720833)
 			);
-			wp_localize_script( 'vp_woo_pont_frontend_js', 'vp_woo_pont_frontend_params', $vp_woo_pont_local );
+			wp_localize_script( 'vp_woo_pont_frontend_js', 'vp_woo_pont_frontend_params', apply_filters('vp_woo_pont_frontend_params', $vp_woo_pont_local) );
 		}
 
 	}

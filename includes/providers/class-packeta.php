@@ -43,7 +43,8 @@ class VP_Woo_Pont_Packeta {
 			'HU' => __('Hungary', 'vp-woo-pont'),
 			'RO' => __('Romania', 'vp-woo-pont'),
 			'SK' => __('Slovakia', 'vp-woo-pont'),
-			'CZ' => __('Czech Republic', 'vp-woo-pont')
+			'CZ' => __('Czech Republic', 'vp-woo-pont'),
+			'PL' => __('Poland(InPost)', 'vp-woo-pont')
 		);
 
 		$packeta_settings = array(

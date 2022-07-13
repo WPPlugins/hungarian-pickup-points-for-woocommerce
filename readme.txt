@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
 Tested up to: 6.0
-Stable tag: 1.8.6
+Stable tag: 1.8.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,7 +49,14 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 
 == Changelog ==
 
-1.8.6 TODO
+1.8.7
+- GLS extra szolgáltatások javítás
+- Packeta lengyel csomagpontok(InPost)
+- A vp_woo_pont_frontend_params filterrel módosítható a térkép alapértelmezett pozíciója
+- Manuális címkegeneráláskor GLS eseténben megadható egyedi felvételi nap és címkeszám
+- Számlázz.hu / Woo Billingo Plus kompatibilitás javítás
+
+1.8.6
 - Webshippy javítás
 - Javítás manuális címkegeneráláshoz
 - Automatizálás javítás

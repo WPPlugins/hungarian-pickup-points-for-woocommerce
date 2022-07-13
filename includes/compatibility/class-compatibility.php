@@ -29,24 +29,31 @@ class VP_Woo_Pont_Compatibility {
 	public function load_modules() {
 		$module_paths = array();
 
-		//WooCommerce Számlázz.hu compatibility
-		if ( class_exists( 'WC_Szamlazz' ) ) {
-			$module_paths['wc_szamlazz'] = 'modules/class-vp-woo-pont-szamlazz.php';
-		}
+		//Check if pro enabled
+		$is_pro = VP_Woo_Pont_Pro::is_pro_enabled();
 
-		//WooCommerce Woo Billingo Plus compatibility
-		if ( class_exists( 'WC_Billingo_Plus' ) ) {
-			$module_paths['woo_billingo_plus'] = 'modules/class-vp-woo-pont-woo-billingo.php';
-		}
+		if($is_pro) {
 
-		//WooCommerce Shipment Tracking compatibility
-		if ( class_exists( 'WC_Shipment_Tracking' ) ) {
-			$module_paths['shipment_tracking'] = 'modules/class-vp-woo-pont-shipment-tracking.php';
-		}
+			//WooCommerce Számlázz.hu compatibility
+			if ( class_exists( 'WC_Szamlazz' ) ) {
+				$module_paths['wc_szamlazz'] = 'modules/class-vp-woo-pont-szamlazz.php';
+			}
 
-		//Yith WooCommerce Shipment Tracking compatibility
-		if ( defined( 'YITH_YWOT_INIT' ) ) {
-			$module_paths['yith_tracking'] = 'modules/class-vp-woo-pont-yith-tracking.php';
+			//WooCommerce Woo Billingo Plus compatibility
+			if ( class_exists( 'WC_Billingo_Plus' ) ) {
+				$module_paths['woo_billingo_plus'] = 'modules/class-vp-woo-pont-woo-billingo.php';
+			}
+
+			//WooCommerce Shipment Tracking compatibility
+			if ( class_exists( 'WC_Shipment_Tracking' ) ) {
+				$module_paths['shipment_tracking'] = 'modules/class-vp-woo-pont-shipment-tracking.php';
+			}
+
+			//Yith WooCommerce Shipment Tracking compatibility
+			if ( defined( 'YITH_YWOT_INIT' ) ) {
+				$module_paths['yith_tracking'] = 'modules/class-vp-woo-pont-yith-tracking.php';
+			}
+
 		}
 
 		//WooCommerce Webshippy compatibility

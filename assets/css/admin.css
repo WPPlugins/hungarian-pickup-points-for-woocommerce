@@ -163,8 +163,66 @@
     display: flex;
     align-items: center;
     justify-content: space-between; }
+    .vp-woo-pont-metabox-generate-buttons a:first-child {
+      display: flex;
+      font-weight: 600;
+      align-items: center;
+      text-decoration: none;
+      outline: none; }
+      .vp-woo-pont-metabox-generate-buttons a:first-child:focus {
+        box-shadow: none; }
+      .vp-woo-pont-metabox-generate-buttons a:first-child span.dashicons {
+        color: #CCD0D4;
+        font-weight: normal;
+        margin-right: 5px;
+        transition: all ease 0.5s; }
+      .vp-woo-pont-metabox-generate-buttons a:first-child.active span.dashicons {
+        transform: rotate(45deg);
+        color: #0073AA; }
     .vp-woo-pont-metabox-generate-buttons a.button {
       margin-left: auto; }
+  .vp-woo-pont-metabox-generate-options {
+    margin: 0;
+    padding: 10px 10px 0;
+    border-top: 1px solid #eee; }
+    .vp-woo-pont-metabox-generate-options li {
+      margin: 0 0 20px 0;
+      position: relative; }
+      .vp-woo-pont-metabox-generate-options li label {
+        display: block;
+        margin: 0 0 5px 0;
+        color: #555D66;
+        white-space: nowrap; }
+      .vp-woo-pont-metabox-generate-options li em {
+        height: 30px;
+        position: absolute;
+        right: 8px;
+        bottom: 0px;
+        line-height: 30px;
+        opacity: 0.5;
+        font-style: normal; }
+      .vp-woo-pont-metabox-generate-options li textarea, .vp-woo-pont-metabox-generate-options li input[type="number"], .vp-woo-pont-metabox-generate-options li input[type="text"], .vp-woo-pont-metabox-generate-options li select {
+        width: 100%;
+        margin: 0; }
+      .vp-woo-pont-metabox-generate-options li select {
+        min-height: 30px;
+        max-width: none; }
+    .vp-woo-pont-metabox-generate-options-type label {
+      margin: 0 0 5px 0; }
+    .vp-woo-pont-metabox-generate-options-group ul {
+      display: flex; }
+      .vp-woo-pont-metabox-generate-options-group ul li {
+        margin: 0; }
+      .vp-woo-pont-metabox-generate-options-group ul li:first-child {
+        flex: 1; }
+      .vp-woo-pont-metabox-generate-options-group ul li:last-child {
+        padding-left: 20px; }
+      .vp-woo-pont-metabox-generate-options-group ul input[type="number"]::-webkit-outer-spin-button,
+      .vp-woo-pont-metabox-generate-options-group ul input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0; }
+      .vp-woo-pont-metabox-generate-options-group ul input[type="number"] {
+        -moz-appearance: textfield; }
 .vp-woo-pont-metabox-messages {
   background: #cfede3;
   padding: 0 2px 0 10px;

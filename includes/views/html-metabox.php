@@ -32,7 +32,7 @@ if($provider_id == 'posta') {
 		<p class="vp-woo-pont-metabox-unsupported">A kiválasztott szolgáltatóhoz(<?php echo esc_html($provider_name); ?>) jelenleg nem érhető el a címkenyomtatás funkció.</p>
 	<?php endif; ?>
 
-	<div class="vp-woo-pont-metabox-content" data-order="<?php echo $order->get_id(); ?>" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_manage" ); ?>">
+	<div class="vp-woo-pont-metabox-content" data-order="<?php echo $order->get_id(); ?>" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_manage" ); ?>" data-provider_id="<?php echo $provider_id; ?>">
 		<div class="vp-woo-pont-metabox-messages vp-woo-pont-metabox-messages-label vp-woo-pont-metabox-messages-success" style="display:none;">
 			<div class="vp-woo-pont-metabox-messages-content">
 				<ul></ul>
@@ -121,13 +121,32 @@ if($provider_id == 'posta') {
 			<?php endif; ?>
 
 		</ul>
+
 		<?php if(VP_Woo_Pont_Pro::is_pro_enabled() && !$pending && in_array($provider_id, $this->supported_providers)): ?>
 		<div class="vp-woo-pont-metabox-generate <?php if(!$has_label): ?>show<?php endif; ?>">
 			<div class="vp-woo-pont-metabox-generate-buttons">
+				<a href="#" id="vp_woo_pont_label_options"><span class="dashicons dashicons-admin-generic"></span><span><?php esc_html_e('Options','vp-woo-pont'); ?></span></a>
+
 				<a href="#" id="vp_woo_pont_label_generate" class="button button-primary" target="_blank" data-question="<?php echo esc_attr_x('Are you sure?', 'Generate label', 'vp-woo-pont'); ?>">
 					<?php esc_html_e('Generate label', 'vp-woo-pont'); ?>
 				</a>
 			</div>
+
+			<ul class="vp-woo-pont-metabox-generate-options" style="display:none">
+				<li data-providers="[gls]">
+					<label for="vp_woo_pont_package_count"><?php esc_html_e('Number of packages','vp-woo-pont'); ?></label>
+					<input type="number" id="vp_woo_pont_package_count" value="1" />
+				</li>
+				<li data-providers="[gls]">
+					<label for="vp_woo_pont_pickup_date"><?php esc_html_e('Pickup date','vp-woo-pont'); ?></label>
+					<input type="text" class="date-picker" id="vp_woo_pont_pickup_date" maxlength="10" value="" pattern="[0-9]{4}-(0[1-9]|1[012])-(0[1-9]|1[0-9]|2[0-9]|3[01])">
+				</li>
+				<li>
+					<label for="vp_woo_pont_package_contents"><?php esc_html_e('Package contents','vp-woo-pont'); ?></label>
+					<input type="text" id="vp_woo_pont_package_contents" value="<?php echo VP_Woo_Pont()->labels->get_package_contents_label(array('order' => $order), $provider_id); ?>">
+				</li>
+			</ul>
+
 		</div>
 		<?php endif; ?>
 	</div>

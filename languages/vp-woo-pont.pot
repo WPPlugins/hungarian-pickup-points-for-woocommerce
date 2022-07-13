@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-24 20:51+0000\n"
+"POT-Creation-Date: 2022-07-13 12:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "10 days"
 msgstr ""
 
-#: includes/providers/class-packeta.php:93
+#: includes/providers/class-packeta.php:94
 msgid "105x35mm on A4"
 msgstr ""
 
@@ -105,11 +105,11 @@ msgstr ""
 msgid "A6"
 msgstr ""
 
-#: includes/providers/class-packeta.php:91
+#: includes/providers/class-packeta.php:92
 msgid "A6 on A4"
 msgstr ""
 
-#: includes/providers/class-packeta.php:89
+#: includes/providers/class-packeta.php:90
 msgid "A6 on A6"
 msgstr ""
 
@@ -117,15 +117,15 @@ msgstr ""
 msgid "A7"
 msgstr ""
 
-#: includes/providers/class-packeta.php:92
+#: includes/providers/class-packeta.php:93
 msgid "A7 on A4"
 msgstr ""
 
-#: includes/providers/class-packeta.php:90
+#: includes/providers/class-packeta.php:91
 msgid "A7 on A7"
 msgstr ""
 
-#: includes/providers/class-packeta.php:94
+#: includes/providers/class-packeta.php:95
 msgid "A8"
 msgstr ""
 
@@ -297,11 +297,7 @@ msgstr ""
 msgid "Connect"
 msgstr ""
 
-#: includes/providers/class-gls.php:220
-msgid "Contact Service"
-msgstr ""
-
-#: includes/providers/class-gls.php:230
+#: includes/providers/class-gls.php:219 includes/providers/class-gls.php:232
 msgid "Contact Service (CS1)"
 msgstr ""
 
@@ -423,7 +419,7 @@ msgstr ""
 msgid "Display tracking numbers"
 msgstr ""
 
-#: index.php:359 includes/views/html-admin-sidebar.php:135
+#: index.php:358 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr ""
 
@@ -481,7 +477,7 @@ msgstr ""
 msgid "Enable DEV mode"
 msgstr ""
 
-#: includes/providers/class-packeta.php:72
+#: includes/providers/class-packeta.php:73
 msgid "Enabled countries"
 msgstr ""
 
@@ -497,7 +493,7 @@ msgstr ""
 msgid "Enabled services for home delivery"
 msgstr ""
 
-#: includes/providers/class-gls.php:226
+#: includes/providers/class-gls.php:228
 msgid "Enabled services for point delivery"
 msgstr ""
 
@@ -550,20 +546,16 @@ msgstr ""
 msgid "Fetch tracking information automatically"
 msgstr ""
 
-#: index.php:819
+#: index.php:818
 msgid "Filter shipping providers"
 msgstr ""
 
-#: includes/providers/class-gls.php:231
+#: includes/providers/class-gls.php:220 includes/providers/class-gls.php:233
 msgid "FlexDelivery Service (FDS)"
 msgstr ""
 
-#: includes/providers/class-gls.php:232
+#: includes/providers/class-gls.php:221 includes/providers/class-gls.php:234
 msgid "FlexDelivery SMS Service (FSS)"
-msgstr ""
-
-#: includes/providers/class-gls.php:219
-msgid "Flexible Delivery Service"
 msgstr ""
 
 #: includes/class-helpers.php:35 includes/class-helpers.php:49
@@ -608,11 +600,11 @@ msgstr ""
 msgid "Generate delivery note"
 msgstr ""
 
-#: includes/views/html-metabox.php:128
+#: includes/views/html-metabox.php:131
 msgid "Generate label"
 msgstr ""
 
-#: includes/views/html-metabox.php:127
+#: includes/views/html-metabox.php:130
 msgctxt "Generate label"
 msgid "Are you sure?"
 msgstr ""
@@ -675,7 +667,7 @@ msgstr ""
 msgid "Hide this message"
 msgstr ""
 
-#: includes/providers/class-packeta.php:103
+#: includes/providers/class-packeta.php:104
 msgid "Hide Z-Boxes"
 msgstr ""
 
@@ -744,13 +736,13 @@ msgid ""
 "My Account / Order Details."
 msgstr ""
 
-#: includes/providers/class-packeta.php:105
+#: includes/providers/class-packeta.php:106
 msgid ""
 "If you are only shipping large packages, you can hide the Z-Box stations on "
 "the map."
 msgstr ""
 
-#: includes/providers/class-packeta.php:81
+#: includes/providers/class-packeta.php:82
 msgid ""
 "If you are planning to ship worldwide with home delivery, select the "
 "provider you want to use in each country."
@@ -762,7 +754,7 @@ msgid ""
 "multiple stickers on a single A4 page during bulk printing & printing."
 msgstr ""
 
-#: includes/providers/class-packeta.php:100
+#: includes/providers/class-packeta.php:101
 msgid ""
 "If you are using the A6 on A4, A7 on A4 or the 105x35mm on A4 format, this "
 "option will merge multiple stickers on a single A4 page during bulk printing "
@@ -809,7 +801,7 @@ msgstr ""
 msgid "Import failed or not finished yet"
 msgstr ""
 
-#: includes/class-import.php:623
+#: includes/class-import.php:676
 msgid "Import run successfully."
 msgstr ""
 
@@ -849,7 +841,7 @@ msgstr ""
 msgid "L"
 msgstr ""
 
-#: includes/providers/class-packeta.php:86
+#: includes/providers/class-packeta.php:87
 msgid "Label format"
 msgstr ""
 
@@ -911,7 +903,7 @@ msgstr ""
 msgid "Medium cluster color"
 msgstr ""
 
-#: includes/providers/class-packeta.php:98 includes/providers/class-dpd.php:60
+#: includes/providers/class-packeta.php:99 includes/providers/class-dpd.php:60
 #: includes/providers/class-gls.php:209
 #: includes/providers/class-foxpost.php:107
 msgid "Merge stickers on a single page"
@@ -933,7 +925,7 @@ msgstr ""
 msgid "MPL"
 msgstr ""
 
-#: index.php:1126 includes/views/html-admin-mpl.php:6
+#: index.php:1125 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr ""
 
@@ -971,6 +963,10 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
+#: includes/views/html-metabox.php:137
+msgid "Number of packages"
+msgstr ""
+
 #: includes/views/html-admin-automations.php:63
 #: includes/views/html-admin-automations.php:111
 #: includes/views/html-admin-pricing-table.php:42
@@ -983,6 +979,10 @@ msgstr ""
 #: includes/views/html-admin-pricing-table.php:40
 #: includes/views/html-admin-pricing-table.php:90
 msgid "One"
+msgstr ""
+
+#: includes/views/html-metabox.php:128
+msgid "Options"
 msgstr ""
 
 #: includes/settings-global.php:121
@@ -1009,6 +1009,10 @@ msgstr ""
 msgid "Package"
 msgstr ""
 
+#: includes/views/html-metabox.php:145
+msgid "Package contents"
+msgstr ""
+
 #: includes/providers/class-posta.php:133 includes/providers/class-dpd.php:55
 #: includes/providers/class-gls.php:192
 #: includes/providers/class-foxpost.php:112
@@ -1020,7 +1024,7 @@ msgstr ""
 msgid "Package created. Tracking number:"
 msgstr ""
 
-#: index.php:1191
+#: index.php:1190
 msgid "Package details"
 msgstr ""
 
@@ -1045,15 +1049,15 @@ msgstr ""
 msgid "Packeta"
 msgstr ""
 
-#: includes/providers/class-packeta.php:56
+#: includes/providers/class-packeta.php:57
 msgid "Packeta API key"
 msgstr ""
 
-#: includes/providers/class-packeta.php:61
+#: includes/providers/class-packeta.php:62
 msgid "Packeta API password"
 msgstr ""
 
-#: includes/providers/class-packeta.php:51
+#: includes/providers/class-packeta.php:52
 msgid "Packeta settings"
 msgstr ""
 
@@ -1081,6 +1085,10 @@ msgstr ""
 msgid "Pick Pack Pont"
 msgstr ""
 
+#: includes/views/html-metabox.php:141
+msgid "Pickup date"
+msgstr ""
+
 #: includes/views/html-admin-sidebar.php:91
 msgid "Pickup point list"
 msgstr ""
@@ -1089,28 +1097,32 @@ msgstr ""
 msgid "Pickup point name"
 msgstr ""
 
-#: includes/providers/class-packeta.php:58
+#: includes/providers/class-packeta.php:59
 msgid ""
 "Please enter your Packeta API key if you plan to use it. This is required to "
 "get an up to date list of pickup points. Sign in into your Packeta account, "
 "click on your name top right and you can find the API key there."
 msgstr ""
 
-#: includes/providers/class-packeta.php:63
+#: includes/providers/class-packeta.php:64
 msgid ""
 "Please enter your Packeta API password. This is required to generate labels "
 "for packages. Sign in into your Packeta account, click on your name top "
 "right and you can find the API key password there."
 msgstr ""
 
-#: includes/providers/class-packeta.php:68
+#: includes/providers/class-packeta.php:69
 msgid ""
 "Please enter your SenderID. Sign in into your Packeta account and click User "
 "Informations / Senders."
 msgstr ""
 
-#: index.php:670
+#: index.php:669
 msgid "Please select a pick-up point or choose a different shipping method."
+msgstr ""
+
+#: includes/providers/class-packeta.php:47
+msgid "Poland(InPost)"
 msgstr ""
 
 #: includes/views/html-modal-coordinates.php:22
@@ -1133,7 +1145,7 @@ msgstr ""
 msgid "Postcode"
 msgstr ""
 
-#: includes/providers/class-gls.php:233
+#: includes/providers/class-gls.php:222 includes/providers/class-gls.php:235
 msgid "Preadvice Service (SM2)"
 msgstr ""
 
@@ -1172,7 +1184,7 @@ msgstr ""
 msgid "PRO version"
 msgstr ""
 
-#: index.php:363
+#: index.php:362
 msgid "Pro version"
 msgstr ""
 
@@ -1313,7 +1325,7 @@ msgstr ""
 msgid "Sender email address"
 msgstr ""
 
-#: includes/providers/class-packeta.php:66
+#: includes/providers/class-packeta.php:67
 msgid "Sender ID"
 msgstr ""
 
@@ -1333,7 +1345,7 @@ msgstr ""
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:346
+#: index.php:345
 msgid "Settings"
 msgstr ""
 
@@ -1361,7 +1373,7 @@ msgstr ""
 msgid "Settings related to the GLS provider."
 msgstr ""
 
-#: includes/providers/class-packeta.php:53
+#: includes/providers/class-packeta.php:54
 msgid "Settings related to the Packeta provider."
 msgstr ""
 
@@ -1385,30 +1397,30 @@ msgstr ""
 msgid "Shipping address"
 msgstr ""
 
-#: index.php:605
+#: index.php:604
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:620
+#: index.php:619
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:625
+#: index.php:624
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:615
+#: index.php:614
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:610
+#: index.php:609
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1419,11 +1431,11 @@ msgstr ""
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:506
+#: includes/class-labels.php:517
 msgid "Shipping informations"
 msgstr ""
 
-#: index.php:1194 includes/class-labels.php:605
+#: index.php:1193 includes/class-labels.php:619
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:97
@@ -1489,15 +1501,11 @@ msgstr ""
 msgid "Small package"
 msgstr ""
 
-#: includes/providers/class-gls.php:221
-msgid "SMS service"
-msgstr ""
-
-#: includes/providers/class-gls.php:234
+#: includes/providers/class-gls.php:223 includes/providers/class-gls.php:236
 msgid "SMS Service (SM1)"
 msgstr ""
 
-#: includes/providers/class-gls.php:238
+#: includes/providers/class-gls.php:240
 msgid "SMS text for the SMS Service (SM1)"
 msgstr ""
 
@@ -1526,7 +1534,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: includes/providers/class-packeta.php:79
+#: includes/providers/class-packeta.php:80
 msgid "Supported carriers"
 msgstr ""
 
@@ -1580,7 +1588,7 @@ msgstr ""
 msgid "The following packages are waiting for closing and a delivery note."
 msgstr ""
 
-#: includes/providers/class-packeta.php:75
+#: includes/providers/class-packeta.php:76
 msgid "The map will show pickup points from these countries."
 msgstr ""
 
@@ -1667,7 +1675,7 @@ msgstr ""
 msgid "Tracking informations"
 msgstr ""
 
-#: index.php:1192 includes/class-labels.php:601
+#: index.php:1191 includes/class-labels.php:615
 #: includes/views/html-metabox.php:104
 msgid "Tracking number"
 msgstr ""
@@ -1693,7 +1701,7 @@ msgstr ""
 msgid "Unable to create shipping label. Error code: %s"
 msgstr ""
 
-#: includes/class-import.php:627
+#: includes/class-import.php:680
 msgid "Unable to run the import tool for some reason."
 msgstr ""
 
@@ -1750,15 +1758,15 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:359
+#: index.php:358
 msgid "VP Woo Pont Documentation"
 msgstr ""
 
-#: index.php:363
+#: index.php:362
 msgid "VP Woo Pont Pro version"
 msgstr ""
 
-#: index.php:346
+#: index.php:345
 msgid "VP Woo Pont Settings"
 msgstr ""
 
@@ -1853,7 +1861,7 @@ msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr ""
 
-#: includes/providers/class-gls.php:240
+#: includes/providers/class-gls.php:242
 msgid ""
 "You can use the following shortcodes: #ParcelNr#, #COD#, #PickupDate#, "
 "#From_Name#, #ClientRef#."
