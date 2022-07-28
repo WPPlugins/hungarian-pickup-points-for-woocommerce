@@ -38,7 +38,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			add_action( 'add_meta_boxes', array( $this, 'add_metabox' ), 10, 2 );
 
 			//Add label and package number to orders table
+			add_filter( 'manage_edit-shop_order_columns', array( $this, 'add_listing_column' ) );
 			add_action( 'manage_shop_order_posts_custom_column', array( $this, 'add_listing_actions' ), 20 );
+			add_filter( 'default_hidden_columns', array( $this, 'default_hidden_columns' ), 10, 2 );
 
 			//Ajax function to generate and remove labels
 			add_action( 'wp_ajax_vp_woo_pont_generate_label', array( $this, 'ajax_generate_label' ) );
@@ -589,11 +591,33 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			return ($order->get_meta('_vp_woo_pont_parcel_pdf'));
 		}
 
+		//Hide columns by default
+		public function default_hidden_columns($hidden, $screen) {
+			$hide_columns = array('vp_woo_pont', 'vp_woo_pont_shipment');
+			if ( isset( $screen->id ) && 'edit-shop_order' === $screen->id ) {
+				$hidden = array_merge( $hidden, $hide_columns );
+			}
+			return $hidden;
+		}
+
+		//Column on orders page
+		public function add_listing_column($columns) {
+			$new_columns = array();
+			foreach ($columns as $column_name => $column_info ) {
+				$new_columns[ $column_name ] = $column_info;
+				if ( 'order_total' === $column_name ) {
+					$new_columns['vp_woo_pont_shipment'] = __( 'Shipment', 'vp-woo-pont' );
+				}
+			}
+			return $new_columns;
+		}
+
 		//Add icon to order list to show invoice
 		public function add_listing_actions( $column ) {
 			global $the_order;
 
-			if ( 'shipping_address' === $column) {
+			$hidden_columns = get_hidden_columns('edit-shop_order');
+			if ( (in_array('vp_woo_pont_shipment', $hidden_columns) && 'shipping_address' === $column) || $column === 'vp_woo_pont_shipment') {
 				if($provider_id = $the_order->get_meta('_vp_woo_pont_provider')) {
 					$providers = VP_Woo_Pont_Helpers::get_supported_providers();
 					$provider_name = '';
@@ -670,7 +694,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$note = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $note);
 
 			//If custom option set(manual generate)
-			if($data['options']['package_contents'] && $data['options']['package_contents'] != '') {
+			if(isset($data['options']) && $data['options']['package_contents'] && $data['options']['package_contents'] != '') {
 				$note = $data['options']['package_contents'];
 			}
 

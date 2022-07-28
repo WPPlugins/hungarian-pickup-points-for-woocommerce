@@ -67,6 +67,16 @@ class VP_Woo_Pont_Sameday {
 				'default' => '1',
 				'description' => __('The weight is a required parameter. If it is missing, this value will be used instead. Enter a value in kg.', 'vp-woo-pont')
 			),
+			'sameday_sticker_size' => array(
+				'type' => 'select',
+				'class' => 'wc-enhanced-select',
+				'title' => __( 'Sticker size', 'vp-woo-pont' ),
+				'default' => 'A6',
+				'options' => array(
+					'A4' => __( 'A4', 'vp-woo-pont' ),
+					'A6' => __( 'A6', 'vp-woo-pont' ),
+				),
+			),
 		);
 
 		return $settings+$sameday_settings;
@@ -205,8 +215,8 @@ class VP_Woo_Pont_Sameday {
 		$parcel_number = $response['awbNumber'];
 
 		//Next, generate the PDF label
-		$label_size = VP_Woo_Pont_Helpers::get_option('foxpost_sticker_size', 'A5');
-		$request = wp_remote_get( $response['pdfLink'], array(
+		$label_size = VP_Woo_Pont_Helpers::get_option('sameday_sticker_size', 'A6');
+		$request = wp_remote_get( $response['pdfLink'].'/'.$label_size, array(
 			'headers' => array(
 				'Content-Type' => 'application/json',
 				'X-AUTH-TOKEN' => $token

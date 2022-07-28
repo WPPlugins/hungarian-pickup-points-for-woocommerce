@@ -11,7 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 $provider_id = VP_Woo_Pont_Helpers::get_provider_from_order($order);
 if(!$provider_id) $provider_id = 'gls';
 $providers = VP_Woo_Pont_Helpers::get_supported_providers();
-$provider_name = $providers[$provider_id];
+if($provider_id == 'posta') {
+	$provider_name = __('MPL', 'vo-woo-pont');
+} else {
+	$provider_name = $providers[$provider_id];
+}
 $has_label = $order->get_meta( '_vp_woo_pont_parcel_pdf' );
 $pending = $order->get_meta('_vp_woo_pont_parcel_pending');
 $providers_for_home_delivery = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
@@ -19,11 +23,6 @@ $providers_for_home_delivery = VP_Woo_Pont_Helpers::get_supported_providers_for_
 //For home delivery, set default provider_id if possible
 if(!$order->get_meta('_vp_woo_pont_point_id')) {
 	$provider_name = $providers_for_home_delivery[$provider_id];
-}
-
-//Fix name for MPL
-if($provider_id == 'posta') {
-	$provider_name = __('MPL', 'vo-woo-pont');
 }
 
 ?>

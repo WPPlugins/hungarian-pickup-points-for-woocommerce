@@ -3,9 +3,9 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2022-07-13 12:14+0000\n"
+"PO-Revision-Date: 2022-07-28 13:08+0000\n"
 "Last-Translator: \n"
-"Language-Team: Hungarian\n"
+"Language-Team: Magyar\n"
 "Language: hu_HU\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "MIME-Version: 1.0\n"
@@ -70,6 +70,7 @@ msgid "_85X85"
 msgstr "_85X85"
 
 #: includes/providers/class-posta.php:143
+#: includes/providers/class-sameday.php:76
 msgid "A4"
 msgstr "A4"
 
@@ -102,6 +103,7 @@ msgid "A5 portrait"
 msgstr "A5 méretű, álló"
 
 #: includes/providers/class-posta.php:149
+#: includes/providers/class-sameday.php:77
 #: includes/providers/class-foxpost.php:102
 msgid "A6"
 msgstr "A6"
@@ -373,16 +375,16 @@ msgstr "Alapértelmezett csomag súly(kg)"
 msgid "delete"
 msgstr "törlés"
 
-#: includes/views/html-metabox.php:110
+#: includes/views/html-metabox.php:109
 msgid "Delete label"
 msgstr "Címke törlése"
 
-#: includes/views/html-metabox.php:110
+#: includes/views/html-metabox.php:109
 msgctxt "Delete label"
 msgid "Are you sure?"
 msgstr "Biztosan törlöd?"
 
-#: includes/views/html-metabox.php:83
+#: includes/views/html-metabox.php:82
 msgctxt "Delete point"
 msgid "Are you sure?"
 msgstr "Biztos törlöd?"
@@ -395,7 +397,7 @@ msgstr "Beállítások törlése"
 msgid "Delivery note"
 msgstr "Szállítólevél"
 
-#: includes/views/html-metabox.php:116
+#: includes/views/html-metabox.php:115
 msgid "Delivery note ID"
 msgstr "Szállítólevél ID"
 
@@ -428,7 +430,7 @@ msgstr "Dokumentáció"
 msgid "Download"
 msgstr "Letöltés"
 
-#: includes/class-labels.php:27 includes/class-labels.php:53
+#: includes/class-labels.php:27 includes/class-labels.php:55
 msgid "Download shipping labels"
 msgstr "Címkék letöltése"
 
@@ -608,11 +610,11 @@ msgstr ""
 msgid "Generate delivery note"
 msgstr "Feladójegyzék zárása"
 
-#: includes/views/html-metabox.php:131
+#: includes/views/html-metabox.php:130
 msgid "Generate label"
 msgstr "Címke generálása"
 
-#: includes/views/html-metabox.php:130
+#: includes/views/html-metabox.php:129
 msgctxt "Generate label"
 msgid "Are you sure?"
 msgstr "Biztos generálsz egy címkét?"
@@ -621,7 +623,7 @@ msgstr "Biztos generálsz egy címkét?"
 msgid "Generate shipping label"
 msgstr "Címke generálása"
 
-#: includes/class-labels.php:25 includes/class-labels.php:51
+#: includes/class-labels.php:25 includes/class-labels.php:53
 #: includes/views/html-admin-sidebar.php:73
 #| msgid "Generate pont shipping labels"
 msgid "Generate shipping labels"
@@ -667,6 +669,14 @@ msgstr "Tovább a beállításokhoz"
 #: includes/class-conditions.php:93
 msgid "greater than"
 msgstr "nagyobb"
+
+#: includes/providers/class-gls.php:247
+msgid "Hide GLS ParcelLockers, so customers can only order to pickup points."
+msgstr "GLS Csomagautomaták elrejtése a térképről"
+
+#: includes/providers/class-gls.php:245
+msgid "Hide parcel lockers"
+msgstr "Csomagautomaták elrejtése"
 
 #: includes/views/html-admin-points-table.php:74
 msgid "Hide pickup point"
@@ -841,7 +851,7 @@ msgstr "Import"
 msgid "Import failed or not finished yet"
 msgstr "Az import nem sikerült, vagy még nem lett kész"
 
-#: includes/class-import.php:676
+#: includes/class-import.php:682
 msgid "Import run successfully."
 msgstr "Importálás sikeres."
 
@@ -957,7 +967,7 @@ msgstr "Több címke egy oldalon"
 msgid "Method title"
 msgstr "Szállítási mód neve"
 
-#: includes/views/html-metabox.php:52 templates/checkout/pont.php:28
+#: includes/views/html-metabox.php:51 templates/checkout/pont.php:28
 msgid "Modify"
 msgstr "Módosítás"
 
@@ -1007,7 +1017,7 @@ msgstr "nem egyenlő"
 msgid "Note"
 msgstr "Megjegyzés"
 
-#: includes/views/html-metabox.php:137
+#: includes/views/html-metabox.php:136
 msgid "Number of packages"
 msgstr "Csomagok száma"
 
@@ -1025,7 +1035,7 @@ msgstr "feltétel teljesül"
 msgid "One"
 msgstr "Egyik"
 
-#: includes/views/html-metabox.php:128
+#: includes/views/html-metabox.php:127
 msgid "Options"
 msgstr "Beállítások"
 
@@ -1053,7 +1063,7 @@ msgstr "EU-n kívüli "
 msgid "Package"
 msgstr "Csomag"
 
-#: includes/views/html-metabox.php:145
+#: includes/views/html-metabox.php:144
 msgid "Package contents"
 msgstr "Csomag tartalma"
 
@@ -1132,7 +1142,7 @@ msgstr "Fizetési mód"
 msgid "Pick Pack Pont"
 msgstr "Pick Pack Pont"
 
-#: includes/views/html-metabox.php:141
+#: includes/views/html-metabox.php:140
 msgid "Pickup date"
 msgstr "Felvétel napja"
 
@@ -1232,7 +1242,7 @@ msgid_plural "Print %s labels"
 msgstr[0] "%s címke nyomtatása"
 msgstr[1] "%s címke nyomtatása"
 
-#: includes/class-labels.php:26 includes/class-labels.php:52
+#: includes/class-labels.php:26 includes/class-labels.php:54
 msgid "Print shipping labels"
 msgstr "Címkék nyomtatása"
 
@@ -1274,11 +1284,11 @@ msgstr "Újratöltés"
 msgid "Reload license"
 msgstr "Licenc újratöltése"
 
-#: includes/views/html-metabox.php:83
+#: includes/views/html-metabox.php:82
 msgid "Remove selected point"
 msgstr "Kiválasztott pont törlése"
 
-#: includes/views/html-metabox.php:88
+#: includes/views/html-metabox.php:87
 msgid "Replace selected point"
 msgstr "Kiválasztott pont cseréje"
 
@@ -1453,6 +1463,10 @@ msgstr "Beállítások a Sameday szolgáltatóval kapcsolatban."
 msgid "Setup wizard"
 msgstr "Telepítés varázsló"
 
+#: includes/class-labels.php:609
+msgid "Shipment"
+msgstr "Csomag"
+
 #: includes/settings-global.php:134
 msgid "Shipment tracking"
 msgstr "Csomagkövetés"
@@ -1495,27 +1509,27 @@ msgstr "%s"
 msgid "Shipping cost(net)"
 msgstr "Szállítási költség(nettó)"
 
-#: includes/class-labels.php:517
+#: includes/class-labels.php:519
 msgid "Shipping informations"
 msgstr "Szállítás és csomag"
 
-#: index.php:1193 includes/class-labels.php:619
+#: index.php:1193 includes/class-labels.php:643
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
-#: includes/views/html-metabox.php:97
+#: includes/views/html-metabox.php:96
 msgid "Shipping label"
 msgstr "Címke"
 
-#: includes/class-labels.php:276
+#: includes/class-labels.php:278
 msgid "Shipping label generated successfully."
 msgstr "Címke sikeresen létrehozva."
 
-#: includes/class-labels.php:271
+#: includes/class-labels.php:273
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr "Címke sikeresen generálva. Azonosító: %s"
 
-#: includes/class-labels.php:344
+#: includes/class-labels.php:346
 #, php-format
 msgid ""
 "Shipping label removed from the order only. You still need to remove it in "
@@ -1524,7 +1538,7 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell. Azonosító: %s"
 
-#: includes/class-labels.php:347
+#: includes/class-labels.php:349
 msgid ""
 "Shipping label removed from WooCommerce. You still need to remove it in the "
 "provider's system."
@@ -1532,11 +1546,11 @@ msgstr ""
 "A címke törölve lett a rendelésből, de a szolgáltató felületén is törölnöd "
 "kell."
 
-#: includes/class-labels.php:355
+#: includes/class-labels.php:357
 msgid "Shipping label removed successfully."
 msgstr "Címke sikeresen törölve."
 
-#: includes/class-labels.php:352
+#: includes/class-labels.php:354
 #, php-format
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr "Címke sikeresen törölve. Csomag azonosító: %s"
@@ -1578,6 +1592,7 @@ msgid "SMS text for the SMS Service (SM1)"
 msgstr "SMS szöveg az SMS Service (SM1) szolgáltatáshoz"
 
 #: includes/providers/class-posta.php:140 includes/providers/class-gls.php:199
+#: includes/providers/class-sameday.php:73
 #: includes/providers/class-foxpost.php:97
 msgid "Sticker size"
 msgstr "Címkeméret"
@@ -1669,7 +1684,7 @@ msgstr ""
 msgid "The map will show pickup points from these countries."
 msgstr "A térképen az átvételi pontok ezekben az országokban látszanak."
 
-#: includes/views/html-metabox.php:100
+#: includes/views/html-metabox.php:99
 msgid "The PDF is being downloaded"
 msgstr "A PDF letöltése folyamatban van"
 
@@ -1766,8 +1781,8 @@ msgstr "Csomag követése"
 msgid "Tracking informations"
 msgstr "Csomagkövetés"
 
-#: index.php:1191 includes/class-labels.php:615
-#: includes/views/html-metabox.php:104
+#: index.php:1191 includes/class-labels.php:639
+#: includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr "Követési szám"
 
@@ -1788,16 +1803,16 @@ msgid "Unable to create a label, check the order notes for more info"
 msgstr ""
 "Nem sikerült létrehozni a címkét. A rendelés jegyzetekben találsz több infót."
 
-#: includes/class-labels.php:248
+#: includes/class-labels.php:250
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr "Unable to create shipping label. Error code: %s"
 
-#: includes/class-import.php:680
+#: includes/class-import.php:686
 msgid "Unable to run the import tool for some reason."
 msgstr "Nem sikerült futtatni az import eszközt. "
 
-#: includes/class-labels.php:328
+#: includes/class-labels.php:330
 #, php-format
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr "Nem sikerült törölni a címkét. Hibakód: %s"
@@ -1811,10 +1826,10 @@ msgstr "Egyedi azonosító"
 #: includes/providers/class-posta.php:524
 #: includes/providers/class-posta.php:528
 #: includes/providers/class-posta.php:716
-#: includes/providers/class-sameday.php:118
-#: includes/providers/class-sameday.php:194
-#: includes/providers/class-sameday.php:201
-#: includes/providers/class-sameday.php:291
+#: includes/providers/class-sameday.php:128
+#: includes/providers/class-sameday.php:204
+#: includes/providers/class-sameday.php:211
+#: includes/providers/class-sameday.php:301
 #: includes/providers/class-foxpost.php:192
 #: includes/providers/class-foxpost.php:295
 #: includes/providers/class-foxpost.php:347
@@ -1985,7 +2000,7 @@ msgstr ""
 "Ezeket a rövidkódokat használhatod: {order_number}, {order_items}, "
 "{customer_note}"
 
-#: includes/providers/class-sameday.php:409
+#: includes/providers/class-sameday.php:419
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Nincs hozzáférésed ehhez az oldalhoz."
 

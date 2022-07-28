@@ -240,6 +240,11 @@ class VP_Woo_Pont_GLS {
 				'title' => __('SMS text for the SMS Service (SM1)', 'vp-woo-pont'),
 				'type' => 'textarea',
 				'description' => __('You can use the following shortcodes: #ParcelNr#, #COD#, #PickupDate#, #From_Name#, #ClientRef#.', 'vp-woo-pont')
+			),
+			'gls_hide_parcellocker' => array(
+				'title' => __('Hide parcel lockers', 'vp-woo-pont'),
+				'type'     => 'checkbox',
+				'description' => __('Hide GLS ParcelLockers, so customers can only order to pickup points.', 'vp-woo-pont')
 			)
 		);
 

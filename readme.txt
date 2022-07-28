@@ -2,8 +2,8 @@
 Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
-Tested up to: 6.0
-Stable tag: 1.8.7
+Tested up to: 6.0.1
+Stable tag: 1.8.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,16 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.8.8
+- Csomag adatok külön oszlopban a rendelések tálbázatban(mit lássunk menüben tudod bekapcsolni)
+- GLS-nél el lehet rejteni a térképen a csomagautomatákat
+- Állítható címkeméret Sameday esetében is
+- Ha csak csomagpontos szállítás van, a pont kiválasztása látszik a kosár oldalon is
+- Kompatibilitás megjelölése legújabb WC és WP verzióval
+
+1.8.7.1
+- Bugfix előző frissítéshezs
 
 1.8.7
 - GLS extra szolgáltatások javítás

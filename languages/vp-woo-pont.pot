@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-13 12:13+0000\n"
+"POT-Creation-Date: 2022-07-28 13:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -69,6 +69,7 @@ msgid "_85X85"
 msgstr ""
 
 #: includes/providers/class-posta.php:143
+#: includes/providers/class-sameday.php:76
 msgid "A4"
 msgstr ""
 
@@ -101,6 +102,7 @@ msgid "A5 portrait"
 msgstr ""
 
 #: includes/providers/class-posta.php:149
+#: includes/providers/class-sameday.php:77
 #: includes/providers/class-foxpost.php:102
 msgid "A6"
 msgstr ""
@@ -372,16 +374,16 @@ msgstr ""
 msgid "delete"
 msgstr ""
 
-#: includes/views/html-metabox.php:110
+#: includes/views/html-metabox.php:109
 msgid "Delete label"
 msgstr ""
 
-#: includes/views/html-metabox.php:110
+#: includes/views/html-metabox.php:109
 msgctxt "Delete label"
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/views/html-metabox.php:83
+#: includes/views/html-metabox.php:82
 msgctxt "Delete point"
 msgid "Are you sure?"
 msgstr ""
@@ -394,7 +396,7 @@ msgstr ""
 msgid "Delivery note"
 msgstr ""
 
-#: includes/views/html-metabox.php:116
+#: includes/views/html-metabox.php:115
 msgid "Delivery note ID"
 msgstr ""
 
@@ -427,7 +429,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: includes/class-labels.php:27 includes/class-labels.php:53
+#: includes/class-labels.php:27 includes/class-labels.php:55
 msgid "Download shipping labels"
 msgstr ""
 
@@ -600,11 +602,11 @@ msgstr ""
 msgid "Generate delivery note"
 msgstr ""
 
-#: includes/views/html-metabox.php:131
+#: includes/views/html-metabox.php:130
 msgid "Generate label"
 msgstr ""
 
-#: includes/views/html-metabox.php:130
+#: includes/views/html-metabox.php:129
 msgctxt "Generate label"
 msgid "Are you sure?"
 msgstr ""
@@ -613,7 +615,7 @@ msgstr ""
 msgid "Generate shipping label"
 msgstr ""
 
-#: includes/class-labels.php:25 includes/class-labels.php:51
+#: includes/class-labels.php:25 includes/class-labels.php:53
 #: includes/views/html-admin-sidebar.php:73
 msgid "Generate shipping labels"
 msgstr ""
@@ -657,6 +659,14 @@ msgstr ""
 
 #: includes/class-conditions.php:93
 msgid "greater than"
+msgstr ""
+
+#: includes/providers/class-gls.php:247
+msgid "Hide GLS ParcelLockers, so customers can only order to pickup points."
+msgstr ""
+
+#: includes/providers/class-gls.php:245
+msgid "Hide parcel lockers"
 msgstr ""
 
 #: includes/views/html-admin-points-table.php:74
@@ -801,7 +811,7 @@ msgstr ""
 msgid "Import failed or not finished yet"
 msgstr ""
 
-#: includes/class-import.php:676
+#: includes/class-import.php:682
 msgid "Import run successfully."
 msgstr ""
 
@@ -913,7 +923,7 @@ msgstr ""
 msgid "Method title"
 msgstr ""
 
-#: includes/views/html-metabox.php:52 templates/checkout/pont.php:28
+#: includes/views/html-metabox.php:51 templates/checkout/pont.php:28
 msgid "Modify"
 msgstr ""
 
@@ -963,7 +973,7 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-#: includes/views/html-metabox.php:137
+#: includes/views/html-metabox.php:136
 msgid "Number of packages"
 msgstr ""
 
@@ -981,7 +991,7 @@ msgstr ""
 msgid "One"
 msgstr ""
 
-#: includes/views/html-metabox.php:128
+#: includes/views/html-metabox.php:127
 msgid "Options"
 msgstr ""
 
@@ -1009,7 +1019,7 @@ msgstr ""
 msgid "Package"
 msgstr ""
 
-#: includes/views/html-metabox.php:145
+#: includes/views/html-metabox.php:144
 msgid "Package contents"
 msgstr ""
 
@@ -1085,7 +1095,7 @@ msgstr ""
 msgid "Pick Pack Pont"
 msgstr ""
 
-#: includes/views/html-metabox.php:141
+#: includes/views/html-metabox.php:140
 msgid "Pickup date"
 msgstr ""
 
@@ -1176,7 +1186,7 @@ msgid_plural "Print %s labels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-labels.php:26 includes/class-labels.php:52
+#: includes/class-labels.php:26 includes/class-labels.php:54
 msgid "Print shipping labels"
 msgstr ""
 
@@ -1218,11 +1228,11 @@ msgstr ""
 msgid "Reload license"
 msgstr ""
 
-#: includes/views/html-metabox.php:83
+#: includes/views/html-metabox.php:82
 msgid "Remove selected point"
 msgstr ""
 
-#: includes/views/html-metabox.php:88
+#: includes/views/html-metabox.php:87
 msgid "Replace selected point"
 msgstr ""
 
@@ -1389,6 +1399,10 @@ msgstr ""
 msgid "Setup wizard"
 msgstr ""
 
+#: includes/class-labels.php:609
+msgid "Shipment"
+msgstr ""
+
 #: includes/settings-global.php:134
 msgid "Shipment tracking"
 msgstr ""
@@ -1431,44 +1445,44 @@ msgstr ""
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:517
+#: includes/class-labels.php:519
 msgid "Shipping informations"
 msgstr ""
 
-#: index.php:1193 includes/class-labels.php:619
+#: index.php:1193 includes/class-labels.php:643
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
-#: includes/views/html-metabox.php:97
+#: includes/views/html-metabox.php:96
 msgid "Shipping label"
 msgstr ""
 
-#: includes/class-labels.php:276
+#: includes/class-labels.php:278
 msgid "Shipping label generated successfully."
 msgstr ""
 
-#: includes/class-labels.php:271
+#: includes/class-labels.php:273
 #, php-format
 msgid "Shipping label generated successfully. ID number: %s"
 msgstr ""
 
-#: includes/class-labels.php:344
+#: includes/class-labels.php:346
 #, php-format
 msgid ""
 "Shipping label removed from the order only. You still need to remove it in "
 "the provider's system. ID number: %s"
 msgstr ""
 
-#: includes/class-labels.php:347
+#: includes/class-labels.php:349
 msgid ""
 "Shipping label removed from WooCommerce. You still need to remove it in the "
 "provider's system."
 msgstr ""
 
-#: includes/class-labels.php:355
+#: includes/class-labels.php:357
 msgid "Shipping label removed successfully."
 msgstr ""
 
-#: includes/class-labels.php:352
+#: includes/class-labels.php:354
 #, php-format
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr ""
@@ -1510,6 +1524,7 @@ msgid "SMS text for the SMS Service (SM1)"
 msgstr ""
 
 #: includes/providers/class-posta.php:140 includes/providers/class-gls.php:199
+#: includes/providers/class-sameday.php:73
 #: includes/providers/class-foxpost.php:97
 msgid "Sticker size"
 msgstr ""
@@ -1592,7 +1607,7 @@ msgstr ""
 msgid "The map will show pickup points from these countries."
 msgstr ""
 
-#: includes/views/html-metabox.php:100
+#: includes/views/html-metabox.php:99
 msgid "The PDF is being downloaded"
 msgstr ""
 
@@ -1675,8 +1690,8 @@ msgstr ""
 msgid "Tracking informations"
 msgstr ""
 
-#: index.php:1191 includes/class-labels.php:615
-#: includes/views/html-metabox.php:104
+#: index.php:1191 includes/class-labels.php:639
+#: includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr ""
 
@@ -1696,16 +1711,16 @@ msgstr ""
 msgid "Unable to create a label, check the order notes for more info"
 msgstr ""
 
-#: includes/class-labels.php:248
+#: includes/class-labels.php:250
 #, php-format
 msgid "Unable to create shipping label. Error code: %s"
 msgstr ""
 
-#: includes/class-import.php:680
+#: includes/class-import.php:686
 msgid "Unable to run the import tool for some reason."
 msgstr ""
 
-#: includes/class-labels.php:328
+#: includes/class-labels.php:330
 #, php-format
 msgid "Unable to void the shipping label. Error code: %s"
 msgstr ""
@@ -1719,10 +1734,10 @@ msgstr ""
 #: includes/providers/class-posta.php:524
 #: includes/providers/class-posta.php:528
 #: includes/providers/class-posta.php:716
-#: includes/providers/class-sameday.php:118
-#: includes/providers/class-sameday.php:194
-#: includes/providers/class-sameday.php:201
-#: includes/providers/class-sameday.php:291
+#: includes/providers/class-sameday.php:128
+#: includes/providers/class-sameday.php:204
+#: includes/providers/class-sameday.php:211
+#: includes/providers/class-sameday.php:301
 #: includes/providers/class-foxpost.php:192
 #: includes/providers/class-foxpost.php:295
 #: includes/providers/class-foxpost.php:347
@@ -1875,7 +1890,7 @@ msgid ""
 "{customer_note}"
 msgstr ""
 
-#: includes/providers/class-sameday.php:409
+#: includes/providers/class-sameday.php:419
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
