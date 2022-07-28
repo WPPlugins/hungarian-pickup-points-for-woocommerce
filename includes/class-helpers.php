@@ -538,6 +538,17 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 			}
 
+			//For Sameday
+			if($provider == 'sameday') {
+				//Portrait with 4 labels on a grid
+				if($label_size == 'A6 on A4') {
+					$positions['sections'] = 4;
+					$positions['format'] = 'A4';
+					$positions['x'] = array(0, 105, 0, 105);
+					$positions['y'] = array(0, 0, 148, 148);
+				}
+			}
+
 			//For Foxpost
 			if($provider == 'dpd') {
 
