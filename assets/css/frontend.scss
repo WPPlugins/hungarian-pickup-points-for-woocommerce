@@ -155,6 +155,10 @@ body.vp-woo-pont-modal-visible {
 
 			}
 
+			&-field::-webkit-input-placeholder {
+				color: var(--vp-woo-pont-text-color) !important;
+			}
+
 			&-field[type="text"] {
 				border: none;
 				margin: 0;
@@ -164,10 +168,15 @@ body.vp-woo-pont-modal-visible {
 				outline: none;
 				background: none;
 				height: auto;
+				color: var(--vp-woo-pont-text-color) !important;
 
 				@include respond(mobile) {
 					font-size: 16px;
 					padding-left: 54px;
+				}
+
+				&::-webkit-input-placeholder {
+					color: var(--vp-woo-pont-text-color) !important;
 				}
 
 				&:hover,
@@ -317,6 +326,10 @@ body.vp-woo-pont-modal-visible {
 						font-style: normal;
 						font-size: var(--vp-woo-pont-price-font-size);
 						color: var(--vp-woo-pont-price-color);
+
+						.amount {
+							color: var(--vp-woo-pont-price-color) !important;
+						}
 					}
 				}
 			}
@@ -339,6 +352,8 @@ body.vp-woo-pont-modal-visible {
 			p {
 				font-size: var(--vp-woo-pont-text-font-size);
 				color: var(--vp-woo-pont-text-color);
+				margin: 0;
+				padding: 0;
 			}
 
 			.no-search-result & {
@@ -430,6 +445,10 @@ body.vp-woo-pont-modal-visible {
 					em {
 						font-style: normal;
 						color: var(--vp-woo-pont-price-color);
+
+						.amount {
+							color: var(--vp-woo-pont-price-color) !important;
+						}
 					}
 
 				}
@@ -446,6 +465,111 @@ body.vp-woo-pont-modal-visible {
 
 						&:empty {
 							display: none;
+						}
+					}
+				}
+
+				&-cod {
+					display: none;
+					font-size: var(--vp-woo-pont-text-font-size);
+					line-height: 1.6;
+					color: var(--vp-woo-pont-text-color);
+					padding: 5px 0 0 34px;
+
+					.selected & {
+						&.show {
+							display: block;
+						}
+					}
+				}
+
+				&-open-hours {
+					display: none;
+					font-size: var(--vp-woo-pont-text-font-size);
+					line-height: 1.6;
+					color: var(--vp-woo-pont-text-color);
+					padding: 5px 0 0 34px;
+
+					.selected & {
+						&.has-hours {
+							display: block;
+						}
+
+						&.open {
+							a.open-hours-toggle .icon-chevron {
+								transform: rotate(180deg);
+							}
+
+							ul li {
+								display: flex;
+							}
+						}
+					}
+
+					a.open-hours-toggle {
+						color: var(--vp-woo-pont-primary-color);
+						font-weight: bold;
+						display: flex;
+						text-decoration: none;
+						outline: none;
+
+						&:hover,
+						&:active,
+						&:focus {
+							outline: none;
+							background: none;
+						}
+
+						.icon-chevron {
+							box-sizing: border-box;
+							position: relative;
+							display: block;
+							transform: scale(var(--ggs,1));
+							width: 22px;
+							height: 22px;
+							border: 2px solid transparent;
+							border-radius: 100px;
+							margin-left: 5px;
+
+							&:after {
+								content: "";
+								display: block;
+								box-sizing: border-box;
+								position: absolute;
+								width: 10px;
+								height: 10px;
+								border-bottom: 2px solid var(--vp-woo-pont-primary-color);
+								border-right: 2px solid var(--vp-woo-pont-primary-color);
+								transform: rotate(45deg);
+								left: 4px;
+								top: 2px
+							}
+						}
+
+					}
+
+					ul {
+						margin: 0;
+						padding: 0;
+						list-style-type: none;
+
+						li {
+							display: none;
+							margin: 0;
+							padding: 0;
+							list-style-type: none;
+
+							&.today {
+								display: flex;
+							}
+
+							.day {
+								width: 40%;
+							}
+
+							.value {
+								font-style: normal;
+							}
 						}
 					}
 				}

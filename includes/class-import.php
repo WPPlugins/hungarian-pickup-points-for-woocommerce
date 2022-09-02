@@ -7,7 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 	class VP_Woo_Pont_Import_Database {
-	private static $pont_types = array('foxpost', 'postapont', 'packeta', 'sprinter', 'expressone', 'gls', 'dpd', 'sameday');
+		private static $pont_types = array('foxpost', 'postapont', 'packeta', 'sprinter', 'expressone', 'gls', 'dpd', 'sameday');
+		private static $skip_check = false;
 
 		public static function init() {
 
@@ -115,7 +116,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			$body = wp_remote_retrieve_body( $request );
 
 			//Try to convert into json
-			$json = json_decode( $body );
+			$json = json_decode( $body, true );
 
 			//Check if json exists
 			if($json === null) {
@@ -124,19 +125,38 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Create a new json
 			$results = array();
+			$open_days = array('hetfo', 'kedd', 'szerda', 'csutortok', 'pentek', 'szombat', 'vasarnap');
 
 			//Simplify json, so its smaller to store, faster to load
 			foreach ($json as $foxpost) {
 				$result = array(
-					'id' => $foxpost->place_id,
-					'lat' => number_format($foxpost->geolat, 5, '.', ''),
-					'lon' => number_format($foxpost->geolng, 5, '.', ''),
-					'name' => $foxpost->name,
-					'zip' => $foxpost->zip,
-					'addr' => $foxpost->street,
-					'city' => $foxpost->city,
-					'comment' => $foxpost->findme
+					'id' => $foxpost['place_id'],
+					'lat' => number_format($foxpost['geolat'], 5, '.', ''),
+					'lon' => number_format($foxpost['geolng'], 5, '.', ''),
+					'name' => $foxpost['name'],
+					'zip' => $foxpost['zip'],
+					'addr' => $foxpost['street'],
+					'city' => $foxpost['city'],
+					'comment' => $foxpost['findme']
 				);
+
+				//Open hours
+				if(isset($foxpost['open'])) {
+					$result['hours'] = array();
+					foreach ($open_days as $day => $day_name) {
+						if(isset($foxpost['open'][$day_name])) {
+							$result['hours'][$day+1] = $foxpost['open'][$day_name];
+						}
+					}
+				}
+
+				//Check if its the same all week(so the json is smaller)
+				$open_days_count = array_unique($result['hours']);
+				if(count($result['hours']) == 7 && count($open_days_count) == 1) {
+					$times = $result['hours'][1];
+					$result['hours'] = $times;
+				}
+
 				$results[] = $result;
 			}
 
@@ -183,6 +203,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Create a new json
 			$results = array();
+			$open_days = array('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday');
 
 			//For
 			if(in_array('HU', $enabled_countries) || in_array('RO', $enabled_countries) || in_array('SK', $enabled_countries) || in_array('CZ', $enabled_countries)) {
@@ -198,7 +219,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				$body = file_get_contents($file_branch);
 
 				//Try to convert into json
-				$json = json_decode( $body );
+				$json = json_decode( $body, true );
 
 				//Check if json exists
 				if($json === null) {
@@ -206,29 +227,46 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				}
 
 				//Simplify json, so its smaller to store, faster to load
-				foreach ($json->data as $place) {
+				foreach ($json['data'] as $place) {
 
 					//For now, only hungarian points
-					if(in_array(strtoupper($place->country), $enabled_countries) && $place->status->statusId == '1') {
+					if(in_array(strtoupper($place['country']), $enabled_countries) && $place['status']['statusId'] == '1') {
 
 						//Check if we need to skip Z-Box
-						if($skip_zbox && strpos($place->place, 'Z-BOX') !== false) {
+						if($skip_zbox && strpos($place['place'], 'Z-BOX') !== false) {
 							continue;
 						}
 
 						$result = array(
-							'id' => $place->id,
-							'lat' => number_format($place->latitude, 5, '.', ''),
-							'lon' => number_format($place->longitude, 5, '.', ''),
-							'name' => $place->place,
-							'zip' => $place->zip,
-							'addr' => $place->street,
-							'city' => $place->city,
-							'country' => strtoupper($place->country)
+							'id' => $place['id'],
+							'lat' => number_format($place['latitude'], 5, '.', ''),
+							'lon' => number_format($place['longitude'], 5, '.', ''),
+							'name' => $place['place'],
+							'zip' => $place['zip'],
+							'addr' => $place['street'],
+							'city' => $place['city'],
+							'country' => strtoupper($place['country'])
 						);
 
-						if(isset($place->directions) && $place->directions != new stdClass()) {
-							$result['comment'] = wp_strip_all_tags($place->directions);
+						if(isset($place['directions']) && !empty($place['directions'])) {
+							$result['comment'] = wp_strip_all_tags($place['directions']);
+						}
+
+						//Open hours
+						if(isset($place['openingHours'])) {
+							$result['hours'] = array();
+							foreach ($open_days as $day => $day_name) {
+								if(isset($place['openingHours']['regular'][$day_name])) {
+									$result['hours'][$day+1] = $place['openingHours']['regular'][$day_name];
+								}
+							}
+						}
+
+						//Check if its the same all week(so the json is smaller)
+						$open_days_count = array_unique($result['hours']);
+						if(count($result['hours']) == 7 && count($open_days_count) == 1) {
+							$times = $result['hours'][1];
+							$result['hours'] = $times;
 						}
 
 						$results[] = $result;
@@ -359,6 +397,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Create a new json
 			$results = array();
+			$open_days = array('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday');
 
 			//Simplify json, so its smaller to store, faster to load
 			foreach ($json as $place) {
@@ -376,6 +415,27 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 				if($place['description']) {
 					$result['comment'] = $place['description'];
+				}
+
+				//Open hours
+				if(isset($place['openTimes'])) {
+					$result['hours'] = array();
+					foreach ($open_days as $day => $day_name) {
+						if(isset($place['openTimes'][$day_name])) {
+							if($place['openTimes'][$day_name]['isOpen'] == 'true') {
+								$result['hours'][$day+1] = $place['openTimes'][$day_name]['from'].' - '.$place['openTimes'][$day_name]['to'];
+							} else {
+								$result['hours'][$day+1] = false;
+							}
+						}
+					}
+				}
+
+				//Check if its 0-24 all week(so the json is smaller)
+				$open_days_count = array_unique($result['hours']);
+				if(count($result['hours']) == 7 && count($open_days_count) == 1) {
+					$times = $result['hours'][1];
+					$result['hours'] = $times;
 				}
 
 				$results[] = $result;
@@ -484,8 +544,27 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 					'city' => $place['contact']['city']
 				);
 
+				//Comment about the place
 				if($place['description']) {
 					$result['comment'] = $place['description'];
+				}
+
+				//Open hours
+				if(isset($place['hours']) && count($place['hours']) > 0) {
+					$result['hours'] = array();
+					foreach ($place['hours'] as $hour) {
+						$day = $hour[0];
+						$start = $hour[1];
+						$end = $hour[2];
+						$result['hours'][$day] = $start.' - '.$end;
+					}
+
+					//Check if its 0-24 all week(so the json is smaller)
+					$open_days_count = array_unique($result['hours']);
+					if(count($result['hours']) == 7 && count($open_days_count) == 1) {
+						$times = $result['hours'][1];
+						$result['hours'] = $times;
+					}
 				}
 
 				$results[] = $result;
@@ -559,6 +638,38 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 					'city' => $place['city']
 				);
 
+				$open_hours = array_chunk(explode('-', $place['open_hours']), 4);
+
+				//Open hours
+				if(count($open_hours) > 0) {
+					$result['hours'] = array();
+					foreach ($open_hours as $day => $hours) {
+
+						$times = array();
+						foreach($hours as $hour) {
+							if($hour != '00:00') {
+								$times[] = $hour;
+							}
+						}
+
+						$times = array_diff($times, array_diff_assoc($times, array_unique($times)));
+
+						if(count($times) > 0){
+							$result['hours'][$day+1] = implode(' - ', $times);
+						} else {
+							$result['hours'][$day+1] = '-';
+						}
+
+					}
+
+					//Check if its 0-24 all week(so the json is smaller)
+					$open_days_count = array_unique($result['hours']);
+					if(count($result['hours']) == 7 && count($open_days_count) == 1) {
+						$times = $result['hours'][1];
+						$result['hours'] = $times;
+					}
+				}
+
 				$results[] = $result;
 			}
 
@@ -627,8 +738,25 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 					'name' => $easybox['name'],
 					'zip' => $easybox['postalCode'],
 					'addr' => $easybox['address'],
-					'city' => $easybox['city']
+					'city' => $easybox['city'],
+					'cod' => ($easybox['supportedPayment'] == 1)
 				);
+
+				//Open hours
+				if(isset($easybox['schedule']) && count($easybox['schedule']) > 0) {
+					$result['hours'] = array();
+					foreach ($easybox['schedule'] as $day) {
+						$result['hours'][$day['day']] = $day['openingHour'].' - '.$day['closingHour'];
+					}
+
+					//Check if its 0-24 all week(so the json is smaller)
+					$open_days_count = array_unique($result['hours']);
+					if(count($result['hours']) == 7 && count($open_days_count) == 1) {
+						$times = $result['hours'][1];
+						$result['hours'] = $times;
+					}
+				}
+
 				$results[] = $result;
 			}
 
@@ -670,6 +798,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			//Get provider id
 			$pont_type = sanitize_text_field($_POST['provider']);
 
+			//Skip sync check
+			self::$skip_check = true;
+
 			//Try to run the import
 			$import = call_user_func(array(__CLASS__, 'get_'.$pont_type.'_json'));
 
@@ -690,6 +821,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 		}
 
 		public static function check_if_sync_needed($provider) {
+			if(self::$skip_check) {
+				return true;
+			}
 
 			//Get saved value
 			$saved_file = get_option('_vp_woo_pont_file_'.$provider);

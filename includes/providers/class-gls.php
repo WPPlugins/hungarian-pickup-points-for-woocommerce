@@ -9,6 +9,7 @@ class VP_Woo_Pont_GLS {
 	protected $api_password = '';
 	protected $api_client_number = '';
 	public $package_statuses = array();
+	public $extra_services = array();
 
 	public function __construct() {
 		$this->api_username = VP_Woo_Pont_Helpers::get_option('gls_username');
@@ -113,6 +114,14 @@ class VP_Woo_Pont_GLS {
 			"99" => "Consignee contacted Email delivery notification"
 		);
 
+		$this->extra_services = array(
+			'CS1' => __('Contact Service (CS1)', 'vp-woo-pont'),
+			'FDS' => __('FlexDelivery Service (FDS)', 'vp-woo-pont'),
+			'FSS' => __('FlexDelivery SMS Service (FSS)', 'vp-woo-pont'),
+			'SM2' => __('Preadvice Service (SM2)', 'vp-woo-pont'),
+			'SM1' => __('SMS Service (SM1)', 'vp-woo-pont'),
+		);
+
 	}
 
 	public function get_settings($settings) {
@@ -215,26 +224,14 @@ class VP_Woo_Pont_GLS {
 				'title' => __( 'Enabled services for home delivery', 'vp-woo-pont' ),
 				'class' => 'wc-enhanced-select',
 				'default' => array(),
-				'options' => array(
-					'CS1' => __('Contact Service (CS1)', 'vp-woo-pont'),
-					'FDS' => __('FlexDelivery Service (FDS)', 'vp-woo-pont'),
-					'FSS' => __('FlexDelivery SMS Service (FSS)', 'vp-woo-pont'),
-					'SM2' => __('Preadvice Service (SM2)', 'vp-woo-pont'),
-					'SM1' => __('SMS Service (SM1)', 'vp-woo-pont'),
-				)
+				'options' => $this->extra_services
 			),
 			'gls_extra_services_points' => array(
 				'type' => 'multiselect',
 				'title' => __( 'Enabled services for point delivery', 'vp-woo-pont' ),
 				'class' => 'wc-enhanced-select',
 				'default' => array(),
-				'options' => array(
-					'CS1' => __('Contact Service (CS1)', 'vp-woo-pont'),
-					'FDS' => __('FlexDelivery Service (FDS)', 'vp-woo-pont'),
-					'FSS' => __('FlexDelivery SMS Service (FSS)', 'vp-woo-pont'),
-					'SM2' => __('Preadvice Service (SM2)', 'vp-woo-pont'),
-					'SM1' => __('SMS Service (SM1)', 'vp-woo-pont'),
-				)
+				'options' => $this->extra_services
 			),
 			'gls_sm1_text' => array(
 				'title' => __('SMS text for the SMS Service (SM1)', 'vp-woo-pont'),
@@ -322,8 +319,17 @@ class VP_Woo_Pont_GLS {
 			$enabled_services = VP_Woo_Pont_Helpers::get_option('gls_extra_services_points', array());
 		}
 
+		//If manually generated, use submitted services instead
+		if(isset($data['options']) && isset($data['options']['extra_services'])) {
+			$enabled_services = $data['options']['extra_services'];
+		}
+
 		foreach ($enabled_services as $service_id) {
 			$value = false;
+
+			if($service_id == 'CS1' && $order->get_shipping_country() != 'HU') {
+				continue;
+			}
 
 			if($service_id == 'CS1') {
 				$value = $data['customer']['phone'];

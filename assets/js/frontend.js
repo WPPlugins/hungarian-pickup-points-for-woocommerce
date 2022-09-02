@@ -39,8 +39,8 @@ jQuery(document).ready(function($) {
 			//Move zoom controls to bottom right
 			this.$map.zoomControl.setPosition('bottomright');
 
-			//Create cluster layer
-			this.markerClusters = new L.MarkerClusterGroup({
+			//Get default parameters for markerClusters
+			var markerClusterParams = {
 			  spiderfyOnMaxZoom: true,
 			  showCoverageOnHover: false,
 			  zoomToBoundsOnClick: true,
@@ -48,7 +48,15 @@ jQuery(document).ready(function($) {
 				removeOutsideVisibleBounds: true,
 				chunkedLoading: true,
 				maxClusterRadius: 100
-			});
+			};
+
+			//If custom parameters set
+			if(vp_woo_pont_frontend_params.markerClusterParams) {
+				markerClusterParams = vp_woo_pont_frontend_params.markerClusterParams;
+			}
+
+			//Create cluster layer
+			this.markerClusters = new L.MarkerClusterGroup(markerClusterParams);
 
 			//Initialize search engine, which will search for name, city, zip code and address
 			this.search = new JsSearch.Search('name');
@@ -184,6 +192,12 @@ jQuery(document).ready(function($) {
 				});
 			}
 
+			//Toggle open hours in the sidebar
+			this.$list.on( 'click', '.vp-woo-pont-modal-sidebar-result .open-hours', this.toggle_open_hours );
+
+		},
+		toggle_open_hours: function() {
+			$(this).toggleClass('open');
 		},
 		on_shipping_method_change: function() {
 			var method = $(this).val();
@@ -217,7 +231,7 @@ jQuery(document).ready(function($) {
 				window.location.reload();
 			}
 
-			if(!$('.vp-woo-pont-review-order-selected').length && vp_woo_pont_frontend.method_changed) {
+			if(!$('.vp-woo-pont-review-order-selected').length && vp_woo_pont_frontend.method_changed && vp_woo_pont_frontend_params.show_on_change) {
 				$('#vp-woo-pont-show-map').trigger('click');
 			}
 		},
@@ -278,12 +292,21 @@ jQuery(document).ready(function($) {
 			//Center map
 			this.geolocate();
 
-			//Load image layers and set attribution
-			L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			//Get default parameters
+			var mapParameters = {
 				maxZoom: 19,
 				attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-				detectRetina: true
-			}).addTo(this.$map);
+				detectRetina: true,
+				tileLayer: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+			};
+
+			//Check if custom params set
+			if(vp_woo_pont_frontend_params.mapParameters) {
+				mapParameters = vp_woo_pont_frontend_params.mapParameters;
+			}
+
+			//Load image layers and set attribution
+			L.tileLayer(mapParameters.tileLayer, mapParameters).addTo(this.$map);
 
 			//Setup markers
 			vp_woo_pont_frontend.markerClusters.addTo(vp_woo_pont_frontend.$map);
@@ -338,6 +361,7 @@ jQuery(document).ready(function($) {
 			return data;
 		},
 		process_provider: function(provider, data) {
+			var allDocuments = [];
 
 			//Loop through json results and create a marker on the map
 			for (var i = 0; i < data.length; i++) {
@@ -358,17 +382,16 @@ jQuery(document).ready(function($) {
 					if(vp_woo_pont_frontend.groups[provider+'_'+a.group]) {
 						marker.setIcon(vp_woo_pont_frontend.markerIcons[a.provider]);
 						marker.addTo(vp_woo_pont_frontend.groups[provider+'_'+a.group]);
-						vp_woo_pont_frontend.search.addDocument(a);
+						allDocuments.push(a);
 					}
 				} else {
 					a.provider = provider
 					if(vp_woo_pont_frontend.groups[provider]) {
 						marker.setIcon(vp_woo_pont_frontend.markerIcons[provider]);
 						marker.addTo(vp_woo_pont_frontend.groups[provider]);
-						vp_woo_pont_frontend.search.addDocument(a);
+						allDocuments.push(a);
 					}
 				}
-
 			}
 
 			//Add the group to the map
@@ -382,6 +405,9 @@ jQuery(document).ready(function($) {
 					vp_woo_pont_frontend.groups[provider].addTo(vp_woo_pont_frontend.$map);
 				}
 			}
+
+			//Setup search
+			vp_woo_pont_frontend.search.addDocuments(allDocuments);
 
 		},
 		toggle_layers: function() {
@@ -408,6 +434,9 @@ jQuery(document).ready(function($) {
 
 			//Loop throguh providers and create list items
 			Object.keys(providers).forEach(function(provider_id){
+				if(provider_id.indexOf('_') !== -1) {
+					return;
+				}
 				var provider = providers[provider_id];
 				var cost = provider.formatted_net;
 				if(vp_woo_pont_frontend_params.prices_including_tax) cost = provider.formatted_gross
@@ -488,28 +517,56 @@ jQuery(document).ready(function($) {
 				//Add results one by one
 				//// TODO: do this with vanilla js, so its a lit faster
 				search_results.forEach(function(result){
-					vp_woo_pont_frontend.add_to_sidebar(result, result.provider, 'teszt');
+					vp_woo_pont_frontend.add_to_sidebar(result, result.provider);
 				});
 
 			}
 		},
 		add_to_sidebar(item, provider) {
 
-			//// TODO: do this with vanilla js, so its a lit faster
+			//// TODO: do this with vanilla js, so its a little faster
 			var list_item = $('#vp-woo-pont-modal-list-item-sample').clone();
+			var provider_price = vp_woo_pont_frontend.providers[provider];
+
+			//Change price for packeta
+			if(provider == 'packeta' && item.country && vp_woo_pont_frontend.providers[provider+'_'+item.country]) {
+				provider_price = vp_woo_pont_frontend.providers[provider+'_'+item.country]
+			}
+
 			list_item.removeAttr('id');
 			list_item.find('.name').text(item.name);
 			list_item.find('.addr').text(item.addr+', '+item.zip+' '+item.city);
 			if(vp_woo_pont_frontend_params.prices_including_tax) {
-				list_item.find('.cost').html(vp_woo_pont_frontend.providers[provider].formatted_gross);
+				list_item.find('.cost').html(provider_price.formatted_gross);
 			} else {
-				list_item.find('.cost').html(vp_woo_pont_frontend.providers[provider].formatted_net);
+				list_item.find('.cost').html(provider_price.formatted_net);
 			}
+
 			list_item.find('.comment').text(item.comment);
 			list_item.attr('data-provider', provider);
 			list_item.attr('data-id', item.id);
 			list_item.attr('data-marker-id', item.marker_id);
 			list_item.find('.icon').addClass('vp-woo-pont-provider-icon-'+provider);
+			if(item.hasOwnProperty('cod') && !item.cod) {
+				list_item.find('.cod-notice').addClass("show");
+			}
+
+			//Setup opening hours
+			if(vp_woo_pont_frontend_params.open_hours && item.hours) {
+				if(typeof item.hours === 'string') {
+					list_item.find('.open-hours .value').text(item.hours);
+				} else {
+					for (var key in item.hours) {
+						var index = key-1;
+						if (item.hours.hasOwnProperty(key)) {
+							if(item.hours[key]) {
+								list_item.find('.open-hours li:eq('+index+') .value').text(item.hours[key]);
+							}
+						}
+					}
+				}
+				list_item.find('.open-hours').addClass('has-hours');
+			}
 
 			//Check if need to be selected
 			var selected = false;
@@ -697,6 +754,7 @@ jQuery(document).ready(function($) {
 		},
 		geolocate: function() {
 			var selected_postcode = $('#billing_postcode').val();
+			var selected_country = $('#billing_country').val();
 			var selected_state = '';
 			if(selected_postcode) {
 				selected_postcode = parseInt(selected_postcode);
@@ -708,11 +766,25 @@ jQuery(document).ready(function($) {
 				});
 			}
 
+			console.log(selected_state);
+			console.log(selected_country);
+			console.log(vp_woo_pont_country_coordinates);
+
+
 			if(selected_state && vp_woo_pont_state_coordinates[selected_state] !== undefined) {
 				var selected_state_coordinates = vp_woo_pont_state_coordinates[selected_state];
 				vp_woo_pont_frontend.$map.setView(selected_state_coordinates, 10);
 			} else {
-				vp_woo_pont_frontend.$map.setView(vp_woo_pont_frontend_params.default_center_position, 8);
+
+				var default_center_position = vp_woo_pont_frontend_params.default_center_position;
+
+				//Center billing country
+				if(selected_country && vp_woo_pont_country_coordinates[selected_country] !== undefined) {
+					default_center_position = vp_woo_pont_country_coordinates[selected_country];
+					console.log(default_center_position);
+				}
+
+				vp_woo_pont_frontend.$map.setView(default_center_position, 8);
 			}
 		},
 		isiOS: function() {

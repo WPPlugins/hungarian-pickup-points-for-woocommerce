@@ -121,7 +121,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Admin_Notices', false ) ) :
 
 		//If we have just installed, show a welcome message
 		public static function display_welcome_notice() {
-			include( dirname( __FILE__ ) . '/views/html-notice-welcome.php' );
+			//include( dirname( __FILE__ ) . '/views/html-notice-welcome.php' );
 		}
 
 		//If we have just installed, show a welcome message

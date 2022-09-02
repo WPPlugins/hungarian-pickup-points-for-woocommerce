@@ -136,7 +136,8 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 				$prices[$pricing_id] = array(
 					'cost' => (float)$cost,
 					'conditional' => false,
-					'providers' => array()
+					'providers' => array(),
+					'countries' => array()
 				);
 
 				//If theres conditions to setup
@@ -163,6 +164,14 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 				if($providers) {
 					foreach ($pricing['providers'] as $provider) {
 						$prices[$pricing_id]['providers'][] = $provider;
+					}
+				}
+
+				//Save countries
+				$countries = (isset($pricing['countries']) && count($pricing['countries']) > 0);
+				if($countries) {
+					foreach ($pricing['countries'] as $country) {
+						$prices[$pricing_id]['countries'][] = $country;
 					}
 				}
 

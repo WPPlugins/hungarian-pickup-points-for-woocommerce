@@ -140,6 +140,24 @@ if(!$order->get_meta('_vp_woo_pont_point_id')) {
 					<label for="vp_woo_pont_pickup_date"><?php esc_html_e('Pickup date','vp-woo-pont'); ?></label>
 					<input type="text" class="date-picker" id="vp_woo_pont_pickup_date" maxlength="10" value="" pattern="[0-9]{4}-(0[1-9]|1[012])-(0[1-9]|1[0-9]|2[0-9]|3[01])">
 				</li>
+				<li data-providers="[gls]">
+					<label><?php esc_html_e('Extra services','vp-woo-pont'); ?></label>
+					<ul>
+						<?php foreach (VP_Woo_Pont()->providers['gls']->extra_services as $service_id => $service): ?>
+							<?php
+							$checked = false;
+							$saved_options_field = ($order->get_meta('_vp_woo_pont_point_id')) ? 'gls_extra_services_points' : 'gls_extra_services';
+							$saved_options = VP_Woo_Pont_Helpers::get_option($saved_options_field);
+							?>
+							<li>
+								<label for="vp_woo_pont_extra_service_<?php echo esc_attr($service_id); ?>">
+									<input type="checkbox" name="vp_woo_pont_extra_services" id="vp_woo_pont_extra_service_<?php echo esc_attr($service_id); ?>" value="<?php echo esc_attr($service_id); ?>" <?php checked(in_array($service_id, $saved_options)); ?> />
+									<span><?php echo esc_html($service); ?></span>
+								</label>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</li>
 				<li>
 					<label for="vp_woo_pont_package_contents"><?php esc_html_e('Package contents','vp-woo-pont'); ?></label>
 					<input type="text" id="vp_woo_pont_package_contents" value="<?php echo VP_Woo_Pont()->labels->get_package_contents_label(array('order' => $order), $provider_id); ?>">

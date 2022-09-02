@@ -14,7 +14,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		public $bulk_actions = array();
 		public $supported_providers = array('foxpost', 'packeta', 'gls', 'postapont_10', 'postapont_20', 'postapont_30', 'postapont_50', 'postapont_70', 'posta', 'dpd', 'sameday');
 		public $supports_bulk_printing = array();
-		public $supports_merged_printing = array('foxpost', 'packeta', 'gls', 'dpd');
+		public $supports_merged_printing = array('foxpost', 'packeta', 'gls', 'dpd', 'sameday');
 
 		public function __construct() {
 
@@ -459,12 +459,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			$package_count = 1;
 			$pickup_date = '';
 			$package_contents = '';
+			$extra_services = array();
 			if(isset($_POST['package_count'])) $package_count = sanitize_text_field($_POST['package_count']);
 			if(isset($_POST['pickup_date'])) $pickup_date = sanitize_text_field($_POST['pickup_date']);
-			if(isset($_POST['package_contents'])) $package_contents = sanitize_text_field($_POST['package_contents']);
+			if(isset($_POST['extra_services'])) $extra_services = array_map( 'sanitize_text_field', $_POST['extra_services'] );
 			$data['options']['package_count'] = intval($package_count);
 			$data['options']['pickup_date'] = $pickup_date;
 			$data['options']['package_contents'] = $package_contents;
+			$data['options']['extra_services'] = $extra_services;
 
 			return apply_filters('vp_woo_pont_prepare_label_data', $data, $order);
 		}
@@ -809,7 +811,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 						//Setup mpdf
 						$pdf_path = $bulk_pdf_file['path'];
-						$mpdf = new \Mpdf\Mpdf(array('mode' => 'c', 'format' => $sticker_parameters['format']));
+						$mpdf = new \Mpdf\Mpdf(array('mode' => 'c', 'format' => $sticker_parameters['format'], 'tempDir' => $bulk_pdf_file['filedir']));
 						$page_count = $mpdf->setSourceFile($pdf_path);
 						$processed = 0;
 

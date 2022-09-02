@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
 Tested up to: 6.0.1
-Stable tag: 1.8.8.1
+Stable tag: 1.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,8 +49,25 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 
 == Changelog ==
 
-1.8.8.1
-- Sameday csoportos címkenyomtatásnál 4 A6-os címkét 1 lapra rak
+1.9
+- Packeta árazásnál lehet beállítani külön árakat országok szerint
+- Manuális címkegeneráláskor lehet választani egyedi extra szolgáltatásokat GLS esetében
+- CS1 szolgáltatás kikapcsolása GLS esetében külföldi címeknél
+- Ha nagyon sok pont van a térképen, picivel gyorsabban tölt be(kb 25-30%-al)
+- Testreszabás menüben ki lehet kapcsolni, hogy a térkép automatikusan megjelenjen a szállítási mód kiválasztásakor
+- A vp_woo_pont_frontend_params filterrel lehet módosítani a Leaflet paramétereket is
+- Packeta esetében ha külföldi számlázási ország lett kiválasztva és a térképen van az adott országból csomagpont, akkor a térképet az adott ország fölé pozícionálja
+- Leaflet.js frissítve
+- Fordítási hiányosságok javítása
+- mPDF hibajavítás
+
+1.8.9
+- Nyitvatartási idő megjelenítése a térképen(opcionális, a testreszabás menüben tudod bekapcsolni, foxpost, packeta, sprinter, gls, dpd és sameday esetében)
+- Sameday esetében kiírja, ha utánvétes fizetési mód nem érhető el a kiválasztott csomagponton(és nem is engedi elküldeni a rendelést)
+- Sameday több címke nyomtatása egy lapra opció
+
+1.8.8.3
+- Sameday Hibajavítások
 
 1.8.8
 - Csomag adatok külön oszlopban a rendelések tálbázatban(mit lássunk menüben tudod bekapcsolni)

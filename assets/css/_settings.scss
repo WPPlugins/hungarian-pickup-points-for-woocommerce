@@ -641,7 +641,8 @@
 
 		}
 
-		&-points {
+		&-points,
+		&-countries {
 			padding: 20px 0 1px 20px;
 
 			ul {
@@ -652,6 +653,10 @@
 					margin: 0 20px 10px 0;
 				}
 			}
+		}
+
+		&-countries {
+			border-top: 1px solid #CCD0D4;
 		}
 
 		&-if {

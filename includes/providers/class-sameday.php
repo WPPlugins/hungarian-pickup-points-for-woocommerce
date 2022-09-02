@@ -77,9 +77,43 @@ class VP_Woo_Pont_Sameday {
 					'A6' => __( 'A6', 'vp-woo-pont' ),
 				),
 			),
+			'sameday_sticker_merge' => array(
+				'title'    => __( 'Merge stickers on a single page', 'vp-woo-pont' ),
+				'type'     => 'checkbox',
+				'description' => __('If you are using the A7, A6 or the A5 format, this option will merge multiple stickers on a single A4 page during bulk printing & printing.', 'vp-woo-pont')
+			),
 		);
 
 		return $settings+$sameday_settings;
+	}
+
+	public function get_city_info($token, $country, $postcode, $city) {
+		$params = '?countryCode='.$country.'&postalCode='.$postcode;
+		if($city) $params = '?countryCode='.$country.'&name='.$city;
+
+		$cityrequest = wp_remote_get($this->api_url.'geolocation/city'.$params, array(
+			'headers' => array(
+				'Content-Type' => 'application/x-www-form-urlencoded',
+				'X-AUTH-TOKEN' => $token
+			)
+		));
+
+		if( is_wp_error( $cityrequest ) ) {
+			return $cityrequest;
+		}
+
+		//Get body
+		$citydata = wp_remote_retrieve_body( $cityrequest );
+
+		//Try to convert into json
+		$citydata = json_decode( $citydata, true );
+
+		//Check if json exists
+		if($citydata === null) {
+			return new WP_Error( 'sameday_error_unknown', __('Unknown error', 'vp-woo-pont') );
+		}
+
+		return $citydata;
 	}
 
 	public function create_label($data) {
@@ -104,28 +138,21 @@ class VP_Woo_Pont_Sameday {
 
 		//Get city info
 		$country = $order->get_shipping_country();
-		$cityrequest = wp_remote_get($this->api_url.'client/pickup-points?countryCode='.$country.'&postalCode='.$order->get_shipping_postcode(), array(
-			'headers' => array(
-				'Content-Type' => 'application/x-www-form-urlencoded',
-				'X-AUTH-TOKEN' => $token
-			)
-		));
+		$citydata = $this->get_city_info($token, $country, $order->get_shipping_postcode(), false);
 
 		//Check for errors
-		if( is_wp_error( $cityrequest ) ) {
-			VP_Woo_Pont()->log_error_messages($cityrequest, 'sameday-get-pickup-points');
-			return $cityrequest;
+		if( is_wp_error( $citydata ) ) {
+			VP_Woo_Pont()->log_error_messages($citydata, 'sameday-geolocate');
+			return $citydata;
 		}
 
-		//Get body
-		$citydata = wp_remote_retrieve_body( $cityrequest );
-
-		//Try to convert into json
-		$citydata = json_decode( $citydata, true );
-
-		//Check if json exists
-		if($citydata === null) {
-			return new WP_Error( 'sameday_error_unknown', __('Unknown error', 'vp-woo-pont') );
+		//Get city info if not present yet, try with the city name instead of the postcode
+		if(isset($citydata['data']) && empty($citydata['data'])) {
+			$citydata = $this->get_city_info($token, $country, $order->get_shipping_postcode(), $order->get_shipping_city());
+			if( is_wp_error( $citydata ) ) {
+				VP_Woo_Pont()->log_error_messages($citydata, 'sameday-geolocate');
+				return $citydata;
+			}
 		}
 
 		//Get city info
@@ -149,10 +176,10 @@ class VP_Woo_Pont_Sameday {
 				'postalCode' => $order->get_shipping_postcode(),
 				'address' => implode(' ', array($order->get_shipping_address_1(), $order->get_shipping_address_2())),
 				'county' => $city['county']['id'],
-				'city' => $city['city']['id'],
+				'city' => $city['id'],
 				'email' => $data['customer']['email']
 			),
-			//'clientInternalReference' => $data['reference_number'],
+			'observation' => $data['reference_number'],
 			'parcels' => array(
 				array(
 					'weight' => $data['package']['weight'],

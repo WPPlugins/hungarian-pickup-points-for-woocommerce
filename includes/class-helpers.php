@@ -199,6 +199,13 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 					//Append to matched prices array grouped by provider
 					$matched_provider_prices[$provider][] = $price;
 
+					//Create categories based on target countires(packeta for now)
+					if($provider == 'packeta' && isset($cost['countries']) && count($cost['countries']) > 0) {
+						foreach ($cost['countries'] as $country) {
+							$matched_provider_prices[$provider.'_'.$country][] = $price;
+						}
+					}
+
 				}
 
 			}
@@ -250,7 +257,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 					'label' => $supported_providers[$provider_id]
 				);
 			}
-
 			return apply_filters( 'vp_woo_pont_provider_costs', $provider_costs);
 		}
 
@@ -269,6 +275,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				//Find the related provider to the selected point
 				if(isset($shipping_costs[$selected_pont['provider']])) {
 					$shipping_cost = $shipping_costs[$selected_pont['provider']];
+
+					//Check for country pricing for packeta
+					if($selected_pont['provider'] == 'packeta' && isset($selected_pont['country']) && isset($shipping_costs[$selected_pont['provider'].'_'.$selected_pont['country']])) {
+						$shipping_cost = $shipping_costs[$selected_pont['provider'].'_'.$selected_pont['country']];
+					}
 				}
 
 			} else {
@@ -293,6 +304,11 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				}
 			}
 			return $payment_methods;
+		}
+
+		public static function is_cod_payment_method_available() {
+			$payment_methods = self::get_payment_methods();
+			return (isset($payment_methods['cod']));
 		}
 
 		public static function pricing_has_payment_method_condition() {
@@ -541,7 +557,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 			//For Sameday
 			if($provider == 'sameday') {
 				//Portrait with 4 labels on a grid
-				if($label_size == 'A6 on A4') {
+				if($label_size == 'A6') {
 					$positions['sections'] = 4;
 					$positions['format'] = 'A4';
 					$positions['x'] = array(0, 105, 0, 105);

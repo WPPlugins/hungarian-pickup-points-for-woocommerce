@@ -27,6 +27,7 @@ jQuery(document).ready(function($) {
 
 			//When enabled providers changed
 			this.$enabled_providers.on('change', 'input', this.on_provider_change);
+      this.$pricing_table.on('change', '.vp-woo-pont-settings-pricing-points input', function(){vp_woo_pont_settings.reindex_x_rows('pricings')});
 			this.on_provider_change(); //also run on page load
 
 			//Pro version actions
@@ -386,6 +387,14 @@ jQuery(document).ready(function($) {
 					$(this).parent().find('label span').text(label);
 					$(this).parent().find('label i').removeClass().addClass(val);
 				});
+
+        if(group == 'pricings') {
+          if($(this).find('input[value="packeta"]:checked').length) {
+            $(this).find('.vp-woo-pont-settings-pricing-countries').show();
+          } else {
+            $(this).find('.vp-woo-pont-settings-pricing-countries').hide();
+          }
+        }
 
 			});
 
@@ -991,6 +1000,9 @@ jQuery(document).ready(function($) {
 			var package_count = $('#vp_woo_pont_package_count').val();
 			var pickup_date = $('#vp_woo_pont_pickup_date').val();
 			var package_contents = $('#vp_woo_pont_package_contents').val();
+      var extra_services = $('input[name="vp_woo_pont_extra_services"]:checked').map(function () {
+        return this.value;
+      }).get();
 
 			//Create request
 			var data = {
@@ -999,7 +1011,8 @@ jQuery(document).ready(function($) {
 				order: vp_woo_pont_metabox.order,
 				package_count: package_count,
 				pickup_date: pickup_date,
-				package_contents: package_contents
+				package_contents: package_contents,
+        extra_services: extra_services
 			};
 
 			//If a custom provider is set

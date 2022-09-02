@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.8.8.1
+Version: 1.9
 WC requires at least: 5.0
 WC tested up to: 6.7
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.8.8.1';
+		self::$version = '1.9.1';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -291,7 +291,7 @@ class VP_Woo_Pont {
 		$vp_woo_pont_local = array(
 			'loading' => plugins_url( '/assets/images/ajax-loader.gif',__FILE__ ),
 			'settings_link' => esc_url(admin_url( 'admin.php?page=wc-settings&tab=vp_woo_pont' )),
-			'providers' => VP_Woo_Pont_Helpers::get_supported_providers()
+			'providers' => VP_Woo_Pont_Helpers::get_supported_providers(),
 		);
 
 		//Load json file urls
@@ -332,7 +332,9 @@ class VP_Woo_Pont {
 				'enabled_providers' => VP_Woo_Pont_Helpers::get_option('vp_woo_pont_enabled_providers'),
 				'prices_including_tax' => WC()->cart->display_prices_including_tax(),
 				'refresh_payment_methods' => VP_Woo_Pont_Helpers::pricing_has_payment_method_condition(),
-				'default_center_position' => array(47.25525656277509, 19.54590752720833)
+				'default_center_position' => array(47.25525656277509, 19.54590752720833),
+				'open_hours' => (get_option('vp_woo_pont_show_open_hours', 'no') == 'yes'),
+				'show_on_change' => (get_option('vp_woo_pont_show_on_change', 'yes') == 'yes')
 			);
 			wp_localize_script( 'vp_woo_pont_frontend_js', 'vp_woo_pont_frontend_params', apply_filters('vp_woo_pont_frontend_params', $vp_woo_pont_local) );
 		}
@@ -437,7 +439,17 @@ class VP_Woo_Pont {
 	//Render custom html for the map modal window on the checkout page and cart page
 	public function checkout_map_ui() {
 		if(is_cart() || is_checkout()) {
-			wc_get_template('checkout/pont-map.php', array(), false, VP_Woo_Pont::$plugin_path . '/templates/');
+			$cod_available = VP_Woo_Pont_Helpers::is_cod_payment_method_available();
+			$days = array(
+				__('Monday', 'vp-woo-pont'),
+				__('Tuesday', 'vp-woo-pont'),
+				__('Wednesday', 'vp-woo-pont'),
+				__('Thursday', 'vp-woo-pont'),
+				__('Friday', 'vp-woo-pont'),
+				__('Saturday', 'vp-woo-pont'),
+				__('Sunday', 'vp-woo-pont')
+			);
+			wc_get_template('checkout/pont-map.php', array('days' => $days, 'cod_available' => $cod_available), false, VP_Woo_Pont::$plugin_path . '/templates/');
 		}
 	}
 
@@ -667,6 +679,13 @@ class VP_Woo_Pont {
 		//Check if a a vp_pont is selected
 		if(strpos($chosen_method, 'vp_pont') !== false && !$selected_pont) {
 			$errors->add( 'validation', apply_filters('vp_woo_pont_required_pont_message', esc_html__( 'Please select a pick-up point or choose a different shipping method.', 'vp-woo-pont'), $fields) );
+		} else {
+
+			//Check payment method for Sameday
+			if($fields['payment_method'] == 'cod' && $selected_pont['provider'] == 'sameday' && isset($selected_pont['cod']) && !$selected_pont['cod']) {
+				$errors->add( 'validation', apply_filters('vp_woo_pont_sameday_cod_message', esc_html__( 'Cash on delivery is not available on the selected pick-up point. Please select a different payment method or pick-up point!', 'vp-woo-pont'), $fields) );
+			}
+
 		}
 
 	}

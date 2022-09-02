@@ -753,6 +753,8 @@ body.vp-woo-pont-modal-visible {
           bottom: 2px;
           transform-origin: center right;
           box-sizing: border-box; }
+      .vp-woo-pont-modal-sidebar-search-field::-webkit-input-placeholder {
+        color: var(--vp-woo-pont-text-color) !important; }
       .vp-woo-pont-modal-sidebar-search-field[type="text"] {
         border: none;
         margin: 0;
@@ -761,11 +763,14 @@ body.vp-woo-pont-modal-visible {
         font-size: 15px;
         outline: none;
         background: none;
-        height: auto; }
+        height: auto;
+        color: var(--vp-woo-pont-text-color) !important; }
         @media only screen and (max-width: 760px) {
           .vp-woo-pont-modal-sidebar-search-field[type="text"] {
             font-size: 16px;
             padding-left: 54px; } }
+        .vp-woo-pont-modal-sidebar-search-field[type="text"]::-webkit-input-placeholder {
+          color: var(--vp-woo-pont-text-color) !important; }
         .vp-woo-pont-modal-sidebar-search-field[type="text"]:hover, .vp-woo-pont-modal-sidebar-search-field[type="text"]:active, .vp-woo-pont-modal-sidebar-search-field[type="text"]:focus {
           outline: none;
           background: none; }
@@ -873,6 +878,8 @@ body.vp-woo-pont-modal-visible {
             font-style: normal;
             font-size: var(--vp-woo-pont-price-font-size);
             color: var(--vp-woo-pont-price-color); }
+            .vp-woo-pont-modal-sidebar-filters li label em .amount {
+              color: var(--vp-woo-pont-price-color) !important; }
     .vp-woo-pont-modal-sidebar-results {
       height: 100%;
       overflow: auto;
@@ -886,7 +893,9 @@ body.vp-woo-pont-modal-visible {
       display: none; }
       .vp-woo-pont-modal-sidebar-no-result p {
         font-size: var(--vp-woo-pont-text-font-size);
-        color: var(--vp-woo-pont-text-color); }
+        color: var(--vp-woo-pont-text-color);
+        margin: 0;
+        padding: 0; }
       .no-search-result .vp-woo-pont-modal-sidebar-no-result {
         display: block; }
     .vp-woo-pont-modal-sidebar-result {
@@ -947,6 +956,8 @@ body.vp-woo-pont-modal-visible {
           .vp-woo-pont-modal-sidebar-result-info-text em {
             font-style: normal;
             color: var(--vp-woo-pont-price-color); }
+            .vp-woo-pont-modal-sidebar-result-info-text em .amount {
+              color: var(--vp-woo-pont-price-color) !important; }
         .vp-woo-pont-modal-sidebar-result-info-comment {
           display: none;
           font-size: var(--vp-woo-pont-text-font-size);
@@ -957,6 +968,72 @@ body.vp-woo-pont-modal-visible {
             display: block; }
             .selected .vp-woo-pont-modal-sidebar-result-info-comment:empty {
               display: none; }
+        .vp-woo-pont-modal-sidebar-result-info-cod {
+          display: none;
+          font-size: var(--vp-woo-pont-text-font-size);
+          line-height: 1.6;
+          color: var(--vp-woo-pont-text-color);
+          padding: 5px 0 0 34px; }
+          .selected .vp-woo-pont-modal-sidebar-result-info-cod.show {
+            display: block; }
+        .vp-woo-pont-modal-sidebar-result-info-open-hours {
+          display: none;
+          font-size: var(--vp-woo-pont-text-font-size);
+          line-height: 1.6;
+          color: var(--vp-woo-pont-text-color);
+          padding: 5px 0 0 34px; }
+          .selected .vp-woo-pont-modal-sidebar-result-info-open-hours.has-hours {
+            display: block; }
+          .selected .vp-woo-pont-modal-sidebar-result-info-open-hours.open a.open-hours-toggle .icon-chevron {
+            transform: rotate(180deg); }
+          .selected .vp-woo-pont-modal-sidebar-result-info-open-hours.open ul li {
+            display: flex; }
+          .vp-woo-pont-modal-sidebar-result-info-open-hours a.open-hours-toggle {
+            color: var(--vp-woo-pont-primary-color);
+            font-weight: bold;
+            display: flex;
+            text-decoration: none;
+            outline: none; }
+            .vp-woo-pont-modal-sidebar-result-info-open-hours a.open-hours-toggle:hover, .vp-woo-pont-modal-sidebar-result-info-open-hours a.open-hours-toggle:active, .vp-woo-pont-modal-sidebar-result-info-open-hours a.open-hours-toggle:focus {
+              outline: none;
+              background: none; }
+            .vp-woo-pont-modal-sidebar-result-info-open-hours a.open-hours-toggle .icon-chevron {
+              box-sizing: border-box;
+              position: relative;
+              display: block;
+              transform: scale(var(--ggs, 1));
+              width: 22px;
+              height: 22px;
+              border: 2px solid transparent;
+              border-radius: 100px;
+              margin-left: 5px; }
+              .vp-woo-pont-modal-sidebar-result-info-open-hours a.open-hours-toggle .icon-chevron:after {
+                content: "";
+                display: block;
+                box-sizing: border-box;
+                position: absolute;
+                width: 10px;
+                height: 10px;
+                border-bottom: 2px solid var(--vp-woo-pont-primary-color);
+                border-right: 2px solid var(--vp-woo-pont-primary-color);
+                transform: rotate(45deg);
+                left: 4px;
+                top: 2px; }
+          .vp-woo-pont-modal-sidebar-result-info-open-hours ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none; }
+            .vp-woo-pont-modal-sidebar-result-info-open-hours ul li {
+              display: none;
+              margin: 0;
+              padding: 0;
+              list-style-type: none; }
+              .vp-woo-pont-modal-sidebar-result-info-open-hours ul li.today {
+                display: flex; }
+              .vp-woo-pont-modal-sidebar-result-info-open-hours ul li .day {
+                width: 40%; }
+              .vp-woo-pont-modal-sidebar-result-info-open-hours ul li .value {
+                font-style: normal; }
   .vp-woo-pont-modal-map {
     width: 100%;
     height: 100%;

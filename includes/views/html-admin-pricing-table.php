@@ -12,6 +12,15 @@ $conditions = VP_Woo_Pont_Conditions::get_conditions('pricings');
 //Available pickup points
 $pickup_providers = $this->get_available_providers();
 
+//Supported countries
+$supported_countries = array(
+	'HU' => __('Hungary', 'vp-woo-pont'),
+	'RO' => __('Romania', 'vp-woo-pont'),
+	'SK' => __('Slovakia', 'vp-woo-pont'),
+	'CZ' => __('Czech Republic', 'vp-woo-pont'),
+	'PL' => __('Poland(InPost)', 'vp-woo-pont')
+);
+
 ?>
 
 <tr valign="top">
@@ -51,6 +60,19 @@ $pickup_providers = $this->get_available_providers();
 										<label>
 											<input type="checkbox" data-name="vp_woo_pont_pricing[X][providers][]" <?php checked( in_array($id, $automation['providers']) ); ?> value="<?php echo esc_attr($id); ?>">
 											<span><?php echo esc_html($label); ?></span>
+										</label>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+						<div class="vp-woo-pont-settings-pricing-countries">
+							<label><?php _e('Apply to the following pickup point countries:', 'vp-woo-pont'); ?></label>
+							<ul>
+								<?php foreach ($supported_countries as $id => $country): ?>
+									<li class="country-<?php echo esc_attr($id); ?>">
+										<label>
+											<input type="checkbox" data-name="vp_woo_pont_pricing[X][countries][]" <?php checked( (isset($automation['countries']) && in_array($id, $automation['countries'])) ); ?> value="<?php echo esc_attr($id); ?>">
+											<span><?php echo esc_html($country); ?></span>
 										</label>
 									</li>
 								<?php endforeach; ?>
@@ -101,6 +123,19 @@ $pickup_providers = $this->get_available_providers();
 						<label>
 							<input type="checkbox" data-name="vp_woo_pont_pricing[X][providers][]" value="<?php echo esc_attr($id); ?>">
 							<span><?php echo esc_html($label); ?></span>
+						</label>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+		<div class="vp-woo-pont-settings-pricing-countries">
+			<label><?php _e('Apply to the following pickup point countries:', 'vp-woo-pont'); ?></label>
+			<ul>
+				<?php foreach ($supported_countries as $id => $country): ?>
+					<li class="country-<?php echo esc_attr($id); ?>">
+						<label>
+							<input type="checkbox" data-name="vp_woo_pont_pricing[X][countries][]" value="<?php echo esc_attr($id); ?>">
+							<span><?php echo esc_html($country); ?></span>
 						</label>
 					</li>
 				<?php endforeach; ?>

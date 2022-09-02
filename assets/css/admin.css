@@ -188,6 +188,8 @@
     .vp-woo-pont-metabox-generate-options li {
       margin: 0 0 20px 0;
       position: relative; }
+      .vp-woo-pont-metabox-generate-options li li {
+        margin: 0 0 10px 0; }
       .vp-woo-pont-metabox-generate-options li label {
         display: block;
         margin: 0 0 5px 0;
@@ -690,13 +692,15 @@
     .vp-woo-pont-settings-pricing-title label.conditional-toggle {
       margin-left: auto;
       margin-right: 20px; }
-  .vp-woo-pont-settings-pricing-points {
+  .vp-woo-pont-settings-pricing-points, .vp-woo-pont-settings-pricing-countries {
     padding: 20px 0 1px 20px; }
-    .vp-woo-pont-settings-pricing-points ul {
+    .vp-woo-pont-settings-pricing-points ul, .vp-woo-pont-settings-pricing-countries ul {
       display: flex;
       flex-wrap: wrap; }
-      .vp-woo-pont-settings-pricing-points ul li {
+      .vp-woo-pont-settings-pricing-points ul li, .vp-woo-pont-settings-pricing-countries ul li {
         margin: 0 20px 10px 0; }
+  .vp-woo-pont-settings-pricing-countries {
+    border-top: 1px solid #CCD0D4; }
   .vp-woo-pont-settings-pricing-if {
     border-bottom: 1px solid #CCD0D4;
     padding: 20px 20px 12px 20px; }
@@ -2148,5 +2152,8 @@ th .vp_woo_pont_pro_label,
   align-items: center; }
   .vp-woo-pont-modal-tracking footer .inner a {
     margin-left: auto; }
+
+.vp-woo-pont-notice {
+  position: relative; }
 
 /*# sourceMappingURL=admin.css.map */

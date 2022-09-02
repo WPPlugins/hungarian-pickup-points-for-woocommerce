@@ -159,6 +159,50 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 				)
 			);
 
+			//Show opening hours
+			$wp_customize->add_setting(
+				'vp_woo_pont_show_open_hours',
+				array(
+					'default' => 'no',
+					'type' => 'option',
+					'capability' => 'manage_woocommerce',
+					'sanitize_callback' => 'wc_bool_to_string',
+					'sanitize_js_callback' => 'wc_string_to_bool',
+				)
+			);
+
+			$wp_customize->add_control(
+				'vp_woo_pont_show_open_hours',
+				array(
+					'label' => __( 'Show open hours on the map', 'vp-woo-pont' ),
+					'section' => 'vp_woo_pont',
+					'settings' => 'vp_woo_pont_show_open_hours',
+					'type' => 'checkbox',
+				)
+			);
+
+			//Show picker on cart page
+			$wp_customize->add_setting(
+				'vp_woo_pont_show_on_change',
+				array(
+					'default' => 'yes',
+					'type' => 'option',
+					'capability' => 'manage_woocommerce',
+					'sanitize_callback' => 'wc_bool_to_string',
+					'sanitize_js_callback' => 'wc_string_to_bool',
+				)
+			);
+
+			$wp_customize->add_control(
+				'vp_woo_pont_show_on_change',
+				array(
+					'label' => __( 'Show the map automatically on shipping method change', 'vp-woo-pont' ),
+					'section' => 'vp_woo_pont',
+					'settings' => 'vp_woo_pont_show_on_change',
+					'type' => 'checkbox',
+				)
+			);
+
 			//Create font size options
 			$font_options = array(
 				'title' => array(

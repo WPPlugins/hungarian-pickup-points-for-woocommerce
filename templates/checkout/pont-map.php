@@ -27,6 +27,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 				</div>
 				<div class="vp-woo-pont-modal-sidebar-result-info-comment comment"></div>
+				<div class="vp-woo-pont-modal-sidebar-result-info-open-hours open-hours">
+					<a href="#" class="open-hours-toggle">
+						<strong><?php echo esc_html__('Opening hours', 'vp-woo-pont'); ?></strong>
+						<span class="icon-chevron"></span>
+					</a>
+					<ul>
+						<?php $today_number = date('N'); ?>
+						<?php foreach ($days as $day_number => $day): ?>
+							<li <?php if($today_number-1 == $day_number): ?>class="today"<?php endif; ?>>
+								<span class="day">
+									<?php echo esc_html($day); ?>
+									<?php if($today_number-1 == $day_number): ?>
+										<?php echo esc_html__('(today)', 'vp-woo-pont'); ?>
+									<?php endif; ?>:
+								</span>
+								<em class="value">-</em>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+				<?php if($cod_available): ?>
+					<div class="vp-woo-pont-modal-sidebar-result-info-cod cod-notice"><?php esc_html_e('Cash on delivery is not available on this pickup point!', 'vp-woo-pont'); ?></div>
+				<?php endif; ?>
 				<a href="#" class="vp-woo-pont-modal-sidebar-result-select"><?php esc_attr_e('Set as my pick-up point', 'vp-woo-pont'); ?></a>
 			</li>
 			<li class="vp-woo-pont-modal-sidebar-no-result" id="vp-woo-pont-modal-no-result-sample">
@@ -34,7 +57,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</li>
 		</div>
 		<ul class="vp-woo-pont-modal-sidebar-results"></ul>
-
 	</div>
 	<div class="vp-woo-pont-modal-map">
 		<div id="vp-woo-pont-modal-map"></div>

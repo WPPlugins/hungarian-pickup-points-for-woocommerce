@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-28 13:07+0000\n"
+"POT-Creation-Date: 2022-09-01 20:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -43,6 +43,10 @@ msgstr ""
 msgid "%s shipping label(s) selected for printing."
 msgstr ""
 
+#: templates/checkout/pont-map.php:42
+msgid "(today)"
+msgstr ""
+
 #: includes/providers/class-posta.php:159
 msgid "0 day"
 msgstr ""
@@ -73,11 +77,11 @@ msgstr ""
 msgid "A4"
 msgstr ""
 
-#: includes/providers/class-gls.php:202
+#: includes/providers/class-gls.php:211
 msgid "A4_2x2"
 msgstr ""
 
-#: includes/providers/class-gls.php:203
+#: includes/providers/class-gls.php:212
 msgid "A4_4x1"
 msgstr ""
 
@@ -144,7 +148,7 @@ msgstr ""
 msgid "Add new automation"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:64
+#: includes/views/html-admin-pricing-table.php:86
 msgid "Add new pricing"
 msgstr ""
 
@@ -180,8 +184,8 @@ msgstr ""
 
 #: includes/views/html-admin-automations.php:60
 #: includes/views/html-admin-automations.php:108
-#: includes/views/html-admin-pricing-table.php:39
-#: includes/views/html-admin-pricing-table.php:89
+#: includes/views/html-admin-pricing-table.php:48
+#: includes/views/html-admin-pricing-table.php:111
 msgid "All"
 msgstr ""
 
@@ -193,13 +197,18 @@ msgstr ""
 msgid "API password"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:37
-#: includes/views/html-admin-pricing-table.php:87
+#: includes/views/html-admin-pricing-table.php:46
+#: includes/views/html-admin-pricing-table.php:109
 msgid "Apply this pricing, if"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:47
-#: includes/views/html-admin-pricing-table.php:97
+#: includes/views/html-admin-pricing-table.php:69
+#: includes/views/html-admin-pricing-table.php:132
+msgid "Apply to the following pickup point countries:"
+msgstr ""
+
+#: includes/views/html-admin-pricing-table.php:56
+#: includes/views/html-admin-pricing-table.php:119
 msgid "Apply to the following pickup points:"
 msgstr ""
 
@@ -253,6 +262,16 @@ msgstr ""
 msgid "Cash"
 msgstr ""
 
+#: index.php:686
+msgid ""
+"Cash on delivery is not available on the selected pick-up point. Please "
+"select a different payment method or pick-up point!"
+msgstr ""
+
+#: templates/checkout/pont-map.php:51
+msgid "Cash on delivery is not available on this pickup point!"
+msgstr ""
+
 #: includes/settings-global.php:128
 msgid "Change order status after label generated"
 msgstr ""
@@ -290,16 +309,16 @@ msgstr ""
 
 #: includes/views/html-admin-automations.php:52
 #: includes/views/html-admin-automations.php:100
-#: includes/views/html-admin-pricing-table.php:31
-#: includes/views/html-admin-pricing-table.php:81
+#: includes/views/html-admin-pricing-table.php:40
+#: includes/views/html-admin-pricing-table.php:103
 msgid "Conditional logic"
 msgstr ""
 
-#: includes/providers/class-gls.php:204
+#: includes/providers/class-gls.php:213
 msgid "Connect"
 msgstr ""
 
-#: includes/providers/class-gls.php:219 includes/providers/class-gls.php:232
+#: includes/providers/class-gls.php:118
 msgid "Contact Service (CS1)"
 msgstr ""
 
@@ -319,7 +338,7 @@ msgstr ""
 msgid "Create a ZIP file during bulk download"
 msgstr ""
 
-#: includes/providers/class-gls.php:185
+#: includes/providers/class-gls.php:194
 msgid "Croatia"
 msgstr ""
 
@@ -340,10 +359,11 @@ msgid "Customer code"
 msgstr ""
 
 #: includes/providers/class-packeta.php:46
+#: includes/views/html-admin-pricing-table.php:20
 msgid "Czech Republic"
 msgstr ""
 
-#: includes/providers/class-gls.php:186
+#: includes/providers/class-gls.php:195
 msgid "Czechia"
 msgstr ""
 
@@ -369,8 +389,8 @@ msgstr ""
 #: includes/views/html-admin-automations.php:102
 #: includes/views/html-admin-points-table.php:36
 #: includes/views/html-admin-points-table.php:97
-#: includes/views/html-admin-pricing-table.php:33
-#: includes/views/html-admin-pricing-table.php:83
+#: includes/views/html-admin-pricing-table.php:42
+#: includes/views/html-admin-pricing-table.php:105
 msgid "delete"
 msgstr ""
 
@@ -421,7 +441,7 @@ msgstr ""
 msgid "Display tracking numbers"
 msgstr ""
 
-#: index.php:358 includes/views/html-admin-sidebar.php:135
+#: index.php:360 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr ""
 
@@ -474,7 +494,7 @@ msgstr ""
 msgid "Ecomm password"
 msgstr ""
 
-#: includes/providers/class-posta.php:104 includes/providers/class-gls.php:141
+#: includes/providers/class-posta.php:104 includes/providers/class-gls.php:150
 #: includes/providers/class-sameday.php:50
 msgid "Enable DEV mode"
 msgstr ""
@@ -491,11 +511,11 @@ msgstr ""
 msgid "Enabled services"
 msgstr ""
 
-#: includes/providers/class-gls.php:215
+#: includes/providers/class-gls.php:224
 msgid "Enabled services for home delivery"
 msgstr ""
 
-#: includes/providers/class-gls.php:228
+#: includes/providers/class-gls.php:231
 msgid "Enabled services for point delivery"
 msgstr ""
 
@@ -519,15 +539,15 @@ msgstr ""
 msgid "Enter your DPD account's Weblabel username."
 msgstr ""
 
-#: includes/providers/class-gls.php:128
+#: includes/providers/class-gls.php:137
 msgid "Enter your GLS account's e-mail address."
 msgstr ""
 
-#: includes/providers/class-gls.php:133
+#: includes/providers/class-gls.php:142
 msgid "Enter your GLS account's password."
 msgstr ""
 
-#: includes/providers/class-gls.php:138
+#: includes/providers/class-gls.php:147
 msgid "Enter your GLS customer number."
 msgstr ""
 
@@ -536,7 +556,7 @@ msgid "equal"
 msgstr ""
 
 #: includes/views/html-admin-points-table.php:84
-#: includes/views/html-admin-pricing-table.php:66
+#: includes/views/html-admin-pricing-table.php:88
 msgid "Export"
 msgstr ""
 
@@ -544,19 +564,23 @@ msgstr ""
 msgid "Express One"
 msgstr ""
 
+#: includes/views/html-metabox.php:144
+msgid "Extra services"
+msgstr ""
+
 #: includes/settings-global.php:170
 msgid "Fetch tracking information automatically"
 msgstr ""
 
-#: index.php:818
+#: index.php:837
 msgid "Filter shipping providers"
 msgstr ""
 
-#: includes/providers/class-gls.php:220 includes/providers/class-gls.php:233
+#: includes/providers/class-gls.php:119
 msgid "FlexDelivery Service (FDS)"
 msgstr ""
 
-#: includes/providers/class-gls.php:221 includes/providers/class-gls.php:234
+#: includes/providers/class-gls.php:120
 msgid "FlexDelivery SMS Service (FSS)"
 msgstr ""
 
@@ -575,6 +599,10 @@ msgstr ""
 
 #: includes/settings-global.php:73
 msgid "Free shipping coupon applies to the following providers"
+msgstr ""
+
+#: index.php:448
+msgid "Friday"
 msgstr ""
 
 #: includes/settings-global.php:21 templates/checkout/pont.php:14
@@ -632,7 +660,7 @@ msgstr ""
 msgid "GLS"
 msgstr ""
 
-#: includes/providers/class-gls.php:136
+#: includes/providers/class-gls.php:145
 msgid "GLS Customer Number"
 msgstr ""
 
@@ -640,15 +668,15 @@ msgstr ""
 msgid "GLS ParcelShop"
 msgstr ""
 
-#: includes/providers/class-gls.php:131
+#: includes/providers/class-gls.php:140
 msgid "GLS Password"
 msgstr ""
 
-#: includes/providers/class-gls.php:121
+#: includes/providers/class-gls.php:130
 msgid "GLS settings"
 msgstr ""
 
-#: includes/providers/class-gls.php:126
+#: includes/providers/class-gls.php:135
 msgid "GLS Username"
 msgstr ""
 
@@ -661,11 +689,11 @@ msgstr ""
 msgid "greater than"
 msgstr ""
 
-#: includes/providers/class-gls.php:247
+#: includes/providers/class-gls.php:244
 msgid "Hide GLS ParcelLockers, so customers can only order to pickup points."
 msgstr ""
 
-#: includes/providers/class-gls.php:245
+#: includes/providers/class-gls.php:242
 msgid "Hide parcel lockers"
 msgstr ""
 
@@ -701,7 +729,8 @@ msgstr ""
 msgid "Hungarian Pickup Points for WooCommerce"
 msgstr ""
 
-#: includes/providers/class-packeta.php:43 includes/providers/class-gls.php:183
+#: includes/providers/class-packeta.php:43 includes/providers/class-gls.php:192
+#: includes/views/html-admin-pricing-table.php:17
 msgid "Hungary"
 msgstr ""
 
@@ -758,7 +787,7 @@ msgid ""
 "provider you want to use in each country."
 msgstr ""
 
-#: includes/providers/class-gls.php:211
+#: includes/providers/class-gls.php:220
 msgid ""
 "If you are using the A4_2x2 or the A4_4x1 format, this option will merge "
 "multiple stickers on a single A4 page during bulk printing & printing."
@@ -771,6 +800,7 @@ msgid ""
 "& printing."
 msgstr ""
 
+#: includes/providers/class-sameday.php:83
 #: includes/providers/class-foxpost.php:109
 msgid ""
 "If you are using the A7, A6 or the A5 format, this option will merge "
@@ -803,7 +833,7 @@ msgstr ""
 
 #: includes/views/html-modal-import.php:30
 #: includes/views/html-admin-points-table.php:83
-#: includes/views/html-admin-pricing-table.php:65
+#: includes/views/html-admin-pricing-table.php:87
 msgid "Import"
 msgstr ""
 
@@ -811,7 +841,7 @@ msgstr ""
 msgid "Import failed or not finished yet"
 msgstr ""
 
-#: includes/class-import.php:682
+#: includes/class-import.php:809
 msgid "Import run successfully."
 msgstr ""
 
@@ -914,7 +944,7 @@ msgid "Medium cluster color"
 msgstr ""
 
 #: includes/providers/class-packeta.php:99 includes/providers/class-dpd.php:60
-#: includes/providers/class-gls.php:209
+#: includes/providers/class-gls.php:218 includes/providers/class-sameday.php:81
 #: includes/providers/class-foxpost.php:107
 msgid "Merge stickers on a single page"
 msgstr ""
@@ -931,11 +961,15 @@ msgstr ""
 msgid "Mol"
 msgstr ""
 
+#: index.php:444
+msgid "Monday"
+msgstr ""
+
 #: includes/class-helpers.php:69
 msgid "MPL"
 msgstr ""
 
-#: index.php:1125 includes/views/html-admin-mpl.php:6
+#: index.php:1144 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr ""
 
@@ -979,16 +1013,20 @@ msgstr ""
 
 #: includes/views/html-admin-automations.php:63
 #: includes/views/html-admin-automations.php:111
-#: includes/views/html-admin-pricing-table.php:42
-#: includes/views/html-admin-pricing-table.php:92
+#: includes/views/html-admin-pricing-table.php:51
+#: includes/views/html-admin-pricing-table.php:114
 msgid "of the following match"
 msgstr ""
 
 #: includes/views/html-admin-automations.php:61
 #: includes/views/html-admin-automations.php:109
-#: includes/views/html-admin-pricing-table.php:40
-#: includes/views/html-admin-pricing-table.php:90
+#: includes/views/html-admin-pricing-table.php:49
+#: includes/views/html-admin-pricing-table.php:112
 msgid "One"
+msgstr ""
+
+#: templates/checkout/pont-map.php:32
+msgid "Opening hours"
 msgstr ""
 
 #: includes/views/html-metabox.php:127
@@ -1019,12 +1057,12 @@ msgstr ""
 msgid "Package"
 msgstr ""
 
-#: includes/views/html-metabox.php:144
+#: includes/views/html-metabox.php:162
 msgid "Package contents"
 msgstr ""
 
 #: includes/providers/class-posta.php:133 includes/providers/class-dpd.php:55
-#: includes/providers/class-gls.php:192
+#: includes/providers/class-gls.php:201
 #: includes/providers/class-foxpost.php:112
 msgid "Package contents text"
 msgstr ""
@@ -1034,7 +1072,7 @@ msgstr ""
 msgid "Package created. Tracking number:"
 msgstr ""
 
-#: index.php:1190
+#: index.php:1209
 msgid "Package details"
 msgstr ""
 
@@ -1127,11 +1165,12 @@ msgid ""
 "Informations / Senders."
 msgstr ""
 
-#: index.php:669
+#: index.php:681
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
 #: includes/providers/class-packeta.php:47
+#: includes/views/html-admin-pricing-table.php:21
 msgid "Poland(InPost)"
 msgstr ""
 
@@ -1155,7 +1194,7 @@ msgstr ""
 msgid "Postcode"
 msgstr ""
 
-#: includes/providers/class-gls.php:222 includes/providers/class-gls.php:235
+#: includes/providers/class-gls.php:121
 msgid "Preadvice Service (SM2)"
 msgstr ""
 
@@ -1167,7 +1206,7 @@ msgstr ""
 msgid "Price color"
 msgstr ""
 
-#: includes/class-customizer.php:173
+#: includes/class-customizer.php:217
 msgid "Price font size"
 msgstr ""
 
@@ -1194,7 +1233,7 @@ msgstr ""
 msgid "PRO version"
 msgstr ""
 
-#: index.php:362
+#: index.php:364
 msgid "Pro version"
 msgstr ""
 
@@ -1240,7 +1279,8 @@ msgstr ""
 msgid "Retention period"
 msgstr ""
 
-#: includes/providers/class-packeta.php:44 includes/providers/class-gls.php:184
+#: includes/providers/class-packeta.php:44 includes/providers/class-gls.php:193
+#: includes/views/html-admin-pricing-table.php:18
 msgid "Romania"
 msgstr ""
 
@@ -1254,7 +1294,7 @@ msgstr ""
 msgid "S"
 msgstr ""
 
-#: templates/checkout/pont-map.php:33
+#: templates/checkout/pont-map.php:56
 msgid ""
 "Sadly there are no results for this keyword. Please try to look for another "
 "place, or select a nearby pickup point on the map."
@@ -1262,6 +1302,10 @@ msgstr ""
 
 #: includes/providers/class-sameday.php:30
 msgid "Sameday settings"
+msgstr ""
+
+#: index.php:449
+msgid "Saturday"
 msgstr ""
 
 #: includes/views/html-modal-replace-point.php:28
@@ -1311,27 +1355,27 @@ msgstr ""
 msgid "Sender address"
 msgstr ""
 
-#: includes/providers/class-gls.php:157
+#: includes/providers/class-gls.php:166
 msgid "Sender address info(building, stairway, etc...)"
 msgstr ""
 
-#: includes/providers/class-gls.php:153
+#: includes/providers/class-gls.php:162
 msgid "Sender address(just the number)"
 msgstr ""
 
-#: includes/providers/class-gls.php:149
+#: includes/providers/class-gls.php:158
 msgid "Sender address(street)"
 msgstr ""
 
-#: includes/providers/class-posta.php:116 includes/providers/class-gls.php:161
+#: includes/providers/class-posta.php:116 includes/providers/class-gls.php:170
 msgid "Sender city"
 msgstr ""
 
-#: includes/providers/class-gls.php:178
+#: includes/providers/class-gls.php:187
 msgid "Sender country"
 msgstr ""
 
-#: includes/providers/class-posta.php:128 includes/providers/class-gls.php:173
+#: includes/providers/class-posta.php:128 includes/providers/class-gls.php:182
 msgid "Sender email address"
 msgstr ""
 
@@ -1339,23 +1383,23 @@ msgstr ""
 msgid "Sender ID"
 msgstr ""
 
-#: includes/providers/class-posta.php:108 includes/providers/class-gls.php:145
+#: includes/providers/class-posta.php:108 includes/providers/class-gls.php:154
 msgid "Sender name"
 msgstr ""
 
-#: includes/providers/class-posta.php:124 includes/providers/class-gls.php:169
+#: includes/providers/class-posta.php:124 includes/providers/class-gls.php:178
 msgid "Sender phone number"
 msgstr ""
 
-#: includes/providers/class-posta.php:120 includes/providers/class-gls.php:165
+#: includes/providers/class-posta.php:120 includes/providers/class-gls.php:174
 msgid "Sender postcode"
 msgstr ""
 
-#: templates/checkout/pont-map.php:30
+#: templates/checkout/pont-map.php:53
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:345
+#: index.php:347
 msgid "Settings"
 msgstr ""
 
@@ -1379,7 +1423,7 @@ msgstr ""
 msgid "Settings related to the Foxpost provider."
 msgstr ""
 
-#: includes/providers/class-gls.php:123
+#: includes/providers/class-gls.php:132
 msgid "Settings related to the GLS provider."
 msgstr ""
 
@@ -1399,7 +1443,7 @@ msgstr ""
 msgid "Setup wizard"
 msgstr ""
 
-#: includes/class-labels.php:609
+#: includes/class-labels.php:611
 msgid "Shipment"
 msgstr ""
 
@@ -1411,45 +1455,45 @@ msgstr ""
 msgid "Shipping address"
 msgstr ""
 
-#: index.php:604
+#: index.php:616
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:619
+#: index.php:631
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:624
+#: index.php:636
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:614
+#: index.php:626
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:609
+#: index.php:621
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
 msgstr ""
 
-#: includes/views/html-admin-pricing-table.php:26
-#: includes/views/html-admin-pricing-table.php:76
+#: includes/views/html-admin-pricing-table.php:35
+#: includes/views/html-admin-pricing-table.php:98
 msgid "Shipping cost(net)"
 msgstr ""
 
-#: includes/class-labels.php:519
+#: includes/class-labels.php:521
 msgid "Shipping informations"
 msgstr ""
 
-#: index.php:1193 includes/class-labels.php:643
+#: index.php:1212 includes/class-labels.php:645
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:96
@@ -1487,8 +1531,16 @@ msgstr ""
 msgid "Shipping label removed successfully. ID number: %s"
 msgstr ""
 
+#: includes/class-customizer.php:177
+msgid "Show open hours on the map"
+msgstr ""
+
 #: includes/class-customizer.php:133
 msgid "Show provider icons below the shipping option"
+msgstr ""
+
+#: includes/class-customizer.php:199
+msgid "Show the map automatically on shipping method change"
 msgstr ""
 
 #: includes/class-customizer.php:155
@@ -1499,11 +1551,12 @@ msgstr ""
 msgid "Six A6 on an A4 page"
 msgstr ""
 
-#: includes/providers/class-packeta.php:45 includes/providers/class-gls.php:188
+#: includes/providers/class-packeta.php:45 includes/providers/class-gls.php:197
+#: includes/views/html-admin-pricing-table.php:19
 msgid "Slovakia"
 msgstr ""
 
-#: includes/providers/class-gls.php:187
+#: includes/providers/class-gls.php:196
 msgid "Slovenia"
 msgstr ""
 
@@ -1515,15 +1568,15 @@ msgstr ""
 msgid "Small package"
 msgstr ""
 
-#: includes/providers/class-gls.php:223 includes/providers/class-gls.php:236
+#: includes/providers/class-gls.php:122
 msgid "SMS Service (SM1)"
 msgstr ""
 
-#: includes/providers/class-gls.php:240
+#: includes/providers/class-gls.php:237
 msgid "SMS text for the SMS Service (SM1)"
 msgstr ""
 
-#: includes/providers/class-posta.php:140 includes/providers/class-gls.php:199
+#: includes/providers/class-posta.php:140 includes/providers/class-gls.php:208
 #: includes/providers/class-sameday.php:73
 #: includes/providers/class-foxpost.php:97
 msgid "Sticker size"
@@ -1543,6 +1596,10 @@ msgstr ""
 
 #: includes/views/html-admin-sidebar.php:33
 msgid "Subscription"
+msgstr ""
+
+#: index.php:450
+msgid "Sunday"
 msgstr ""
 
 #: includes/views/html-admin-sidebar.php:133
@@ -1575,7 +1632,7 @@ msgstr ""
 msgid "Text color"
 msgstr ""
 
-#: includes/class-customizer.php:169
+#: includes/class-customizer.php:213
 msgid "Text font size"
 msgstr ""
 
@@ -1631,7 +1688,7 @@ msgid ""
 "used instead. Enter a value in kg."
 msgstr ""
 
-#: includes/providers/class-gls.php:205
+#: includes/providers/class-gls.php:214
 msgid "Thermo"
 msgstr ""
 
@@ -1639,7 +1696,7 @@ msgstr ""
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
-#: includes/class-wc-shipping-pont.php:319
+#: includes/class-wc-shipping-pont.php:328
 msgid ""
 "This feature requires the ZipArchive function and by the looks of it, this "
 "is not enabled on your website. You can ask your hosting provider for help."
@@ -1664,7 +1721,11 @@ msgid ""
 "update your connection details in the settings in order to generate labels."
 msgstr ""
 
-#: includes/class-customizer.php:165
+#: index.php:447
+msgid "Thursday"
+msgstr ""
+
+#: includes/class-customizer.php:209
 msgid "Title font size"
 msgstr ""
 
@@ -1690,7 +1751,7 @@ msgstr ""
 msgid "Tracking informations"
 msgstr ""
 
-#: index.php:1191 includes/class-labels.php:639
+#: index.php:1210 includes/class-labels.php:641
 #: includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr ""
@@ -1701,6 +1762,10 @@ msgstr ""
 
 #: includes/settings-global.php:165
 msgid "Tracking numbers in My Orders"
+msgstr ""
+
+#: index.php:445
+msgid "Tuesday"
 msgstr ""
 
 #: includes/providers/class-posta.php:145
@@ -1716,7 +1781,7 @@ msgstr ""
 msgid "Unable to create shipping label. Error code: %s"
 msgstr ""
 
-#: includes/class-import.php:686
+#: includes/class-import.php:813
 msgid "Unable to run the import tool for some reason."
 msgstr ""
 
@@ -1734,10 +1799,10 @@ msgstr ""
 #: includes/providers/class-posta.php:524
 #: includes/providers/class-posta.php:528
 #: includes/providers/class-posta.php:716
-#: includes/providers/class-sameday.php:128
-#: includes/providers/class-sameday.php:204
-#: includes/providers/class-sameday.php:211
-#: includes/providers/class-sameday.php:301
+#: includes/providers/class-sameday.php:113
+#: includes/providers/class-sameday.php:231
+#: includes/providers/class-sameday.php:238
+#: includes/providers/class-sameday.php:328
 #: includes/providers/class-foxpost.php:192
 #: includes/providers/class-foxpost.php:295
 #: includes/providers/class-foxpost.php:347
@@ -1773,15 +1838,15 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:358
+#: index.php:360
 msgid "VP Woo Pont Documentation"
 msgstr ""
 
-#: index.php:362
+#: index.php:364
 msgid "VP Woo Pont Pro version"
 msgstr ""
 
-#: index.php:345
+#: index.php:347
 msgid "VP Woo Pont Settings"
 msgstr ""
 
@@ -1799,6 +1864,10 @@ msgstr ""
 
 #: includes/providers/class-dpd.php:45
 msgid "Weblabel Username"
+msgstr ""
+
+#: index.php:446
+msgid "Wednesday"
 msgstr ""
 
 #: includes/views/html-admin-automations.php:39
@@ -1876,21 +1945,21 @@ msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr ""
 
-#: includes/providers/class-gls.php:242
+#: includes/providers/class-gls.php:239
 msgid ""
 "You can use the following shortcodes: #ParcelNr#, #COD#, #PickupDate#, "
 "#From_Name#, #ClientRef#."
 msgstr ""
 
 #: includes/providers/class-posta.php:135 includes/providers/class-dpd.php:57
-#: includes/providers/class-gls.php:194
+#: includes/providers/class-gls.php:203
 #: includes/providers/class-foxpost.php:114
 msgid ""
 "You can use the following shortcodes: {order_number}, {order_items}, "
 "{customer_note}"
 msgstr ""
 
-#: includes/providers/class-sameday.php:419
+#: includes/providers/class-sameday.php:446
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 

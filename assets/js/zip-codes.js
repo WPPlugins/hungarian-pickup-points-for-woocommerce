@@ -22,3 +22,9 @@ var vp_woo_pont_state_coordinates = {
 	'VE': [47.1683, 17.7088],
 	'ZA': [46.6823, 16.9070]
 };
+var vp_woo_pont_country_coordinates = {
+	'CZ': [49.8509, 15.6689],
+	'SK': [48.8394, 19.8575],
+	'RO': [45.9280, 24.8392],
+	'PL': [52.1721, 19.3782]
+}
