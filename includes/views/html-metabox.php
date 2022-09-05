@@ -147,7 +147,7 @@ if(!$order->get_meta('_vp_woo_pont_point_id')) {
 							<?php
 							$checked = false;
 							$saved_options_field = ($order->get_meta('_vp_woo_pont_point_id')) ? 'gls_extra_services_points' : 'gls_extra_services';
-							$saved_options = VP_Woo_Pont_Helpers::get_option($saved_options_field);
+							$saved_options = VP_Woo_Pont_Helpers::get_option($saved_options_field, array());
 							?>
 							<li>
 								<label for="vp_woo_pont_extra_service_<?php echo esc_attr($service_id); ?>">
