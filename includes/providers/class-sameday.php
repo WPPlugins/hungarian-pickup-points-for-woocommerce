@@ -179,6 +179,7 @@ class VP_Woo_Pont_Sameday {
 				'city' => $city['id'],
 				'email' => $data['customer']['email']
 			),
+			'clientInternalReference' => $data['reference_number'],
 			'observation' => $data['reference_number'],
 			'parcels' => array(
 				array(

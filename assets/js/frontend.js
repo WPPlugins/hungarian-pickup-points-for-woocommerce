@@ -679,13 +679,8 @@ jQuery(document).ready(function($) {
 			if($('body').hasClass('woocommerce-cart')) page = 'cart';
 
 			//Set based on page
-			if(page == 'checkout') {
-				security = wc_checkout_params.update_order_review_nonce;
-				ajax_url = wc_checkout_params.ajax_url;
-			} else {
-				security = wc_cart_params.update_shipping_method_nonce;
-				ajax_url = wc_cart_params.ajax_url;
-			}
+			ajax_url = vp_woo_pont_frontend_params.ajax_url;
+			security = vp_woo_pont_frontend_params.nonce;
 
 			//Create reuqest
 			var data = {

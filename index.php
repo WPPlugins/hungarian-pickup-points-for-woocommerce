@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.9.0.1
+Version: 1.9.0.2
 WC requires at least: 5.0
 WC tested up to: 6.7
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.9.0.1';
+		self::$version = '1.9.0.2';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -322,6 +322,8 @@ class VP_Woo_Pont {
 			$show_in_cart = true;
 		}
 
+		$show_in_cart = apply_filters('vp_woo_pont_load_frontend_js', $show_in_cart);
+
 		//Only on the checkout page
 		if(is_checkout() || $show_in_cart) {
 			wp_enqueue_style( 'vp_woo_pont_frontend_css', plugins_url( '/assets/css/frontend.css',__FILE__ ), array(), VP_Woo_Pont::$version );
@@ -334,8 +336,11 @@ class VP_Woo_Pont {
 				'refresh_payment_methods' => VP_Woo_Pont_Helpers::pricing_has_payment_method_condition(),
 				'default_center_position' => array(47.25525656277509, 19.54590752720833),
 				'open_hours' => (get_option('vp_woo_pont_show_open_hours', 'no') == 'yes'),
-				'show_on_change' => (get_option('vp_woo_pont_show_on_change', 'yes') == 'yes')
+				'show_on_change' => (get_option('vp_woo_pont_show_on_change', 'yes') == 'yes'),
+				'nonce' => wp_create_nonce( 'vp-woo-pont-map' ),
+				'ajax_url' => WC()->ajax_url()
 			);
+
 			wp_localize_script( 'vp_woo_pont_frontend_js', 'vp_woo_pont_frontend_params', apply_filters('vp_woo_pont_frontend_params', $vp_woo_pont_local) );
 		}
 
@@ -438,7 +443,8 @@ class VP_Woo_Pont {
 
 	//Render custom html for the map modal window on the checkout page and cart page
 	public function checkout_map_ui() {
-		if(is_cart() || is_checkout()) {
+		$load_map = apply_filters('vp_woo_pont_load_pont_map', false);
+		if(is_cart() || is_checkout() || $load_map) {
 			$cod_available = VP_Woo_Pont_Helpers::is_cod_payment_method_available();
 			$days = array(
 				__('Monday', 'vp-woo-pont'),
@@ -519,11 +525,7 @@ class VP_Woo_Pont {
 	public function select_pont_with_ajax() {
 
 		//Use the already existing woocommerce nonce, so we don't need to create one just for this
-		if($_POST['page'] == 'checkout') {
-			check_ajax_referer( 'update-order-review', 'security' );
-		} else {
-			check_ajax_referer( 'update-shipping-method', 'security' );
-		}
+		check_ajax_referer( 'vp-woo-pont-map', 'security' );
 
 		//Get submitted data
 		$provider = sanitize_text_field($_POST['provider']);
