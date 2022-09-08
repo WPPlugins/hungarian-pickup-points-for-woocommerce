@@ -443,7 +443,8 @@ class VP_Woo_Pont_Sameday {
 
 	//Refresh pickup points with ajax
 	public function reload_pickup_points() {
-		if ( !current_user_can( 'edit_shop_orders' ) ) {
+		check_ajax_referer( 'vp_woo_pont_settings_nonce', 'nonce' );
+		if ( !current_user_can( 'manage_woocommerce' ) ) {
 			wp_die( __( 'You do not have sufficient permissions to access this page.', 'vp-woo-pont' ) );
 		}
 

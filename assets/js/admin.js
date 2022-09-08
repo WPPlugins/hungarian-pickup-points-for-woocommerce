@@ -13,6 +13,7 @@ jQuery(document).ready(function($) {
 		$packeta_carriers_table: $('.vp-woo-pont-settings–inline-table-packeta-carriers'),
 		$enabled_providers: $('.vp-woo-pont-settings-checkbox-group-enabled_providers'),
 		json_data_points: [],
+		activation_nonce: '',
 		init: function() {
 			this.init_toggle_groups();
 			this.index_packeta_carrier_fields();
@@ -31,6 +32,7 @@ jQuery(document).ready(function($) {
 			this.on_provider_change(); //also run on page load
 
 			//Pro version actions
+			this.activation_nonce = $('.vp-woo-pont-settings-sidebar').data('nonce');
 			$('#woocommerce_vp_woo_pont_pro_email').keypress(this.submit_pro_on_enter);
 			$('#vp_woo_pont_activate_pro').on('click', this.submit_activate_form);
 			$('#vp_woo_pont_deactivate_pro').on('click', this.submit_deactivate_form);
@@ -141,7 +143,7 @@ jQuery(document).ready(function($) {
 			//Load email id values with ajax
 			var data = {
 				action: 'vp_woo_pont_get_email_ids',
-				nonce: $('#vp_woo_pont_load_email_ids_nonce').data('nonce')
+				nonce: $('#vp_woo_pont_settings_nonce').data('nonce')
 			};
 
 			$.post(ajaxurl, data, function(response) {
@@ -246,7 +248,8 @@ jQuery(document).ready(function($) {
 
 			var data = {
 				action: 'vp_woo_pont_license_activate',
-				key: key
+				key: key,
+				nonce: vp_woo_pont_settings.activation_nonce
 			};
 
 			form.block({
@@ -279,7 +282,8 @@ jQuery(document).ready(function($) {
 			var form = button.parents('.vp-woo-pont-settings-widget');
 
 			var data = {
-				action: 'vp_woo_pont_license_deactivate'
+				action: 'vp_woo_pont_license_deactivate',
+				nonce: vp_woo_pont_settings.activation_nonce
 			};
 
 			form.block({
@@ -311,7 +315,8 @@ jQuery(document).ready(function($) {
 			var form = button.parents('.vp-woo-pont-settings-widget');
 
 			var data = {
-				action: 'vp_woo_pont_license_validate'
+				action: 'vp_woo_pont_license_validate',
+				nonce: vp_woo_pont_settings.activation_nonce
 			};
 
 			form.block({
@@ -797,7 +802,8 @@ jQuery(document).ready(function($) {
 		refresh_field: function(field, button) {
 			var $this = button;
 			var data = {
-				action: 'vp_woo_pont_reload_'+field
+				action: 'vp_woo_pont_reload_'+field,
+				nonce: $('#vp_woo_pont_settings_nonce').data('nonce')
 			};
 
 			if(!$this.hasClass('loading')) {

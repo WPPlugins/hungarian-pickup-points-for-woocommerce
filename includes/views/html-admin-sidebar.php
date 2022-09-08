@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 
-<div class="vp-woo-pont-settings-sidebar">
+<div class="vp-woo-pont-settings-sidebar" data-nonce="<?php echo wp_create_nonce( 'vp-woo-pont-license-check' )?>">
 
 	<?php if(VP_Woo_Pont_Pro::is_pro_enabled() || (!VP_Woo_Pont_Pro::is_pro_enabled() && VP_Woo_Pont_Pro::get_license_key())): ?>
 

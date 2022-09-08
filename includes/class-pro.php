@@ -42,7 +42,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Pro', false ) ) :
 		}
 
 		public static function pro_activate($pro_key = false) {
-			if ( !current_user_can( 'edit_shop_orders' ) ) {
+			check_ajax_referer( 'vp-woo-pont-license-check', 'nonce' );
+			if ( !current_user_can( 'manage_woocommerce' ) ) {
 				wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
 			}
 
@@ -88,7 +89,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Pro', false ) ) :
 		}
 
 		public static function pro_deactivate() {
-			if ( !current_user_can( 'edit_shop_orders' ) ) {
+			check_ajax_referer( 'vp-woo-pont-license-check', 'nonce' );
+			if ( !current_user_can( 'manage_woocommerce' ) ) {
 				wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
 			}
 
@@ -117,7 +119,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Pro', false ) ) :
 		}
 
 		public static function pro_validate() {
-			if ( !current_user_can( 'edit_shop_orders' ) ) {
+			check_ajax_referer( 'vp-woo-pont-license-check', 'nonce' );
+			if ( !current_user_can( 'manage_woocommerce' ) ) {
 				wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
 			}
 

@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.9.0.2
+Version: 1.9.0.3
 WC requires at least: 5.0
 WC tested up to: 6.7
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.9.0.2';
+		self::$version = '1.9.0.3';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -764,6 +764,9 @@ class VP_Woo_Pont {
 
 		//Security check
 		check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 
 		//Get order id
 		$order_id = intval($_POST['order']);
@@ -784,6 +787,9 @@ class VP_Woo_Pont {
 
 		//Security check
 		check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 
 		//Get order id
 		$order_id = intval($_POST['order']);
@@ -813,6 +819,9 @@ class VP_Woo_Pont {
 
 		//Security check
 		check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 
 		//Get order id
 		$order_id = intval($_POST['order']);
@@ -904,6 +913,9 @@ class VP_Woo_Pont {
 
 		//Security check
 		check_ajax_referer( 'vp_woo_pont_settings_export', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 
 		//Get saved data and convert it to a json string
 		$type = sanitize_text_field($_POST['type']);
@@ -923,6 +935,9 @@ class VP_Woo_Pont {
 
 		//Security check
 		check_ajax_referer( 'vp_woo_pont_settings_export', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 
 		//Check type
 		$type = sanitize_text_field($_POST['type']);
@@ -1080,7 +1095,7 @@ class VP_Woo_Pont {
 
 	//Get email ids
 	public function get_email_ids_with_ajax() {
-		check_ajax_referer( 'vp_woo_pont_load_email_ids', 'nonce' );
+		check_ajax_referer( 'vp_woo_pont_settings_nonce', 'nonce' );
 		$document_types = array('tracking_number');
 
 		//Get registered emails
@@ -1168,6 +1183,9 @@ class VP_Woo_Pont {
 	//Save an option with ajax, so the rate request widget can be hidden
 	public static function hide_rate_request() {
 		check_ajax_referer( 'vp-woo-pont-hide-rate-request', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 		update_option('_vp_woo_pont_hide_rate_request', true);
 		wp_send_json_success();
 	}

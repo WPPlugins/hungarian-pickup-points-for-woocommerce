@@ -794,7 +794,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 		public static function import_manually() {
 			check_ajax_referer( 'vp-woo-pont-import-json-manually', 'nonce' );
-
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
+			
 			//Get provider id
 			$pont_type = sanitize_text_field($_POST['provider']);
 

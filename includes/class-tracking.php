@@ -144,7 +144,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 
 			//Validate nonce
 			check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
-
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
+			
 			//Gather data
 			$order_id = intval($_POST['order']);
 			$order = wc_get_order($order_id);

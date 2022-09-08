@@ -141,7 +141,7 @@ $settings = array(
 		'class' => 'wc-enhanced-select',
 		'default' => array('customer_completed_order'),
 		'options' => array(),
-		'description' => __('Selected the e-mails where you want to include the tracking number and tracking link.', 'vp-woo-pont').'<span id="vp_woo_pont_load_email_ids_nonce" data-nonce="'.wp_create_nonce("vp_woo_pont_load_email_ids").'"></span>'
+		'description' => __('Selected the e-mails where you want to include the tracking number and tracking link.', 'vp-woo-pont').'<span id="vp_woo_pont_settings_nonce" data-nonce="'.wp_create_nonce("vp_woo_pont_settings_nonce").'"></span>'
 	),
 	'email_tracking_number_pos' => array(
 		'type' => 'select',

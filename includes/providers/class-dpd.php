@@ -302,6 +302,9 @@ class VP_Woo_Pont_DPD {
 
 	public function run_sync_with_ajax() {
 		check_ajax_referer( 'vp_woo_pont_dpd_start_sync', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 		$send = $this->parcel_data_send();
 		if(is_wp_error($send)) {
 			wp_send_json_error();

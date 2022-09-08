@@ -28,6 +28,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Background_Generator', false ) ) :
 		//Check background generation status with ajax
 		public static function background_generator_status() {
 			check_ajax_referer( 'vp-woo-pont-bg-generator', 'nonce' );
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
 			$response = array();
 			if(self::is_async_generate_running()) {
 				$response['finished'] = false;
@@ -41,6 +44,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Background_Generator', false ) ) :
 		//Stop background generation with ajax
 		public static function background_generator_stop() {
 			check_ajax_referer( 'vp-woo-pont-bg-generator', 'nonce' );
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
 			WC()->queue()->cancel_all('vp_woo_pont_generate_label_async');
 			wp_send_json_success();
 			wp_die();

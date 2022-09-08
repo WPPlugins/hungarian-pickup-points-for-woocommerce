@@ -56,7 +56,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 		//Save the settings
 		public static function save() {
 			check_ajax_referer( 'vp-woo-pont-walkthrough', 'security' );
-
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				wp_die( esc_html__( 'Cheatin&#8217; huh?' ) );
+			}
+			
 			//Get existing options
 			$options = get_option('woocommerce_vp_pont_settings');
 
@@ -141,6 +144,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 		//Save an option with ajax, so the rate request widget can be hidden
 		public static function restart_setup_wizard() {
 			check_ajax_referer( 'vp-woo-pont-restart-setup-wizard', 'nonce' );
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				wp_die( esc_html__( 'Cheatin&#8217; huh?' ) );
+			}
 			update_option('_vp_woo_pont_walkthrough_finished', false);
 			wp_send_json_success();
 		}
@@ -148,6 +154,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Walkthrough', false ) ) :
 		//Save an option with ajax, so the rate request widget can be hidden
 		public static function cancel_setup_wizard() {
 			check_ajax_referer( 'vp-woo-pont-cancel-setup-wizard', 'nonce' );
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				wp_die( esc_html__( 'Cheatin&#8217; huh?' ) );
+			}
 			update_option('_vp_woo_pont_walkthrough_finished', true);
 			wp_send_json_success();
 		}

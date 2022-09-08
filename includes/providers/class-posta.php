@@ -623,7 +623,10 @@ class VP_Woo_Pont_Posta {
 
 		//Security check
 		check_ajax_referer( 'vp-woo-pont-mpl-close-shipments', 'nonce' );
-
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
+		
 		//Get selected packages
 		$selected = array();
 		if(isset($_POST['packages'])) {
@@ -650,6 +653,9 @@ class VP_Woo_Pont_Posta {
 
 		//Security check
 		check_ajax_referer( 'vp-woo-pont-mpl-close-shipments', 'nonce' );
+		if ( !current_user_can( 'edit_shop_orders' ) ) {
+			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+		}
 
 		//Get selected packages
 		$selected = array();

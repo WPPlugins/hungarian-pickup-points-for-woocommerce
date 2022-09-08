@@ -531,6 +531,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		//Ajax function to create label
 		public function ajax_generate_label() {
 			check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
 			$order_id = intval($_POST['order']);
 			$response = $this->generate_label($order_id);
 			wp_send_json_success($response);
@@ -539,6 +542,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		//Ajax function to create label
 		public function ajax_void_label() {
 			check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
 			$order_id = intval($_POST['order']);
 			$response = $this->void_label($order_id);
 			wp_send_json_success($response);
@@ -842,6 +848,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		//Ajax function to print labels
 		public function ajax_print_labels() {
 			check_ajax_referer( 'vp_woo_pont_print_labels', 'nonce' );
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
 			$orders = $_POST['orders'];
 
 			//Sanitize order parameters
