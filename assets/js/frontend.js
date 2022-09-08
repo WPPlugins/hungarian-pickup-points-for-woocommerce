@@ -434,7 +434,7 @@ jQuery(document).ready(function($) {
 
 			//Loop throguh providers and create list items
 			Object.keys(providers).forEach(function(provider_id){
-				if(provider_id.indexOf('_') !== -1) {
+				if(provider_id.indexOf('packeta_') !== -1) {
 					return;
 				}
 				var provider = providers[provider_id];
