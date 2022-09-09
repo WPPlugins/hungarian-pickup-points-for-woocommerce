@@ -764,7 +764,8 @@ body.vp-woo-pont-modal-visible {
         outline: none;
         background: none;
         height: auto;
-        color: var(--vp-woo-pont-text-color) !important; }
+        color: var(--vp-woo-pont-text-color) !important;
+        transition: none !important; }
         @media only screen and (max-width: 760px) {
           .vp-woo-pont-modal-sidebar-search-field[type="text"] {
             font-size: 16px;

@@ -169,6 +169,7 @@ body.vp-woo-pont-modal-visible {
 				background: none;
 				height: auto;
 				color: var(--vp-woo-pont-text-color) !important;
+				transition: none !important;
 
 				@include respond(mobile) {
 					font-size: 16px;
