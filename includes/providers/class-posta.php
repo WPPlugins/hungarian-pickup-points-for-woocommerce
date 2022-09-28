@@ -8,6 +8,7 @@ class VP_Woo_Pont_Posta {
 	protected $api_key = '';
 	protected $api_password = '';
 	public $package_statuses = array();
+	public $extra_services = array();
 
 	public function __construct() {
 		$this->api_key = VP_Woo_Pont_Helpers::get_option('posta_api_key');
@@ -69,6 +70,12 @@ class VP_Woo_Pont_Posta {
 			40 => "Sikeresen kézbesítve Postahelyen",
 			41 => "Sikeres kézbesítés rögzítése belső rendszerben",
 			42 => "Sikeresen kézbesítve PostaPonton"
+		);
+
+		$this->extra_services = array(
+			'K_ENY' => __('Value insurance', 'vp-woo-pont'),
+			'K_TOR' => __('Fragile handling', 'vp-woo-pont'),
+			'K_MSZ' => __('Saturday delivery', 'vp-woo-pont')
 		);
 	}
 
@@ -183,10 +190,7 @@ class VP_Woo_Pont_Posta {
 				'title' => __( 'Enabled services', 'vp-woo-pont' ),
 				'class' => 'wc-enhanced-select',
 				'default' => array(),
-				'options' => array(
-					'K_ENY' => __('Value insurance', 'vp-woo-pont'),
-					'K_TOR' => __('Fragile handling', 'vp-woo-pont'),
-				)
+				'options' => $this->extra_services
 			),
 			'posta_payment_type' => array(
 				'type' => 'select',
@@ -313,6 +317,13 @@ class VP_Woo_Pont_Posta {
 
 		//Check for extra services
 		$enabled_services = VP_Woo_Pont_Helpers::get_option('posta_extra_services', array());
+
+		//If manually generated, use submitted services instead
+		if(isset($data['options']) && isset($data['options']['extra_services'])) {
+			$enabled_services = $data['options']['extra_services'];
+		}
+
+		//Include services
 		foreach ($enabled_services as $service) {
 			$parcel['item'][0]['services']['extra'][] = $service;
 		}
@@ -626,7 +637,7 @@ class VP_Woo_Pont_Posta {
 		if ( !current_user_can( 'edit_shop_orders' ) ) {
 			wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
 		}
-		
+
 		//Get selected packages
 		$selected = array();
 		if(isset($_POST['packages'])) {

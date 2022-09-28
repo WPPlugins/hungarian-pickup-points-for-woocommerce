@@ -158,6 +158,24 @@ if(!$order->get_meta('_vp_woo_pont_point_id')) {
 						<?php endforeach; ?>
 					</ul>
 				</li>
+				<li data-providers="[posta]">
+					<label><?php esc_html_e('Extra services','vp-woo-pont'); ?></label>
+					<ul>
+						<?php foreach (VP_Woo_Pont()->providers['posta']->extra_services as $service_id => $service): ?>
+							<?php
+							$checked = false;
+							$saved_options_field = 'posta_extra_services';
+							$saved_options = VP_Woo_Pont_Helpers::get_option($saved_options_field, array());
+							?>
+							<li>
+								<label for="vp_woo_pont_extra_service_<?php echo esc_attr($service_id); ?>">
+									<input type="checkbox" name="vp_woo_pont_extra_services" id="vp_woo_pont_extra_service_<?php echo esc_attr($service_id); ?>" value="<?php echo esc_attr($service_id); ?>" <?php checked(in_array($service_id, $saved_options)); ?> />
+									<span><?php echo esc_html($service); ?></span>
+								</label>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</li>
 				<li>
 					<label for="vp_woo_pont_package_contents"><?php esc_html_e('Package contents','vp-woo-pont'); ?></label>
 					<input type="text" id="vp_woo_pont_package_contents" value="<?php echo VP_Woo_Pont()->labels->get_package_contents_label(array('order' => $order), $provider_id); ?>">

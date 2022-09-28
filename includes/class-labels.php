@@ -456,18 +456,26 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			}
 
 			//If custom options set(manual label generate)
-			$package_count = 1;
-			$pickup_date = '';
-			$package_contents = '';
-			$extra_services = array();
-			if(isset($_POST['package_count'])) $package_count = sanitize_text_field($_POST['package_count']);
-			if(isset($_POST['pickup_date'])) $pickup_date = sanitize_text_field($_POST['pickup_date']);
-			if(isset($_POST['extra_services'])) $extra_services = array_map( 'sanitize_text_field', $_POST['extra_services'] );
-			$data['options']['package_count'] = intval($package_count);
-			$data['options']['pickup_date'] = $pickup_date;
-			$data['options']['package_contents'] = $package_contents;
-			$data['options']['extra_services'] = $extra_services;
+			$data['options'] = array();
+			if(isset($_POST['package_count'])) {
+				$package_count = sanitize_text_field($_POST['package_count']);
+				$data['options']['package_count'] = intval($package_count);
+			}
 
+			if(isset($_POST['pickup_date'])) {
+				$pickup_date = sanitize_text_field($_POST['pickup_date']);
+				$data['options']['pickup_date'] = $pickup_date;
+			}
+
+			if(isset($_POST['package_contents'])) {
+				$package_contents = sanitize_text_field($_POST['package_contents']);
+				$data['options']['package_contents'] = $package_contents;
+			}
+
+			if(isset($_POST['extra_services'])) {
+				$extra_services = array_map( 'sanitize_text_field', $_POST['extra_services'] );
+				$data['options']['extra_services'] = $extra_services;
+			}
 			return apply_filters('vp_woo_pont_prepare_label_data', $data, $order);
 		}
 
@@ -643,15 +651,22 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 					?>
 					<div class="vp-woo-pont-order-column">
+						<?php if($the_order->get_meta('shipping_parcel_number')): ?>
+							<a target="_blank" href="<?php echo VP_Woo_Pont()->tracking->get_tracking_link($the_order); ?>" class="vp-woo-pont-order-column-tracking help_tip" data-tip="<?php esc_attr_e('Tracking number', 'vp-woo-pont'); ?>">
+								<span><?php echo esc_html($the_order->get_meta('shipping_parcel_number')); ?></span>
+							</a>
+						<?php endif; ?>
 						<?php if($this->is_label_generated($the_order)): ?>
 							<a target="_blank" href="<?php echo VP_Woo_Pont()->tracking->get_tracking_link($the_order); ?>" class="vp-woo-pont-order-column-tracking help_tip" data-tip="<?php esc_attr_e('Tracking number', 'vp-woo-pont'); ?>">
 								<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i>
 								<span><?php echo esc_html($the_order->get_meta('_vp_woo_pont_parcel_number')); ?></span>
 							</a>
-							<a target="_blank" href="<?php echo $this->generate_download_link($the_order); ?>" class="vp-woo-pont-order-column-pdf help_tip" data-tip="<?php esc_attr_e('Shipping label', 'vp-woo-pont'); ?>">
-								<i></i>
-								<span><?php echo esc_html($the_order->get_meta('_vp_woo_pont_parcel_id')); ?></span>
-							</a>
+							<?php if($this->generate_download_link($the_order)): ?>
+								<a target="_blank" href="<?php echo $this->generate_download_link($the_order); ?>" class="vp-woo-pont-order-column-pdf help_tip" data-tip="<?php esc_attr_e('Shipping label', 'vp-woo-pont'); ?>">
+									<i></i>
+									<span><?php echo esc_html($the_order->get_meta('_vp_woo_pont_parcel_id')); ?></span>
+								</a>
+							<?php endif; ?>
 						<?php else: ?>
 							<span class="vp-woo-pont-order-column-label">
 								<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i>

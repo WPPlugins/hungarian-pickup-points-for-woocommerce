@@ -483,6 +483,9 @@ jQuery(document).ready(function($) {
 
 		},
 		show_search_results: function(keyword) {
+
+			//Remove accents for more accurate results
+			keyword = keyword.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 			var search_results = vp_woo_pont_frontend.search.search(keyword);
 
 			//On search, remove selected point

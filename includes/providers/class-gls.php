@@ -286,12 +286,12 @@ class VP_Woo_Pont_GLS {
 		}
 
 		//If package count set
-		if($data['options']['package_count'] && $data['options']['package_count'] > 1) {
+		if(isset($data['options']) && isset($data['options']['package_count']) && $data['options']['package_count'] > 1) {
 			$parcel['Count'] = $data['options']['package_count'];
 		}
 
 		//If pickup date set
-		if($data['options']['pickup_date'] && $data['options']['pickup_date'] != '') {
+		if(isset($data['options']) && isset($data['options']['pickup_date']) && $data['options']['pickup_date'] != '') {
 			$datetime = DateTime::createFromFormat('Y-m-d', $data['options']['pickup_date']);
 			$parcel['PickupDate'] = '/Date(' . $datetime->format('UvO') . ')/';
 		}

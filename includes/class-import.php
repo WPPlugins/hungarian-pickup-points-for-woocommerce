@@ -276,9 +276,22 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			}
 
-			//Download polish pickup points
+			//Extra points for poland
+			$extra_point_ids = array();
 			if(in_array('PL', $enabled_countries)) {
-				$request = wp_remote_get('https://www.zasilkovna.cz/api/'.$api_key.'/point.json?ids=3060', array(
+				$extra_point_ids[] = 3060;
+			}
+
+			//Extra points for Slovenia
+			if(in_array('SI', $enabled_countries)) {
+				$extra_point_ids[] = 4950;
+				$extra_point_ids[] = 19516;
+				$extra_point_ids[] = 19517;
+			}
+
+			//Download polish pickup points
+			if(!empty($extra_point_ids)) {
+				$request = wp_remote_get('https://www.zasilkovna.cz/api/'.$api_key.'/point.json?ids='.implode(',', $extra_point_ids), array(
 					'timeout' => 100,
 					'stream' => true,
 					'filename' => $file_branch_polish
@@ -301,23 +314,22 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 					return false;
 				}
 
-				foreach ($json->carriers[0]->points as $place) {
-
-					//For now, only hungarian points
-					if($place->displayFrontend == '1') {
-						$result = array(
-							'id' => $place->code,
-							'lat' => number_format($place->coordinates->latitude, 5, '.', ''),
-							'lon' => number_format($place->coordinates->longitude, 5, '.', ''),
-							'name' => $place->city.' '.$place->street,
-							'zip' => $place->zip,
-							'addr' => $place->street.' '.$place->streetNumber,
-							'city' => $place->city,
-							'country' => strtoupper($place->country)
-						);
-						$results[] = $result;
+				foreach ($json->carriers as $json_carrier) {
+					foreach ($json_carrier->points as $place) {
+						if($place->displayFrontend == '1') {
+							$result = array(
+								'id' => $place->code,
+								'lat' => number_format($place->coordinates->latitude, 5, '.', ''),
+								'lon' => number_format($place->coordinates->longitude, 5, '.', ''),
+								'name' => $place->city.' '.$place->street,
+								'zip' => $place->zip,
+								'addr' => $place->street.' '.$place->streetNumber,
+								'city' => $place->city,
+								'country' => strtoupper($place->country)
+							);
+							$results[] = $result;
+						}
 					}
-
 				}
 
 			}
@@ -797,7 +809,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 			if ( !current_user_can( 'edit_shop_orders' ) ) {
 				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
 			}
-			
+
 			//Get provider id
 			$pont_type = sanitize_text_field($_POST['provider']);
 
