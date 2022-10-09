@@ -245,6 +245,27 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 				);
 			}
 
+			//Show picker on cart page
+			$wp_customize->add_setting(
+				'vp_woo_pont_custom_button_label',
+				array(
+					'type' => 'option',
+					'capability' => 'manage_woocommerce',
+					'sanitize_callback' => 'sanitize_text_field',
+					'transport' => 'postMessage',
+				)
+			);
+
+			$wp_customize->add_control(
+				'vp_woo_pont_custom_button_label',
+				array(
+					'label' => __( 'Button label', 'vp-woo-pont' ),
+					'section' => 'vp_woo_pont',
+					'settings' => 'vp_woo_pont_custom_button_label',
+					'type' => 'text',
+				)
+			);
+
 
 		}
 

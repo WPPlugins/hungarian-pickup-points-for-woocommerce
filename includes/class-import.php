@@ -538,12 +538,16 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 			//Should we hide ParcelLockers?
 			$hide_parcel_lockers = (VP_Woo_Pont_Helpers::get_option('gls_hide_parcellocker', 'no') == 'yes');
+			$hide_parcel_points = (VP_Woo_Pont_Helpers::get_option('gls_hide_parcelpoint', 'no') == 'yes');
 
 			//Simplify json, so its smaller to store, faster to load
 			foreach ($json['data'] as $place) {
 
 				//Skip parcel lockers
 				if($hide_parcel_lockers && $place['features']['isParcelLocker']) continue;
+
+				//Skip parcel points
+				if($hide_parcel_points && !$place['features']['isParcelLocker']) continue;
 
 				//For now, only hungarian points
 				$result = array(

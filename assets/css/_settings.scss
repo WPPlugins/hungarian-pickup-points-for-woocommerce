@@ -15,6 +15,44 @@
 		&-enabled_providers {
 			column-count: 3;
 		}
+
+		&-enabled_providers {
+
+			label {
+				position: relative;
+				padding-left: 26px;
+				white-space: nowrap;
+			}
+
+			li:nth-child(-n+4) {
+				position: relative;
+
+				&:before {
+					width: 2px;
+					height: 10px;
+					background: #8c8f94;
+					position: absolute;
+					top: 17px;
+					left: 33px;
+					display: block;
+					content: '';
+				}
+			}
+
+			label i {
+				width: 16px;
+				height: 16px;
+				background-position: center;
+				background-size: 100% auto;
+				background-repeat: no-repeat;
+				display: block;
+				margin-right: 10px;
+				position: absolute;
+				left: 0;
+				top: 50%;
+				margin-top: -8px;
+			}
+		}
 	}
 
   &-content {

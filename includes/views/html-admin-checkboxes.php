@@ -18,9 +18,10 @@ if(!$saved_values) {
 
 		<ul class="vp-woo-pont-settings-checkbox-group vp-woo-pont-settings-checkbox-group-<?php echo esc_attr($key); ?>">
 		<?php foreach ($data['options'] as $option_id => $option): ?>
-			<li>
+			<li class="vp-woo-pont-settings-checkbox-<?php echo esc_attr($key); ?>-<?php echo esc_attr($option_id); ?>">
 				<label>
 					<input <?php disabled( $data['disabled'] ); ?> type="checkbox" name="vp_woo_pont_<?php echo esc_attr($key); ?>[]" value="<?php echo esc_attr($option_id); ?>" <?php checked(in_array($option_id, $saved_values)); ?>  />
+					<i class="vp-woo-pont-provider-icon-<?php echo esc_attr($option_id); ?>"></i>
 					<?php echo esc_html($option); ?>
 				</label>
 			</li>

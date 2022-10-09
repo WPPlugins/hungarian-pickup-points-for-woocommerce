@@ -1430,6 +1430,65 @@ jQuery(document).ready(function($) {
 			//Function related to the tracking info modal
 			$('.vp-woo-pont-orders-tracking-event-label').on('click', this.show_tracking_modal);
 
+			//Print labels on click
+			if(vp_woo_pont_params.print_link) {
+				$('.vp-woo-pont-order-column').on('click', 'a.vp-woo-pont-order-column-pdf', function(){
+					var pdf_url = $(this).attr('href');
+					printJS(pdf_url);
+					return false;
+				});
+			}
+
+			//Generate & print labels on click
+			if(vp_woo_pont_params.print_link) {
+				$('.vp-woo-pont-order-column').on('click', 'a.vp-woo-pont-order-column-quick', function(){
+					var $button = $(this);
+					var $parent = $button.parent();
+
+					//Show loading indicator
+					$parent.block({
+						message: null,
+						overlayCSS: {
+							background: '#F5F5F5 url(' + vp_woo_pont_params.loading + ') no-repeat center',
+							backgroundSize: '16px 16px',
+							opacity: 0.6
+						}
+					});
+
+					//Make ajax request
+					var data = {
+						action: vp_woo_pont_metabox.prefix+'generate_quick_label',
+						nonce: $button.data('nonce'),
+						order: $button.data('order'),
+					};
+
+					//Make request
+					$.post(ajaxurl, data, function(response) {
+
+						//Hide loading indicator
+						$parent.unblock();
+
+						//On success and error
+						if(!response.data.error) {
+							$button.attr('href', response.data.pdf);
+							$button.find('span').text(response.data.number);
+							$button.removeClass('vp-woo-pont-order-column-quick');
+							$button.addClass('vp-woo-pont-order-column-pdf');
+							printJS(response.data.pdf);
+						} else {
+							$button.addClass('fail');
+							setTimeout(function(){
+								$button.removeClass('fail');
+							}, 1000);
+						}
+
+					});
+
+					return false;
+				});
+
+			}
+
 		},
 		printInvoices: function() {
 			var pdf_url = $(this).data('pdf');
@@ -1515,7 +1574,7 @@ jQuery(document).ready(function($) {
 	}
 
 	//Init bulk actions
-	if($('.vp-woo-pont-bulk-actions').length || $('.vp-woo-pont-dpd-start-sync').length || $('#vp-woo-pont-bulk-print-generate').length) {
+	if($('.vp-woo-pont-bulk-actions').length || $('.vp-woo-pont-dpd-start-sync').length || $('#vp-woo-pont-bulk-print-generate').length || vp_woo_pont_params.print_link) {
 		vp_wo_pont_bulk_actions.init();
 	}
 

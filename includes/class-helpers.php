@@ -46,12 +46,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 		//Helper function to query supported providers
 		public static function get_supported_providers() {
 			return array(
-				'foxpost' => __('Foxpost', 'vp-woo-pont'),
 				'postapont_10' => __('Posta', 'vp-woo-pont'),
 				'postapont_20' => __('Mol', 'vp-woo-pont'),
 				'postapont_30' => __('Csomagautomata', 'vp-woo-pont'),
 				'postapont_50' => __('Coop', 'vp-woo-pont'),
 				'postapont_70' => __('Mediamarkt', 'vp-woo-pont'),
+				'foxpost' => __('Foxpost', 'vp-woo-pont'),
 				'packeta' => __('Packeta', 'vp-woo-pont'),
 				'sprinter' => __('Pick Pack Pont', 'vp-woo-pont'),
 				'expressone' => __('Express One', 'vp-woo-pont'),

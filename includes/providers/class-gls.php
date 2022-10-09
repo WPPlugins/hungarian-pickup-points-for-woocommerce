@@ -242,6 +242,11 @@ class VP_Woo_Pont_GLS {
 				'title' => __('Hide parcel lockers', 'vp-woo-pont'),
 				'type'     => 'checkbox',
 				'description' => __('Hide GLS ParcelLockers, so customers can only order to pickup points.', 'vp-woo-pont')
+			),
+			'gls_hide_parcelpoint' => array(
+				'title' => __('Hide pickup points', 'vp-woo-pont'),
+				'type'     => 'checkbox',
+				'description' => __('Hide GLS pickup points, so customers can only order to parcel lockers.', 'vp-woo-pont')
 			)
 		);
 

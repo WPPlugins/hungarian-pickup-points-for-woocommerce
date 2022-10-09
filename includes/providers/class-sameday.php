@@ -384,6 +384,10 @@ class VP_Woo_Pont_Sameday {
 
 		if (!$pickup_points || $refresh) {
 
+			if(!$this->password) {
+				return array();
+			}
+
 			//Get auth token
 			$token = $this->get_access_token();
 

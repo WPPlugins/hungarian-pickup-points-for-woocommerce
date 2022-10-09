@@ -7,7 +7,7 @@ Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.9.1
+Version: 1.9.2
 WC requires at least: 5.0
 WC tested up to: 6.7
 */
@@ -66,7 +66,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.9.1';
+		self::$version = '1.9.2';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -292,6 +292,7 @@ class VP_Woo_Pont {
 			'loading' => plugins_url( '/assets/images/ajax-loader.gif',__FILE__ ),
 			'settings_link' => esc_url(admin_url( 'admin.php?page=wc-settings&tab=vp_woo_pont' )),
 			'providers' => VP_Woo_Pont_Helpers::get_supported_providers(),
+			'print_link' => (VP_Woo_Pont_Helpers::get_option('print_link', 'no') == 'yes')
 		);
 
 		//Load json file urls
@@ -719,8 +720,8 @@ class VP_Woo_Pont {
 
 	public function update_order_with_selected_point($order, $point) {
 		$address = array(
-			'first_name' => '',
-			'last_name'  => '',
+			'first_name' => $order->get_billing_first_name(),
+			'last_name'  => $order->get_billing_last_name(),
 			'company'    => $point['name'],
 			'email'      => '',
 			'phone'      => '',
@@ -737,8 +738,13 @@ class VP_Woo_Pont {
 			$address['country'] = $point['country'];
 		}
 
+		//Allow plugins to customize
+		$address = apply_filters('vp_woo_pont_update_order_shipping_address', $address, $order, $point);
+
 		//Set shipping address to the same as the point's address
-		$order->set_address( $address, 'shipping' );
+		if($address) {
+			$order->set_address( $address, 'shipping' );
+		}
 
 		//Store provider and point ID as custom meta
 		$order->update_meta_data( '_vp_woo_pont_provider', $point['provider'] );

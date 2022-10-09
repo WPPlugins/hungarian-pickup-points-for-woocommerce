@@ -129,6 +129,11 @@ $settings = array(
 		'options' => $this->get_order_statuses(__('None', 'Order status after label generated', 'vp-woo-pont')),
 		'description' => __( 'If a label was generated for the order, change the order status automatically.', 'vp-woo-pont' ),
 	),
+	'print_link' => array(
+		'title'    => __( 'Print label on click on orders table', 'vp-woo-pont' ),
+		'type'     => 'checkbox',
+		'description' => __( 'If turned on, clicking on the label link in the orders table will automatically print the label instead of opening the PDF file on a new tab', 'vp-woo-pont' ),
+	),
 
 	'section_tracking' => array(
 		'title' => __( 'Shipment tracking', 'vp-woo-pont' ).$pro_icon,

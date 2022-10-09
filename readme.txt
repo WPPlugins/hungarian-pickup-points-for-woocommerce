@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
 Tested up to: 6.0.1
-Stable tag: 1.9.1
+Stable tag: 1.9.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,16 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.9.2
+- Beállítható, hogy a rendeléskezelőben a címkére kattintva egyből nyomtassa a PDF-et, ne új ablakban nyissa meg
+- Szállítási címnél névnek elmenti a számlázásnál megadott nevet(szállítási cégnév továbbra is a kiválasztott csomagpont neve)
+- GLS-nél opció, hogy a normál csomagpontokat elrejtse és csak a csomagautomatákat lehessen választani
+- MPL ajánlatszám külön beállítható külföldi szállítás esetén
+- Ha a vásárló a telefonszámot 0036-os előtaggal adja meg, átalakítja automatán +36-ra a generált címkén
+- A Megjelenés / Testreszabás menüben módosítható a "Válassz egy átvételi helyet" gomb szövege
+- Beállításoknál az engedélyezett szolgáltatóknál egyértelműbb, hogy melyik opciók tartoznak az MPL-es szolgáltatáshoz(Posta, Mol, Csomagautomata, Coop, Mediamarkt)
+- A vp_woo_pont_update_order_shipping_address fitlerrel módosítható a rendelésben elmentett szállítási cím(ami csomagpont esetén a csomagpont adatait tartalmazza)
 
 1.9.1
 - Posta manuális címkegenerálásnál választható extra szolgáltatás(szombati szállítás is bekerült)

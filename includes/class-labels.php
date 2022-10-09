@@ -46,6 +46,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			add_action( 'wp_ajax_vp_woo_pont_generate_label', array( $this, 'ajax_generate_label' ) );
 			add_action( 'wp_ajax_vp_woo_pont_void_label', array( $this, 'ajax_void_label' ) );
 			add_action( 'wp_ajax_vp_woo_pont_print_labels', array( $this, 'ajax_print_labels' ) );
+			add_action( 'wp_ajax_vp_woo_pont_generate_quick_label', array( $this, 'ajax_generate_quick_label' ) );
 
 		}
 
@@ -548,6 +549,17 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		}
 
 		//Ajax function to create label
+		public function ajax_generate_quick_label() {
+			check_ajax_referer( 'vp_woo_pont_quick_generate', 'nonce' );
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+			}
+			$order_id = intval($_POST['order']);
+			$response = $this->generate_label($order_id);
+			wp_send_json_success($response);
+		}
+
+		//Ajax function to create label
 		public function ajax_void_label() {
 			check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
 			if ( !current_user_can( 'edit_shop_orders' ) ) {
@@ -589,7 +601,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 			//Fix hungarian format
 			if(!$country || $country == 'HU') {
 				$number = str_replace('+36', '', $number);
-				$prefixes = array('+36', '36', '06');
+				$prefixes = array('+36', '36', '06', '0036');
 				foreach ($prefixes as $prefix) {
 					if (substr($number, 0, strlen($prefix)) == $prefix && strlen($number) > 7) {
 						$number = substr($number, strlen($prefix));
@@ -678,6 +690,12 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 									<?php if($mpl_closed && $mpl_closed != 'no'): ?><em class="vp-woo-pont-mpl-status closed">Feladás lezárva</em><?php endif; ?>
 								<?php endif; ?>
 							</span>
+							<?php if(VP_Woo_Pont_Helpers::get_option('print_link', 'no') == 'yes'): ?>
+								<a target="_blank" href="#" data-order="<?php echo esc_attr($the_order->get_id()); ?>" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_quick_generate" ); ?>" class="vp-woo-pont-order-column-quick">
+									<i></i>
+									<span>Generate & print label</span>
+								</a>
+							<?php endif; ?>
 						<?php endif; ?>
 					</div>
 				<?php

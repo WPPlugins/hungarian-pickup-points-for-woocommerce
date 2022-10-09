@@ -106,7 +106,11 @@ class VP_Woo_Pont_Posta {
 				'type' => 'text',
 				'description' => __('The developer representing the company can access these APIs on the Developer Portal by selecting the Applications menu item after logging in.', 'vp-woo-pont')
 			),
-
+			'posta_agreement_code_int' => array(
+				'title' => __('Internatinal agreement code', 'vp-woo-pont'),
+				'type' => 'text',
+				'description' => __('If you ship outside of Hungary, you can setup a different agreement code for international shipments', 'vp-woo-pont')
+			),
 			'posta_dev_mode' => array(
 				'title'    => __( 'Enable DEV mode', 'vp-woo-pont' ),
 				'type'     => 'checkbox'
@@ -155,6 +159,16 @@ class VP_Woo_Pont_Posta {
 					'A5E_STAND' => __( 'A5 portrait', 'vp-woo-pont' ),
 					'A6' => __( 'A6', 'vp-woo-pont' ),
 					'A6inA4' => __( 'Six A6 on an A4 page', 'vp-woo-pont' ),
+				),
+			),
+			'posta_sticker_format' => array(
+				'type' => 'select',
+				'class' => 'wc-enhanced-select',
+				'title' => __( 'Sticker format', 'vp-woo-pont' ),
+				'default' => 'PDF',
+				'options' => array(
+					'PDF' => __( 'PDF document', 'vp-woo-pont' ),
+					'ZPL' => __( 'ZPL document', 'vp-woo-pont' )
 				),
 			),
 			'posta_retention' => array(
@@ -258,6 +272,7 @@ class VP_Woo_Pont_Posta {
 			'webshopId' => $data['reference_number'],
 			'developer' => 'vp-woo-pont',
 			'labelType' => VP_Woo_Pont_Helpers::get_option('posta_sticker_size', 'A5'),
+			'labelFormat' => VP_Woo_Pont_Helpers::get_option('posta_sticker_format', 'PDF'),
 			'item' => array(
 				array(
 					'customData1' => '',
@@ -298,8 +313,8 @@ class VP_Woo_Pont_Posta {
 		}
 
 		//If its home delivery
+		$order = $data['order'];
 		if(!$data['point_id']) {
-			$order = $data['order'];
 			$parcel['recipient']['address'] = array(
 				'postCode' => $order->get_shipping_postcode(),
 				'city' => $order->get_shipping_city(),
@@ -326,6 +341,11 @@ class VP_Woo_Pont_Posta {
 		//Include services
 		foreach ($enabled_services as $service) {
 			$parcel['item'][0]['services']['extra'][] = $service;
+		}
+
+		//Use different code for international shipments
+		if($order->get_shipping_country() != 'HU' && VP_Woo_Pont_Helpers::get_option('posta_agreement_code_int', '') != '') {
+			$parcel['sender']['agreement'] = VP_Woo_Pont_Helpers::get_option('posta_agreement_code_int');
 		}
 
 		//Get auth token
@@ -399,8 +419,16 @@ class VP_Woo_Pont_Posta {
 		$attachment = $parcel_data['label'];
 		$pdf = base64_decode($attachment);
 
-		//Try to save PDF file
+		//Get label file info
 		$pdf_file = VP_Woo_Pont_Labels::get_pdf_file_path('posta', $data['order_id']);
+
+		//Change extensions if needed to zpl
+		if(VP_Woo_Pont_Helpers::get_option('posta_sticker_format', 'PDF') == 'ZPL') {
+			$pdf_file['name'] = str_replace('.pdf', '.zpl', $pdf_file['name']);
+			$pdf_file['path'] = str_replace('.pdf', '.zpl', $pdf_file['path']);
+		}
+
+		//Save pdf(or zpl) file
 		VP_Woo_Pont_Labels::save_pdf_file($pdf, $pdf_file);
 
 		//Create response

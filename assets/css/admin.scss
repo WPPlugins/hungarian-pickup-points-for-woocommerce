@@ -114,6 +114,21 @@ th .vp_woo_pont_pro_label,
 		background-image: url(../images/icon-label.svg);
 	}
 
+	&-quick {
+		margin-top: 5px !important;
+
+		&.fail {
+			animation: vp_woo_pont_walkthrough_shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+			transform: translate3d(0, 0, 0);
+			backface-visibility: hidden;
+			perspective: 1000px;
+		}
+	}
+
+	&-quick i {
+		background-image: url(../images/icon-label.svg);
+	}
+
 	.column-tracking & {
 		padding-top: 0;
 	}
