@@ -29,16 +29,16 @@ if(empty($saved_values)) {
 					<tr>
 						<td class="vp-woo-pont-packeta-carriers-table-country">
 							<?php
-							woocommerce_form_field( 'wc_billingo_plus_packeta_carriers[][country]', array(
+							woocommerce_form_field( 'vp_woo_pont_packeta_carriers[][country]', array(
 								'type' => 'country',
 								'custom_attributes' => array(
-									'data-name' => 'wc_billingo_plus_packeta_carriers[X][country]'
+									'data-name' => 'vp_woo_pont_packeta_carriers[X][country]'
 								)
 							), $country );
 							?>
 						</td>
 						<td class="vp-woo-pont-packeta-carriers-table-carrier">
-							<select data-name="wc_billingo_plus_packeta_carriers[X][carrier]">
+							<select data-name="vp_woo_pont_packeta_carriers[X][carrier]">
 								<option value="">-</option>
 								<?php foreach ($data['options'] as $country => $carriers): ?>
 									<optgroup label="<?php echo esc_attr($country); ?>">

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-09 14:46+0000\n"
+"POT-Creation-Date: 2022-11-01 18:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -77,11 +77,11 @@ msgstr ""
 msgid "A4"
 msgstr ""
 
-#: includes/providers/class-gls.php:211
+#: includes/providers/class-gls.php:212
 msgid "A4_2x2"
 msgstr ""
 
-#: includes/providers/class-gls.php:212
+#: includes/providers/class-gls.php:213
 msgid "A4_4x1"
 msgstr ""
 
@@ -156,14 +156,14 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: includes/class-conditions.php:55
+#: includes/class-conditions.php:73
 #: includes/compatibility/modules/class-vp-woo-pont-woo-billingo.php:28
 #: includes/compatibility/modules/class-vp-woo-pont-szamlazz.php:28
 msgctxt "admin"
 msgid "Pickup point"
 msgstr ""
 
-#: includes/class-customizer.php:36 includes/settings-global.php:78
+#: includes/class-customizer.php:36 includes/settings-global.php:82
 msgctxt "admin"
 msgid "Pickup points"
 msgstr ""
@@ -212,11 +212,11 @@ msgstr ""
 msgid "Apply to the following pickup points:"
 msgstr ""
 
-#: includes/settings-global.php:158
+#: includes/settings-global.php:168
 msgid "At the beginning"
 msgstr ""
 
-#: includes/settings-global.php:159
+#: includes/settings-global.php:169
 msgid "At the end"
 msgstr ""
 
@@ -230,7 +230,7 @@ msgctxt "Automation trigger"
 msgid "When order created"
 msgstr ""
 
-#: includes/settings-global.php:104
+#: includes/settings-global.php:114
 msgid "Automations"
 msgstr ""
 
@@ -238,7 +238,7 @@ msgstr ""
 msgid "Bank account number for payments"
 msgstr ""
 
-#: includes/class-conditions.php:60 includes/providers/class-mpl.php:177
+#: includes/class-conditions.php:78 includes/providers/class-mpl.php:177
 msgid "Billing address"
 msgstr ""
 
@@ -266,7 +266,7 @@ msgstr ""
 msgid "Cash"
 msgstr ""
 
-#: index.php:689
+#: index.php:685
 msgid ""
 "Cash on delivery is not available on the selected pick-up point. Please "
 "select a different payment method or pick-up point!"
@@ -276,7 +276,7 @@ msgstr ""
 msgid "Cash on delivery is not available on this pickup point!"
 msgstr ""
 
-#: includes/settings-global.php:128
+#: includes/settings-global.php:138
 msgid "Change order status after label generated"
 msgstr ""
 
@@ -289,7 +289,7 @@ msgstr ""
 msgid "City"
 msgstr ""
 
-#: index.php:48 includes/compatibility/class-compatibility.php:18
+#: index.php:47 includes/compatibility/class-compatibility.php:18
 msgid "Cloning this object is forbidden."
 msgstr ""
 
@@ -318,7 +318,7 @@ msgstr ""
 msgid "Conditional logic"
 msgstr ""
 
-#: includes/providers/class-gls.php:213
+#: includes/providers/class-gls.php:214
 msgid "Connect"
 msgstr ""
 
@@ -338,11 +338,11 @@ msgstr ""
 msgid "Country"
 msgstr ""
 
-#: includes/settings-global.php:107
+#: includes/settings-global.php:117
 msgid "Create a ZIP file during bulk download"
 msgstr ""
 
-#: includes/providers/class-gls.php:194
+#: includes/providers/class-gls.php:195
 msgid "Croatia"
 msgstr ""
 
@@ -367,7 +367,7 @@ msgstr ""
 msgid "Czech Republic"
 msgstr ""
 
-#: includes/providers/class-gls.php:195
+#: includes/providers/class-gls.php:196
 msgid "Czechia"
 msgstr ""
 
@@ -412,7 +412,7 @@ msgctxt "Delete point"
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/settings-global.php:88
+#: includes/settings-global.php:92
 msgid "Delete settings on uninstall"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgstr ""
 msgid "Detailed cost"
 msgstr ""
 
-#: includes/settings-global.php:83
+#: includes/settings-global.php:87
 msgid "Developer mode"
 msgstr ""
 
@@ -445,7 +445,7 @@ msgstr ""
 msgid "Display tracking numbers"
 msgstr ""
 
-#: index.php:366 includes/views/html-admin-sidebar.php:135
+#: index.php:362 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr ""
 
@@ -474,11 +474,11 @@ msgstr ""
 msgid "E-mail (support@visztpeter.me)"
 msgstr ""
 
-#: includes/settings-global.php:163
+#: includes/settings-global.php:173
 msgid "E-mail text"
 msgstr ""
 
-#: includes/settings-global.php:154
+#: includes/settings-global.php:164
 msgid "E-mail text position"
 msgstr ""
 
@@ -498,7 +498,7 @@ msgstr ""
 msgid "Ecomm password"
 msgstr ""
 
-#: includes/providers/class-posta.php:115 includes/providers/class-gls.php:150
+#: includes/providers/class-posta.php:115 includes/providers/class-gls.php:151
 #: includes/providers/class-sameday.php:50
 msgid "Enable DEV mode"
 msgstr ""
@@ -515,11 +515,11 @@ msgstr ""
 msgid "Enabled services"
 msgstr ""
 
-#: includes/providers/class-gls.php:224
+#: includes/providers/class-gls.php:225
 msgid "Enabled services for home delivery"
 msgstr ""
 
-#: includes/providers/class-gls.php:231
+#: includes/providers/class-gls.php:232
 msgid "Enabled services for point delivery"
 msgstr ""
 
@@ -543,19 +543,19 @@ msgstr ""
 msgid "Enter your DPD account's Weblabel username."
 msgstr ""
 
-#: includes/providers/class-gls.php:137
+#: includes/providers/class-gls.php:138
 msgid "Enter your GLS account's e-mail address."
 msgstr ""
 
-#: includes/providers/class-gls.php:142
+#: includes/providers/class-gls.php:143
 msgid "Enter your GLS account's password."
 msgstr ""
 
-#: includes/providers/class-gls.php:147
+#: includes/providers/class-gls.php:148
 msgid "Enter your GLS customer number."
 msgstr ""
 
-#: includes/class-conditions.php:91
+#: includes/class-conditions.php:109
 msgid "equal"
 msgstr ""
 
@@ -572,11 +572,11 @@ msgstr ""
 msgid "Extra services"
 msgstr ""
 
-#: includes/settings-global.php:175
+#: includes/settings-global.php:185
 msgid "Fetch tracking information automatically"
 msgstr ""
 
-#: index.php:854
+#: index.php:850
 msgid "Filter shipping providers"
 msgstr ""
 
@@ -605,7 +605,7 @@ msgstr ""
 msgid "Free shipping coupon applies to the following providers"
 msgstr ""
 
-#: index.php:455
+#: index.php:451
 msgid "Friday"
 msgstr ""
 
@@ -664,7 +664,7 @@ msgstr ""
 msgid "GLS"
 msgstr ""
 
-#: includes/providers/class-gls.php:145
+#: includes/providers/class-gls.php:146
 msgid "GLS Customer Number"
 msgstr ""
 
@@ -672,15 +672,15 @@ msgstr ""
 msgid "GLS ParcelShop"
 msgstr ""
 
-#: includes/providers/class-gls.php:140
+#: includes/providers/class-gls.php:141
 msgid "GLS Password"
 msgstr ""
 
-#: includes/providers/class-gls.php:130
+#: includes/providers/class-gls.php:131
 msgid "GLS settings"
 msgstr ""
 
-#: includes/providers/class-gls.php:135
+#: includes/providers/class-gls.php:136
 msgid "GLS Username"
 msgstr ""
 
@@ -689,19 +689,23 @@ msgstr ""
 msgid "Go to Settings"
 msgstr ""
 
-#: includes/class-conditions.php:93
+#: includes/class-conditions.php:111
 msgid "greater than"
 msgstr ""
 
-#: includes/providers/class-gls.php:244
+#: includes/providers/class-gls.php:123
+msgid "Guaranteed delivery in 24 Hours"
+msgstr ""
+
+#: includes/providers/class-gls.php:245
 msgid "Hide GLS ParcelLockers, so customers can only order to pickup points."
 msgstr ""
 
-#: includes/providers/class-gls.php:249
+#: includes/providers/class-gls.php:250
 msgid "Hide GLS pickup points, so customers can only order to parcel lockers."
 msgstr ""
 
-#: includes/providers/class-gls.php:242
+#: includes/providers/class-gls.php:243
 msgid "Hide parcel lockers"
 msgstr ""
 
@@ -709,7 +713,7 @@ msgstr ""
 msgid "Hide pickup point"
 msgstr ""
 
-#: includes/providers/class-gls.php:247
+#: includes/providers/class-gls.php:248
 msgid "Hide pickup points"
 msgstr ""
 
@@ -721,7 +725,7 @@ msgstr ""
 msgid "Hide Z-Boxes"
 msgstr ""
 
-#: includes/settings-global.php:99
+#: includes/settings-global.php:109
 msgid "Home delivery providers"
 msgstr ""
 
@@ -734,14 +738,14 @@ msgid "https://visztpeter.me"
 msgstr ""
 
 #. Name of the plugin
-msgid "Hungarian Pickup Points & Shipping labels for WooCommerce"
+msgid "Hungarian Pickup Points & Shipping Labels for WooCommerce"
 msgstr ""
 
 #: includes/views/html-notice-welcome.php:9
 msgid "Hungarian Pickup Points for WooCommerce"
 msgstr ""
 
-#: includes/providers/class-packeta.php:43 includes/providers/class-gls.php:192
+#: includes/providers/class-packeta.php:43 includes/providers/class-gls.php:193
 #: includes/views/html-admin-pricing-table.php:17
 msgid "Hungary"
 msgstr ""
@@ -750,10 +754,14 @@ msgstr ""
 msgid "ID"
 msgstr ""
 
-#: includes/settings-global.php:130
+#: includes/settings-global.php:140
 msgid ""
 "If a label was generated for the order, change the order status "
 "automatically."
+msgstr ""
+
+#: includes/settings-global.php:78
+msgid "If free shipping is available, make pickup points free too"
 msgstr ""
 
 #: includes/settings-global.php:65
@@ -762,32 +770,32 @@ msgid ""
 "highest cost."
 msgstr ""
 
-#: includes/settings-global.php:135
+#: includes/settings-global.php:145
 msgid ""
 "If turned on, clicking on the label link in the orders table will "
 "automatically print the label instead of opening the PDF file on a new tab"
 msgstr ""
 
-#: includes/settings-global.php:90
+#: includes/settings-global.php:94
 msgid ""
 "If turned on, during plugin uninstall it will also delete all settings from "
 "the database"
 msgstr ""
 
-#: includes/settings-global.php:85
+#: includes/settings-global.php:89
 msgid ""
 "If turned on, the data sent to the provider during when createing a label "
 "will be logged in WooCommerce / Status / Logs. Can be used to debug issues."
 msgstr ""
 
-#: includes/settings-global.php:176
+#: includes/settings-global.php:186
 msgid ""
 "If turned on, the tracking informations will be downloaded hourly from "
 "supported providers in the background. The tracking info is visible on the "
 "orders table(custom cell) and on the order details page."
 msgstr ""
 
-#: includes/settings-global.php:171
+#: includes/settings-global.php:181
 msgid ""
 "If turned on, the tracking number and the tracking link will be visible in "
 "My Account / Order Details."
@@ -805,7 +813,7 @@ msgid ""
 "provider you want to use in each country."
 msgstr ""
 
-#: includes/providers/class-gls.php:220
+#: includes/providers/class-gls.php:221
 msgid ""
 "If you are using the A4_2x2 or the A4_4x1 format, this option will merge "
 "multiple stickers on a single A4 page during bulk printing & printing."
@@ -848,7 +856,7 @@ msgid ""
 "deactivate it on this website."
 msgstr ""
 
-#: includes/settings-global.php:110
+#: includes/settings-global.php:120
 msgid ""
 "If you want to download multiple shipping labels at once, this option will "
 "create a ZIP file with separate PDF files(the default option will merge all "
@@ -865,7 +873,11 @@ msgstr ""
 msgid "Import failed or not finished yet"
 msgstr ""
 
-#: includes/class-import.php:832
+#: includes/settings-global.php:97
+msgid "Import frequency(hours)"
+msgstr ""
+
+#: includes/class-import.php:840
 msgid "Import run successfully."
 msgstr ""
 
@@ -881,7 +893,7 @@ msgstr ""
 msgid "Individual"
 msgstr ""
 
-#: includes/class-conditions.php:62
+#: includes/class-conditions.php:80
 msgid "Inside the EU"
 msgstr ""
 
@@ -889,8 +901,12 @@ msgstr ""
 msgid "Internatinal agreement code"
 msgstr ""
 
-#: includes/settings-global.php:122
+#: includes/settings-global.php:132
 msgid "Invoice number"
+msgstr ""
+
+#: includes/class-conditions.php:65
+msgid "Items in cart"
 msgstr ""
 
 #: includes/views/html-admin-sidebar.php:109
@@ -917,7 +933,7 @@ msgstr ""
 msgid "Label generation was successful"
 msgstr ""
 
-#: includes/settings-global.php:93
+#: includes/settings-global.php:103
 msgid "Label generator"
 msgstr ""
 
@@ -937,7 +953,7 @@ msgstr ""
 msgid "Leave a review"
 msgstr ""
 
-#: includes/class-conditions.php:94
+#: includes/class-conditions.php:112
 msgid "less than"
 msgstr ""
 
@@ -972,7 +988,7 @@ msgid "Medium cluster color"
 msgstr ""
 
 #: includes/providers/class-packeta.php:100 includes/providers/class-dpd.php:60
-#: includes/providers/class-gls.php:218 includes/providers/class-sameday.php:81
+#: includes/providers/class-gls.php:219 includes/providers/class-sameday.php:81
 #: includes/providers/class-foxpost.php:107
 msgid "Merge stickers on a single page"
 msgstr ""
@@ -989,7 +1005,7 @@ msgstr ""
 msgid "Mol"
 msgstr ""
 
-#: index.php:451
+#: index.php:447
 msgid "Monday"
 msgstr ""
 
@@ -997,7 +1013,7 @@ msgstr ""
 msgid "MPL"
 msgstr ""
 
-#: index.php:1167 includes/views/html-admin-mpl.php:6
+#: index.php:1163 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr ""
 
@@ -1027,7 +1043,7 @@ msgstr ""
 msgid "Not a pickup point order"
 msgstr ""
 
-#: includes/class-conditions.php:92
+#: includes/class-conditions.php:110
 msgid "not equal"
 msgstr ""
 
@@ -1061,11 +1077,11 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: includes/settings-global.php:121
+#: includes/settings-global.php:131
 msgid "Order ID"
 msgstr ""
 
-#: includes/settings-global.php:120 includes/providers/class-mpl.php:176
+#: includes/settings-global.php:130 includes/providers/class-mpl.php:176
 msgid "Order number"
 msgstr ""
 
@@ -1077,7 +1093,7 @@ msgstr ""
 msgid "Orders"
 msgstr ""
 
-#: includes/class-conditions.php:63
+#: includes/class-conditions.php:81
 msgid "Outside of the EU"
 msgstr ""
 
@@ -1090,7 +1106,7 @@ msgid "Package contents"
 msgstr ""
 
 #: includes/providers/class-posta.php:144 includes/providers/class-dpd.php:55
-#: includes/providers/class-gls.php:201
+#: includes/providers/class-gls.php:202
 #: includes/providers/class-foxpost.php:112
 msgid "Package contents text"
 msgstr ""
@@ -1100,7 +1116,7 @@ msgstr ""
 msgid "Package created. Tracking number:"
 msgstr ""
 
-#: index.php:1235
+#: index.php:1231
 msgid "Package details"
 msgstr ""
 
@@ -1137,7 +1153,7 @@ msgstr ""
 msgid "Packeta settings"
 msgstr ""
 
-#: includes/settings-global.php:100
+#: includes/settings-global.php:110
 msgid ""
 "Pair your existing shipping methods with home delivery providers. If you are "
 "using the automated label generation, it will use this provider to generate "
@@ -1197,7 +1213,7 @@ msgid ""
 "Informations / Senders."
 msgstr ""
 
-#: index.php:684
+#: index.php:680
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
@@ -1257,7 +1273,7 @@ msgid_plural "Print %s labels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/settings-global.php:133
+#: includes/settings-global.php:143
 msgid "Print label on click on orders table"
 msgstr ""
 
@@ -1269,7 +1285,7 @@ msgstr ""
 msgid "PRO version"
 msgstr ""
 
-#: index.php:370
+#: index.php:366
 msgid "Pro version"
 msgstr ""
 
@@ -1286,7 +1302,7 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: includes/settings-global.php:116
+#: includes/settings-global.php:126
 msgid "Reference number"
 msgstr ""
 
@@ -1315,7 +1331,7 @@ msgstr ""
 msgid "Retention period"
 msgstr ""
 
-#: includes/providers/class-packeta.php:44 includes/providers/class-gls.php:193
+#: includes/providers/class-packeta.php:44 includes/providers/class-gls.php:194
 #: includes/views/html-admin-pricing-table.php:18
 msgid "Romania"
 msgstr ""
@@ -1340,7 +1356,7 @@ msgstr ""
 msgid "Sameday settings"
 msgstr ""
 
-#: index.php:456
+#: index.php:452
 msgid "Saturday"
 msgstr ""
 
@@ -1381,7 +1397,7 @@ msgstr ""
 msgid "Select the file that you previously exported."
 msgstr ""
 
-#: includes/settings-global.php:149
+#: includes/settings-global.php:159
 msgid ""
 "Selected the e-mails where you want to include the tracking number and "
 "tracking link."
@@ -1395,27 +1411,27 @@ msgstr ""
 msgid "Sender address"
 msgstr ""
 
-#: includes/providers/class-gls.php:166
+#: includes/providers/class-gls.php:167
 msgid "Sender address info(building, stairway, etc...)"
 msgstr ""
 
-#: includes/providers/class-gls.php:162
+#: includes/providers/class-gls.php:163
 msgid "Sender address(just the number)"
 msgstr ""
 
-#: includes/providers/class-gls.php:158
+#: includes/providers/class-gls.php:159
 msgid "Sender address(street)"
 msgstr ""
 
-#: includes/providers/class-posta.php:127 includes/providers/class-gls.php:170
+#: includes/providers/class-posta.php:127 includes/providers/class-gls.php:171
 msgid "Sender city"
 msgstr ""
 
-#: includes/providers/class-gls.php:187
+#: includes/providers/class-gls.php:188
 msgid "Sender country"
 msgstr ""
 
-#: includes/providers/class-posta.php:139 includes/providers/class-gls.php:182
+#: includes/providers/class-posta.php:139 includes/providers/class-gls.php:183
 msgid "Sender email address"
 msgstr ""
 
@@ -1423,15 +1439,15 @@ msgstr ""
 msgid "Sender ID"
 msgstr ""
 
-#: includes/providers/class-posta.php:119 includes/providers/class-gls.php:154
+#: includes/providers/class-posta.php:119 includes/providers/class-gls.php:155
 msgid "Sender name"
 msgstr ""
 
-#: includes/providers/class-posta.php:135 includes/providers/class-gls.php:178
+#: includes/providers/class-posta.php:135 includes/providers/class-gls.php:179
 msgid "Sender phone number"
 msgstr ""
 
-#: includes/providers/class-posta.php:131 includes/providers/class-gls.php:174
+#: includes/providers/class-posta.php:131 includes/providers/class-gls.php:175
 msgid "Sender postcode"
 msgstr ""
 
@@ -1439,17 +1455,23 @@ msgstr ""
 msgid "Set as my pick-up point"
 msgstr ""
 
-#: index.php:353
+#: includes/settings-global.php:100
+msgid ""
+"Set the refresh interval for the database import queries to run. By default, "
+"it will run daily(24 hours)"
+msgstr ""
+
+#: index.php:349
 msgid "Settings"
 msgstr ""
 
-#: includes/settings-global.php:95
+#: includes/settings-global.php:105
 msgid ""
 "Settings related to automations and labels. Every function in this section "
 "will only work if you have the PRO version activated."
 msgstr ""
 
-#: includes/settings-global.php:141
+#: includes/settings-global.php:151
 msgid ""
 "Settings related to shipment tracking. Every function in this section will "
 "only work if you have the PRO version activated."
@@ -1463,7 +1485,7 @@ msgstr ""
 msgid "Settings related to the Foxpost provider."
 msgstr ""
 
-#: includes/providers/class-gls.php:132
+#: includes/providers/class-gls.php:133
 msgid "Settings related to the GLS provider."
 msgstr ""
 
@@ -1487,7 +1509,7 @@ msgstr ""
 msgid "Shipment"
 msgstr ""
 
-#: includes/settings-global.php:139
+#: includes/settings-global.php:149
 msgid "Shipment tracking"
 msgstr ""
 
@@ -1495,30 +1517,34 @@ msgstr ""
 msgid "Shipping address"
 msgstr ""
 
-#: index.php:619
+#: includes/class-conditions.php:52 includes/class-conditions.php:60
+msgid "Shipping class"
+msgstr ""
+
+#: index.php:615
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:634
+#: index.php:630
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:639
+#: index.php:635
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:629
+#: index.php:625
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:624
+#: index.php:620
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1533,7 +1559,7 @@ msgstr ""
 msgid "Shipping informations"
 msgstr ""
 
-#: index.php:1238 includes/class-labels.php:677
+#: index.php:1234 includes/class-labels.php:677
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:96
@@ -1591,12 +1617,12 @@ msgstr ""
 msgid "Six A6 on an A4 page"
 msgstr ""
 
-#: includes/providers/class-packeta.php:45 includes/providers/class-gls.php:197
+#: includes/providers/class-packeta.php:45 includes/providers/class-gls.php:198
 #: includes/views/html-admin-pricing-table.php:19
 msgid "Slovakia"
 msgstr ""
 
-#: includes/providers/class-packeta.php:48 includes/providers/class-gls.php:196
+#: includes/providers/class-packeta.php:48 includes/providers/class-gls.php:197
 msgid "Slovenia"
 msgstr ""
 
@@ -1612,7 +1638,7 @@ msgstr ""
 msgid "SMS Service (SM1)"
 msgstr ""
 
-#: includes/providers/class-gls.php:237
+#: includes/providers/class-gls.php:238
 msgid "SMS text for the SMS Service (SM1)"
 msgstr ""
 
@@ -1620,7 +1646,7 @@ msgstr ""
 msgid "Sticker format"
 msgstr ""
 
-#: includes/providers/class-posta.php:151 includes/providers/class-gls.php:208
+#: includes/providers/class-posta.php:151 includes/providers/class-gls.php:209
 #: includes/providers/class-sameday.php:73
 #: includes/providers/class-foxpost.php:97
 msgid "Sticker size"
@@ -1642,7 +1668,7 @@ msgstr ""
 msgid "Subscription"
 msgstr ""
 
-#: index.php:457
+#: index.php:453
 msgid "Sunday"
 msgstr ""
 
@@ -1733,7 +1759,7 @@ msgid ""
 "used instead. Enter a value in kg."
 msgstr ""
 
-#: includes/providers/class-gls.php:214
+#: includes/providers/class-gls.php:215
 msgid "Thermo"
 msgstr ""
 
@@ -1741,7 +1767,7 @@ msgstr ""
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
-#: includes/class-wc-shipping-pont.php:328
+#: includes/class-wc-shipping-pont.php:333
 msgid ""
 "This feature requires the ZipArchive function and by the looks of it, this "
 "is not enabled on your website. You can ask your hosting provider for help."
@@ -1753,7 +1779,7 @@ msgid ""
 "printing & printing."
 msgstr ""
 
-#: includes/settings-global.php:166
+#: includes/settings-global.php:176
 msgid ""
 "This text will be included in the selected e-mails. Use the {tracking_number}"
 " replacement code for the actual tracking link. This will be replaced with "
@@ -1766,7 +1792,7 @@ msgid ""
 "update your connection details in the settings in order to generate labels."
 msgstr ""
 
-#: index.php:454
+#: index.php:450
 msgid "Thursday"
 msgstr ""
 
@@ -1774,7 +1800,7 @@ msgstr ""
 msgid "Title font size"
 msgstr ""
 
-#: includes/settings-global.php:180
+#: includes/settings-global.php:190
 msgid "Tracking automations"
 msgstr ""
 
@@ -1796,20 +1822,20 @@ msgstr ""
 msgid "Tracking informations"
 msgstr ""
 
-#: index.php:1236 includes/class-labels.php:667 includes/class-labels.php:672
+#: index.php:1232 includes/class-labels.php:667 includes/class-labels.php:672
 #: includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr ""
 
-#: includes/settings-global.php:145
+#: includes/settings-global.php:155
 msgid "Tracking number in e-mails"
 msgstr ""
 
-#: includes/settings-global.php:170
+#: includes/settings-global.php:180
 msgid "Tracking numbers in My Orders"
 msgstr ""
 
-#: index.php:452
+#: index.php:448
 msgid "Tuesday"
 msgstr ""
 
@@ -1826,7 +1852,7 @@ msgstr ""
 msgid "Unable to create shipping label. Error code: %s"
 msgstr ""
 
-#: includes/class-import.php:836
+#: includes/class-import.php:844
 msgid "Unable to run the import tool for some reason."
 msgstr ""
 
@@ -1859,7 +1885,7 @@ msgstr ""
 msgid "Unlimited"
 msgstr ""
 
-#: index.php:53 includes/compatibility/class-compatibility.php:22
+#: index.php:52 includes/compatibility/class-compatibility.php:22
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
@@ -1883,15 +1909,15 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:366
+#: index.php:362
 msgid "VP Woo Pont Documentation"
 msgstr ""
 
-#: index.php:370
+#: index.php:366
 msgid "VP Woo Pont Pro version"
 msgstr ""
 
-#: index.php:353
+#: index.php:349
 msgid "VP Woo Pont Settings"
 msgstr ""
 
@@ -1911,7 +1937,7 @@ msgstr ""
 msgid "Weblabel Username"
 msgstr ""
 
-#: index.php:453
+#: index.php:449
 msgid "Wednesday"
 msgstr ""
 
@@ -1925,7 +1951,7 @@ msgstr ""
 msgid "When package status is one of the following"
 msgstr ""
 
-#: includes/settings-global.php:155
+#: includes/settings-global.php:165
 msgid "Where should the tracking numbers be included in the emails?"
 msgstr ""
 
@@ -1937,7 +1963,7 @@ msgstr ""
 msgid "Wire transfer"
 msgstr ""
 
-#: includes/settings-global.php:117
+#: includes/settings-global.php:127
 msgid ""
 "With most providers, theres an extra field where you can store a reference "
 "number to connect the label with an order. You can select what value to use "
@@ -1978,26 +2004,26 @@ msgid ""
 "pickup points. For SVG files, please install the SVG Support extension first."
 msgstr ""
 
-#: includes/settings-global.php:80
+#: includes/settings-global.php:84
 msgid ""
 "You can setup your own pickup points too. Make sure you enter a unique "
 "ID(used internally only). These points will show up under the \"Custom "
 "Provider\" name."
 msgstr ""
 
-#: includes/settings-global.php:165 includes/class-tracking.php:222
+#: includes/settings-global.php:175 includes/class-tracking.php:222
 msgid ""
 "You can track the order by clicking on the tracking number: {tracking_number}"
 msgstr ""
 
-#: includes/providers/class-gls.php:239
+#: includes/providers/class-gls.php:240
 msgid ""
 "You can use the following shortcodes: #ParcelNr#, #COD#, #PickupDate#, "
 "#From_Name#, #ClientRef#."
 msgstr ""
 
 #: includes/providers/class-posta.php:146 includes/providers/class-dpd.php:57
-#: includes/providers/class-gls.php:203
+#: includes/providers/class-gls.php:204
 #: includes/providers/class-foxpost.php:114
 msgid ""
 "You can use the following shortcodes: {order_number}, {order_items}, "

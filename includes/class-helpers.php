@@ -245,18 +245,39 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 					$tax = array(0);
 				}
 
+				//Check if free shipping is available
+				if((VP_Woo_Pont_Helpers::get_option('free_shipping_overwrite', 'no') == 'yes') && self::is_free_shipping_available()) {
+					$cost = 0;
+					$tax = array(0);
+				}
+
 				//If lower than 0, hide the provider
 				if($cost<0) continue;
 
+				//Compatibility with WOOCS currency switcher
+				$formatted_cost = apply_filters('woocs_exchange_value', $cost);
+				$formatted_tax = apply_filters('woocs_exchange_value', array_sum($tax));
+
+				//Compatibility with Curcy
+				if(function_exists('wmc_get_price')) {
+					$formatted_cost = wmc_get_price($cost);
+					$formatted_tax = wmc_get_price(array_sum($tax));
+				}
+
+				//Compatibility with WooCommerce Multilingual & Multicurrency with WPML
+				$formatted_cost = apply_filters('wcml_raw_price_amount', $formatted_cost);
+				$formatted_tax = apply_filters('wcml_raw_price_amount', $formatted_tax);
+
 				//Calculate taxes too
 				$provider_costs[$provider_id] = array(
-					'formatted_net' => wc_price($cost),
-					'formatted_gross' => wc_price($cost+array_sum($tax)),
+					'formatted_net' => wc_price($formatted_cost),
+					'formatted_gross' => wc_price($formatted_cost+$formatted_tax),
 					'net' => $cost,
-					'tax' => array_sum($tax),
+					'tax' => $tax,
 					'label' => $supported_providers[$provider_id]
 				);
 			}
+
 			return apply_filters( 'vp_woo_pont_provider_costs', $provider_costs);
 		}
 
@@ -578,6 +599,30 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 
 			return apply_filters('vp_woo_pont_merged_pdf_parameters', $positions, $provider, $label_size);
 
+		}
+
+		public static function is_free_shipping_available() {
+			$is_free_shipping_available = false;
+			foreach ( WC()->cart->get_shipping_packages() as $package_id => $package ) {
+				if ( WC()->session->__isset( 'shipping_for_package_'.$package_id ) ) {
+					foreach ( WC()->session->get( 'shipping_for_package_'.$package_id )['rates'] as $shipping_rate_id => $shipping_rate ) {
+						$cost = $shipping_rate->get_cost();
+						if($cost == 0 && $shipping_rate->get_method_id() != 'vp_pont') {
+							$is_free_shipping_available = true;
+						}
+					}
+				}
+			}
+			return $is_free_shipping_available;
+		}
+
+		public static function get_shipping_classes() {
+			$shipping_classes = WC()->shipping()->get_shipping_classes();
+			$available_classes = array();
+			foreach ($shipping_classes as $shipping_class) {
+				$available_classes[$shipping_class->slug] = $shipping_class->name;
+			}
+			return $available_classes;
 		}
 
 	}

@@ -120,7 +120,7 @@ class VP_Woo_Pont_Sameday {
 
 		//Get package weight in gramms
 		if(!$data['package']['weight']) {
-			$data['package']['weight'] = (int)VP_Woo_Pont_Helpers::get_option('sameday_default_weight', 1);
+			$data['package']['weight'] = VP_Woo_Pont_Helpers::get_option('sameday_default_weight', 1);
 		} else {
 			$data['package']['weight'] = wc_get_weight($data['package']['weight'], 'kg');
 		}

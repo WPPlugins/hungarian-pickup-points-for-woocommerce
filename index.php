@@ -1,15 +1,15 @@
 <?php
 /*
-Plugin Name: Hungarian Pickup Points & Shipping labels for WooCommerce
+Plugin Name: Hungarian Pickup Points & Shipping Labels for WooCommerce
 Plugin URI: http://visztpeter.me
 Description: Csomagpontos szállítási módok WooCommerce webáruházhoz
 Author: Viszt Péter
 Author URI: https://visztpeter.me
 Text Domain: vp-woo-pont
 Domain Path: /languages/
-Version: 1.9.2
+Version: 1.9.3
 WC requires at least: 5.0
-WC tested up to: 6.7
+WC tested up to: 7.0
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -29,7 +29,6 @@ class VP_Woo_Pont {
 	protected static $_instance = null;
 	public static $sidebar_loaded = false;
 	public $labels = null;
-	public static $appsero;
 	public static $license;
 
 	//Load providers
@@ -66,7 +65,7 @@ class VP_Woo_Pont {
 		self::$plugin_prefix = 'vp_woo_pont';
 		self::$plugin_basename = plugin_basename(__FILE__);
 		self::$plugin_path = trailingslashit(dirname(__FILE__));
-		self::$version = '1.9.2';
+		self::$version = '1.9.3';
 		$this->plugin_url = plugin_dir_url(self::$plugin_basename);
 
 		//Helper functions & classes
@@ -307,9 +306,6 @@ class VP_Woo_Pont {
 		if(!$version || ($version != self::$version)) {
 			update_option('vp_woo_pont_version_number', self::$version);
 			VP_Woo_Pont_Import_Database::schedule_actions();
-
-			//And check if its an old pro version
-			VP_Woo_Pont_Pro::migrate_appsero();
 		}
 
 	}

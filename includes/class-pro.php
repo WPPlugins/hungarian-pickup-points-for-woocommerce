@@ -157,24 +157,6 @@ if ( ! class_exists( 'VP_Woo_Pont_Pro', false ) ) :
 			return true;
 		}
 
-		public static function migrate_appsero() {
-
-			//Get license key info
-			$appsero_key = 'appsero_e3fb0043271606bc6696930bf191c760_manage_license';
-			$appsero_info = get_option($appsero_key, false);
-
-			//If there is appsero info, its a pro version activated
-			if($appsero_info && isset($appsero_info['key'])) {
-				update_option('_'.self::$id.'_pro_key', $appsero_info['key']);
-				update_option('_'.self::$id.'_pro_enabled', true);
-				update_option('_'.self::$id.'_pro_meta', array());
-				self::pro_validate();
-			}
-
-			//And delete appsero info, so it won't run again
-			delete_option($appsero_key);
-		}
-
 	}
 
 	VP_Woo_Pont_Pro::init();

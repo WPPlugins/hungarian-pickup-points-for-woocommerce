@@ -280,8 +280,8 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 
 		//Save packeta home delivery carriers
 		$packeta_carriers = array();
-		if ( isset( $_POST['wc_billingo_plus_packeta_carriers'] ) ) {
-			foreach ($_POST['wc_billingo_plus_packeta_carriers'] as $country_group => $info) {
+		if ( isset( $_POST['vp_woo_pont_packeta_carriers'] ) ) {
+			foreach ($_POST['vp_woo_pont_packeta_carriers'] as $country_group => $info) {
 				$packeta_carriers[sanitize_text_field($info['country'])] = sanitize_text_field($info['carrier']);
 			}
 			update_option('vp_woo_pont_packeta_carriers', $packeta_carriers);
@@ -314,6 +314,11 @@ class WC_Shipping_Pont extends WC_Shipping_Method {
 		}
 
 		update_option( 'vp_woo_pont_tracking_automations', $tracking_automations );
+
+		//If import frequency was changed, refresh
+		if(isset( $_POST['woocommerce_vp_pont_import_frequency'] ) && intval(VP_Woo_Pont_Helpers::get_option('import_frequency', 24)) != intval($_POST['woocommerce_vp_pont_import_frequency'])) {
+			VP_Woo_Pont_Import_Database::schedule_actions(intval($_POST['woocommerce_vp_pont_import_frequency']));
+		}
 
 	}
 

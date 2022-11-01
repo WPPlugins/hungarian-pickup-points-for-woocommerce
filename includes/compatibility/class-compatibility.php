@@ -53,7 +53,7 @@ class VP_Woo_Pont_Compatibility {
 			if ( defined( 'YITH_YWOT_INIT' ) ) {
 				$module_paths['yith_tracking'] = 'modules/class-vp-woo-pont-yith-tracking.php';
 			}
-
+			
 		}
 
 		//WooCommerce Webshippy compatibility

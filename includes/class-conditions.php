@@ -50,6 +50,20 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 				)
 			);
 
+			if($group == 'pricings') {
+
+				$conditions['shipping_class'] = array(
+					'label' => __('Shipping class', 'vp-woo-pont'),
+					'options' => VP_Woo_Pont_Helpers::get_shipping_classes()
+				);
+
+				$conditions['cart_count'] = array(
+					'label' => __('Items in cart', 'vp-woo-pont'),
+					'options' => array()
+				);
+
+			}
+
 			if($group != 'pricings') {
 				$conditions['provider'] = array(
 					'label' => _x( 'Pickup point', 'admin', 'vp-woo-pont' ),
@@ -165,13 +179,19 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 			//Get cart categories
 			$cart_categories = array();
 
-			// Loop through all products in the Cart
+			//Get shipping classes
+			$shipping_classes = array();
+
+			//Loop through all products in the Cart
 			foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) {
 				$terms = get_the_terms ( $cart_item['product_id'], 'product_cat' );
 				if($terms) {
 					foreach ( $terms as $term ) {
 						$cart_categories[] = $term->term_id;
 					}
+				}
+				if($cart_item['data']->get_shipping_class()) {
+					$shipping_classes[] = $cart_item['data']->get_shipping_class();
 				}
 			}
 
@@ -199,6 +219,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 				'billing_country' => $customer->get_billing_country(),
 				'billing_address' => $billing_address,
 				'type' => $order_type,
+				'shipping_classes' => $shipping_classes,
+				'cart_count' => WC()->cart->get_cart_contents_count()
 			);
 
 			//Custom conditions
@@ -217,6 +239,13 @@ if ( ! class_exists( 'VP_Woo_Pont_Conditions', false ) ) :
 				switch ($condition['category']) {
 					case 'product_category':
 						if(in_array($condition['value'], $order_details['product_categories'])) {
+							$items[$item_id]['conditions'][$condition_id]['match'] = $comparison;
+						} else {
+							$items[$item_id]['conditions'][$condition_id]['match'] = !$comparison;
+						}
+						break;
+					case 'shipping_class':
+						if(in_array($condition['value'], $order_details['shipping_classes'])) {
 							$items[$item_id]['conditions'][$condition_id]['match'] = $comparison;
 						} else {
 							$items[$item_id]['conditions'][$condition_id]['match'] = !$comparison;

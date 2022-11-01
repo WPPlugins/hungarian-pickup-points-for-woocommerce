@@ -120,6 +120,7 @@ class VP_Woo_Pont_GLS {
 			'FSS' => __('FlexDelivery SMS Service (FSS)', 'vp-woo-pont'),
 			'SM2' => __('Preadvice Service (SM2)', 'vp-woo-pont'),
 			'SM1' => __('SMS Service (SM1)', 'vp-woo-pont'),
+			'24H' => __('Guaranteed delivery in 24 Hours', 'vp-woo-pont'),
 		);
 
 	}
@@ -362,6 +363,12 @@ class VP_Woo_Pont_GLS {
 					$service_id.'Parameter' => array(
 						'Value' => $value
 					)
+				);
+			}
+
+			if($service_id == '24H') {
+				$parcel['ServiceList'][] = array(
+					'Code' => $service_id
 				);
 			}
 		}

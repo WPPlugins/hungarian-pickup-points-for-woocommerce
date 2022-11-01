@@ -74,6 +74,10 @@ $settings = array(
 		'options' => $this->get_available_providers(),
 		'default' => array()
 	),
+	'free_shipping_overwrite' => array(
+		'title' => __( 'If free shipping is available, make pickup points free too', 'vp-woo-pont' ),
+		'type' => 'checkbox',
+	),
 	'points_manager' => array(
 		'title' => _x('Pickup points', 'admin', 'vp-woo-pont'),
 		'type' => 'vp_woo_pont_settings_points_table',
@@ -88,6 +92,12 @@ $settings = array(
 		'title' => __( 'Delete settings on uninstall', 'vp-woo-pont' ),
 		'type' => 'checkbox',
 		'desc_tip' => __( 'If turned on, during plugin uninstall it will also delete all settings from the database', 'vp-woo-pont' ),
+	),
+	'import_frequency' => array(
+		'title' => __( 'Import frequency(hours)', 'vp-woo-pont' ),
+		'type' => 'number',
+		'default' => 24,
+		'description' => __('Set the refresh interval for the database import queries to run. By default, it will run daily(24 hours)', 'vp-woo-pont'),
 	),
 	'section_automation' => array(
 		'title' => __( 'Label generator', 'vp-woo-pont' ).$pro_icon,

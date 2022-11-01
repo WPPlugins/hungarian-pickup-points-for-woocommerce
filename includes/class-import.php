@@ -22,7 +22,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 
 		}
 
-		public static function schedule_actions() {
+		public static function schedule_actions($frequency = false) {
 
 			foreach (self::$pont_types as $pont_type) {
 				WC()->queue()->cancel_all( 'vp_woo_pont_update_'.$pont_type.'_list' );
@@ -33,8 +33,14 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				//Download postapont list on activation
 				WC()->queue()->add( 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
 
+				//Get saved frequency value
+				$hours = VP_Woo_Pont_Helpers::get_option('import_frequency', 24);
+				if($frequency) {
+					$hours = $frequency;
+				}
+
 				//Setup scheduled actions
-				WC()->queue()->schedule_recurring( time()+DAY_IN_SECONDS, DAY_IN_SECONDS, 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
+				WC()->queue()->schedule_recurring( time()+HOUR_IN_SECONDS*$hours, HOUR_IN_SECONDS*$hours, 'vp_woo_pont_update_'.$pont_type.'_list', array(), 'vp_woo_pont' );
 
 			}
 		}
@@ -776,8 +782,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				$results[] = $result;
 			}
 
-			//Save stuff
-			self::save_json_file('sameday', $results);
+			//Save stuff only if results are not empty
+			if(!empty($results)) {
+				self::save_json_file('sameday', $results);
+			}
 			return true;
 
 		}
