@@ -61,10 +61,9 @@ jQuery(document).ready(function($) {
 			//Initialize search engine, which will search for name, city, zip code and address
 			this.search = new JsSearch.Search('name');
 			this.search.addIndex('name');
-			this.search.addIndex('city');
 			this.search.addIndex('city_nfd');
 			this.search.addIndex('zip');
-			this.search.addIndex('addr');
+			this.search.addIndex('addr_nfd');
 			this.search.addIndex('keywords');
 
 			//When map is moved, update sidebar results
@@ -91,9 +90,7 @@ jQuery(document).ready(function($) {
 
 			//Highlight search box text on click
 			this.$search_field.click(function () {
-//			  $(this).select();
 				vp_woo_pont_frontend.$modal.addClass('search-focused');
-//				vp_woo_pont_frontend.$search_field.focus();
 			});
 
 			//Prevent hitting enter from refreshing the page
@@ -375,6 +372,7 @@ jQuery(document).ready(function($) {
 
 				//Remove accents from place name
 				a.city_nfd = a.city.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+				a.addr_nfd = a.addr.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 				//Create markers and create local db for autocomplete search
 				if(provider == 'postapont') {
@@ -763,11 +761,6 @@ jQuery(document).ready(function($) {
 					}
 				});
 			}
-
-			console.log(selected_state);
-			console.log(selected_country);
-			console.log(vp_woo_pont_country_coordinates);
-
 
 			if(selected_state && vp_woo_pont_state_coordinates[selected_state] !== undefined) {
 				var selected_state_coordinates = vp_woo_pont_state_coordinates[selected_state];
