@@ -617,7 +617,10 @@ if ( ! class_exists( 'VP_Woo_Pont_Import_Database', false ) ) :
 				'headers' => array(
 					'Content-Type' => 'application/x-www-form-urlencoded;charset=UTF-8'
 				),
-				'body' => 'username='.$username.'&password='.$password,
+				'body'        => array(
+					'username' => $username,
+					'password' => str_replace('&amp;', '&', $password)
+				),
 				'httpversion' => '1.1'
 			));
 

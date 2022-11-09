@@ -75,7 +75,8 @@ class VP_Woo_Pont_Posta {
 		$this->extra_services = array(
 			'K_ENY' => __('Value insurance', 'vp-woo-pont'),
 			'K_TOR' => __('Fragile handling', 'vp-woo-pont'),
-			'K_MSZ' => __('Saturday delivery', 'vp-woo-pont')
+			'K_MSZ' => __('Saturday delivery', 'vp-woo-pont'),
+			'K_IDO' => __('One business day time guarantee', 'vp-woo-pont')
 		);
 	}
 
