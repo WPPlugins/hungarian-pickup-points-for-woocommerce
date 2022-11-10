@@ -268,14 +268,25 @@ if ( ! class_exists( 'VP_Woo_Pont_Helpers', false ) ) :
 				$formatted_cost = apply_filters('wcml_raw_price_amount', $formatted_cost);
 				$formatted_tax = apply_filters('wcml_raw_price_amount', $formatted_tax);
 
+				//Fix for packeta name
+				$label = '';
+				if(isset($supported_providers[$provider_id])) {
+					$label = $supported_providers[$provider_id];
+				}
+
+				if (strpos($provider_id, 'packeta') !== false) {
+					$label = $supported_providers['packeta'];
+				}
+
 				//Calculate taxes too
 				$provider_costs[$provider_id] = array(
 					'formatted_net' => wc_price($formatted_cost),
 					'formatted_gross' => wc_price($formatted_cost+$formatted_tax),
 					'net' => $cost,
 					'tax' => $tax,
-					'label' => $supported_providers[$provider_id]
+					'label' => $label
 				);
+
 			}
 
 			return apply_filters( 'vp_woo_pont_provider_costs', $provider_costs);
