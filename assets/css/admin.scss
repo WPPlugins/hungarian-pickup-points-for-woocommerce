@@ -421,13 +421,15 @@ th .vp_woo_pont_pro_label,
 }
 
 .vp-woo-pont-modal-tracking {
-	footer .inner {
-		display: flex;
-		text-align: left;
-		align-items: center;
+	.wc-backbone-modal-main {
+		footer .inner {
+			display: flex;
+			text-align: left;
+			align-items: center;
 
-		a {
-			margin-left: auto;
+			a {
+				margin-left: auto;
+			}
 		}
 	}
 }

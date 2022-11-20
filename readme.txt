@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: postapont, foxpost, packeta, csomagkuldo, woocommerce, magyar, dpd, gls, pick-pack-pont, express-one, sameday, easybox
 Requires at least: 5.5
 Tested up to: 6.0.1
-Stable tag: 1.9.3.3
+Stable tag: 1.9.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,10 @@ Ezzel a bővítménnyel megjeleníthetsz egy térképes felületet a pénztár o
 2. Beállítások oldal
 
 == Changelog ==
+
+1.9.4
+- GLS utánvét kerekítés(opcionális)
+- Javítások a csomagkövetés popuphoz(nem görgeti fel az oldalt, ha rákattintasz, timestamp helyett rendes dátumot ír az eseményekhez, fordítási hiányosság javítása, MPL esetében undefined értékek javítása)
 
 1.9.3.3
 - PHP Warning javítása kosár oldalon Packeta esetében

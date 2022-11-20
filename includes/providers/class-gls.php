@@ -248,6 +248,11 @@ class VP_Woo_Pont_GLS {
 				'title' => __('Hide pickup points', 'vp-woo-pont'),
 				'type'     => 'checkbox',
 				'description' => __('Hide GLS pickup points, so customers can only order to parcel lockers.', 'vp-woo-pont')
+			),
+			'gls_cod_rounding' => array(
+				'title' => __('Round cash on delivery amount', 'vp-woo-pont'),
+				'type'     => 'checkbox',
+				'description' => __('Round the COD amount to 5.', 'vp-woo-pont')
 			)
 		);
 
@@ -317,6 +322,11 @@ class VP_Woo_Pont_GLS {
 		if($data['package']['cod']) {
 			$parcel['CODAmount'] = $data['package']['total'];
 			$parcel['CODReference'] = $data['order_number'];
+		}
+
+		//If we need to round to cod amount
+		if(VP_Woo_Pont_Helpers::get_option('gls_cod_rounding', 'no') == 'yes') {
+			$parcel['CODAmount'] = round($data['package']['total']/5, 0) * 5;
 		}
 
 		//Check for extra services

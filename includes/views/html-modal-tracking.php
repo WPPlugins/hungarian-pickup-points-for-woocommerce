@@ -15,25 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<span class="screen-reader-text"><?php esc_html_e( 'Close modal panel', 'woocommerce' ); ?></span>
 					</button>
 				</header>
-				<# if ( data.has_events ) { #>
-					<article>
-						{{{ data.events }}}
-					</article>
-				<# } else { #>
-					<article>
-						<ul class="order_notes">
-							<li class="note">
-								<div class="note_content">
-									<p><?php esc_html_e('Package created. Tracking number:', 'vp-woo-pont'); ?> {{data.parcel_number}}</p>
-								</div>
-							</li>
-						</ul>
-					</article>
-				<# } #>
+				<article></article>
 				<footer>
 					<div class="inner">
-						<span><?php echo esc_html('Tracking number', 'vp-woo-pont'); ?>: <strong>{{data.parcel_number}}</strong></span>
-						<a class="button button-primary button-large" target="_blank" href="{{data.link}}"><?php esc_html_e( 'Tracking externally', 'vp-woo-pont' ); ?></a>
+						<span><?php echo esc_html_e('Tracking number', 'vp-woo-pont'); ?>: <strong class="vp-woo-pont-modal-tracking-number"></strong></span>
+						<a class="button button-primary button-large" target="_blank" href="#" class="vp-woo-pont-modal-tracking-link"><?php esc_html_e( 'Tracking externally', 'vp-woo-pont' ); ?></a>
 					</div>
 				</footer>
 			</section>

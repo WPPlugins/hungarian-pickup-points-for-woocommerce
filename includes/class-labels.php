@@ -39,7 +39,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 			//Add label and package number to orders table
 			add_filter( 'manage_edit-shop_order_columns', array( $this, 'add_listing_column' ) );
-			add_action( 'manage_shop_order_posts_custom_column', array( $this, 'add_listing_actions' ), 20 );
+			add_action( 'manage_shop_order_posts_custom_column', array( $this, 'add_listing_actions' ), 20, 2 );
 			add_filter( 'default_hidden_columns', array( $this, 'default_hidden_columns' ), 10, 2 );
 
 			//Ajax function to generate and remove labels
@@ -525,15 +525,13 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 
 		//Meta box on order page
 		public function add_metabox( $post_type, $post ) {
-			$order = wc_get_order($post->ID);
-			if($order) {
-				add_meta_box('vp_woo_pont_metabox', __('Shipping informations', 'vp-woo-pont'), array( $this, 'render_metabox_content' ), 'shop_order', 'side');
-			}
+			$screen = 'shop_order';
+			add_meta_box('vp_woo_pont_metabox', __('Shipping informations', 'vp-woo-pont'), array( $this, 'render_metabox_content' ), $screen, 'side');
 		}
 
 		//Render metabox content
-		public function render_metabox_content($post) {
-			$order = wc_get_order($post->ID);
+		public function render_metabox_content($post_or_order_object) {
+			$order = ( $post_or_order_object instanceof WP_Post ) ? wc_get_order( $post_or_order_object->ID ) : $post_or_order_object;
 			include( dirname( __FILE__ ) . '/views/html-metabox.php' );
 		}
 
@@ -641,8 +639,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Labels', false ) ) :
 		}
 
 		//Add icon to order list to show invoice
-		public function add_listing_actions( $column ) {
-			global $the_order;
+		public function add_listing_actions( $column, $post_id ) {
+			$the_order = wc_get_order( $post_id );
 
 			$hidden_columns = get_hidden_columns('edit-shop_order');
 			if ( (in_array('vp_woo_pont_shipment', $hidden_columns) && 'shipping_address' === $column) || $column === 'vp_woo_pont_shipment') {

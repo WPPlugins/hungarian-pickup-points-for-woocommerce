@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-08-10 14:45+0000\n"
-"PO-Revision-Date: 2022-11-09 19:44+0000\n"
+"PO-Revision-Date: 2022-11-19 18:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
 "Language: hu_HU\n"
@@ -267,7 +267,7 @@ msgstr "Kosár végösszeg"
 msgid "Cash"
 msgstr "Készpénz"
 
-#: index.php:685
+#: index.php:686
 msgid ""
 "Cash on delivery is not available on the selected pick-up point. Please "
 "select a different payment method or pick-up point!"
@@ -448,7 +448,7 @@ msgstr "Bezárás"
 msgid "Display tracking numbers"
 msgstr "Követési szám megjelenítése"
 
-#: index.php:362 includes/views/html-admin-sidebar.php:135
+#: index.php:363 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr "Dokumentáció"
 
@@ -584,7 +584,7 @@ msgstr "Extra szolgáltatások"
 msgid "Fetch tracking information automatically"
 msgstr "Csomagkövetési adatok automata szinkronizálása"
 
-#: index.php:850
+#: index.php:851
 msgid "Filter shipping providers"
 msgstr "Szűrés csomagpont szerint"
 
@@ -613,7 +613,7 @@ msgstr "Törékeny"
 msgid "Free shipping coupon applies to the following providers"
 msgstr "Ingyenes szállítás kupon a következő szolgáltatókra érvényes"
 
-#: index.php:451
+#: index.php:452
 msgid "Friday"
 msgstr "Péntek"
 
@@ -1057,7 +1057,7 @@ msgstr "Módosítás"
 msgid "Mol"
 msgstr "Mol"
 
-#: index.php:447
+#: index.php:448
 msgid "Monday"
 msgstr "Hétfő"
 
@@ -1065,7 +1065,7 @@ msgstr "Hétfő"
 msgid "MPL"
 msgstr "MPL"
 
-#: index.php:1163 includes/views/html-admin-mpl.php:6
+#: index.php:1164 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr "MPL Szállítólevelek"
 
@@ -1172,7 +1172,7 @@ msgstr "Csomag tartalma szöveg"
 msgid "Package created. Tracking number:"
 msgstr "Címke létrehozva. Követési szám:"
 
-#: index.php:1231
+#: index.php:1232
 msgid "Package details"
 msgstr "Csomag adatai"
 
@@ -1281,7 +1281,7 @@ msgstr ""
 "Add meg a feladó azonosítót. Lépj be a Packeta fiókodba és a Felhasználó "
 "információk / Feladók menüpontban megtalálod. "
 
-#: index.php:680
+#: index.php:681
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr "Válassz egy átvételi helyet, vagy egy másik szállítási módot."
 
@@ -1353,7 +1353,7 @@ msgstr "Címkék nyomtatása"
 msgid "PRO version"
 msgstr "PRO verzió"
 
-#: index.php:366
+#: index.php:367
 msgid "Pro version"
 msgstr "Pro verzió"
 
@@ -1404,6 +1404,14 @@ msgstr "Csomag őrzési ideje"
 msgid "Romania"
 msgstr "Románia"
 
+#: includes/providers/class-gls.php:253
+msgid "Round cash on delivery amount"
+msgstr "Utánvét összeg kerekítése"
+
+#: includes/providers/class-gls.php:255
+msgid "Round the COD amount to 5."
+msgstr "Utánvét összeg kerekítése a Ft kerekítési szabályoknak megfelelően"
+
 #: includes/views/html-admin-automations.php:58
 #: includes/views/html-admin-automations.php:106
 msgid "Run this automation, if"
@@ -1426,7 +1434,7 @@ msgstr ""
 msgid "Sameday settings"
 msgstr "Sameday beállítások"
 
-#: index.php:452
+#: index.php:453
 msgid "Saturday"
 msgstr "Szombat"
 
@@ -1535,7 +1543,7 @@ msgstr ""
 "Add meg, hogy hány óránként frissítse a csomagpont listát automatikusan a  "
 "különböző szolgáltatók adatbázisából(alapértelmezett 24 óra)"
 
-#: index.php:349
+#: index.php:350
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -1599,30 +1607,30 @@ msgstr "Szállítási cím"
 msgid "Shipping class"
 msgstr "Szállítási osztály"
 
-#: index.php:615
+#: index.php:616
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr "ingyenes"
 
-#: index.php:630
+#: index.php:631
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr "ingyen vagy %s"
 
-#: index.php:635
+#: index.php:636
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr "ingyen vagy %s-tól"
 
-#: index.php:625
+#: index.php:626
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr "%s-tól"
 
-#: index.php:620
+#: index.php:621
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1637,7 +1645,7 @@ msgstr "Szállítási költség(nettó)"
 msgid "Shipping informations"
 msgstr "Szállítás és csomag"
 
-#: index.php:1234 includes/class-labels.php:677
+#: index.php:1235 includes/class-labels.php:677
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:96
@@ -1750,7 +1758,7 @@ msgstr "Bolti átvétel ikon"
 msgid "Subscription"
 msgstr "Előfizetés"
 
-#: index.php:453
+#: index.php:454
 msgid "Sunday"
 msgstr "Vasárnap"
 
@@ -1897,7 +1905,7 @@ msgstr ""
 "A bővítményben frissítve lett a Foxpost API, ezért frissíteni kell a "
 "beállításokat és meg kell adnod az új API kulcsokat a címkegeneráláshoz. "
 
-#: index.php:450
+#: index.php:451
 msgid "Thursday"
 msgstr "Csütörtök"
 
@@ -1927,7 +1935,7 @@ msgstr "Csomag követése"
 msgid "Tracking informations"
 msgstr "Csomagkövetés"
 
-#: index.php:1232 includes/class-labels.php:667 includes/class-labels.php:672
+#: index.php:1233 includes/class-labels.php:667 includes/class-labels.php:672
 #: includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr "Követési szám"
@@ -1940,7 +1948,7 @@ msgstr "Követési szám az e-mailekben"
 msgid "Tracking numbers in My Orders"
 msgstr "Követési szám a fiókom oldalon"
 
-#: index.php:448
+#: index.php:449
 msgid "Tuesday"
 msgstr "Kedd"
 
@@ -2015,15 +2023,15 @@ msgstr "Értéknyilvántartás"
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: index.php:362
+#: index.php:363
 msgid "VP Woo Pont Documentation"
 msgstr "Dokumentáció"
 
-#: index.php:366
+#: index.php:367
 msgid "VP Woo Pont Pro version"
 msgstr "PRO verzió"
 
-#: index.php:349
+#: index.php:350
 msgid "VP Woo Pont Settings"
 msgstr "VP Woo Pont Beállítások"
 
@@ -2043,7 +2051,7 @@ msgstr "Weblabel jelszó"
 msgid "Weblabel Username"
 msgstr "Weblabel felhasználónév"
 
-#: index.php:449
+#: index.php:450
 msgid "Wednesday"
 msgstr "Szerda"
 

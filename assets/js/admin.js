@@ -715,6 +715,7 @@ jQuery(document).ready(function($) {
 			$message.removeClass('success');
 			$message.removeClass('error');
 
+			/*
 			form.block({
 				message: null,
 				overlayCSS: {
@@ -723,6 +724,7 @@ jQuery(document).ready(function($) {
 					opacity: 0.6
 				}
 			});
+			*/
 
 			$.post(ajaxurl, data, function(response) {
 				$message.find('p').html(response.data.message);
@@ -1555,21 +1557,53 @@ jQuery(document).ready(function($) {
 		show_tracking_modal: function() {
 			var events = $(this).data('events');
 			var order_id = $(this).data('order_id');
-			var link = $(this).data('link');
-			var parcel_number = $(this).data('parcel_number');
 
-			var ul = $('<ul/>');
-			ul.addClass('order_notes');
+			//Create request
+			var data = {
+				action: vp_woo_pont_metabox.prefix+'get_tracking_info',
+				nonce: $(this).data('nonce'),
+				order: $(this).data('order_id'),
+			};
 
-			$(events).each(function(i) {
-				ul.append('<li class="note"><div class="note_content"><p>'+events[i]['label']+'</p></div><p class="meta">'+events[i]['date']+'</p></li>');
-			});
-
+			//Show modal
 			$(this).WCBackboneModal({
-				template: 'vp-woo-pont-modal-tracking',
-				variable : {events: ul.prop("outerHTML"), has_events: (events), order_id: order_id, link: link, parcel_number: parcel_number}
+				template: 'vp-woo-pont-modal-tracking'
 			});
 
+			//Shlow loading indicator
+			$('.vp-woo-pont-modal-tracking article').block({
+				message: null,
+				overlayCSS: {
+					background: '#ffffff url(' + vp_woo_pont_params.loading + ') no-repeat center',
+					backgroundSize: '16px 16px',
+					opacity: 0.6
+				}
+			});
+
+			//Get fresh
+			$.post(ajaxurl, data, function(response) {
+
+				//Get tracking number and link
+				var link = response.data.link;
+				var parcel_number = response.data.tracking_number;
+
+				//Hide loading indicator
+				$('.vp-woo-pont-modal-tracking article').unblock();
+
+				//Create a list of events
+				var ul = $('<ul/>');
+				ul.addClass('order_notes');
+				$(response.data.events).each(function(i) {
+					ul.append('<li class="note"><div class="note_content"><p>'+response.data.events[i]['label']+'</p></div><p class="meta">'+response.data.events[i]['date']+'</p></li>');
+				});
+
+				//Append stuff into modal
+				$('.vp-woo-pont-modal-tracking article').html(ul);
+				$('.vp-woo-pont-modal-tracking-number').text(parcel_number);
+				$('.vp-woo-pont-modal-tracking-link').attr('href', link);
+			});
+
+			return false;
 		}
 	}
 

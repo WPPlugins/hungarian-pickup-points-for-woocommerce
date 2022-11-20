@@ -23,7 +23,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 
 				//Show tracking info in order admin table
 				add_filter( 'manage_edit-shop_order_columns', array( $this, 'add_listing_column' ) );
-				add_action( 'manage_shop_order_posts_custom_column', array( $this, 'add_listing_actions' ) );
+				add_action( 'manage_shop_order_posts_custom_column', array( $this, 'add_listing_actions' ), 10, 2 );
 				add_action( 'admin_footer', array( $this, 'tracking_modal' ) );
 
 			}
@@ -31,8 +31,9 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 			//Runs when tracking info needs to be updated for an order(scheduled action)
 			add_action( 'vp_woo_pont_update_tracking_info', array($this, 'update_tracking_info'));
 
-			//Ajax function to reload tracking info
+			//Ajax function to reload and get tracking info
 			add_action( 'wp_ajax_vp_woo_pont_update_tracking_info', array( $this, 'ajax_update_tracking_info' ) );
+			add_action( 'wp_ajax_vp_woo_pont_get_tracking_info', array( $this, 'ajax_get_tracking_info' ) );
 
 			//Include invoices in emails
 			if(VP_Woo_Pont_Helpers::get_option('email_tracking_number')) {
@@ -145,7 +146,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 			//Validate nonce
 			check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
 			if ( !current_user_can( 'edit_shop_orders' ) ) {
-				wp_die( __( 'You do not have sufficient permissions to access this action.', 'wc-szamlazz' ) );
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'vp-woo-pont' ) );
 			}
 
 			//Gather data
@@ -192,21 +193,72 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 			wp_send_json_success($response);
 		}
 
+		//Ajax function to update tracking data
+		public function ajax_get_tracking_info() {
+
+			//Validate nonce
+			check_ajax_referer( 'vp_woo_pont_manage', 'nonce' );
+			if ( !current_user_can( 'edit_shop_orders' ) ) {
+				wp_die( __( 'You do not have sufficient permissions to access this action.', 'vp-woo-pont' ) );
+			}
+
+			//Gather data
+			$order_id = intval($_POST['order']);
+			$order = wc_get_order($order_id);
+			$provider_id = $order->get_meta('_vp_woo_pont_provider');
+			if(strpos($provider_id, 'postapont') !== false) $provider_id = 'posta';
+
+			//Create response object
+			$response = array();
+			$response['error'] = false;
+			$response['messages'] = array();
+
+			//Get the parcel info
+			$parcel_statuses = $this->get_supported_tracking_statuses();
+			$parcel_info = $order->get_meta('_vp_woo_pont_parcel_info');
+			$events = array();
+
+			if(!empty($parcel_info) && count($parcel_info) > 0) {
+				foreach ($parcel_info as $event_id => $event) {
+					$label = $event['label'];
+					if(!$label) $label = $parcel_statuses[$provider_id][$event['event']];
+					$events[] = array(
+						'date' => esc_html( sprintf( __( '%1$s at %2$s', 'vp-woo-pont' ), date_i18n( wc_date_format(), $event['date'] ), date_i18n( wc_time_format(), $event['date'] ) ) ),
+						'label' => esc_html($label)
+					);
+				}
+			} else {
+				$events[] = array(
+					'date' => '',
+					'label' => esc_html__('Package created. Tracking number:', 'vp-woo-pont').' '.esc_html($order->get_meta('_vp_woo_pont_parcel_number'))
+				);
+			}
+
+			$tracking_link = $this->get_tracking_link($order);
+			$parcel_number = $order->get_meta('_vp_woo_pont_parcel_number');
+			$response['events'] = $events;
+			$response['link'] = $tracking_link;
+			$response['tracking_number'] = $parcel_number;
+
+			wp_send_json_success($response);
+		}
+
 		//Meta box on order page
-		public function add_metabox( $post_type, $post ) {
-			$order = wc_get_order($post->ID);
+		public function add_metabox( $post_type, $post_or_order_object ) {
+			$screen = 'shop_order';
+			$order = ( $post_or_order_object instanceof WP_Post ) ? wc_get_order( $post_or_order_object->ID ) : $post_or_order_object;
 			if($order) {
 				$provider_id = $order->get_meta('_vp_woo_pont_provider');
 				if(strpos($provider_id, 'postapont') !== false) $provider_id = 'posta';
 				if(in_array($provider_id, $this->supports_tracking_automations) && $order->get_meta('_vp_woo_pont_parcel_number')) {
-					add_meta_box('vp_woo_pont_metabox_tracking', __('Tracking informations', 'vp-woo-pont'), array( $this, 'render_tracking_metabox_content' ), 'shop_order', 'side');
+					add_meta_box('vp_woo_pont_metabox_tracking', __('Tracking informations', 'vp-woo-pont'), array( $this, 'render_tracking_metabox_content' ), $screen, 'side');
 				}
 			}
 		}
 
 		//Render metabox content
-		public function render_tracking_metabox_content($post) {
-			$order = wc_get_order($post->ID);
+		public function render_tracking_metabox_content($post_or_order_object) {
+			$order = ( $post_or_order_object instanceof WP_Post ) ? wc_get_order( $post_or_order_object->ID ) : $post_or_order_object;
 			include( dirname( __FILE__ ) . '/views/html-metabox-tracking.php' );
 		}
 
@@ -280,8 +332,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 		}
 
 		//Add icon to order list to show invoice
-		public function add_listing_actions( $column ) {
-			global $the_order;
+		public function add_listing_actions( $column, $post_id ) {
+			$the_order = wc_get_order( $post_id );
 			if ( 'vp_woo_pont' === $column ) {
 
 				//Get the parcel info
@@ -316,7 +368,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 				?>
 				<div class="order-status vp-woo-pont-orders-tracking-event">
 					<a class="vp-woo-pont-orders-tracking-event-external" target="_blank" href="<?php echo $tracking_link; ?>"><i class="vp-woo-pont-provider-icon-<?php echo esc_attr($provider_id); ?>"></i></a>
-					<a class="vp-woo-pont-orders-tracking-event-label" href="#" data-link="<?php echo $tracking_link; ?>" data-events="<?php echo $events; ?>" data-parcel_number="<?php echo $parcel_number; ?>" data-order_id="<?php echo $the_order->get_id(); ?>"><span><?php echo esc_html($label); ?></span></a>
+					<a class="vp-woo-pont-orders-tracking-event-label" href="#" data-nonce="<?php echo wp_create_nonce( "vp_woo_pont_manage" ); ?>" data-order_id="<?php echo $the_order->get_id(); ?>"><span><?php echo esc_html($label); ?></span></a>
 				</div>
 				<?php
 
@@ -325,7 +377,8 @@ if ( ! class_exists( 'VP_Woo_Pont_Tracking', false ) ) :
 
 		public function tracking_modal() {
 			global $typenow;
-			if ( in_array( $typenow, wc_get_order_types( 'order-meta-boxes' ), true ) ) {
+			global $current_screen;
+			if ( in_array( $typenow, wc_get_order_types( 'order-meta-boxes' ), true ) || 'woocommerce_page_wc-orders' == $current_screen->id ) {
 				include( dirname( __FILE__ ) . '/views/html-modal-tracking.php' );
 			}
 		}

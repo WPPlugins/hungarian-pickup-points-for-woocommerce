@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hungarian Pickup Points for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-09 19:44+0000\n"
+"POT-Creation-Date: 2022-11-19 18:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -266,7 +266,7 @@ msgstr ""
 msgid "Cash"
 msgstr ""
 
-#: index.php:685
+#: index.php:686
 msgid ""
 "Cash on delivery is not available on the selected pick-up point. Please "
 "select a different payment method or pick-up point!"
@@ -445,7 +445,7 @@ msgstr ""
 msgid "Display tracking numbers"
 msgstr ""
 
-#: index.php:362 includes/views/html-admin-sidebar.php:135
+#: index.php:363 includes/views/html-admin-sidebar.php:135
 msgid "Documentation"
 msgstr ""
 
@@ -576,7 +576,7 @@ msgstr ""
 msgid "Fetch tracking information automatically"
 msgstr ""
 
-#: index.php:850
+#: index.php:851
 msgid "Filter shipping providers"
 msgstr ""
 
@@ -605,7 +605,7 @@ msgstr ""
 msgid "Free shipping coupon applies to the following providers"
 msgstr ""
 
-#: index.php:451
+#: index.php:452
 msgid "Friday"
 msgstr ""
 
@@ -1005,7 +1005,7 @@ msgstr ""
 msgid "Mol"
 msgstr ""
 
-#: index.php:447
+#: index.php:448
 msgid "Monday"
 msgstr ""
 
@@ -1013,7 +1013,7 @@ msgstr ""
 msgid "MPL"
 msgstr ""
 
-#: index.php:1163 includes/views/html-admin-mpl.php:6
+#: index.php:1164 includes/views/html-admin-mpl.php:6
 msgid "MPL Delivery notes"
 msgstr ""
 
@@ -1120,7 +1120,7 @@ msgstr ""
 msgid "Package created. Tracking number:"
 msgstr ""
 
-#: index.php:1231
+#: index.php:1232
 msgid "Package details"
 msgstr ""
 
@@ -1217,7 +1217,7 @@ msgid ""
 "Informations / Senders."
 msgstr ""
 
-#: index.php:680
+#: index.php:681
 msgid "Please select a pick-up point or choose a different shipping method."
 msgstr ""
 
@@ -1289,7 +1289,7 @@ msgstr ""
 msgid "PRO version"
 msgstr ""
 
-#: index.php:366
+#: index.php:367
 msgid "Pro version"
 msgstr ""
 
@@ -1340,6 +1340,14 @@ msgstr ""
 msgid "Romania"
 msgstr ""
 
+#: includes/providers/class-gls.php:253
+msgid "Round cash on delivery amount"
+msgstr ""
+
+#: includes/providers/class-gls.php:255
+msgid "Round the COD amount to 5."
+msgstr ""
+
 #: includes/views/html-admin-automations.php:58
 #: includes/views/html-admin-automations.php:106
 msgid "Run this automation, if"
@@ -1360,7 +1368,7 @@ msgstr ""
 msgid "Sameday settings"
 msgstr ""
 
-#: index.php:452
+#: index.php:453
 msgid "Saturday"
 msgstr ""
 
@@ -1465,7 +1473,7 @@ msgid ""
 "it will run daily(24 hours)"
 msgstr ""
 
-#: index.php:349
+#: index.php:350
 msgid "Settings"
 msgstr ""
 
@@ -1525,30 +1533,30 @@ msgstr ""
 msgid "Shipping class"
 msgstr ""
 
-#: index.php:615
+#: index.php:616
 msgctxt "shipping cost summary on cart & checkout"
 msgid "free"
 msgstr ""
 
-#: index.php:630
+#: index.php:631
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1 shipping cost)"
 msgid "free or %s"
 msgstr ""
 
-#: index.php:635
+#: index.php:636
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(free & 1+ shipping cost)"
 msgid "free & from %s"
 msgstr ""
 
-#: index.php:625
+#: index.php:626
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(multiple shipping costs)"
 msgid "from %s"
 msgstr ""
 
-#: index.php:620
+#: index.php:621
 #, php-format
 msgctxt "shipping cost summary on cart & checkout(one shipping cost only)"
 msgid "%s"
@@ -1563,7 +1571,7 @@ msgstr ""
 msgid "Shipping informations"
 msgstr ""
 
-#: index.php:1234 includes/class-labels.php:677
+#: index.php:1235 includes/class-labels.php:677
 #: includes/providers/class-mpl.php:179
 #: includes/views/html-admin-automations.php:36
 #: includes/views/html-metabox.php:96
@@ -1672,7 +1680,7 @@ msgstr ""
 msgid "Subscription"
 msgstr ""
 
-#: index.php:453
+#: index.php:454
 msgid "Sunday"
 msgstr ""
 
@@ -1796,7 +1804,7 @@ msgid ""
 "update your connection details in the settings in order to generate labels."
 msgstr ""
 
-#: index.php:450
+#: index.php:451
 msgid "Thursday"
 msgstr ""
 
@@ -1826,7 +1834,7 @@ msgstr ""
 msgid "Tracking informations"
 msgstr ""
 
-#: index.php:1232 includes/class-labels.php:667 includes/class-labels.php:672
+#: index.php:1233 includes/class-labels.php:667 includes/class-labels.php:672
 #: includes/views/html-metabox.php:103
 msgid "Tracking number"
 msgstr ""
@@ -1839,7 +1847,7 @@ msgstr ""
 msgid "Tracking numbers in My Orders"
 msgstr ""
 
-#: index.php:448
+#: index.php:449
 msgid "Tuesday"
 msgstr ""
 
@@ -1913,15 +1921,15 @@ msgstr ""
 msgid "Viszt Péter"
 msgstr ""
 
-#: index.php:362
+#: index.php:363
 msgid "VP Woo Pont Documentation"
 msgstr ""
 
-#: index.php:366
+#: index.php:367
 msgid "VP Woo Pont Pro version"
 msgstr ""
 
-#: index.php:349
+#: index.php:350
 msgid "VP Woo Pont Settings"
 msgstr ""
 
@@ -1941,7 +1949,7 @@ msgstr ""
 msgid "Weblabel Username"
 msgstr ""
 
-#: index.php:449
+#: index.php:450
 msgid "Wednesday"
 msgstr ""
 
