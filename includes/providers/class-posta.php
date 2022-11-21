@@ -221,6 +221,11 @@ class VP_Woo_Pont_Posta {
 				'title' => __('Bank account number for payments', 'vp-woo-pont'),
 				'type' => 'text',
 				'default' => ''
+			),
+			'posta_cod_rounding' => array(
+				'title' => __('Round cash on delivery amount', 'vp-woo-pont'),
+				'type'     => 'checkbox',
+				'description' => __('Round the COD amount to 5.', 'vp-woo-pont')
 			)
 		);
 		return $settings+$posta_settings;
@@ -329,6 +334,11 @@ class VP_Woo_Pont_Posta {
 		if($data['package']['cod']) {
 			$parcel['item'][0]['services']['cod'] = $data['package']['total'];
 			$parcel['item'][0]['services']['extra'][] = 'K_UVT';
+
+			//If we need to round to cod amount
+			if(VP_Woo_Pont_Helpers::get_option('posta_cod_rounding', 'no') == 'yes') {
+				$parcel['item'][0]['services']['cod'] = round($data['package']['total']/5, 0) * 5;
+			}
 		}
 
 		//Check for extra services
