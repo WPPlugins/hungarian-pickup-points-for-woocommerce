@@ -1,5 +1,7 @@
 @import '_leaflet.scss';
 @import '_markercluster.scss';
+@import '_checkoutwc.scss';
+@import '_icons.scss';
 
 @mixin respond ($breakpoint) {
 	@if $breakpoint==tablet {
@@ -264,7 +266,7 @@ body.vp-woo-pont-modal-visible {
 				label {
 					display: block;
 					margin: 0 !important;
-					padding: 7px 10px 7px 44px !important;
+					padding: 7px 10px 7px 48px !important;
 					line-height: 1;
 					box-shadow: inset 0px 0px 0px 1px var(--vp-woo-pont-primary-color-alpha-20);
 					border-radius: 4px;
@@ -273,12 +275,12 @@ body.vp-woo-pont-modal-visible {
 					width: auto;
 
 					i {
-						width: 24px;
-						height: 24px;
+						width: 32px;
+						height: 32px;
 						position: absolute;
 						left: 10px;
 						top: 50%;
-						margin-top: -12px;
+						margin-top: -16px;
 						background-position: center;
 						background-size: 100% auto;
 						background-repeat: no-repeat;
@@ -301,17 +303,17 @@ body.vp-woo-pont-modal-visible {
 
 					&:after {
 						display: none;
-				    left: 15px;
-				    top: 50%;
-				    margin-top: -6px;
-				    position: absolute;
-				    width: 5px;
-				    height: 10px;
-				    border: 2px solid #fff;
-				    border-top: 0;
-				    border-left: 0;
-				    transform: rotate(45deg);
-				    content: '';
+						left: 15px;
+						top: 50%;
+						margin-top: -6px;
+						position: absolute;
+						width: 5px;
+						height: 10px;
+						border: 2px solid #fff;
+						border-top: 0;
+						border-left: 0;
+						transform: rotate(45deg);
+						content: '';
 						opacity: 0;
 					}
 
@@ -332,6 +334,47 @@ body.vp-woo-pont-modal-visible {
 							color: var(--vp-woo-pont-price-color) !important;
 						}
 					}
+				}
+
+				&.filter-feature {
+					width: 100%;
+					margin-right: 0;
+
+					small {
+						font-size: var(--vp-woo-pont-price-font-size);
+						color: var(--vp-woo-pont-text-color);
+						display: block;
+					}
+
+					.vp-woo-pont-feature-icon-milkrun {
+						background: #FFD100 url(../images/icon-gls-milkrun.svg) no-repeat center;
+						box-shadow: inset 0px 0px 0px 1px #0619B1;
+						border-radius: 50%;
+						width: 24px;
+						height: 24px;
+						margin-top: -12px;
+						margin-left: 4px;
+					}
+				}
+			}
+
+			&.show-checkbox {
+				li label:before,
+				li input[type="checkbox"]:checked + label:after {
+					opacity: 1;
+				}
+		
+				li label:after {
+					width: 4px;
+					height: 8px;
+				}
+		
+				li label i {
+					left: 32px;
+				}
+		
+				li label {
+					padding-left: 70px !important;
 				}
 			}
 		}
@@ -367,6 +410,20 @@ body.vp-woo-pont-modal-visible {
 			padding: 8px 10px;
 			border-radius: 4px;
 			cursor: pointer;
+			position: relative;
+
+			&.feature-milkrun:after {
+				position: absolute;
+				width: 24px;
+				height: 24px;
+				content: '';
+				background: #FFD100 url(../images/icon-gls-milkrun.svg) no-repeat center;
+				left: 14px;
+				top: 44px;
+				display: block;
+				box-shadow: inset 0px 0px 0px 1px #0619B1;
+				border-radius: 50%;
+			}
 
 			@include respond(mobile) {
 				display: none;
@@ -405,6 +462,27 @@ body.vp-woo-pont-modal-visible {
 				.selected & {
 					display: block;
 				}
+
+				.feature-out-of-order & {
+					display: none;
+				}
+			}
+
+			//Out of order points are visible, but grayed out and can't be selected
+			&.feature-out-of-order {
+				cursor: default;
+
+				&:hover {
+					background: transparent;
+				}
+
+				.vp-woo-pont-modal-sidebar-result-info-icon,
+				.vp-woo-pont-modal-sidebar-result-info-text strong,
+				.vp-woo-pont-modal-sidebar-result-info-text span.addr,
+				&:after {
+					filter: grayscale(1);
+					opacity: 0.6;
+				}
 			}
 
 			&:hover {
@@ -419,9 +497,9 @@ body.vp-woo-pont-modal-visible {
 				display: flex;
 
 				&-icon {
-					width: 24px;
-					height: 24px;
-					margin-right: 10px;
+					width: 32px;
+					height: 32px;
+					margin-right: 8px;
 					background-position: center;
 					background-size: 100% auto;
 					background-repeat: no-repeat;
@@ -443,12 +521,26 @@ body.vp-woo-pont-modal-visible {
 						color: var(--vp-woo-pont-text-color);
 					}
 
-					em {
+					span.cost {
 						font-style: normal;
 						color: var(--vp-woo-pont-price-color);
 
 						.amount {
 							color: var(--vp-woo-pont-price-color) !important;
+						}
+
+						.feature-out-of-order & {
+							display: none;
+						}
+					}
+
+					//Shown in place of the cost for out of order points
+					span.out-of-order {
+						display: none;
+						color: var(--vp-woo-pont-text-color);
+
+						.feature-out-of-order & {
+							display: block;
 						}
 					}
 
@@ -459,7 +551,7 @@ body.vp-woo-pont-modal-visible {
 					font-size: var(--vp-woo-pont-text-font-size);
 					line-height: 1.6;
 					color: var(--vp-woo-pont-text-color);
-					padding: 5px 0 0 34px;
+					padding: 5px 0 0 0;
 
 					.selected & {
 						display: block;
@@ -475,7 +567,7 @@ body.vp-woo-pont-modal-visible {
 					font-size: var(--vp-woo-pont-text-font-size);
 					line-height: 1.6;
 					color: var(--vp-woo-pont-text-color);
-					padding: 5px 0 0 34px;
+					padding: 5px 0 0 0;
 
 					.selected & {
 						&.show {
@@ -484,12 +576,13 @@ body.vp-woo-pont-modal-visible {
 					}
 				}
 
+
 				&-open-hours {
 					display: none;
 					font-size: var(--vp-woo-pont-text-font-size);
 					line-height: 1.6;
 					color: var(--vp-woo-pont-text-color);
-					padding: 5px 0 0 34px;
+					padding: 5px 0 0 0;
 
 					.selected & {
 						&.has-hours {
@@ -705,10 +798,10 @@ body.vp-woo-pont-modal-visible {
 
 			i {
 				position: absolute;
-				width: 24px;
-				height: 24px;
-				left: 12px;
-				top: 12px;
+				width: 32px;
+				height: 32px;
+				left: 8px;
+				top: 8px;
 				background-position: center;
 				background-size: 100% auto;
 				background-repeat: no-repeat;
@@ -718,6 +811,30 @@ body.vp-woo-pont-modal-visible {
 				animation: vp_woo_pont_bounce_anim 2s infinite
 			}
 
+			&.feature-milkrun {
+				div:after {
+					position: absolute;
+					width: 24px;
+					height: 24px;
+					content: '';
+					background: #FFD100 url(../images/icon-gls-milkrun.svg) no-repeat center;
+					right: -8px;
+					top: -8px;
+					display: block;
+					box-shadow: inset 0px 0px 0px 1px #0619B1;
+					border-radius: 50%;
+				}
+			}
+
+			&.feature-out-of-order {
+				cursor: default;
+
+				div {
+					filter: grayscale(1);
+					opacity: 0.6;
+				}
+			}
+
 		}
 	}
 
@@ -725,22 +842,6 @@ body.vp-woo-pont-modal-visible {
 		height: 100%;
 		background: #f0f0f0;
 	}
-}
-
-//Provider icons
-.vp-woo-pont-provider-icon {
-	&-foxpost {background-image: url(../images/icon-foxpost.svg);}
-	&-postapont_10 {background-image: url(../images/icon-postapont-posta.svg);}
-	&-postapont_20 {background-image: url(../images/icon-postapont-mol.svg);}
-	&-postapont_30 {background-image: url(../images/icon-postapont-csomagautomata.svg);}
-	&-postapont_50 {background-image: url(../images/icon-postapont-coop.svg);}
-	&-postapont_70 {background-image: url(../images/icon-postapont-mediamarkt.svg);}
-	&-packeta {background-image: url(../images/icon-packeta.svg);}
-	&-sprinter {background-image: url(../images/icon-sprinter.png);}
-	&-expressone {background-image: url(../images/icon-expressone.svg);}
-	&-gls {background-image: url(../images/icon-gls.svg);}
-	&-dpd {background-image: url(../images/icon-dpd.svg);}
-	&-sameday {background-image: url(../images/icon-easybox.svg);}
 }
 
 @keyframes vp_woo_pont_bounce_anim {
@@ -765,21 +866,21 @@ body.vp-woo-pont-modal-visible {
 	}
 
 	&-icons {
-		height: 24px;
 		display: flex;
-		padding-top: 5px;
 		position: static !important;
+		flex-wrap: wrap;
 
 		i {
-			width: 24px;
-			height: 24px;
+			width: 32px;
+			height: 32px;
 			margin-right: 10px;
 			background-position: center;
 			background-size: 100% auto;
 			background-repeat: no-repeat;
+			margin: 5px 10px 5px 0;
 
 			&:last-child {
-				margin: 0;
+				margin: 5px 0 5px 0;
 			}
 		}
 	}

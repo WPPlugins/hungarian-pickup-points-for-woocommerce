@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="vp-woo-pont-modal-sidebar-search-field-focus"></div>
 			<a href="#" class="vp-woo-pont-modal-sidebar-search-clear"></a>
 		</div>
-		<ul class="vp-woo-pont-modal-sidebar-filters"></ul>
+		<ul class="vp-woo-pont-modal-sidebar-filters <?php if($show_checkboxes): ?>show-checkbox<?php endif; ?>"></ul>
 		<div style="display:none">
 			<li class="vp-woo-pont-modal-sidebar-result" id="vp-woo-pont-modal-list-item-sample" data-provider="" data-id="">
 				<div class="vp-woo-pont-modal-sidebar-result-info">
@@ -23,9 +23,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<div class="vp-woo-pont-modal-sidebar-result-info-text">
 						<strong class="name"></strong>
 						<span class="addr"></span>
-						<em class="cost"></em>
+						<span class="cost"></span>
+						<span class="out-of-order"><?php esc_html_e('Currently unavailable!', 'vp-woo-pont'); ?></span>
 					</div>
 				</div>
+				<div class="vp-woo-pont-modal-sidebar-result-info-features features"></div>
 				<div class="vp-woo-pont-modal-sidebar-result-info-comment comment"></div>
 				<div class="vp-woo-pont-modal-sidebar-result-info-open-hours open-hours">
 					<a href="#" class="open-hours-toggle">
@@ -33,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<span class="icon-chevron"></span>
 					</a>
 					<ul>
-						<?php $today_number = date('N'); ?>
+						<?php $today_number = wp_date('N'); ?>
 						<?php foreach ($days as $day_number => $day): ?>
 							<li <?php if($today_number-1 == $day_number): ?>class="today"<?php endif; ?>>
 								<span class="day">

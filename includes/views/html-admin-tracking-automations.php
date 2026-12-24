@@ -8,9 +8,12 @@ $saved_values = get_option('vp_woo_pont_tracking_automations');
 
 //Order status settings
 $trigger_types = array();
-foreach ($this->get_order_statuses() as $key => $label) {
-	$trigger_types[$key] = sprintf( esc_html__( '%1$s', 'tracking automation status label', 'vp-woo-pont' ), $label);
+foreach (self::get_order_statuses() as $key => $label) {
+	$trigger_types[$key] = esc_html( $label );
 }
+
+//Allow plugins to customize
+$trigger_types = apply_filters('vp_woo_pont_tracking_automation_order_statuses', $trigger_types);
 
 //Get package statuses
 if(VP_Woo_Pont()->tracking) {
@@ -20,12 +23,22 @@ if(VP_Woo_Pont()->tracking) {
 }
 $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 
+//Remove the providers that starts with kvikk_
+foreach ($providers as $provider_id => $provider) {
+	if(strpos($provider_id, 'kvikk_') === 0) {
+		unset($providers[$provider_id]);
+	}
+}
+
+//Add kvikk providers to the end
+$providers['kvikk'] = 'Kvikk';
+
 ?>
 
 <tr valign="top">
 	<th scope="row" class="titledesc"><?php echo esc_html( $data['title'] ); ?></th>
 	<td class="forminp <?php echo esc_attr( $data['class'] ); ?>">
-		<div class="vp-woo-pont-settings-tracking-automations">
+		<div class="vp-woo-pont-settings vp-woo-pont-settings-tracking-automations">
 			<?php if($saved_values): ?>
 				<?php foreach ( $saved_values as $automation_id => $automation ): ?>
 					<div class="vp-woo-pont-settings-tracking-automation vp-woo-pont-settings-repeat-item">
@@ -47,7 +60,7 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 								</div>
 								<span class="text"><?php esc_html_e('When package status is one of the following', 'vp-woo-pont'); ?></span>
 							</div>
-							<a href="#" class="delete-tracking-automation"><?php _e('delete', 'vp-woo-pont'); ?></a>
+							<a href="#" class="delete-tracking-automation"><?php esc_html_e('delete', 'vp-woo-pont'); ?></a>
 						</div>
 						<div class="vp-woo-pont-settings-tracking-automation-if">
 							<?php foreach ($packages_statuses as $provider_id => $statuses): ?>
@@ -58,8 +71,11 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 										<strong><?php echo esc_attr($providers[$provider_id]); ?></strong>
 									</label>
 									<select multiple="multiple" class="multiselect wc-enhanced-select" data-name="vp_woo_pont_tracking_automation[X][package_status][<?php echo esc_attr($provider_id); ?>][]">
+										<option value="delivered" <?php if(isset($automation[$provider_id])) selected( in_array('delivered', $automation[$provider_id]) ); ?>><?php esc_html_e('Delivered', 'vp-woo-pont'); ?></option>
 										<?php foreach ($statuses as $status_id => $status): ?>
-											<option value="<?php echo esc_attr($status_id); ?>" <?php if(isset($automation[$provider_id])) selected( in_array($status_id, $automation[$provider_id]) ); ?>><?php echo esc_html($status); ?></option>
+											<option value="<?php echo esc_attr($status_id); ?>" <?php if(isset($automation[$provider_id])) selected( in_array($status_id, $automation[$provider_id]) ); ?>>
+												<?php echo esc_html__($status, 'vp-woo-pont'); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Translates the tracking status labels. ?>
+											</option>
 										<?php endforeach; ?>
 									</select>
 								</div>
@@ -71,9 +87,9 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 			<?php endif; ?>
 		</div>
 		<div class="vp-woo-pont-settings-tracking-automation-add">
-			<a href="#" class="add"><span class="dashicons dashicons-plus-alt"></span> <span><?php _e('Add new automation', 'vp-woo-pont'); ?></span></a>
+			<a href="#" class="add button"><?php esc_html_e('Add new automation', 'vp-woo-pont'); ?></a>
 		</div>
-		<?php echo $this->get_description_html( $data ); // WPCS: XSS ok. ?>
+		<p class="description"><?php echo esc_html($data['desc']); ?></p>
 	</td>
 </tr>
 
@@ -96,7 +112,7 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 				</div>
 				<span class="text"><?php esc_html_e('When package status is one of the following', 'vp-woo-pont'); ?></span>
 			</div>
-			<a href="#" class="delete-tracking-automation"><?php _e('delete', 'vp-woo-pont'); ?></a>
+			<a href="#" class="delete-tracking-automation"><?php esc_html_e('delete', 'vp-woo-pont'); ?></a>
 		</div>
 		<div class="vp-woo-pont-settings-tracking-automation-if">
 			<?php foreach ($packages_statuses as $provider_id => $statuses): ?>
@@ -107,8 +123,9 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 						<strong><?php echo esc_attr($providers[$provider_id]); ?></strong>
 					</label>
 					<select multiple="multiple" class="multiselect wc-enhanced-select" data-name="vp_woo_pont_tracking_automation[X][package_status][<?php echo esc_attr($provider_id); ?>][]">
+						<option value="delivered"><?php esc_html_e('Delivered', 'vp-woo-pont'); ?></option>
 						<?php foreach ($statuses as $status_id => $status): ?>
-							<option value="<?php echo esc_attr($status_id); ?>"><?php echo esc_html($status); ?></option>
+							<option value="<?php echo esc_attr($status_id); ?>"><?php echo esc_html__($status, 'vp-woo-pont'); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Translates the tracking status labels. ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>
@@ -118,4 +135,4 @@ $providers = VP_Woo_Pont_Helpers::get_supported_providers_for_home_delivery();
 	</div>
 </script>
 
-<?php echo VP_Woo_Pont_Conditions::get_sample_row('automations'); ?>
+<?php echo VP_Woo_Pont_Conditions::get_sample_row('automations'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML template, escaped in get_sample_row(). ?>

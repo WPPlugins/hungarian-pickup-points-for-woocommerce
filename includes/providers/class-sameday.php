@@ -7,6 +7,9 @@ class VP_Woo_Pont_Sameday {
 	public $api_url = 'https://api.sameday.hu/api/';
 	public $username = '';
 	public $password = '';
+	public $package_statuses = array();
+	public $package_statuses_tracking = array();
+	public $supported_countries = array();
 
 	public function __construct() {
 		$this->username = VP_Woo_Pont_Helpers::get_option('sameday_username');
@@ -16,41 +19,91 @@ class VP_Woo_Pont_Sameday {
 			$this->api_url = 'https://sameday-api-hu.demo.zitec.com/api/';
 		}
 
+		if(VP_Woo_Pont_Helpers::get_option('sameday_romanian_api', 'no') == 'yes') {
+			$this->api_url = 'https://api.sameday.ro/api/';
+
+			if(VP_Woo_Pont_Helpers::get_option('sameday_dev_mode', 'no') == 'yes') {
+				$this->api_url = 'https://sameday-api-ro.demo.zitec.com/api/';
+			}
+		}
+
 		//Load settings
-		add_filter('vp_woo_pont_global_settings', array($this, 'get_settings'));
+		add_filter('vp_woo_pont_carrier_settings_sameday', array($this, 'get_settings'));
 
 		//Ajax function on the settings page
 		add_action( 'wp_ajax_vp_woo_pont_reload_sameday_pickup_point', array( $this, 'reload_pickup_points' ) );
+
+		//Set supported statuses
+		$this->package_statuses = array(
+			1 => __("Kiállított fuvarokmány", 'vp-woo-pont'),
+			4 => __("Beérkezett futárrendelés", 'vp-woo-pont'),
+			6 => __("Sameday raktárában", 'vp-woo-pont'),
+			7 => __("Tranzitban a raktár felé", 'vp-woo-pont'),
+			9 => __("Sikeresen kézbesítve", 'vp-woo-pont'),
+			33 => __("Szállítási folyamatban a futárnál", 'vp-woo-pont'),
+			37 => __("A központi raktárban", 'vp-woo-pont'),
+			56 => __("Tranzitban a raktár felé(Kilépés a hubból)", 'vp-woo-pont'),
+			78 => __("Szekrénybe behelyezve", 'vp-woo-pont'),
+			84 => __("Csomagok a raktárban", 'vp-woo-pont'),
+		);
+
+		//Categorized for tracking page
+		$this->package_statuses_tracking = array(
+			'shipped' => array(6, 7, 37, 56, 84),
+			'delivery' => array(33, 78),
+			'delivered' => array(9),
+			'errors' => array()
+		);
+
+		$this->supported_countries = array(
+			'HU' => __( 'Hungary', 'vp-woo-pont' ),
+			'RO' => __( 'Romania', 'vp-woo-pont' ),
+		);
 
 	}
 
 	public function get_settings($settings) {
 		$sameday_settings = array(
-			'section_sameday' => array(
+			array(
 				'title' => __( 'Sameday settings', 'vp-woo-pont' ),
-				'type' => 'vp_woo_pont_settings_title',
-				'description' => __( 'Settings related to the Sameday provider.', 'vp-woo-pont' ),
+				'type' => 'vp_carrier_title',
 			),
-			'sameday_username' => array(
+			array(
 				'title' => __('Username', 'vp-woo-pont'),
 				'type' => 'text',
+				'id' => 'sameday_username',
 			),
-			'samdeday_password' => array(
+			array(
 				'title' => __('Password', 'vp-woo-pont'),
 				'type' => 'text',
+				'id' => 'samdeday_password',
 			),
-			'sameday_pickup_point' => array(
-				'title' => __( 'Pickup point', 'wc-billingo-plus' ),
+			array(
+				'title' => __( 'Pickup point', 'vp-woo-pont' ),
 				'type' => 'select',
 				'class' => 'chosen_select test',
 				'options' => $this->get_pickup_points(),
-				'description' => __("Sign in on eawb.sameday.hu to create a new pickup point. This is where the carrier will collect your shipments.", 'wc-billingo-plus' )
+				'desc' => __("Sign in on eawb.sameday.hu to create a new pickup point. This is where the carrier will collect your shipments.", 'vp-woo-pont' ),
+				'id' => 'sameday_pickup_point',
 			),
-			'sameday_dev_mode' => array(
+			array(
+				'title' => __( 'Personal drop-off', 'vp-woo-pont' ),
+				'type' => 'checkbox',
+				'default' => 'no',
+				'desc' => __("Check this if you bring your packages to a pickup point in person.", 'vp-woo-pont' ),
+				'id' => 'sameday_personal_dropoff',
+			),
+			array(
 				'title'    => __( 'Enable DEV mode', 'vp-woo-pont' ),
-				'type'     => 'checkbox'
+				'type'     => 'checkbox',
+				'id' 	 => 'sameday_dev_mode',
 			),
-			'sameday_package_type' => array(
+			array(
+				'title'    => __( 'Romanian API', 'vp-woo-pont' ),
+				'type'     => 'checkbox',
+				'id' 	 => 'sameday_romanian_api',
+			),
+			array(
 				'type' => 'select',
 				'class' => 'wc-enhanced-select',
 				'title' => __( 'Package type', 'vp-woo-pont' ),
@@ -60,28 +113,44 @@ class VP_Woo_Pont_Sameday {
 					1 => __( 'Small package', 'vp-woo-pont' ),
 					2 => __( 'Large package', 'vp-woo-pont' ),
 				),
+				'id' => 'sameday_package_type',
 			),
-			'sameday_default_weight' => array(
+			array(
 				'type' => 'text',
 				'title' => __( 'Default package weight(kg)', 'vp-woo-pont' ),
 				'default' => '1',
-				'description' => __('The weight is a required parameter. If it is missing, this value will be used instead. Enter a value in kg.', 'vp-woo-pont')
+				'desc' => __('The weight is a required parameter. If it is missing, this value will be used instead. Enter a value in kg.', 'vp-woo-pont'),
+				'id' => 'sameday_default_weight',
 			),
-			'sameday_sticker_size' => array(
+			array(
 				'type' => 'select',
 				'class' => 'wc-enhanced-select',
 				'title' => __( 'Sticker size', 'vp-woo-pont' ),
 				'default' => 'A6',
 				'options' => array(
 					'A4' => __( 'A4', 'vp-woo-pont' ),
-					'A6' => __( 'A6', 'vp-woo-pont' ),
+					'A6' => __( 'A6(recommended)', 'vp-woo-pont' ),
 				),
+				'id' => 'sameday_sticker_size',
 			),
-			'sameday_sticker_merge' => array(
-				'title'    => __( 'Merge stickers on a single page', 'vp-woo-pont' ),
-				'type'     => 'checkbox',
-				'description' => __('If you are using the A7, A6 or the A5 format, this option will merge multiple stickers on a single A4 page during bulk printing & printing.', 'vp-woo-pont')
+			array(
+				'type' => 'text',
+				'title' => __('Insurance maximum limit', 'vp-woo-pont'),
+				'desc_tip' => __('Leave it empty if theres no max limit(it will use the order total).', 'vp-woo-pont'),
+				'default' => '',
+				'id' => 'sameday_insurance_limit'
 			),
+            array(
+                'type' => 'vp_checkboxes',
+                'title' => __( 'Enabled countries', 'vp-woo-pont' ),
+				'options' => $this->supported_countries,
+                'default' => array('HU'),
+				'desc' => __('Show pickup points in these countries as available options.', 'vp-woo-pont'),
+				'id' => 'sameday_countries'
+            ),
+			array(
+				'type' => 'sectionend'
+			)
 		);
 
 		return $settings+$sameday_settings;
@@ -125,6 +194,11 @@ class VP_Woo_Pont_Sameday {
 			$data['package']['weight'] = wc_get_weight($data['package']['weight'], 'kg');
 		}
 
+		//If manually generated, use submitted weight instead
+		if(isset($data['options']) && isset($data['options']['package_weight']) && $data['options']['package_weight'] > 0) {
+			$data['package']['weight'] = $data['options']['package_weight']/1000;
+		}
+
 		//Get order
 		$order = $data['order'];
 
@@ -164,7 +238,7 @@ class VP_Woo_Pont_Sameday {
 			'packageType' => VP_Woo_Pont_Helpers::get_option('sameday_package_type', 0),
 			'packageNumber' => 1,
 			'packageWeight' => $data['package']['weight'],
-			'service' => 15, //Simple locker service, TODO support home delivery and other services
+			'service' => 7, //NextDay 24H service, TODO support other services
 			'awbPayment' => 1,
 			'cashOnDelivery' => 0,
 			'insuredValue' => $data['package']['total'],
@@ -180,7 +254,7 @@ class VP_Woo_Pont_Sameday {
 				'email' => $data['customer']['email']
 			),
 			'clientInternalReference' => $data['reference_number'],
-			'observation' => $data['reference_number'],
+			'observation' => VP_Woo_Pont()->labels->get_package_contents_label($data, 'sameday', 40),
 			'parcels' => array(
 				array(
 					'weight' => $data['package']['weight'],
@@ -188,14 +262,58 @@ class VP_Woo_Pont_Sameday {
 				)
 			),
 			'currency' => $data['package']['currency'],
-			'lockerId' => $data['point_id'],
 			'geniusOrder' => 0,
 			'orderNumber' => $data['order_number']
 		);
 
+		//Insurance limit
+		if(VP_Woo_Pont_Helpers::get_option('sameday_insurance_limit') && $data['package']['total'] > VP_Woo_Pont_Helpers::get_option('sameday_insurance_limit')) {
+			$item['insuredValue'] = VP_Woo_Pont_Helpers::get_option('sameday_insurance_limit');
+
+			if(VP_Woo_Pont_Helpers::get_option('sameday_insurance_limit') == 1) {
+				$item['insuredValue'] = 0;
+			}
+		}
+
+		//If package count set
+		if(isset($data['options']) && isset($data['options']['package_count']) && $data['options']['package_count'] > 1) {
+			$packages =  $data['options']['package_count'];
+			$item['parcels'] = array();
+			$item['packageNumber'] = $packages;
+			
+			//Divide insurance and weight values
+			$single_weight = $data['package']['weight']/$packages;
+
+			//Create extra items
+			for ($i = 0; $i < $packages; $i++){
+				$item['parcels'][] = array(
+					'weight' => $single_weight
+				);
+			}
+
+		}
+
+		//For pickup points
+		if($data['point_id']) {
+			$item['lockerId'] = $data['point_id'];
+			$item['service'] = 15; //Simple locker service, TODO support other services
+		} else {
+
+			//Set a different service code for international home delivery shipments
+			if($order->get_shipping_country() != 'HU') {
+				$item['service'] = 28; //Crossborder HD 24H
+			}
+
+		}
+
 		//Check for COD
 		if($data['package']['cod']) {
 			$item['cashOnDelivery'] = $data['package']['total'];
+		}
+
+		//Check for personal drop off
+		if(VP_Woo_Pont_Helpers::get_option('sameday_personal_dropoff', 'no') == 'yes') {
+			$item['serviceTaxes'] = array('PDO');
 		}
 
 		//So developers can modify
@@ -212,6 +330,7 @@ class VP_Woo_Pont_Sameday {
 				'Accept' => 'application/json',
 				'X-AUTH-TOKEN' => $token
 			),
+			'timeout' => 60
 		));
 
 		//Check for errors
@@ -389,7 +508,7 @@ class VP_Woo_Pont_Sameday {
 			}
 
 			//Get auth token
-			$token = $this->get_access_token();
+			$token = $this->get_access_token(true);
 
 			//If no auth token, wrong username/password or sometihng like that
 			if(is_wp_error($token)) {
@@ -423,7 +542,7 @@ class VP_Woo_Pont_Sameday {
 
 			//Create a simple array
 			$pickup_points = array();
-			if(is_array($json['data'])) {
+			if(isset($json['data']) && is_array($json['data'])) {
 				foreach ($json['data'] as $pickup_point) {
 					$pickup_points[$pickup_point['id']] = $pickup_point['alias'];
 				}
@@ -439,7 +558,7 @@ class VP_Woo_Pont_Sameday {
 	//Get invoice blocks
 	public function get_pickup_points() {
 		$pickup_points = array();
-		if(is_admin() && isset( $_GET['tab']) && $_GET['tab'] == 'shipping' && isset($_GET['section']) && $_GET['section'] == 'vp_pont') {
+		if(is_admin() && isset( $_GET['tab']) && $_GET['tab'] == 'shipping' && isset($_GET['section']) && $_GET['section'] == 'vp_carriers' && isset($_GET['carrier']) && $_GET['carrier'] == 'sameday') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks which settings page is loaded.
 			$pickup_points = $this->get_pickup_points_api();
 		}
 		return $pickup_points;
@@ -447,9 +566,9 @@ class VP_Woo_Pont_Sameday {
 
 	//Refresh pickup points with ajax
 	public function reload_pickup_points() {
-		check_ajax_referer( 'vp_woo_pont_settings_nonce', 'nonce' );
-		if ( !current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'vp-woo-pont' ) );
+		check_ajax_referer( 'vp-woo-pont-settings', 'nonce' );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_send_json_error( null, 403 );
 		}
 
 		//True parameter, so it will refresh the data, won't return the stored one
@@ -462,6 +581,77 @@ class VP_Woo_Pont_Sameday {
 
 		//And return them as json
 		wp_send_json_success($blocks_array);
+	}
+
+	//Function to get tracking informations using API
+	public function get_tracking_info($order) {
+
+		//Parcel number
+		$parcel_number = $order->get_meta('_vp_woo_pont_parcel_number');
+
+		//Get auth token
+		$token = $this->get_access_token();
+
+		//If no auth token, wrong api keys or sometihng like that
+		if(is_wp_error($token)) {
+			return $token;
+		}
+
+		//Submit request
+		$request = wp_remote_request( $this->api_url.'client/awb/'.$parcel_number.'/status', array(
+			'method' => 'GET',
+			'headers' => array(
+				'Content-Type' => 'application/json',
+				'Accept' => 'application/json',
+				'X-AUTH-TOKEN' => $token
+			),
+		));
+
+		VP_Woo_Pont()->log_debug_messages($request, 'sameday-get-tracking-info');
+
+		//Check for errors
+		if(is_wp_error($request)) {
+			return $request;
+		}
+
+		//Check for API errors
+		if(wp_remote_retrieve_response_code( $request ) != 200) {
+
+			//If INVALID_PARCEL_ID, that means it was deleted on foxpost already
+			return new WP_Error( 'sameday_error_unknown', __('Unknown error', 'vp-woo-pont') );
+
+		}
+
+		//Check for success
+		$response = wp_remote_retrieve_body( $request );
+		$response = json_decode( $response, true );
+		$label = array();
+		$label['success'] = true;
+
+		//Check if empty response
+		if(empty($response)) {
+			return new WP_Error( 'sameday_error_unknown', __('Unknown error', 'vp-woo-pont') );
+		}
+
+		//Collect events
+		$tracking_info = array();
+		foreach ($response['expeditionHistory'] as $event) {
+			$comment = array($event['statusState'], $event['statusLabel'], $event['transitLocation'], $event['county']);
+			$comment = implode( ', ', array_filter( $comment ) );
+			$tracking_info[] = array(
+				'date' => strtotime($event['statusDate']),
+				'event' => $event['statusId'],
+				'label' => $event['statusLabel'],
+				'comment' => $comment
+			);
+		}
+
+		return $tracking_info;
+	}
+
+	public function get_enabled_countries() {
+		$enabled_countries = get_option('vp_woo_pont_sameday_countries', array('HU'));
+		return $enabled_countries;
 	}
 
 }

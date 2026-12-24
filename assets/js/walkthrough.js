@@ -1,9 +1,8 @@
 jQuery(document).ready(function($) {
 
-
 	//Settings page
   var vp_woo_pont_walkthrough = {
-		steps: ['providers', 'cost', 'design', 'zone', 'pro', 'success'],
+		steps: ['providers', 'cost', 'design', 'zone', 'pro', 'kvikk', 'success'],
 		current_step: 0,
 		$button_next: $('.vp-woo-pont-walkthrough-nav-next'),
 		$button_previous: $('.vp-woo-pont-walkthrough-nav-previous'),
@@ -24,7 +23,7 @@ jQuery(document).ready(function($) {
 			$('input#provider-foxpost').prop('checked', true);
 
 			//If packeta is checked, show/hide api key field
-			$('input#provider-packeta').on('change', this.on_packeta_select);
+			$('input[data-carrier="expressone"]').on('change', this.on_expressone_select);
 			$('input#provider-dpd').on('change', this.on_dpd_select);
 
 			//Init color picker
@@ -88,15 +87,15 @@ jQuery(document).ready(function($) {
 			}
 
 		},
-		on_packeta_select: function() {
-			if($(this).prop('checked')) {
-				$('.step-packeta').show();
+		on_expressone_select: function() {
+			if($('input[data-carrier="expressone"]:checked').length) {
+				$('.step-expressone').show();
 			} else {
-				$('.step-packeta').hide();
+				$('.step-expressone').hide();
 			}
 		},
 		on_dpd_select: function() {
-			if($(this).prop('checked')) {
+			if($(this).prop('checked')) {
 				$('.step-dpd').show();
 			} else {
 				$('.step-dpd').hide();
@@ -116,14 +115,14 @@ jQuery(document).ready(function($) {
 						return false;
 					}
 
-					//API key required if packeta selected
-					if($('input#provider-packeta').prop('checked') && $('input[name="packeta_api_key"]').val() == '') {
-						vp_woo_pont_walkthrough.shake($step.find('.step-packeta'));
+					//Username&password required if dpd selected
+					if($('input#provider-dpd').prop('checked') && ($('input[name="dpd_username"]').val() == '' || $('input[name="dpd_password"]').val() == '')) {
+						vp_woo_pont_walkthrough.shake($step.find('.step-dpd'));
 						return false;
 					}
 
 					//Username&password required if dpd selected
-					if($('input#provider-dpd').prop('checked') && ($('input[name="dpd_username"]').val() == '' || $('input[name="dpd_password"]').val() == '')) {
+					if($('input[data-carrier="expressone"]:checked').length && ($('input[name="expressone_company_id"]').val() == '' || $('input[name="expressone_username"]').val() == '' || $('input[name="expressone_password"]').val() == '')) {
 						vp_woo_pont_walkthrough.shake($step.find('.step-dpd'));
 						return false;
 					}

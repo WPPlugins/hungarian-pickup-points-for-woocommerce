@@ -21,6 +21,14 @@ class Vp_Woo_Pont_Szamlazz_Compatibility {
 		//Add tracking number, pickup point name and stuff to note placeholders
 		add_filter( 'wc_szamlazz_get_order_note_placeholders', array( __CLASS__, 'add_placeholders'), 10, 2);
 
+		//Add mark as paid automation to tracking
+		add_filter( 'vp_woo_pont_tracking_automation_order_statuses', array( __CLASS__, 'add_mark_as_paid_automation'));
+		add_filter( 'vp_woo_pont_tracking_automation_target_status', array( __CLASS__, 'change_target_status'));
+		add_action( 'vp_woo_pont_tracking_automation_after_status_change', array( __CLASS__, 'mark_as_paid'), 10, 4);
+
+		//Add invoice to Kvikk order details
+		add_filter( 'vp_woo_pont_kvikk_order_details', array( __CLASS__, 'add_invoice_to_kvikk_order_details'), 10, 2);
+
 	}
 
 	public static function add_condition($conditions) {
@@ -41,14 +49,25 @@ class Vp_Woo_Pont_Szamlazz_Compatibility {
 
 			//Check if order has a point provider
 			if($order->get_meta('_vp_woo_pont_provider') && $order->get_meta('_vp_woo_pont_point_name')) {
+				$item_name = VP_Woo_Pont_Helpers::get_option('name_on_invoice', false);
+				$item_description = VP_Woo_Pont_Helpers::get_option('note_on_invoice', '{provider}, {point}');
 				$provider_id = $order->get_meta('_vp_woo_pont_provider');
 				$providers = VP_Woo_Pont_Helpers::get_supported_providers();
-				$provider_name = $providers[$provider_id];
-				$provider_name .= ', '.$order->get_meta('_vp_woo_pont_point_name');
 
-				//Only if the name of the item is not the same
-				if(strpos($tetel->megnevezes, $provider_name) === false) {
-					$tetel->megjegyzes .= ' '.$provider_name;
+				//Setup replacements
+				$note_replacements = array(
+					'{provider}' => $providers[$provider_id],
+					'{point}' => $order->get_meta('_vp_woo_pont_point_name')
+				);
+
+				//Replace name
+				if($item_name) {
+					$tetel->megnevezes = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $item_name);
+				}
+
+				//Replace description
+				if($item_description) {
+					$tetel->megjegyzes = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $item_description);
 				}
 			}
 
@@ -62,8 +81,7 @@ class Vp_Woo_Pont_Szamlazz_Compatibility {
 		$placeholders['{vp_woo_pont_tracking_number}'] = '';
 
 		if($provider_id = $order->get_meta('_vp_woo_pont_provider')) {
-			$providers = VP_Woo_Pont_Helpers::get_supported_providers();
-			$provider_name = $providers[$provider_id];
+			$provider_name = VP_Woo_Pont_Helpers::get_provider_name($provider_id, true);
 			$placeholders['{vp_woo_pont_provider}'] = $provider_name;
 		}
 
@@ -76,6 +94,35 @@ class Vp_Woo_Pont_Szamlazz_Compatibility {
 		}
 
 		return $placeholders;
+	}
+
+	public static function add_mark_as_paid_automation($statuses) {
+		$statuses['wc-szamlazz-mark-as-paid'] = _x( 'Mark as paid', 'admin', 'vp-woo-pont' );
+		return $statuses;
+	}
+
+	public static function change_target_status($status) {
+		if($status == 'wc-szamlazz-mark-as-paid') {
+			return false;
+		}
+		return $status;
+	}
+
+	public static function mark_as_paid($order, $provider, $tracking_info, $automation) {
+		if($automation['order_status'] == 'wc-szamlazz-mark-as-paid') {
+			WC_Szamlazz()->generate_invoice_complete($order->get_id());
+		}
+	}
+
+	public static function add_invoice_to_kvikk_order_details($data, $order) {
+		$pdf_url = WC_Szamlazz()->generate_download_link($order);
+		if($pdf_url) {
+			$data['invoice'] = array(
+				'number' =>$order->get_meta( '_wc_szamlazz_invoice' ),
+				'pdf' => $pdf_url
+			);
+		}
+		return $data;
 	}
 
 }

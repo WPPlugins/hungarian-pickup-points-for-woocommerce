@@ -53,17 +53,27 @@ class VP_Woo_Pont_Compatibility {
 			if ( defined( 'YITH_YWOT_INIT' ) ) {
 				$module_paths['yith_tracking'] = 'modules/class-vp-woo-pont-yith-tracking.php';
 			}
-			
+
 		}
 
 		//WooCommerce Webshippy compatibility
-		if ( defined('webshippy_url') ) {
+		if ( defined('WEBSHIPPY_ORDER_SYNC_VERSION') ) {
 			$module_paths['webshippy'] = 'modules/class-vp-woo-pont-webshippy.php';
 		}
 
 		//WooCommerce iLogistic compatibility
 		if ( class_exists('Ilogistic\\Ilogistic_Woo_App') ) {
 			$module_paths['ilogistic'] = 'modules/class-vp-woo-pont-ilogistic.php';
+		}
+
+		//VP Extra Fees compatibility
+		if ( class_exists('VP_Woo_Extra_Fees') ) {
+			$module_paths['vp_extra_fees'] = 'modules/class-vp-woo-pont-extra-fees.php';
+		}
+
+		//Checkout WC compatibility
+		if ( defined('CFW_NAME') ) {
+			$module_paths['checkoutwc'] = 'modules/class-vp-woo-pont-checkoutwc.php';
 		}
 
 		$module_paths = apply_filters( 'vp_woo_pont_compatibility_modules', $module_paths );

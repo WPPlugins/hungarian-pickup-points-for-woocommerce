@@ -17,14 +17,18 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 			//On successful payment
 			add_action( 'woocommerce_payment_complete', array( __CLASS__, 'on_payment_complete' ), 12 );
 
-			//On status change
-			$statuses = self::get_order_statuses();
-			foreach ($statuses as $status => $label) {
-				$status = str_replace( 'wc-', '', $status );
-				add_action( 'woocommerce_order_status_'.$status, function($order_id) use ($status) {
-					self::on_status_change($order_id, $status);
-				});
-			}
+			add_action('init', function(){
+
+				//On status change
+				$statuses = self::get_order_statuses();
+				foreach ($statuses as $status => $label) {
+					$status = str_replace( 'wc-', '', $status );
+					add_action( 'woocommerce_order_status_'.$status, function($order_id) use ($status) {
+						self::on_status_change($order_id, $status);
+					});
+				}
+
+			});
 
 		}
 
@@ -38,7 +42,20 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 				}
 				return $filtered_statuses;
 			} else {
-				return apply_filters('vp_woo_pont_get_order_statuses', wc_get_order_statuses());
+				$statues = wc_get_order_statuses();
+				if(VP_Woo_Pont_Helpers::get_option('custom_order_statues', '') != '') {
+					$custom_statuses = VP_Woo_Pont_Helpers::get_option('custom_order_statues', '');
+					$custom_statuses = explode(',', $custom_statuses); //Split at commas
+					$custom_statuses = array_map('trim', $custom_statuses); //Remove whitespace
+
+					foreach ($custom_statuses as $custom_status) {
+						if(!isset($statues[$custom_status])) {
+							$statues[$custom_status] = $custom_status;
+						}
+					}
+				}
+
+				return apply_filters('vp_woo_pont_get_order_statuses', $statues);
 			}
 		}
 
@@ -59,7 +76,7 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 
 			//Get main data
 			$order = wc_get_order($order_id);
-			$automations = get_option('vp_woo_pont_automations');
+			$automations = get_option('vp_woo_pont_automations', array());
 			$order_details = VP_Woo_Pont_Conditions::get_order_details($order, 'automations');
 
 			//We will return the matched automations at the end
@@ -116,12 +133,17 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 			$deferred = true;
 
 			//Don't create deferred if we are in an admin page and only mark one order completed
-			if(is_admin() && isset( $_GET['action']) && $_GET['action'] == 'woocommerce_mark_order_status') {
+			if(is_admin() && isset( $_GET['action']) && $_GET['action'] == 'woocommerce_mark_order_status') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks how the order status was changed.
 				$deferred = false;
 			}
 
 			//Don't defer if we are just changing one or two order status using bulk actions
-			if(is_admin() && isset($_GET['_wp_http_referer']) && isset($_GET['post']) && count($_GET['post']) < 3) {
+			if(is_admin() && isset($_GET['_wp_http_referer']) && isset($_GET['post']) && is_array($_GET['post']) && count($_GET['post']) < 3) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks how the order status was changed.
+				$deferred = false;
+			}
+
+			//Don't defer if we are just changing one or two order status using bulk actions
+			if(is_admin() && isset($_GET['id']) && $_GET['id'] == $order_id) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks how the order status was changed.
 				$deferred = false;
 			}
 
@@ -131,14 +153,16 @@ if ( ! class_exists( 'VP_Woo_Pont_Automations', false ) ) :
 				//Check if it was already generated
 				$generated = ($order->get_meta('_vp_woo_pont_parcel_pdf'));
 
+				//On order created, we will always generate the document
+				if($automation['trigger'] == 'order_created') {
+					$deferred = false;
+				}
+
 				//Skip, if already generated
 				if($generated) continue;
 
-				//For postapont orders, just use the postapont part from the provider name, its the same for all
-				$provider = VP_Woo_Pont_Helpers::get_provider_from_order($order);
-				if(strpos($provider, 'postapont') !== false) {
-					$provider = 'postapont';
-				}
+				//Find the carrier
+				$provider = VP_Woo_Pont_Helpers::get_carrier_from_order($order);
 
 				//If we are still here, we can generate the actual document
 				if($deferred) {

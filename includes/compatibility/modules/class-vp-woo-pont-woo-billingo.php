@@ -41,18 +41,23 @@ class Vp_Woo_Pont_Woo_Billingo_Plus_Compatibility {
 
 			//Check if order has a point provider
 			if($order->get_meta('_vp_woo_pont_provider') && $order->get_meta('_vp_woo_pont_point_name')) {
+				$item_name = VP_Woo_Pont_Helpers::get_option('name_on_invoice', false);
+				$item_description = VP_Woo_Pont_Helpers::get_option('note_on_invoice', '{provider}, {point}');
 				$provider_id = $order->get_meta('_vp_woo_pont_provider');
 				$providers = VP_Woo_Pont_Helpers::get_supported_providers();
-				$provider_name = $providers[$provider_id];
-				$provider_name .= ', '.$order->get_meta('_vp_woo_pont_point_name');
 
-				//Only if the name of the item is not the same
-				if(strpos($product_item['name'], $provider_name) === false) {
-					if(!isset($product_item['comment'])) {
-						$product_item['comment'] = $provider_name;
-					} else {
-						$product_item['comment'] .= ' '.$provider_name;
-					}
+				//Setup replacements
+				$note_replacements = array(
+					'{provider}' => $providers[$provider_id],
+					'{point}' => $order->get_meta('_vp_woo_pont_point_name')
+				);
+
+				if($item_name) {
+					$product_item['name'] = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $item_name);
+				}
+
+				if($item_description) {
+					$product_item['comment'] = str_replace( array_keys( $note_replacements ), array_values( $note_replacements ), $item_description);
 				}
 			}
 
@@ -66,8 +71,7 @@ class Vp_Woo_Pont_Woo_Billingo_Plus_Compatibility {
 		$placeholders['{vp_woo_pont_tracking_number}'] = '';
 
 		if($provider_id = $order->get_meta('_vp_woo_pont_provider')) {
-			$providers = VP_Woo_Pont_Helpers::get_supported_providers();
-			$provider_name = $providers[$provider_id];
+			$provider_name = VP_Woo_Pont_Helpers::get_provider_name($provider_id, true);
 			$placeholders['{vp_woo_pont_provider}'] = $provider_name;
 		}
 

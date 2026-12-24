@@ -9,7 +9,7 @@
  * @return {object}         Self
  */
 
-var factory = function(jQuery, window) {
+var factory = function($, window) {
   var TinyAutocomplete = function(el, options) {
     var that = this; // This is just to minify better
     that.field = jQuery(el);
@@ -700,5 +700,5 @@ var factory = function(jQuery, window) {
 if (typeof exports !== "undefined") {
   module.exports = factory;
 } else {
-  factory(jQuery, window);
+  factory($, window);
 }

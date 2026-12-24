@@ -11,7 +11,7 @@ class Vp_Woo_Pont_Woo_iLogistics_Compatibility {
 
 		//Add condition for pickup point for order notes
 		add_filter( 'http_request_args', array( __CLASS__, 'add_point_data'), 10, 2 );
-		
+
 	}
 
 	public static function add_point_data($parsed_args, $url) {
@@ -25,13 +25,16 @@ class Vp_Woo_Pont_Woo_iLogistics_Compatibility {
 
 		//Get order
 		$order = wc_get_order($body['foreignId']);
-		if($order && $order->get_meta('_vp_woo_pont_point_id') && $order->get_meta('_vp_woo_pont_provider') && ($order->get_meta('_vp_woo_pont_provider') == 'foxpost' || $order->get_meta('_vp_woo_pont_provider') == 'gls')) {
-			$provider = $order->get_meta('_vp_woo_pont_provider');
+		if($order && $order->get_meta('_vp_woo_pont_point_id') && $order->get_meta('_vp_woo_pont_provider')) {
+			$carrier = VP_Woo_Pont_Helpers::get_carrier_from_order($order);
 			$point_id = $order->get_meta('_vp_woo_pont_point_id');
-			if($provider == 'foxpost') $provider = 'Foxpost';
-			if($provider == 'gls') $provider = 'GLS';
-			$body['delivery']['company'] = $provider;
-			$body['delivery']['aptNumber'] = $order->get_meta('_vp_woo_pont_point_id');
+			$provider = '';
+			if($carrier == 'foxpost') $provider = 'Foxpost';
+			if($carrier == 'gls') $provider = 'GLS';
+			if($carrier == 'packeta') $provider = 'Packeta';
+			if($provider) {
+				$body['delivery']['company'] = $provider;
+			}
 			$body['delivery']['name'] = $order->get_formatted_billing_full_name();
 		} else {
 			return $parsed_args;

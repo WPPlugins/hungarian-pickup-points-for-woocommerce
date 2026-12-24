@@ -9,333 +9,172 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 	class VP_Woo_Pont_Customizer {
 
 		public function __construct() {
-			add_action( 'customize_register', array( $this, 'add_section' ) );
-			add_action( 'customize_controls_print_styles', array( $this, 'add_styles' ) );
-			add_action( 'customize_preview_init', array( $this, 'load_customizer_preview_js' ) );
-			add_action( 'customize_controls_print_scripts', array( $this, 'load_customizer_js' ), 30 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'load_customizer_preview_js' ) );
 			add_action( 'wp_enqueue_scripts', array( $this, 'load_inline_styles' ), 20 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'load_inline_styles' ), 20 );
+			add_action( 'woocommerce_after_settings_shipping', array( $this, 'load_design_modal'));
+			add_action( 'wp_ajax_vp_woo_pont_save_design', array( $this, 'save_design' ) );
 		}
 
-		public function add_styles() {
-			?>
-			<style type="text/css">
-				#customize-control-vp_woo_pont_custom_icon img.attachment-thumb {
-					width: 48px;
-					height: 48px;
-					object-fit: contain;
-				}
-			</style>
-			<?php
+		//To do live refresh while customizing
+		public function load_customizer_preview_js() {
+			if((isset( $_GET['section']) && ($_GET['section'] == 'vp_pont'))) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks which settings page is loaded.
+				wp_enqueue_style( 'vp_woo_pont_frontend_css', VP_Woo_Pont()::$plugin_url.'/assets/css/frontend.css', array(), VP_Woo_Pont::$version );
+			}
 		}
 
-		//Create extra section
-		public function add_section( $wp_customize ) {
+		public function load_design_modal() {
+			if((isset( $_GET['section']) && ($_GET['section'] == 'vp_pont'))) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks which settings page is loaded.
+				$options = $this->get_options();
+				include( dirname( __FILE__ ) . '/views/html-modal-design.php' );
+			}
+		}
 
-			//Create a new section in the WooCommerce menu
-			$wp_customize->add_section('vp_woo_pont', array(
-				'title' => _x('Pickup points', 'admin',  'vp-woo-pont'),
-				'panel' => 'woocommerce',
-				'description' => __('You can customize the look & feel of the pickup point modal window with these options.', 'vp-woo-pont')
-	    ));
-
-			//Create color options
+		public function get_options() {
 			$color_options = array(
-				'primary' => array(
+				'primary_color' => array(
 					'label' => __( 'Primary color', 'vp-woo-pont' ),
 					'default' => '#2471B1'
 				),
-				'text' => array(
+				'text_color' => array(
 					'label' => __( 'Text color', 'vp-woo-pont' ),
 					'default' => '#838383'
 				),
-				'price' => array(
+				'price_color' => array(
 					'label' => __( 'Price color', 'vp-woo-pont' ),
 					'default' => '#49B553'
 				),
-				'cluster_large' => array(
+				'cluster_large_color' => array(
 					'label' => __( 'Large cluster color', 'vp-woo-pont' ),
 					'default' => '#E86100'
 				),
-				'cluster_medium' => array(
+				'cluster_medium_color' => array(
 					'label' => __( 'Medium cluster color', 'vp-woo-pont' ),
 					'default' => '#F7CB1E'
 				),
-				'cluster_small' => array(
+				'cluster_small_color' => array(
 					'label' => __( 'Small cluster color', 'vp-woo-pont' ),
 					'default' => '#49B654'
+				),
+				'border_color' => array(
+					'label' => __( 'Border color', 'vp-woo-pont' ),
+					'default' => '#DBDBDB'
 				)
 			);
 
-			//Loop through color options to create settings and controls for them
-			foreach ($color_options as $id => $option) {
-				$wp_customize->add_setting(
-					'vp_woo_pont_'.$id.'_color',
-					array(
-						'default'           => $option['default'],
-						'sanitize_callback' => 'sanitize_hex_color',
-						'transport'         => 'postMessage',
-					)
-				);
-
-				$wp_customize->add_control(
-					new WP_Customize_Color_Control(
-						$wp_customize,
-						'vp_woo_pont_'.$id.'_color',
-						array(
-							'label'    => $option['label'],
-							'section'  => 'vp_woo_pont',
-							'settings' => 'vp_woo_pont_'.$id.'_color'
-						)
-					)
-				);
-			}
-
-			//Create an image field to upload an icon for custom pickup points
-			$wp_customize->add_setting(
-				'vp_woo_pont_custom_icon',
-				array(
-					'default' => '',
-					'transport' => 'postMessage',
-					'type' => 'option'
-				)
-			);
-
-			$wp_customize->add_control(
-				new WP_Customize_Image_Control(
-					$wp_customize,
-					'vp_woo_pont_custom_icon',
-					array(
-						'label' => __( 'Store Pickup icon', 'vp-woo-pont' ),
-						'section' => 'vp_woo_pont',
-						'settings' => 'vp_woo_pont_custom_icon',
-						'extensions' => array( 'jpg', 'jpeg', 'gif', 'png', 'svg' ),
-						'description' => __('You can set a custom icon to be visible on the map markers for your own pickup points. For SVG files, please install the SVG Support extension first.', 'vp-woo-pont')
-					)
-				)
-			);
-
-			//Show and hide small icons in the shipping mode selector
-			$wp_customize->add_setting(
-				'vp_woo_pont_small_icons',
-				array(
-					'default' => 'yes',
-					'type' => 'option',
-					'capability' => 'manage_woocommerce',
-					'sanitize_callback' => 'wc_bool_to_string',
-					'sanitize_js_callback' => 'wc_string_to_bool',
-					'transport' => 'postMessage',
-				)
-			);
-
-			$wp_customize->add_control(
-				'vp_woo_pont_small_icons',
-				array(
-					'label' => __( 'Show provider icons below the shipping option', 'vp-woo-pont' ),
-					'section' => 'vp_woo_pont',
-					'settings' => 'vp_woo_pont_small_icons',
-					'type' => 'checkbox',
-				)
-			);
-
-			//Show picker on cart page
-			$wp_customize->add_setting(
-				'vp_woo_pont_show_on_cart',
-				array(
-					'default' => 'yes',
-					'type' => 'option',
-					'capability' => 'manage_woocommerce',
-					'sanitize_callback' => 'wc_bool_to_string',
-					'sanitize_js_callback' => 'wc_string_to_bool',
-				)
-			);
-
-			$wp_customize->add_control(
-				'vp_woo_pont_show_on_cart',
-				array(
-					'label' => __( 'Show the selector on the cart page too', 'vp-woo-pont' ),
-					'section' => 'vp_woo_pont',
-					'settings' => 'vp_woo_pont_show_on_cart',
-					'type' => 'checkbox',
-				)
-			);
-
-			//Show opening hours
-			$wp_customize->add_setting(
-				'vp_woo_pont_show_open_hours',
-				array(
-					'default' => 'no',
-					'type' => 'option',
-					'capability' => 'manage_woocommerce',
-					'sanitize_callback' => 'wc_bool_to_string',
-					'sanitize_js_callback' => 'wc_string_to_bool',
-				)
-			);
-
-			$wp_customize->add_control(
-				'vp_woo_pont_show_open_hours',
-				array(
-					'label' => __( 'Show open hours on the map', 'vp-woo-pont' ),
-					'section' => 'vp_woo_pont',
-					'settings' => 'vp_woo_pont_show_open_hours',
-					'type' => 'checkbox',
-				)
-			);
-
-			//Show picker on cart page
-			$wp_customize->add_setting(
-				'vp_woo_pont_show_on_change',
-				array(
-					'default' => 'yes',
-					'type' => 'option',
-					'capability' => 'manage_woocommerce',
-					'sanitize_callback' => 'wc_bool_to_string',
-					'sanitize_js_callback' => 'wc_string_to_bool',
-				)
-			);
-
-			$wp_customize->add_control(
-				'vp_woo_pont_show_on_change',
-				array(
-					'label' => __( 'Show the map automatically on shipping method change', 'vp-woo-pont' ),
-					'section' => 'vp_woo_pont',
-					'settings' => 'vp_woo_pont_show_on_change',
-					'type' => 'checkbox',
-				)
-			);
-
-			//Create font size options
 			$font_options = array(
-				'title' => array(
+				'title_font_size' => array(
 					'label' => __( 'Title font size', 'vp-woo-pont' ),
 					'default' => 14
 				),
-				'text' => array(
+				'text_font_size' => array(
 					'label' => __( 'Text font size', 'vp-woo-pont' ),
 					'default' => 12
 				),
-				'price' => array(
+				'price_font_size' => array(
 					'label' => __( 'Price font size', 'vp-woo-pont' ),
 					'default' => 12
 				),
 			);
 
-			//Loop through font options to create settings and controls for them
-			foreach ($font_options as $id => $option) {
-				$wp_customize->add_setting(
-					'vp_woo_pont_'.$id.'_font_size',
-					array(
-						'default'           => $option['default'],
-						'sanitize_callback' => 'absint',
-						'transport'         => 'postMessage',
-					)
-				);
-				$wp_customize->add_control(
-					'vp_woo_pont_'.$id.'_font_size',
-					array(
-						'label'    => $option['label'],
-						'section'  => 'vp_woo_pont',
-						'settings' => 'vp_woo_pont_'.$id.'_font_size',
-						'type'        => 'number',
-						'input_attrs' => array(
-							'min'  => 10,
-							'max'  => 20,
-							'step' => 1,
-						),
-					)
-				);
-			}
-
-			//Show picker on cart page
-			$wp_customize->add_setting(
-				'vp_woo_pont_custom_button_label',
-				array(
-					'type' => 'option',
-					'capability' => 'manage_woocommerce',
-					'sanitize_callback' => 'sanitize_text_field',
-					'transport' => 'postMessage',
-				)
+			$appearance_options = array(
+				'filter_checkbox' => array(
+					'label' => __( 'Show checkboxes on provider filters', 'vp-woo-pont' ),
+					'default' => 'no'
+				),
+				'small_icons' => array(
+					'label' => __( 'Show provider icons below the shipping option', 'vp-woo-pont' ),
+					'default' => 'yes'
+				),
+				'show_on_cart' => array(
+					'label' => __( 'Show the selector on the cart page too', 'vp-woo-pont' ),
+					'default' => 'yes'
+				),
+				'show_open_hours' => array(
+					'label' => __( 'Show open hours on the map', 'vp-woo-pont' ),
+					'default' => 'no'
+				),
+				'show_on_change' => array(
+					'label' => __( 'Show the map automatically on shipping method change', 'vp-woo-pont' ),
+					'default' => 'yes'
+				),
 			);
 
-			$wp_customize->add_control(
-				'vp_woo_pont_custom_button_label',
-				array(
-					'label' => __( 'Button label', 'vp-woo-pont' ),
-					'section' => 'vp_woo_pont',
-					'settings' => 'vp_woo_pont_custom_button_label',
-					'type' => 'text',
-				)
+			return array(
+				'colors' => $color_options,
+				'fonts' => $font_options,
+				'appearance' => $appearance_options,
 			);
-
-
-		}
-
-		//To do live refresh while customizing
-		public function load_customizer_preview_js() {
-			wp_enqueue_script( 'vp_woo_pont_customizer_js', VP_Woo_Pont()->plugin_url.'/assets/js/customizer.js', array('jquery','customize-preview'), VP_Woo_Pont::$version, true );
-		}
-
-		//To do live refresh while customizing
-		public function load_customizer_js() {
-			?>
-			<script type="text/javascript">
-				jQuery( function( $ ) {
-					//When the VP Woo Pont section is selected, redirect to the checkout page
-					wp.customize.section( 'vp_woo_pont', function( section ) {
-						section.expanded.bind( function( isExpanded ) {
-							if ( isExpanded ) {
-								wp.customize.previewer.previewUrl.set( '<?php echo esc_js( wc_get_page_permalink( 'checkout' ) ); ?>' );
-							}
-						});
-					});
-				});
-			</script>
-			<?php
 		}
 
 		//Function to generate inline styles for colors and other stuff
 		public function load_inline_styles() {
 
+			//Get saved values
+			if(get_option('vp_woo_pont_styles')) {
+				$styles = get_option('vp_woo_pont_styles');
+			} else {
+				$styles = get_theme_mods();
+			}
+
+			//Values to get
+			$options = $this->get_options();
+
+			//Get color values from DB(backward compatiblity with theme customizer)
+			$colors = array();
+			foreach($options['colors'] as $key => $option) {
+				$color = $option['default'];
+				if(isset($styles[$key])) {
+					$color = $styles[$key];
+				} else if(isset($styles['vp_woo_pont_'.$key])) {
+					$color = $styles['vp_woo_pont_'.$key];
+				}
+
+				if($color == '' || is_array($color)) {
+					$color = $option['default'];
+				}
+
+				$colors[$key] = $color;
+				$colors[$key.'_rgb'] = $this->hex_to_rgb($color);
+			}
+
+			//Get font values from DB(backward compatiblity with theme customizer)
+			$fonts = array();
+			foreach($options['fonts'] as $key => $option) {
+				$fonts[$key] = $option['default'];
+				if(isset($styles[$key])) {
+					$fonts[$key] = $styles[$key];
+				} else if(isset($styles['vp_woo_pont_'.$key])) {
+					$fonts[$key] = $styles['vp_woo_pont_'.$key];
+				}
+			}
+			
 			//Load customizer CSS
-			$primary_color = get_theme_mod('vp_woo_pont_primary_color', '#2471B1');
-			$primary_color_rgb = $this->hex_to_rgb($primary_color);
-			$text_color = get_theme_mod('vp_woo_pont_text_color', '#838383');
-			$price_color = get_theme_mod('vp_woo_pont_price_color', '#49B553');
-
-			$cluster_large_color = get_theme_mod('vp_woo_pont_cluster_large_color', '#E86100');
-			$cluster_medium_color = get_theme_mod('vp_woo_pont_cluster_medium_color', '#F7CB1E');
-			$cluster_small_color = get_theme_mod('vp_woo_pont_cluster_small_color', '#49B654');
-			$cluster_large_color_rgb = $this->hex_to_rgb($cluster_large_color);
-			$cluster_medium_color_rgb = $this->hex_to_rgb($cluster_medium_color);
-			$cluster_small_color_rgb = $this->hex_to_rgb($cluster_small_color);
-
-			$title_font_size = get_theme_mod('vp_woo_pont_title_font_size', 14);
-			$text_font_size = get_theme_mod('vp_woo_pont_text_font_size', 12);
-			$price_font_size = get_theme_mod('vp_woo_pont_price_font_size', 12);
-
 			$custom_css = ':root{';
-			$custom_css .= '--vp-woo-pont-primary-color: '.$primary_color.';';
-			$custom_css .= '--vp-woo-pont-primary-color-alpha-20: rgba('.$primary_color_rgb[0].','.$primary_color_rgb[1].','.$primary_color_rgb[2].',0.2);';
-			$custom_css .= '--vp-woo-pont-primary-color-alpha-10: rgba('.$primary_color_rgb[0].','.$primary_color_rgb[1].','.$primary_color_rgb[2].',0.1);';
-			$custom_css .= '--vp-woo-pont-primary-color-alpha-05: rgba('.$primary_color_rgb[0].','.$primary_color_rgb[1].','.$primary_color_rgb[2].',0.05);';
-			$custom_css .= '--vp-woo-pont-text-color: '.$text_color.';';
-			$custom_css .= '--vp-woo-pont-price-color: '.$price_color.';';
-			$custom_css .= '--vp-woo-pont-cluster-large-color: rgba('.$cluster_large_color_rgb[0].','.$cluster_large_color_rgb[1].','.$cluster_large_color_rgb[2].',0.9);';
-			$custom_css .= '--vp-woo-pont-cluster-medium-color: rgba('.$cluster_medium_color_rgb[0].','.$cluster_medium_color_rgb[1].','.$cluster_medium_color_rgb[2].',0.9);';
-			$custom_css .= '--vp-woo-pont-cluster-small-color: rgba('.$cluster_small_color_rgb[0].','.$cluster_small_color_rgb[1].','.$cluster_small_color_rgb[2].',0.9);';
-			$custom_css .= '--vp-woo-pont-title-font-size: '.$title_font_size.'px;';
-			$custom_css .= '--vp-woo-pont-text-font-size: '.$text_font_size.'px;';
-			$custom_css .= '--vp-woo-pont-price-font-size: '.$price_font_size.'px;';
+			$custom_css .= '--vp-woo-pont-primary-color: '.$colors['primary_color'].';';
+			$custom_css .= '--vp-woo-pont-primary-color-alpha-20: rgba('.$colors['primary_color_rgb'][0].','.$colors['primary_color_rgb'][1].','.$colors['primary_color_rgb'][2].',0.2);';
+			$custom_css .= '--vp-woo-pont-primary-color-alpha-10: rgba('.$colors['primary_color_rgb'][0].','.$colors['primary_color_rgb'][1].','.$colors['primary_color_rgb'][2].',0.1);';
+			$custom_css .= '--vp-woo-pont-primary-color-alpha-05: rgba('.$colors['primary_color_rgb'][0].','.$colors['primary_color_rgb'][1].','.$colors['primary_color_rgb'][2].',0.05);';
+			$custom_css .= '--vp-woo-pont-text-color: '.$colors['text_color'].';';
+			$custom_css .= '--vp-woo-pont-price-color: '.$colors['price_color'].';';
+			$custom_css .= '--vp-woo-pont-border-color: '.$colors['border_color'].';';
+			$custom_css .= '--vp-woo-pont-border-color-alpha-30: rgba('.$colors['border_color_rgb'][0].','.$colors['border_color_rgb'][1].','.$colors['border_color_rgb'][2].',0.3);';
+			$custom_css .= '--vp-woo-pont-cluster-large-color: rgba('.$colors['cluster_large_color_rgb'][0].','.$colors['cluster_large_color_rgb'][1].','.$colors['cluster_large_color_rgb'][2].',0.9);';
+			$custom_css .= '--vp-woo-pont-cluster-medium-color: rgba('.$colors['cluster_medium_color_rgb'][0].','.$colors['cluster_medium_color_rgb'][1].','.$colors['cluster_medium_color_rgb'][2].',0.9);';
+			$custom_css .= '--vp-woo-pont-cluster-small-color: rgba('.$colors['cluster_small_color_rgb'][0].','.$colors['cluster_small_color_rgb'][1].','.$colors['cluster_small_color_rgb'][2].',0.9);';
+			$custom_css .= '--vp-woo-pont-title-font-size: '.$fonts['title_font_size'].'px;';
+			$custom_css .= '--vp-woo-pont-text-font-size: '.$fonts['text_font_size'].'px;';
+			$custom_css .= '--vp-woo-pont-price-font-size: '.$fonts['price_font_size'].'px;';
 			$custom_css .= '}';
 
 			//If a custom icon is set
 			if(get_option('vp_woo_pont_custom_icon')) {
 				$custom_css .= '.vp-woo-pont-provider-icon-custom{background-image:url('.get_option('vp_woo_pont_custom_icon').')}';
-			} else {
-				$custom_css .= '.vp-woo-pont-modal-sidebar-filters label[for="provider-custom"]{padding-left: 10px !important}';
 			}
 
 			//Load the inline styles
 			wp_add_inline_style( 'vp_woo_pont_frontend_css', $custom_css );
+			wp_add_inline_style( 'vp_woo_pont_frontend_tracking', $custom_css );
 
 		}
 
@@ -355,6 +194,57 @@ if ( ! class_exists( 'VP_Woo_Pont_Customizer', false ) ) :
 			$blue  = hexdec( substr( $hex, 4, 2 ) );
 
 			return [$red, $green, $blue];
+		}
+
+		public function save_design() {
+			check_ajax_referer( 'vp-woo-pont-settings', 'nonce' );
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				wp_send_json_error( null, 403 );
+			}
+
+			//Options to save
+			$options = $this->get_options();
+			$new_values = array();
+
+			//Check for parameters
+			if(!isset($_POST['values']) || !is_array($_POST['values'])) {
+				wp_send_json_error();
+			}
+
+			//Get submitted values, we will sanitize later
+			$values = wp_unslash($_POST['values']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each value is sanitized below.
+
+			//Get color values
+			foreach($options['colors'] as $key => $color) {
+				if(isset($values[$key])) {
+					$new_values[$key] = sanitize_hex_color($values[$key]);
+				} else {
+					$new_values[$key] = $color['default'];
+				}
+			}
+
+			//Get font settings
+			foreach($options['fonts'] as $key => $font) {
+				if(isset($values[$key])) {
+					$new_values[$key] = intval($values[$key]);
+				} else {
+					$new_values[$key] = $font['default'];
+				}
+			}
+
+			//Save the values
+			update_option('vp_woo_pont_styles', $new_values);
+
+			//And also save appearance options as separate values
+			foreach($options['appearance'] as $key => $appearance) {
+				if(isset($values[$key])) {
+					update_option('vp_woo_pont_'.$key, wc_bool_to_string($values[$key]));
+				}
+			}
+
+			//Return success
+			wp_send_json_success();
+
 		}
 
 	}
